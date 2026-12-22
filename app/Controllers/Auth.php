@@ -29,10 +29,10 @@ class Auth extends BaseController
         $identityBucket = 'cms-login-identity-' . hash('sha256', strtolower($identity));
         $addressBucket = 'cms-login-address-' . hash('sha256', $this->request->getIPAddress());
 
-        if (
-            ! $throttler->check($identityBucket, 5, 900)
-            || ! $throttler->check($addressBucket, 20, 900)
-        ) {
+        $identityAllowed = $throttler->check($identityBucket, 5, 900);
+        $addressAllowed = $throttler->check($addressBucket, 20, 900);
+
+        if (! $identityAllowed || ! $addressAllowed) {
             return view('auth/login', [
                 'error' => 'Terlalu banyak percobaan. Silakan coba kembali beberapa saat lagi.',
                 'identity' => $identity,
