@@ -354,3 +354,40 @@ Sembilan keluaran dokumentasi Tahap 4 tersedia sebagai baseline desain V1. Statu
 
 ### Status
 Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah implementasi Identity: autentikasi, dua role, otorisasi server-side, dan SQL schema langsung.
+
+
+## 2026-12-22 — Tahap 7.2: Fondasi Identity V1
+
+### Implementasi yang dikirim ke GitHub
+1. Menambahkan SQL langsung `database/sql/001_identity_schema.sql` untuk `users`, `roles`, `permissions`, `user_roles`, dan `role_permissions`.
+2. Mendaftarkan dua role yang disetujui: Administrator Sistem dan Pengelola Konten; menambahkan permission action-resource serta mapping baseline. SQL tidak membuat akun atau password default.
+3. Menambahkan AuthService untuk verifikasi password, regenerasi session setelah login, pemuatan identitas aktif, penolakan akun tanpa tepat satu role, dan logout.
+4. Menambahkan PermissionService yang memeriksa permission dari relasi database pada request, bukan mengandalkan permission yang disimpan di session.
+5. Menambahkan filter autentikasi dan permission server-side; route `/admin` memerlukan login dan `dashboard.view`.
+6. Menambahkan halaman login, endpoint POST login/logout, halaman awal pengelola tanpa konten simulasi, cookie session Secure pada production, HttpOnly, SameSite=Lax, dan penghancuran data session lama saat regenerasi.
+7. Menerapkan throttling login: maksimal 5 percobaan per identitas dan 20 per alamat IP dalam 15 menit, menggunakan cache file CI4.
+8. Menambahkan feature test untuk halaman login dan penolakan akses /admin tanpa autentikasi.
+9. Menambahkan panduan provisioning Administrator Sistem pertama dengan hash password yang dibuat lokal; tidak ada kredensial yang disimpan di repository.
+
+### Batas dan status
+- Seluruh perubahan kode dan SQL sudah dikirim ke branch `main`.
+- SQL **belum dijalankan** pada database lokal; schema belum dianggap aktif.
+- Belum ada akun Administrator Sistem karena pemilik belum melakukan provisioning.
+- PHPUnit/CI untuk unit Identity menunggu hasil run setelah commit terakhir; belum mengklaim test lulus.
+- Belum ada UI manajemen akun/role, reset password, MFA, audit event persistence, atau pengaturan timeout absolut.
+- Tepat satu role per akun ditegakkan oleh AuthService saat autentikasi; tabel relasi tetap mengikuti model ERD dan tidak menambah unique constraint baru.
+- Tidak menggunakan CodeIgniter Migration/Seeder dan tidak membuat data konten dummy.
+
+### Berkas utama
+- `database/sql/001_identity_schema.sql`
+- `database/sql/README.md`
+- `app/Libraries/Identity/AuthService.php`
+- `app/Libraries/Identity/PermissionService.php`
+- `app/Filters/RequireAuth.php`
+- `app/Filters/RequirePermission.php`
+- `app/Controllers/Auth.php`
+- `app/Controllers/Admin.php`
+- `app/Views/auth/login.php`
+- `app/Views/admin/index.php`
+- `app/Config/Routes.php`, `Filters.php`, `Cookie.php`, `Session.php`
+- `tests/IdentityAccessTest.php`
