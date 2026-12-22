@@ -15,7 +15,7 @@ class Auth extends BaseController
             return redirect()->to(site_url('admin'));
         }
 
-        return view('auth/login', ['error' => null]);
+        return view('auth/login', ['error' => null, 'identity' => '']);
     }
 
     public function attempt(): RedirectResponse|string
@@ -25,12 +25,17 @@ class Auth extends BaseController
         $identity = trim((string) $this->request->getPost('identity'));
         $password = (string) $this->request->getPost('password');
 
-        $bucket = 'cms-login-' . hash('sha256', strtolower($identity) . '|' . $this->request->getIPAddress());
         $throttler = service('throttler');
+        $identityBucket = 'cms-login-identity-' . hash('sha256', strtolower($identity));
+        $addressBucket = 'cms-login-address-' . hash('sha256', $this->request->getIPAddress());
 
-        if (! $throttler->check($bucket, 5, 900)) {
+        if (
+            ! $throttler->check($identityBucket, 5, 900)
+            || ! $throttler->check($addressBucket, 20, 900)
+        ) {
             return view('auth/login', [
                 'error' => 'Terlalu banyak percobaan. Silakan coba kembali beberapa saat lagi.',
+                'identity' => $identity,
             ]);
         }
 
@@ -39,6 +44,7 @@ class Auth extends BaseController
         if ($user === null) {
             return view('auth/login', [
                 'error' => 'Username/email atau kata sandi tidak sesuai.',
+                'identity' => $identity,
             ]);
         }
 
