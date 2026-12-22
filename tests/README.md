@@ -33,12 +33,11 @@ for code coverage to be calculated successfully. After installing `XDebug`, you 
 
 ## Setting Up
 
-A number of the tests use a running database.
-In order to set up the database edit the details for the `tests` group in
-**app/Config/Database.php** or **.env**.
-Make sure that you provide a database engine that is currently running on your machine.
-More details on a test database setup are in the
-[Testing Your Database](https://codeigniter.com/user_guide/testing/database.html) section of the documentation.
+A number of integration tests may use a dedicated test database. Configure the `tests` connection in
+**app/Config/Database.php** or **.env** and ensure it points only to an isolated test database.
+Never point automated tests at the user's working database.
+
+CMS LT database structure and data changes are delivered as reviewed SQL scripts for the project owner to execute. CodeIgniter Migrations and Seeders are not used in this project. Test fixtures must be isolated from production and must not be presented as real site content.
 
 ## Running the tests
 
@@ -111,8 +110,4 @@ Review the links above and always pay attention to your code coverage.
 
 ### Database Tests
 
-Tests can include migrating, seeding, and testing against a mock or live database.
-Be sure to modify the test case (or create your own) to point to your seed and migrations
-and include any additional steps to be run before tests in the `setUp()` method.
-See [Testing Your Database](https://codeigniter.com/user_guide/testing/database.html)
-for details.
+Database tests must use an isolated test database or an explicitly configured in-memory database. Prepare test data through test-only fixtures or SQL setup owned by the test suite; never execute against the production database. Do not introduce CodeIgniter Migration or Seeder classes for CMS LT.
