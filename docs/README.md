@@ -85,4 +85,4 @@ CodeIgniter 4.7.7, PHP 8.2 compatibility floor (XAMPP lokal), PHP 8.4.1+ product
 
 Seluruh 75 test case berstatus Not Ready sampai source terkait dan environment pengujian tersedia. Perubahan database dilakukan dengan SQL langsung; Migration dan Seeder CI4 tidak digunakan. Dokumen ini adalah pedoman implementasi, bukan bukti implementasi, deployment, audit keamanan runtime, backup/restore drill, atau test aplikasi telah dilakukan.
 
-Repository `Al-Faroz/CMS_LT` adalah lokasi kanonis dokumentasi dan aplikasi. Repository PPID hanya sumber historis/referensi terbatas; jangan menganggap kode/schema/role PPID sebagai CMS LT. Struktur saat ini terdiri dari 34 file; perubahan jumlah/struktur harus memperbarui Master dan Reference Inventory.
+Repository `Al-Faroz/CMS_LT` adalah lokasi kanonis dokumentasi dan aplikasi. Repository PPID hanya sumber historis/referensi terbatas; jangan menganggap kode/schema/role PPID sebagai CMS LT. Struktur paket dokumentasi saat ini terdiri dari 35 file; perubahan jumlah/struktur harus memperbarui Master dan Reference Inventory.
