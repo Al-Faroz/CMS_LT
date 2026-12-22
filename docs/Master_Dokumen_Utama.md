@@ -166,7 +166,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 
 ## 10. Testing, acceptance, dan evidence
 
-- Test Strategy mendefinisikan lapisan unit, integration, contract, migration, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
+- Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
 - Test Case Register berisi 75 skenario yang menautkan test ke FR, AC, atau TH.
 - Semua test case saat dokumentasi ini difinalisasi berstatus Not Ready karena source aplikasi dan environment belum dibangun.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
@@ -174,7 +174,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 - Acceptance pemilik terpisah dari test pass.
 - Tidak ada klaim automated test, browser test, security audit runtime, performance test, deployment, backup/restore drill, atau acceptance yang belum dilakukan.
 
-## 11. Otoritas dokumen dan indeks 34 file
+## 11. Otoritas dokumen dan indeks 35 file
 
 ### Root — 7 file
 1. [README.md](README.md) — pintu masuk dan ringkasan status.
@@ -232,7 +232,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 - **Tahap 3 — Sistem dan arsitektur:** delapan keluaran tersedia; rekomendasi stack/arsitektur tetap berlabel rekomendasi.
 - **Tahap 4 — UI/UX dan workflow:** sembilan keluaran baseline desain tersedia; bukan bukti usability test.
 - **Tahap 5 — Infrastruktur, keamanan, pengujian:** empat keluaran rancangan tersedia; test case Not Ready.
-- **Tahap 6 — Integrasi dan finalisasi dokumentasi:** Master, indeks, glossary, Reference Inventory, dan validasi silang 34 file diselesaikan dalam unit ini.
+- **Tahap 6 — Integrasi dan finalisasi dokumentasi:** Master, indeks, glossary, Reference Inventory, dan validasi silang 34 file awal diselesaikan; ATURAN_KERJA menambah satu dokumen tata kelola sehingga total kini 35 file dalam unit ini.
 - **Tahap 7 — Implementasi aplikasi:** scaffold, migration, auth/permission, editor, storage, renderer, modul, automated tests, security checks, release rehearsal, dan acceptance.
 
 Implementasi fondasi dimulai dari baseline yang telah tersedia dan dapat dikerjakan tanpa menunggu keputusan yang tidak relevan. Rekomendasi teknis tetap diberi label sesuai statusnya; jalur lisensi CKEditor 5 menjadi gate hanya untuk penggunaan/distribusi CKEditor yang memerlukannya. Perubahan database menggunakan SQL langsung, bukan Migration/Seeder CI4. Keputusan produk yang sudah disetujui tidak perlu ditanyakan ulang.
@@ -267,4 +267,4 @@ Satu unit dokumentasi selesai bila:
 - changelog/progres mencatat perubahan aktual;
 - batas yang belum disetujui/diuji tetap dinyatakan jelas.
 
-**Status akhir Tahap 6:** paket dokumentasi 34 file adalah baseline terpadu untuk pedoman implementasi. Status ini tidak berarti aplikasi telah dibangun, seluruh teknologi telah disetujui, atau test runtime telah lulus.
+**Status akhir Tahap 6:** paket dokumentasi 34 file awal adalah baseline terpadu; satu dokumen aturan kerja ditambahkan pada Tahap 7 sehingga indeks saat ini berjumlah 35 file untuk pedoman implementasi. Status ini tidak berarti aplikasi telah dibangun, seluruh teknologi telah disetujui, atau test runtime telah lulus.
