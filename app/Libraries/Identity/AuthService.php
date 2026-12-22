@@ -59,7 +59,7 @@ class AuthService
 
         $this->db->table('users')
             ->where('id', $account['id'])
-            ->update(['last_login_at' => date('Y-m-d H:i:s')]);
+            ->update(['last_login_at' => gmdate('Y-m-d H:i:s')]);
 
         return [
             'id'           => (int) $account['id'],
