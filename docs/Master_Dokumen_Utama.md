@@ -26,7 +26,7 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
 - **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
 - **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** implementasi dimulai pada Tahap 7. Status source, database, package, deployment, dan runtime test harus dibuktikan dari repository serta hasil pengujian aktual.
+- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal yang sudah masuk repository meliputi konfigurasi locale/timezone, filter CSRF dan Secure Headers, halaman status tanpa konten sintetis, endpoint health, feature test, serta workflow CI PHP 8.2/8.4. Ini belum membuktikan test lulus; database, autentikasi, role/permission, modul konten, NPM/Vite, dan deployment belum diimplementasikan.
 - **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
