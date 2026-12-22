@@ -1,0 +1,83 @@
+# ATURAN KERJA CMS LT (LematTeles)
+
+> **Status:** Aturan operasional aktif berdasarkan instruksi pemilik proyek.  
+> **Cakupan:** Seluruh pekerjaan CMS LT di repository `Al-Faroz/CMS_LT`.  
+> **Pemilik pemeliharaan:** Assistant; perubahan aturan dan penerapannya wajib dicatat di sini dan di Catatan Progres.
+
+Dokumen ini melengkapi Master Dokumen Utama. Master mengatur produk dan keputusan sistem; dokumen ini mengatur cara pekerjaan dilaksanakan. Jika aturan operasional bertentangan dengan instruksi terbaru pemilik, instruksi terbaru pemilik berlaku dan perubahan aturan harus dicatat.
+
+## 1. Pola kolaborasi dan pembagian tugas
+
+1. Assistant mengerjakan perubahan kode dan dokumentasi langsung pada repository GitHub `Al-Faroz/CMS_LT`.
+2. Pengguna menjalankan perintah lokal melalui PowerShell pada lingkungan XAMPP.
+3. Alur sinkronisasi: assistant commit ke GitHub → assistant melaporkan commit dan perintah yang diperlukan → pengguna menjalankan `git pull` → pengguna menjalankan perintah lokal/pengujian → pengguna mengirimkan hasil aktual → assistant memperbaiki atau melanjutkan.
+4. Jangan menganggap working tree lokal pengguna identik dengan GitHub. Jangan meminta atau memberi perintah yang menghapus/menimpa perubahan lokal yang belum disinkronkan.
+5. Gunakan branch `main` sebagai jalur kerja normal. Branch terpisah hanya jika ada alasan teknis yang jelas dan disampaikan terlebih dahulu.
+6. Jangan mengklaim telah menjalankan perintah di komputer pengguna. Bedakan pekerjaan GitHub, instruksi lokal, dan hasil yang benar-benar dilaporkan pengguna.
+
+## 2. Aturan database — SQL langsung
+
+1. Seluruh perubahan database disiapkan sebagai skrip SQL langsung yang dapat dijalankan pengguna melalui phpMyAdmin atau MySQL.
+2. **Dilarang membuat atau menggunakan CodeIgniter Migration maupun Seeder** untuk perubahan schema atau data CMS LT.
+3. Sertakan urutan eksekusi, prasyarat, dampak, dan langkah verifikasi SQL bila relevan.
+4. Untuk perubahan berisiko, sediakan perintah pemeriksaan awal dan instruksi backup sebelum SQL mutasi.
+5. SQL harus sesuai dengan database dan struktur aktual yang sudah diverifikasi. Jangan mengarang nama tabel/kolom atau menganggap perubahan telah dijalankan.
+6. Setelah pengguna menjalankan SQL, catat hasil yang dilaporkan. Status database tidak boleh disebut berubah sebelum ada konfirmasi/bukti.
+
+## 3. Dokumentasi wajib dipelihara
+
+Assistant bertanggung jawab menjaga tiga dokumen berikut tetap mutakhir dan sinkron:
+
+- `docs/Master_Dokumen_Utama.md`: spesifikasi produk, keputusan, batas scope, arsitektur, status, dan indeks otoritatif.
+- `docs/ATURAN_KERJA.md`: prosedur kolaborasi, batas tindakan, dan aturan operasional.
+- `docs/Catatan_Progres.md`: jurnal faktual seluruh unit pekerjaan.
+
+Ketentuan:
+1. Perbarui Catatan Progres pada setiap unit pekerjaan yang menghasilkan perubahan, commit, hasil pengujian, keputusan, atau kendala.
+2. Perbarui ATURAN_KERJA segera setelah pemilik menetapkan atau mengubah aturan operasional.
+3. Perbarui Master jika pekerjaan mengubah requirement, keputusan, baseline, status tahap, atau struktur dokumen.
+4. Perbarui Changelog dan indeks/tautan terkait bila perubahan dokumentasi memerlukannya.
+5. Catatan harus membedakan perubahan yang sudah di-commit, perintah yang baru disarankan, tindakan yang menunggu pengguna, dan hasil yang telah diverifikasi.
+6. Jangan mengisi hasil test, SQL, deployment, atau acceptance dengan asumsi.
+
+## 4. Cara mengeksekusi pekerjaan
+
+1. Baca Master, ATURAN_KERJA, Catatan Progres, dan dokumen spesifik yang relevan sebelum melanjutkan pekerjaan pada sesi baru.
+2. Periksa file aktual dan riwayat GitHub sebelum mengubahnya. Jangan menjadikan ringkasan percakapan atau catatan lama sebagai pengganti pemeriksaan source saat ini.
+3. Kerjakan implementasi konkret dalam unit sekecil mungkin yang tetap utuh dan dapat diverifikasi.
+4. Hindari audit berulang tanpa keluaran. Jika pemeriksaan menemukan masalah yang dapat diperbaiki dalam scope yang disetujui, perbaiki langsung.
+5. Jangan meminta ulang keputusan yang sudah disetujui. Jika informasi benar-benar menjadi blocker, ajukan satu pertanyaan spesifik; selain itu lanjutkan bagian yang tidak terblokir.
+6. Jangan memperluas scope, merombak bagian yang tidak terkait, atau membuat pekerjaan tambahan tanpa kebutuhan nyata.
+7. Pertahankan data dan perubahan yang sudah ada. Jangan melakukan force push, reset destruktif, penghapusan massal, atau perubahan yang tidak dapat dipulihkan tanpa persetujuan eksplisit.
+
+## 5. Aturan implementasi dan kualitas
+
+1. Master Dokumen Utama dan spesifikasi terkait adalah acuan requirement; implementasi CMS PPID hanya referensi terbatas dan tidak diwariskan otomatis.
+2. Jangan membuat konten dummy/simulasi pada production. Gunakan konten nyata yang diberikan pemilik atau empty state yang jujur.
+3. Jangan mengubah teknologi, dependency, pola arsitektur, UI, atau perilaku yang tidak berhubungan dengan tugas aktif.
+4. Utamakan kompatibilitas dengan lingkungan lokal yang sudah ditetapkan dan target deployment yang terdokumentasi; urusan pemilihan/provider hosting dikelola pengguna dan bukan blocker rancangan.
+5. Jangan memasang dependency atau fitur berlisensi tanpa memeriksa versi, lisensi, dan batas penggunaan.
+6. Implementasi harus mengikuti permission server-side, validasi, integritas relasi, sanitasi, audit, dan acceptance criteria yang relevan.
+7. Jangan menyebut pekerjaan selesai hanya karena file dibuat. Nyatakan status implementasi, pemeriksaan, test, dan acceptance secara terpisah.
+
+## 6. Standar commit dan pelaporan
+
+Setiap unit pekerjaan yang layak diselesaikan harus menghasilkan commit yang jelas di `main`, kecuali ada hambatan repository yang dilaporkan.
+
+Laporan kepada pengguna minimal memuat:
+- tujuan unit pekerjaan;
+- file yang dibuat/diubah;
+- ringkasan implementasi;
+- commit SHA dan tautan GitHub;
+- hasil validasi yang benar-benar dilakukan;
+- perintah PowerShell yang tepat untuk sinkronisasi/pengujian lokal;
+- SQL langsung bila ada perubahan database;
+- hal yang masih menunggu hasil pengguna.
+
+Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh perubahan aktual. Perintah lokal harus aman terhadap perubahan pengguna dan tidak menghapus data.
+
+## 7. Status dan perubahan aturan
+
+- Aturan aktif berlaku untuk pekerjaan berikutnya sampai pemilik mengubahnya.
+- Perubahan aturan harus dicatat pada dokumen ini, Master bila memengaruhi tata kelola normatif, dan Catatan Progres.
+- Jika ada konflik, hentikan hanya tindakan yang terdampak; pekerjaan lain yang aman tetap dilanjutkan.
