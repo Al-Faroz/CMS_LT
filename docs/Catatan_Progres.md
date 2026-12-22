@@ -1,5 +1,48 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Tahap 7.1: Fondasi runtime dan CI awal
+
+### Pekerjaan aktual
+1. Mengganti halaman Welcome bawaan CI4 dengan halaman status CMS LT yang jujur; tidak menambahkan konten contoh atau data produksi sintetis.
+2. Mengatur locale aplikasi ke Bahasa Indonesia dan timezone ke Asia/Jakarta.
+3. Mengaktifkan filter CSRF global untuk request yang relevan dan Secure Headers global.
+4. Menambahkan endpoint `GET /health` dengan respons JSON minimal tanpa membocorkan detail environment atau database.
+5. Menambahkan feature test untuk endpoint health.
+6. Menambahkan GitHub Actions workflow pada PHP 8.2 dan 8.4: Composer validation, install dari lockfile, dan PHPUnit.
+7. Memperbaiki import ResponseInterface pada controller setelah pemeriksaan ulang source.
+
+### File aplikasi dan CI
+- `app/Config/App.php`
+- `app/Config/Filters.php`
+- `app/Config/Routes.php`
+- `app/Controllers/Home.php`
+- `app/Views/welcome_message.php`
+- `tests/HealthEndpointTest.php` (baru)
+- `.github/workflows/ci.yml` (baru)
+
+### Commit implementasi
+- App locale/timezone: `8f5bd2decb84949c633159b5092facb10a4911d7`
+- Global CSRF/Secure Headers: `5a7ce8d797272c018190c0d66de7898eaf9e4524`
+- Health route: `ba322900e5fa95aed1302827a7106a6454ef6305`
+- Home health handler: `ccb03cee26951ffa60ccfeb39bec8df903ee0486`
+- CMS LT status page: `e97fb1b82e248bcbf03338e0c12dd7b58e4c93c9`
+- ResponseInterface import fix: `7a2b216bd8fa24005a528eebd02cf54a3fd8f942`
+- Health feature test: `6f7445ed853ab395f375394107d0180a75197bd3`
+- GitHub Actions: `04bc69ebf1d3f38a386de3f00e3e9473812a63da`
+
+### Verifikasi dan batas
+- Pemeriksaan source GitHub memastikan route, controller, config, test, dan workflow tersimpan.
+- Pengguna telah melaporkan Composer validation valid dan working tree bersih sebelum unit implementasi ini.
+- Belum ada hasil PHPUnit lokal atau hasil run GitHub Actions yang dikonfirmasi; tidak mengklaim test lulus.
+- Tidak ada perubahan database, SQL, Migration, Seeder, dependency, NPM/Vite, atau deployment.
+- Belum ada autentikasi, role/permission, Page Manager, atau modul konten yang diimplementasikan.
+
+### Status
+Fondasi HTTP, konfigurasi bahasa/waktu, security filter awal, satu health endpoint, satu feature test, dan CI workflow tersedia. Unit berikutnya: jalankan pemeriksaan lokal/CI, lalu lanjutkan fondasi Identity dan rancangan SQL langsung setelah kontrak autentikasi siap.
+
+---
+
+
 ## 2026-12-22 — Tahap 7.1: Sinkronisasi Composer lock
 
 ### Pekerjaan aktual
