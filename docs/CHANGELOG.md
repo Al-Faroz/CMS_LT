@@ -99,3 +99,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambah FR-076/077, FR-080–086, FR-090–095, NFR-011–013; acceptance AC-060–067 dan AC-NFR-008–010; test register bertambah menjadi 75 test case.
 - Menyelaraskan ERD, lifecycle, workflow, sequence, security, layout, UI/UX, glossary, Master, README, roadmap, dan Reference Inventory.
 - Mengoreksi dukungan toolchain: PHPUnit 11.5.x hanya Life Support untuk PHP 8.2; PHP 8.2 berakhir security support 31 Desember 2026; PHP 8.4.1+/PHPUnit 13.5.x adalah jalur upgrade jangka lanjut.
+
+
+## 2026-12-22 — Verifikasi fondasi aplikasi
+- Memperbaiki decoding JSON pada feature test endpoint health dan menghapus konfigurasi coverage PHPUnit yang memicu warning ketika Xdebug tidak tersedia.
+- Verifikasi pengguna: Composer valid; PHPUnit **6 tests / 9 assertions / 0 failure / 0 warning** pada PHP 8.2.12.
+- GitHub Actions commit `0fa59ad` selesai dengan kesimpulan **success**.
+- Working tree lokal dilaporkan bersih setelah fast-forward pull.
