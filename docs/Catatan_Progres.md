@@ -373,7 +373,7 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Seluruh perubahan kode dan SQL sudah dikirim ke branch `main`.
 - SQL **belum dijalankan** pada database lokal; schema belum dianggap aktif.
 - Belum ada akun Administrator Sistem karena pemilik belum melakukan provisioning.
-- PHPUnit/CI untuk unit Identity menunggu hasil run setelah commit terakhir; belum mengklaim test lulus.
+- GitHub Actions run #43 pada commit `61e4be2`: **success** pada PHP 8.2 dan PHP 8.4; masing-masing menjalankan 8 tests / 14 assertions tanpa failure. Run #41 sebelumnya gagal karena route filter ditulis sebagai satu string alias; format filter diperbaiki menjadi array alias terpisah sebelum run #43.
 - Belum ada UI manajemen akun/role, reset password, MFA, audit event persistence, atau pengaturan timeout absolut.
 - Tepat satu role per akun ditegakkan oleh AuthService saat autentikasi; tabel relasi tetap mengikuti model ERD dan tidak menambah unique constraint baru.
 - Tidak menggunakan CodeIgniter Migration/Seeder dan tidak membuat data konten dummy.
@@ -391,3 +391,12 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - `app/Views/admin/index.php`
 - `app/Config/Routes.php`, `Filters.php`, `Cookie.php`, `Session.php`
 - `tests/IdentityAccessTest.php`
+
+
+### Verifikasi CI Identity
+- GitHub Actions run #43 — commit `61e4be21ad9d9e0dc857a9a283bf63b9a43e8697`: **success**.
+- PHP 8.2.37: **8 tests, 14 assertions, lulus**.
+- PHP 8.4.29: **8 tests, 14 assertions, lulus**.
+- Composer validation dan install lockfile juga berhasil pada kedua matrix.
+- Run #41 sempat gagal karena konfigurasi route filter `auth,permission` dibaca sebagai satu alias; diperbaiki dengan mendaftarkan filter sebagai array `['auth', 'permission:dashboard.view']`. Run #43 membuktikan perbaikan tersebut lulus CI.
+- Verifikasi lokal pengguna masih menunggu. SQL belum dieksekusi dan akun administrator belum dibuat.
