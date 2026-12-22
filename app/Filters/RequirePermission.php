@@ -23,7 +23,7 @@ class RequirePermission implements FilterInterface
         if ($permission === '' || ! (new PermissionService())->allows($user['id'], $permission)) {
             return service('response')
                 ->setStatusCode(403)
-                ->setBody(view('errors/html/error_403'));
+                ->setBody('Akses ditolak.');
         }
 
         return null;
