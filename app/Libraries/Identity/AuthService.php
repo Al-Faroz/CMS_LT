@@ -2,9 +2,7 @@
 
 namespace App\Libraries\Identity;
 
-use CodeIgniter\Database\BaseConnection;
 use CodeIgniter\Database\ConnectionInterface;
-use CodeIgniter\HTTP\IncomingRequest;
 
 class AuthService
 {
