@@ -1,5 +1,30 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Perbaikan hasil PHPUnit pertama
+
+### Hasil pengujian lokal dari pemilik
+- Composer validation: valid.
+- Runtime: PHP 8.2.12; PHPUnit 10.5.67.
+- PHPUnit: 6 test, 9 assertions, 1 failure, 1 runner warning.
+- Failure: test health membandingkan string JSON dengan array PHP; endpoint mengembalikan JSON yang benar.
+- Warning: konfigurasi coverage aktif meskipun Xdebug coverage tidak tersedia di lingkungan lokal.
+
+### Perbaikan yang diterapkan
+1. Mengubah feature test agar mendekode body JSON menjadi associative array sebelum assertion.
+2. Menghapus konfigurasi report coverage dari `phpunit.dist.xml` agar test lokal tidak meminta Xdebug yang tidak terpasang. Pengukuran coverage dapat ditambahkan kembali pada environment CI yang menyediakan driver coverage.
+
+### Commit
+- Feature test: `55b8fba6fdc85b511d0449704d2d48d14096c6e2`
+- PHPUnit config: `ad689e55c5b639287b720883a19ccf7d3cb33839`
+
+### Status verifikasi
+- Perbaikan sudah dikirim ke GitHub.
+- Belum ada hasil pengujian ulang setelah perbaikan; status tetap menunggu verifikasi lokal dan CI.
+- Tidak ada perubahan endpoint, database, dependency, atau data.
+
+---
+
+
 ## 2026-12-22 — Tahap 7.1: Fondasi runtime dan CI awal
 
 ### Pekerjaan aktual
