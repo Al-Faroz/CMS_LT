@@ -106,3 +106,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Verifikasi pengguna: Composer valid; PHPUnit **6 tests / 9 assertions / 0 failure / 0 warning** pada PHP 8.2.12.
 - GitHub Actions commit `0fa59ad` selesai dengan kesimpulan **success**.
 - Working tree lokal dilaporkan bersih setelah fast-forward pull.
+
+
+## 2026-12-22 — Tahap 7.2: Fondasi Identity V1
+- Menambahkan SQL identity schema dan baseline roles/permissions tanpa membuat akun default.
+- Menambahkan login/logout, session-backed AuthService, database-backed PermissionService, auth/permission filters, serta protected /admin route.
+- Menambahkan throttling login berbasis identitas dan alamat IP, pengaturan cookie session, halaman login, dan halaman awal pengelola.
+- Menambahkan feature tests untuk login page dan akses /admin tanpa autentikasi.
+- Menambahkan panduan provisioning Administrator Sistem pertama dengan password hash yang dibuat lokal.
+- SQL belum dijalankan dan test baru menunggu verifikasi lokal/CI; tidak mengklaim schema atau autentikasi telah lulus runtime.
