@@ -115,3 +115,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan feature tests untuk login page dan akses /admin tanpa autentikasi.
 - Menambahkan panduan provisioning Administrator Sistem pertama dengan password hash yang dibuat lokal.
 - SQL belum dijalankan dan test baru menunggu verifikasi lokal/CI; tidak mengklaim schema atau autentikasi telah lulus runtime.
+
+
+## 2026-12-22 — Verifikasi CI Identity
+- Memperbaiki route filter management menjadi array alias terpisah setelah CI menemukan format string gabungan tidak dikenali.
+- GitHub Actions run #43 success pada PHP 8.2.37 dan PHP 8.4.29.
+- Kedua runtime: 8 tests / 14 assertions lulus; Composer validation dan install lockfile berhasil.
+- Verifikasi lokal dan eksekusi SQL tetap menunggu pemilik.
