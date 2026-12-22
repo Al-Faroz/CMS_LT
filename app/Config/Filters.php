@@ -33,7 +33,7 @@ class Filters extends BaseFilters
         'cors'          => Cors::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
-        'performance'   => PerformanceMetrics::class,
+        'performance'   => PerformanceMetrics::class,\n        'auth'          => RequireAuth::class,\n        'permission'    => RequirePermission::class,
     ];
 
     /**
