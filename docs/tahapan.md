@@ -61,9 +61,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 **Batas:** validasi ini adalah pemeriksaan dokumentasi dan konsistensi statis; bukan test runtime, license audit final, atau bukti hosting aktual.
 
 ## Tahap 7 — Implementasi aplikasi, pengujian, dan acceptance
-**Status: Berjalan — fondasi repository, konfigurasi runtime, endpoint health, feature test, dan CI awal tersedia; belum diuji lokal/CI secara terkonfirmasi.**
+**Status: Berjalan — fondasi repository, konfigurasi runtime, endpoint health, feature test, dan CI awal tersedia; verifikasi lokal dan GitHub Actions untuk fondasi awal telah lulus.**
 1. Konfirmasi baseline teknologi yang masih berstatus rekomendasi dan penyelesaian jalur lisensi CKEditor 5.
-2. Scaffold CI4 awal: identitas Composer/lockfile, konfigurasi Bahasa Indonesia dan Asia/Jakarta, CSRF/Secure Headers, halaman status tanpa dummy content, endpoint health, feature test, dan GitHub Actions PHP 8.2/8.4. NPM/Vite dan env template masih belum dikerjakan.
+2. Scaffold CI4 awal: identitas Composer/lockfile, konfigurasi Bahasa Indonesia dan Asia/Jakarta, CSRF/Secure Headers, halaman status tanpa dummy content, endpoint health, feature test, dan GitHub Actions PHP 8.2/8.4. Verifikasi lokal: Composer valid dan PHPUnit 6 tests / 9 assertions lulus pada PHP 8.2.12; GitHub Actions commit `0fa59ad` success. NPM/Vite dan env template masih belum dikerjakan.
 3. Rancang schema dan siapkan SQL langsung untuk dieksekusi pemilik; tidak menggunakan CodeIgniter Migration/Seeder. Implementasikan authentication/permission dan siapkan test database terisolasi.
 4. PoC Editor.js + CKEditor 5; uji save/reload, license compliance, sanitasi, dan aksesibilitas.
 5. Implementasikan Storage Adapter, Object Registry, Page Renderer, provider adapters, dan audit/transaction contracts.
