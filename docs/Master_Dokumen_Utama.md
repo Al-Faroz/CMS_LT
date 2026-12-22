@@ -24,10 +24,10 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 
 - **Nama:** CMS LT (LematTeles).
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
-- **Repository dokumentasi sementara:** `Al-Faroz/ppid_mtsn4jbg`, folder `docs_2/`.
-- **Batas repository:** repository PPID hanya tempat sementara dokumen dan sumber referensi. CMS LT adalah produk terpisah; tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** belum dinyatakan terimplementasi. Dokumen ini tidak mengklaim ada source aplikasi, database, package, deployment, atau runtime test.
-- **Tujuan akhir dokumentasi:** dipindahkan ke repository CMS LT yang ditentukan pemilik. Salinan sementara hanya dihapus setelah pemindahan diverifikasi dan atas instruksi pemilik.
+- **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
+- **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
+- **Aplikasi CMS LT:** implementasi dimulai pada Tahap 7. Status source, database, package, deployment, dan runtime test harus dibuktikan dari repository serta hasil pengujian aktual.
+- **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
 
@@ -176,13 +176,14 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 
 ## 11. Otoritas dokumen dan indeks 34 file
 
-### Root — 6 file
+### Root — 7 file
 1. [README.md](README.md) — pintu masuk dan ringkasan status.
-2. [Master_Dokumen_Utama.md](Master_Dokumen_Utama.md) — dokumen induk dan aturan.
-3. [Catatan_Progres.md](Catatan_Progres.md) — jurnal pekerjaan faktual.
-4. [tahapan.md](tahapan.md) — roadmap dan status tahapan.
-5. [DAFTAR_ISTILAH.md](DAFTAR_ISTILAH.md) — glosarium.
-6. [CHANGELOG.md](CHANGELOG.md) — riwayat perubahan dokumentasi.
+2. [Master_Dokumen_Utama.md](Master_Dokumen_Utama.md) — dokumen induk dan keputusan normatif.
+3. [ATURAN_KERJA.md](ATURAN_KERJA.md) — aturan operasional kolaborasi dan implementasi.
+4. [Catatan_Progres.md](Catatan_Progres.md) — jurnal seluruh pekerjaan faktual.
+5. [tahapan.md](tahapan.md) — roadmap dan status tahapan.
+6. [DAFTAR_ISTILAH.md](DAFTAR_ISTILAH.md) — glosarium.
+7. [CHANGELOG.md](CHANGELOG.md) — riwayat perubahan dokumentasi.
 
 ### Specifications — 12 file
 1. [01 Product Overview](specifications/01-PRODUCT-OVERVIEW.md)
@@ -222,7 +223,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ### References — 1 file
 1. [Reference Inventory](references/REFERENCE-INVENTORY.md)
 
-**Total: 6 + 12 + 3 + 10 + 2 + 1 = 34 file.** Jika file ditambah/dipindah, update indeks ini dan Reference Inventory dalam commit yang sama.
+**Total: 7 + 12 + 3 + 10 + 2 + 1 = 35 file.** Jika file ditambah/dipindah, update indeks ini dan Reference Inventory dalam commit yang sama.
 
 ## 12. Tahapan dan kriteria kesiapan implementasi
 
@@ -234,12 +235,12 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 - **Tahap 6 — Integrasi dan finalisasi dokumentasi:** Master, indeks, glossary, Reference Inventory, dan validasi silang 34 file diselesaikan dalam unit ini.
 - **Tahap 7 — Implementasi aplikasi:** scaffold, migration, auth/permission, editor, storage, renderer, modul, automated tests, security checks, release rehearsal, dan acceptance.
 
-Implementasi dapat dimulai setelah pemilik mengonfirmasi rekomendasi teknis yang menjadi keputusan fondasi, khususnya backend/database/build, serta jalur lisensi CKEditor 5. Keputusan produk yang sudah disetujui tidak perlu ditanyakan ulang.
+Implementasi fondasi dimulai dari baseline yang telah tersedia dan dapat dikerjakan tanpa menunggu keputusan yang tidak relevan. Rekomendasi teknis tetap diberi label sesuai statusnya; jalur lisensi CKEditor 5 menjadi gate hanya untuk penggunaan/distribusi CKEditor yang memerlukannya. Perubahan database menggunakan SQL langsung, bukan Migration/Seeder CI4. Keputusan produk yang sudah disetujui tidak perlu ditanyakan ulang.
 
 ## 13. Aturan kerja AI dan perubahan
 
 AI wajib:
-1. Membaca Master, tahapan, progres, dan dokumen relevan sebelum bertindak.
+1. Membaca Master, ATURAN_KERJA, Catatan Progres, tahapan, dan dokumen relevan sebelum bertindak.
 2. Memeriksa kondisi repository aktual sebelum menulis.
 3. Mengerjakan keluaran konkret; audit harus menghasilkan perbaikan/artefak yang diminta.
 4. Tidak meminta ulang keputusan yang telah disetujui.
@@ -247,8 +248,9 @@ AI wajib:
 6. Tidak mengklaim commit, test, deployment, atau audit tanpa bukti.
 7. Memisahkan fakta, keputusan, requirement, analisis, proposal, dan isu terbuka.
 8. Menjaga file pengguna dan histori; tidak melakukan force push atau penghapusan destruktif.
-9. Memperbarui changelog dan catatan progres setelah unit kerja.
-10. Melaporkan hasil ringkas, file yang berubah, commit, validasi, dan keterbatasan.
+9. Memperbarui Master, ATURAN_KERJA, dan Catatan Progres sesuai jenis perubahan; Catatan Progres diperbarui pada setiap unit pekerjaan.
+10. Menyediakan SQL langsung untuk perubahan database; tidak membuat Migration atau Seeder CI4.
+11. Melaporkan hasil ringkas, file yang berubah, commit, validasi, perintah lokal, dan keterbatasan.
 
 Perubahan requirement memperbarui FR, AC, data rules, diagram, test, glossary, dan Master sesuai dampak. Perubahan keputusan memperbarui ADR/TDR dan Decision Changelog. Jangan menduplikasi sumber kebenaran; dokumen lain menautkan dokumen pemilik konsep.
 
