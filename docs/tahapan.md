@@ -61,7 +61,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 **Batas:** validasi ini adalah pemeriksaan dokumentasi dan konsistensi statis; bukan test runtime, license audit final, atau bukti hosting aktual.
 
 ## Tahap 7 — Implementasi aplikasi, pengujian, dan acceptance
-**Status: Berjalan — fondasi runtime/CI telah lulus verifikasi; fondasi Identity V1 sudah dikirim ke repository dan menunggu verifikasi lokal/CI serta eksekusi SQL.**
+**Status: Berjalan — fondasi runtime/CI telah lulus verifikasi; fondasi Identity V1 sudah dikirim ke repository dan lulus CI PHP 8.2/8.4 (8 tests / 14 assertions pada masing-masing runtime); verifikasi lokal dan eksekusi SQL masih menunggu.**
 1. Konfirmasi baseline teknologi yang masih berstatus rekomendasi dan penyelesaian jalur lisensi CKEditor 5.
 2. Scaffold CI4 awal: identitas Composer/lockfile, konfigurasi Bahasa Indonesia dan Asia/Jakarta, CSRF/Secure Headers, halaman status tanpa dummy content, endpoint health, feature test, dan GitHub Actions PHP 8.2/8.4. Verifikasi lokal: Composer valid dan PHPUnit 6 tests / 9 assertions lulus pada PHP 8.2.12; GitHub Actions commit `0fa59ad` success. NPM/Vite dan env template masih belum dikerjakan.
 3. Fondasi Identity V1: SQL schema dan baseline roles/permissions, login/logout, session authentication, permission checks, protected route, login throttling, dan provisioning admin pertama. Menunggu eksekusi SQL dan verifikasi lokal/CI. Database tetap dikelola dengan SQL langsung, bukan CodeIgniter Migration/Seeder.
