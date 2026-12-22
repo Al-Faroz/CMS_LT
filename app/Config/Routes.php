@@ -11,5 +11,5 @@ $routes->post('login', 'Auth::attempt');
 $routes->post('logout', 'Auth::logout');
 
 $routes->get('admin', 'Admin::index', [
-    'filter' => 'auth,permission:dashboard.view',
+    'filter' => ['auth', 'permission:dashboard.view'],
 ]);
