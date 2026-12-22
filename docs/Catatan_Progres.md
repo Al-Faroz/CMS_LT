@@ -1,5 +1,49 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Tahap 7.1: Repository identity dan aturan kerja operasional
+
+### Arahan pemilik yang diterapkan
+1. Assistant mengerjakan langsung di GitHub; pengguna melakukan sinkronisasi dan pengujian lokal melalui PowerShell.
+2. Semua perubahan database harus diberikan sebagai SQL langsung untuk dijalankan pengguna.
+3. CodeIgniter Migration dan Seeder dilarang untuk perubahan database CMS LT.
+4. Assistant bertanggung jawab memperbarui Master Dokumen Utama, ATURAN_KERJA.md, dan Catatan_Progres.md secara berkelanjutan.
+
+### Pekerjaan aktual
+1. Membuat `docs/ATURAN_KERJA.md` sebagai protokol operasional resmi.
+2. Memperbarui Master: repository CMS_LT ditetapkan sebagai lokasi kanonis; menambahkan indeks ATURAN_KERJA; memperbarui aturan AI dan metode perubahan database.
+3. Memperbarui roadmap Tahap 7 agar perubahan database dilakukan dengan SQL langsung, bukan migration/seeder.
+4. Memperbarui dokumentasi README agar tiga dokumen tata kelola mudah ditemukan.
+5. Mengganti README root yang masih berupa boilerplate CodeIgniter AppStarter dengan panduan CMS LT.
+6. Memperbarui Changelog.
+
+### File yang diubah
+- `docs/ATURAN_KERJA.md` (baru)
+- `docs/Master_Dokumen_Utama.md`
+- `docs/tahapan.md`
+- `docs/README.md`
+- `README.md`
+- `docs/CHANGELOG.md`
+- `docs/Catatan_Progres.md` (jurnal unit ini)
+
+### Commit
+- `docs/ATURAN_KERJA.md`: `b1e2fde87629080e16be1894ed5ef42335a6bedd`
+- `docs/Master_Dokumen_Utama.md`: `519c8d2fa27b3c9543573b2d3cdc63934394a2a6`
+- `docs/tahapan.md`: `0e0c712022a793b0f12c618f3fb907ba053f621f`
+- `docs/README.md`: `5855545210db5c3fa2ad2e87d8e86e71a4e7f8b2`
+- `README.md`: `91b42d3640fd6f140a34f5ebd1d343287d8014d2`
+- `docs/CHANGELOG.md`: `21028d69941fc0c4923c0dc70da9f852972dac02`
+
+### Verifikasi dan batas
+- Perubahan dokumentasi ditulis ke branch `main`.
+- Tidak ada file aplikasi atau database yang diubah pada unit ini.
+- Tidak membuat Migration atau Seeder.
+- Tidak menjalankan Composer, NPM, PHPUnit, SQL, atau browser test; belum diperlukan untuk perubahan dokumentasi ini.
+- Belum ada klaim bahwa aplikasi CMS LT sudah diimplementasikan atau database sudah berubah.
+
+### Status
+Fondasi tata kelola implementasi aktif. Unit berikutnya: periksa dan implementasikan scaffold aplikasi berdasarkan file CI4 aktual, tanpa menimpa perubahan lokal pengguna. Perubahan database tetap disiapkan sebagai SQL langsung bila dibutuhkan.
+
+
 ## 2026-12-22 — Audit ulang dan rekonsiliasi keputusan pemilik
 
 ### Keputusan pemilik yang baru dicatat
