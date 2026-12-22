@@ -26,7 +26,7 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
 - **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
 - **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal yang sudah masuk repository meliputi konfigurasi locale/timezone, filter CSRF dan Secure Headers, halaman status tanpa konten sintetis, endpoint health, feature test, serta workflow CI PHP 8.2/8.4. Ini belum membuktikan test lulus; database, autentikasi, role/permission, modul konten, NPM/Vite, dan deployment belum diimplementasikan.
+- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal yang sudah masuk repository meliputi konfigurasi locale/timezone, filter CSRF dan Secure Headers, halaman status tanpa konten sintetis, endpoint health, feature test, serta workflow CI PHP 8.2/8.4. Pada 22 Desember 2026 pengguna mengonfirmasi Composer valid dan PHPUnit **6 tests / 9 assertions lulus tanpa failure/warning**; GitHub Actions untuk commit `0fa59ad` juga **success**. Database, autentikasi, role/permission, modul konten, NPM/Vite, dan deployment belum diimplementasikan.
 - **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
@@ -267,4 +267,4 @@ Satu unit dokumentasi selesai bila:
 - changelog/progres mencatat perubahan aktual;
 - batas yang belum disetujui/diuji tetap dinyatakan jelas.
 
-**Status akhir Tahap 6:** paket dokumentasi 34 file awal adalah baseline terpadu; satu dokumen aturan kerja ditambahkan pada Tahap 7 sehingga indeks saat ini berjumlah 35 file untuk pedoman implementasi. Status ini tidak berarti aplikasi telah dibangun, seluruh teknologi telah disetujui, atau test runtime telah lulus.
+**Status akhir Tahap 6:** paket dokumentasi 34 file awal adalah baseline terpadu; satu dokumen aturan kerja ditambahkan pada Tahap 7 sehingga indeks saat ini berjumlah 35 file untuk pedoman implementasi. Status ini tidak berarti seluruh aplikasi telah dibangun atau seluruh teknologi telah disetujui. Verifikasi runtime awal Tahap 7 kini lulus terbatas pada 6 PHPUnit tests / 9 assertions dan CI run #9; hal ini tidak menyatakan modul yang belum dibangun telah diuji.
