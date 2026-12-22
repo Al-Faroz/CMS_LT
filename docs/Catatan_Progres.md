@@ -1,5 +1,29 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Tahap 7.1: Sinkronisasi Composer lock
+
+### Pekerjaan aktual
+1. Pengguna menjalankan `composer update --lock` di lingkungan lokal.
+2. Composer melaporkan tidak ada paket yang berubah dan menulis ulang lock metadata.
+3. `composer validate --no-check-publish` berhasil dengan status `composer.json is valid`.
+4. Diff lokal menunjukkan hanya perubahan `content-hash` dari `f5cce40800fa5dae1504b9364f585e6a` menjadi `82c049d159e70808658a2e20729034cb`.
+5. Menyinkronkan nilai hash tersebut ke `composer.lock` GitHub tanpa mengubah daftar atau versi dependency.
+
+### Commit
+- `composer.lock`: a0d660fc5f995878ca9f5a676a8f50ab77a7b8f7
+- `docs/CHANGELOG.md`: c511f4c858f06f9d84fe5d9e604d2b5682e799d2
+
+### Verifikasi dan batas
+- Validasi Composer lokal dilaporkan berhasil oleh pengguna.
+- Tidak ada dependency yang diinstal, diperbarui, atau dihapus menurut output Composer.
+- Tidak menjalankan PHPUnit, browser test, atau validasi runtime pada unit ini.
+
+### Status
+Metadata Composer lokal dan GitHub telah diselaraskan. Lanjut ke pemeriksaan source scaffold CI4 dan implementasi fondasi aplikasi.
+
+---
+
+
 ## 2026-12-22 — Koreksi konsistensi indeks dan terminologi database
 - Mengoreksi indeks Master dan dokumentasi paket menjadi 35 file setelah penambahan ATURAN_KERJA.md.
 - Menghapus istilah migration sebagai mekanisme implementasi schema pada roadmap; istilah pengujian diganti menjadi verifikasi SQL/schema.
