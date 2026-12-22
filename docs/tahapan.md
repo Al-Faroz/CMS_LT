@@ -61,14 +61,14 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 **Batas:** validasi ini adalah pemeriksaan dokumentasi dan konsistensi statis; bukan test runtime, license audit final, atau bukti hosting aktual.
 
 ## Tahap 7 — Implementasi aplikasi, pengujian, dan acceptance
-**Status: Belum dimulai.**
+**Status: Berjalan — fondasi repository dan tata kelola implementasi dimulai.**
 1. Konfirmasi baseline teknologi yang masih berstatus rekomendasi dan penyelesaian jalur lisensi CKEditor 5.
 2. Scaffold CI4, Composer/NPM manifests, Vite, env template, dan CI workflow.
-3. Buat migration schema fisik, seed sistem minimum, authentication/permission, serta test database terisolasi.
+3. Rancang schema dan siapkan SQL langsung untuk dieksekusi pemilik; tidak menggunakan CodeIgniter Migration/Seeder. Implementasikan authentication/permission dan siapkan test database terisolasi.
 4. PoC Editor.js + CKEditor 5; uji save/reload, license compliance, sanitasi, dan aksesibilitas.
 5. Implementasikan Storage Adapter, Object Registry, Page Renderer, provider adapters, dan audit/transaction contracts.
 6. Implementasikan modul sesuai dependency order: Identity → Pages/PageBuilder → Navigation → Objects → Media/Integrations → PublicSite → Settings/Audit.
-7. Jalankan automated test, security checks, migration test, browser/E2E, responsive/accessibility, dan performance test berdasarkan workload.
+7. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test berdasarkan workload.
 8. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
 
 ## Aturan status
