@@ -1,5 +1,11 @@
 # Changelog CMS LT
 
+## 2026-12-22 — Perbaikan pengujian fondasi
+- Memperbaiki feature test health agar membandingkan hasil decode JSON, bukan string JSON dengan array.
+- Menghapus konfigurasi coverage PHPUnit default yang memicu warning ketika Xdebug tidak tersedia; coverage tetap dapat dijalankan pada runner yang dikonfigurasi khusus.
+- Menunggu hasil pengujian ulang lokal dan CI.
+
+
 ## 2026-12-22 — Fondasi aplikasi CMS LT dan CI awal
 - Mengganti halaman Welcome CI4 dengan status aplikasi CMS LT tanpa konten sintetis.
 - Mengatur locale Bahasa Indonesia dan timezone Asia/Jakarta.
