@@ -1,6 +1,7 @@
 # Changelog CMS LT
 
 ## 2026-12-22 — Aktivasi aturan kerja dan implementasi repository CMS LT
+- Mengoreksi indeks Master menjadi 35 file setelah penambahan ATURAN_KERJA; memperjelas bahwa verifikasi schema dilakukan melalui SQL langsung, bukan migration.
 - Menetapkan identitas Composer sebagai `al-faroz/cms-lt` tanpa mengubah versi dependency atau lockfile.
 - Menambahkan `database/README.md` sebagai aturan penyimpanan dan eksekusi SQL; schema belum dibuat dan tidak ada SQL yang dijalankan.
 - Menyelaraskan panduan test agar database pengujian terisolasi dan tidak menggunakan Migration/Seeder CI4.
