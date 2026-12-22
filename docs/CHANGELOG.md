@@ -1,6 +1,9 @@
 # Changelog CMS LT
 
 ## 2026-12-22 — Aktivasi aturan kerja dan implementasi repository CMS LT
+- Menetapkan identitas Composer sebagai `al-faroz/cms-lt` tanpa mengubah versi dependency atau lockfile.
+- Menambahkan `database/README.md` sebagai aturan penyimpanan dan eksekusi SQL; schema belum dibuat dan tidak ada SQL yang dijalankan.
+- Menyelaraskan panduan test agar database pengujian terisolasi dan tidak menggunakan Migration/Seeder CI4.
 - Menetapkan `docs/ATURAN_KERJA.md` sebagai protokol operasional kolaborasi, eksekusi, database SQL langsung, dokumentasi wajib, commit, dan pelaporan.
 - Menetapkan repository `Al-Faroz/CMS_LT` sebagai lokasi kanonis aplikasi dan dokumentasi; menghapus framing dokumentasi sementara di repository PPID dari Master dan entry point.
 - Menambahkan ATURAN_KERJA ke indeks Master; paket dokumentasi menjadi 35 file.
