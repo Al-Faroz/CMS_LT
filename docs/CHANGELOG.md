@@ -1,5 +1,14 @@
 # Changelog CMS LT
 
+## 2026-12-22 — Fondasi aplikasi CMS LT dan CI awal
+- Mengganti halaman Welcome CI4 dengan status aplikasi CMS LT tanpa konten sintetis.
+- Mengatur locale Bahasa Indonesia dan timezone Asia/Jakarta.
+- Mengaktifkan CSRF global dan Secure Headers.
+- Menambahkan endpoint health JSON dan feature test.
+- Menambahkan GitHub Actions untuk PHP 8.2/8.4, Composer validation, dependency install dari lockfile, dan PHPUnit.
+- Belum ada perubahan schema/database, dependency, NPM/Vite, autentikasi, atau modul konten.
+
+
 ## 2026-12-22 — Sinkronisasi metadata Composer
 - Memperbarui hanya `content-hash` pada `composer.lock` agar sesuai dengan `composer.json` setelah perubahan identitas paket.
 - Tidak ada versi dependency, paket, atau referensi distribusi yang berubah.
