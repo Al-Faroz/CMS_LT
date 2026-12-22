@@ -332,3 +332,25 @@ Sembilan keluaran dokumentasi Tahap 4 tersedia sebagai baseline desain V1. Statu
 
 ---
 
+
+
+## 2026-12-22 — Verifikasi ulang fondasi CI4 dan CI
+
+### Hasil aktual dari pengguna
+- Sinkronisasi `git pull --ff-only origin main` berhasil dari `e459d58` ke `0fa59ad`.
+- `composer validate --no-check-publish`: **valid**.
+- PHPUnit 10.5.67 pada PHP 8.2.12: **6 tests, 9 assertions, 0 failure, 0 warning; OK**.
+- `git status --short` tidak menghasilkan keluaran; working tree bersih.
+- GitHub Actions untuk commit `0fa59ad65b939e177f4eb4542fd5ee5a9e8b07ed`: **completed / success** (run #9).
+
+### Koreksi yang tervalidasi
+- Assertion endpoint health telah diperbaiki dengan decode JSON eksplisit.
+- Konfigurasi report coverage yang membutuhkan Xdebug telah dihapus dari konfigurasi PHPUnit lokal; runner tidak lagi mengeluarkan warning coverage.
+
+### Batas verifikasi
+- Bukti ini hanya mencakup Composer, enam test yang tersedia, dan CI workflow pada commit tersebut.
+- Belum ada autentikasi, role/permission, schema database, SQL yang dieksekusi, browser/E2E, atau deployment.
+- Tidak ada perubahan database; aturan SQL langsung dan larangan Migration/Seeder tetap berlaku.
+
+### Status
+Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah implementasi Identity: autentikasi, dua role, otorisasi server-side, dan SQL schema langsung.
