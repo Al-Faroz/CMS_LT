@@ -1,5 +1,15 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Koreksi konsistensi indeks dan terminologi database
+- Mengoreksi indeks Master dan dokumentasi paket menjadi 35 file setelah penambahan ATURAN_KERJA.md.
+- Menghapus istilah migration sebagai mekanisme implementasi schema pada roadmap; istilah pengujian diganti menjadi verifikasi SQL/schema.
+- Menjaga istilah migration pada catatan historis atau konteks umum deployment hanya bila memang menjelaskan sumber lama, bukan instruksi CMS LT.
+- Commit Master: `c091603e66c690807e57edfb446a9487782c0dc3`.
+- Commit docs README: `d07bbc6556dd7049ae8fa5a10fdb6ac06af25e79`.
+- Commit Changelog: `1399c808526e73863d8f167584afc7704f82727b`.
+- Tidak ada perubahan kode aplikasi atau database dan tidak ada runtime test pada unit koreksi ini.
+
+
 ## 2026-12-22 — Tahap 7.1 lanjutan: Identitas aplikasi dan kebijakan database SQL
 
 ### Pekerjaan aktual
