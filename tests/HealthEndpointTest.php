@@ -23,7 +23,7 @@ final class HealthEndpointTest extends CIUnitTestCase
                 'status' => 'ok',
                 'app'    => 'CMS LT',
             ],
-            $response->getJSON(true)
+            json_decode($response->getJSON(), true, 512, JSON_THROW_ON_ERROR)
         );
     }
 }
