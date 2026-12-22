@@ -22,7 +22,7 @@ Dokumen ini melengkapi Master Dokumen Utama. Master mengatur produk dan keputusa
 3. Sertakan urutan eksekusi, prasyarat, dampak, dan langkah verifikasi SQL bila relevan.
 4. Untuk perubahan berisiko, sediakan perintah pemeriksaan awal dan instruksi backup sebelum SQL mutasi.
 5. SQL harus sesuai dengan database dan struktur aktual yang sudah diverifikasi. Jangan mengarang nama tabel/kolom atau menganggap perubahan telah dijalankan.
-6. Setelah pengguna menjalankan SQL, catat hasil yang dilaporkan. Status database tidak boleh disebut berubah sebelum ada konfirmasi/bukti.
+6. Setelah pengguna menjalankan SQL, catat hasil yang dilaporkan. Status database tidak boleh disebut berubah sebelum ada konfirmasi/bukti.\n7. Kredensial akun awal dibuat dan disimpan oleh pemilik di lingkungan lokal; password maupun hash password tidak boleh dikirim melalui chat atau dimasukkan ke repository. Gunakan password_hash() lokal untuk provisioning akun pertama.
 
 ## 3. Dokumentasi wajib dipelihara
 
