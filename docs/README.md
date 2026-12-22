@@ -14,11 +14,13 @@ Paket dokumentasi produk, requirement, keputusan, arsitektur, UI/UX, keamanan, o
 
 ## Mulai dari sini
 
-1. [Master Dokumen Utama](Master_Dokumen_Utama.md) — otoritas, baseline, status keputusan, indeks 34 file, dan Definition of Done.
-2. [Tahapan](tahapan.md) — urutan kerja dan status tahap.
-3. [Daftar Istilah](DAFTAR_ISTILAH.md) — definisi istilah baku.
-4. [Reference Inventory](references/REFERENCE-INVENTORY.md) — sumber, snapshot, batas bukti, dan traceability.
-5. [Catatan Progres](Catatan_Progres.md) dan [Changelog](CHANGELOG.md) — histori faktual.
+1. [Master Dokumen Utama](Master_Dokumen_Utama.md) — otoritas, baseline, status keputusan, dan indeks dokumentasi.
+2. [Aturan Kerja](ATURAN_KERJA.md) — protokol kolaborasi, database SQL langsung, dokumentasi, dan commit.
+3. [Catatan Progres](Catatan_Progres.md) — jurnal faktual seluruh pekerjaan.
+4. [Tahapan](tahapan.md) — urutan kerja dan status tahap.
+5. [Daftar Istilah](DAFTAR_ISTILAH.md) — definisi istilah baku.
+6. [Reference Inventory](references/REFERENCE-INVENTORY.md) — sumber, snapshot, batas bukti, dan traceability.
+7. [Changelog](CHANGELOG.md) — histori perubahan dokumentasi.
 
 ## Hasil Tahap 2 — Produk dan kebutuhan
 
@@ -81,6 +83,6 @@ CodeIgniter 4.7.7, PHP 8.2 compatibility floor (XAMPP lokal), PHP 8.4.1+ product
 
 ## Batas status
 
-Seluruh 75 test case berstatus Not Ready sampai source aplikasi dan environment tersedia. Dokumen ini adalah pedoman implementasi, bukan bukti implementasi, deployment, audit keamanan runtime, backup/restore drill, atau test aplikasi telah dilakukan.
+Seluruh 75 test case berstatus Not Ready sampai source terkait dan environment pengujian tersedia. Perubahan database dilakukan dengan SQL langsung; Migration dan Seeder CI4 tidak digunakan. Dokumen ini adalah pedoman implementasi, bukan bukti implementasi, deployment, audit keamanan runtime, backup/restore drill, atau test aplikasi telah dilakukan.
 
-Repository PPID adalah tempat sementara dokumentasi dan sumber referensi. Jangan menganggap kode/schema/role PPID sebagai CMS LT. Struktur saat ini terdiri dari 34 file; perubahan jumlah/struktur harus memperbarui Master dan Reference Inventory.
+Repository `Al-Faroz/CMS_LT` adalah lokasi kanonis dokumentasi dan aplikasi. Repository PPID hanya sumber historis/referensi terbatas; jangan menganggap kode/schema/role PPID sebagai CMS LT. Struktur saat ini terdiri dari 34 file; perubahan jumlah/struktur harus memperbarui Master dan Reference Inventory.
