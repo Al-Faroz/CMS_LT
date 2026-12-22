@@ -1,5 +1,35 @@
 # Catatan Progres CMS LT
 
+## 2026-12-22 — Tahap 7.1 lanjutan: Identitas aplikasi dan kebijakan database SQL
+
+### Pekerjaan aktual
+1. Mengubah metadata Composer dari CodeIgniter AppStarter menjadi identitas proyek `al-faroz/cms-lt`.
+2. Menambahkan `database/README.md` yang menetapkan aturan penyimpanan skrip SQL, urutan eksekusi, verifikasi, backup, dan larangan Migration/Seeder.
+3. Memperbarui `tests/README.md` agar database pengujian wajib terisolasi dan panduan bawaan CI4 yang menyarankan migration/seeding tidak berlaku untuk CMS LT.
+
+### File yang diubah
+- `composer.json`
+- `database/README.md` (baru)
+- `tests/README.md`
+- `docs/CHANGELOG.md`
+- `docs/Catatan_Progres.md` (jurnal unit ini)
+
+### Commit
+- `composer.json`: `adfa792be68f201453a4315d3ac7539321155e1f`
+- `database/README.md`: `bb14c1f35d6bf0c8890ef85728fea69b57c26120`
+- `tests/README.md`: `fc88362246f156a3ba40b9e0b13752e16f02b740`
+- `docs/CHANGELOG.md`: `b07ec308410fdc97607ad4669e73def576ef829d`
+
+### Verifikasi dan batas
+- JSON Composer berhasil diparse saat disunting sebelum disimpan.
+- Versi dependency dan `composer.lock` tidak diubah pada unit identitas.
+- Tidak ada schema atau data database yang dibuat/diubah.
+- Tidak menjalankan Composer, PHPUnit, SQL, atau browser test.
+
+### Status
+Identitas paket dan aturan database SQL terdokumentasi. Scaffold aplikasi dan validasi runtime masih berlanjut.
+
+
 ## 2026-12-22 — Tahap 7.1: Repository identity dan aturan kerja operasional
 
 ### Arahan pemilik yang diterapkan
