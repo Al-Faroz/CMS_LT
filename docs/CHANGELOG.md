@@ -1,5 +1,11 @@
 # Changelog CMS LT
 
+## 2026-12-22 — Sinkronisasi metadata Composer
+- Memperbarui hanya `content-hash` pada `composer.lock` agar sesuai dengan `composer.json` setelah perubahan identitas paket.
+- Tidak ada versi dependency, paket, atau referensi distribusi yang berubah.
+- Pengguna menjalankan `composer update --lock` dan `composer validate --no-check-publish` secara lokal; Composer melaporkan file valid dan tidak ada advisory kerentanan.
+
+
 ## 2026-12-22 — Aktivasi aturan kerja dan implementasi repository CMS LT
 - Mengoreksi indeks Master menjadi 35 file setelah penambahan ATURAN_KERJA; memperjelas bahwa verifikasi schema dilakukan melalui SQL langsung, bukan migration.
 - Menetapkan identitas Composer sebagai `al-faroz/cms-lt` tanpa mengubah versi dependency atau lockfile.
