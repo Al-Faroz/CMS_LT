@@ -1,0 +1,34 @@
+<?php
+
+namespace Tests\App;
+
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\FeatureTestTrait;
+
+/**
+ * @internal
+ */
+final class IdentityAccessTest extends CIUnitTestCase
+{
+    use FeatureTestTrait;
+
+    public function testLoginPageIsPublicAndRendersForm(): void
+    {
+        $result = $this->get('/login');
+        $response = $result->response();
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertStringContainsString('name="identity"', $response->getBody());
+        $this->assertStringContainsString('name="password"', $response->getBody());
+        $this->assertStringContainsString('csrf', strtolower($response->getBody()));
+    }
+
+    public function testAdminEntryRedirectsUnauthenticatedVisitorToLogin(): void
+    {
+        $result = $this->get('/admin');
+        $response = $result->response();
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertStringContainsString('/login', $response->getHeaderLine('Location'));
+    }
+}
