@@ -8,4 +8,14 @@ class Home extends BaseController
     {
         return view('welcome_message');
     }
+
+    public function health(): ResponseInterface
+    {
+        return $this->response
+            ->setStatusCode(200)
+            ->setJSON([
+                'status' => 'ok',
+                'app'    => 'CMS LT',
+            ]);
+    }
 }
