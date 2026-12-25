@@ -87,7 +87,7 @@ class PageEditor extends BaseController
         }
 
         if (! $db->tableExists('page_block_object_refs') || ! $db->tableExists('object_instances')) {
-            return redirect()->back()->with('error', 'Schema Object Placement belum tersedia. Jalankan SQL 008.');
+            return redirect()->back()->with('error', 'Schema Object Library/Placement belum lengkap. Pastikan SQL 007 dan SQL 008 sudah dijalankan pada database cms_lt.');
         }
         $sanitizer = new RichTextSanitizer();
         $prepared = [];
