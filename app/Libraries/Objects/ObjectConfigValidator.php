@@ -164,13 +164,13 @@ class ObjectConfigValidator
                         $errors["items.$i.end"] = 'Tanggal/waktu selesai tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
                     } elseif ($date !== '' && $end !== '' && $this->validDate($date) && $this->validDate($end)) {
                         try {
-                            $zone = new \\DateTimeZone($timezone !== '' ? $timezone : 'UTC');
-                            $startAt = new \\DateTimeImmutable($date, $zone);
-                            $endAt = new \\DateTimeImmutable($end, $zone);
+                            $zone = new \DateTimeZone($timezone !== '' ? $timezone : 'UTC');
+                            $startAt = new \DateTimeImmutable($date, $zone);
+                            $endAt = new \DateTimeImmutable($end, $zone);
                             if ($endAt < $startAt) {
                                 $errors["items.$i.end"] = 'Waktu selesai harus sama dengan atau setelah waktu mulai.';
                             }
-                        } catch (\\Throwable) {
+                        } catch (\Throwable) {
                             $errors["items.$i.end"] = 'Rentang tanggal/waktu agenda tidak valid.';
                         }
                     }
