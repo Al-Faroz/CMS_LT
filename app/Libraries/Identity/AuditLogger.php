@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Libraries\Identity;
+
+class AuditLogger
+{
+    public function record(
+        string $eventCode,
+        string $subjectType,
+        ?int $subjectId,
+        string $summary,
+        array $metadata = [],
+        ?int $actorId = null,
+        ?string $actorUsername = null
+    ): void {
+        $session = session();
+        $actorId ??= $session->get('auth_user_id');
+        if ($actorUsername === null) {
+            $actorUsername = (string) ($session->get('auth_username') ?? 'system');
+        }
+
+        $agent = service('request')->getUserAgent();
+        $userAgent = $agent ? substr((string) $agent->getAgentString(), 0, 500) : null;
+        $json = $metadata === [] ? null : json_encode($metadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        db_connect()->table('audit_logs')->insert([
+            'actor_user_id' => $actorId ? (int) $actorId : null,
+            'actor_username' => substr($actorUsername, 0, 80),
+            'event_code' => substr($eventCode, 0, 100),
+            'subject_type' => substr($subjectType, 0, 80),
+            'subject_id' => $subjectId,
+            'summary' => substr($summary, 0, 255),
+            'metadata_json' => $json === false ? null : $json,
+            'ip_address' => service('request')->getIPAddress(),
+            'user_agent' => $userAgent,
+        ]);
+    }
+}
