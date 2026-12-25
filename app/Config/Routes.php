@@ -29,6 +29,17 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('navigation/(:segment)/(:num)/restore', 'Navigation::restore/$1/$2', ['filter' => 'permission:navigation.restore']);
     $routes->post('navigation/(:segment)/(:num)/reorder/(:segment)', 'Navigation::reorder/$1/$2/$3', ['filter' => 'permission:navigation.reorder']);
 
+    $routes->get('objects', 'Objects::index', ['filter' => 'permission:objects.view']);
+    $routes->get('objects/trash', 'Objects::trash', ['filter' => 'permission:objects.view']);
+    $routes->get('objects/new', 'Objects::createForm', ['filter' => 'permission:objects.create']);
+    $routes->post('objects', 'Objects::save', ['filter' => 'permission:objects.create']);
+    $routes->get('objects/(:num)/edit', 'Objects::edit/$1', ['filter' => 'permission:objects.update']);
+    $routes->post('objects/(:num)', 'Objects::save/$1', ['filter' => 'permission:objects.update']);
+    $routes->post('objects/(:num)/status', 'Objects::changeStatus/$1', ['filter' => 'permission:objects.update']);
+    $routes->post('objects/(:num)/delete', 'Objects::delete/$1', ['filter' => 'permission:objects.delete']);
+    $routes->post('objects/(:num)/restore', 'Objects::restore/$1', ['filter' => 'permission:objects.restore']);
+    $routes->post('objects/(:num)/purge', 'Objects::purge/$1', ['filter' => 'permission:objects.purge']);
+
     $routes->get('users', 'Users::index', ['filter' => 'permission:accounts.view']);
     $routes->get('users/new', 'Users::createForm', ['filter' => 'permission:accounts.create']);
     $routes->post('users', 'Users::create', ['filter' => 'permission:accounts.create']);
