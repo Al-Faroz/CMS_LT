@@ -227,6 +227,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
     const button=document.createElement('button');button.type='button';button.className='add-item';button.textContent='+ Tambah';button.addEventListener('click',()=>{dirty=true;add();});s.append(button);
    });
   }
+ }
  function renumber(list,title){[...list.children].forEach((el,i)=>{const strong=el.querySelector('strong');if(strong)strong.textContent=title+' '+(i+1);});}
  function currentType(){const opt=typeSelect.options[typeSelect.selectedIndex];return opt?.dataset.code||initialType;}
  function collect(){
