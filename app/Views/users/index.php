@@ -1,5 +1,5 @@
 <section class="admin-module">
-<div class="head"><div><h1>Manajemen Pengguna</h1><p class="muted">Kelola akun internal dan penetapan satu role untuk setiap akun.</p></div><div class="actions"><a href="<?= site_url('admin') ?>">Dashboard</a><a href="<?= site_url('admin/roles') ?>">Hak Akses</a><a class="primary" href="<?= site_url('admin/users/new') ?>">Tambah Pengguna</a></div></div>
+<div class="head"><div><h1>Manajemen Pengguna</h1><p class="muted">Kelola akun internal dan penetapan satu role untuk setiap akun.</p></div><div class="actions"><a href="<?= site_url('admin/roles') ?>">Hak Akses</a><a class="primary" href="<?= site_url('admin/users/new') ?>">Tambah Pengguna</a></div></div>
 <?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="notice error"><?= esc($message) ?></p><?php endif; ?>
 <table><thead><tr><th>Nama</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Login terakhir (UTC)</th><th>Aksi</th></tr></thead><tbody>
