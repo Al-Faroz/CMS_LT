@@ -181,9 +181,25 @@ class PublicObjectRenderer
                 $html .= (new RichTextSanitizer())->sanitize((string) ($config['html'] ?? ''));
                 break;
 
+            case 'announcement':
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $label = trim((string) ($item['title'] ?? ''));
+                    $body = trim((string) ($item['description'] ?? ''));
+                    $date = trim((string) ($item['date'] ?? ''));
+                    $url = $this->safeUrl((string) ($item['url'] ?? ''));
+                    if ($label === '' && $body === '' && $date === '' && $url === '') continue;
+                    $html .= '<article class="object-announcement">';
+                    if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($date) . '</time>';
+                    if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
+                    if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
+                    if ($url !== '') $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">Baca selengkapnya</a></p>';
+                    $html .= '</article>';
+                }
+                break;
+
             case 'document_library':
             case 'video_gallery':
-            case 'announcement':
             case 'testimonial':
             case 'card_collection':
                 foreach ($items as $item) {
