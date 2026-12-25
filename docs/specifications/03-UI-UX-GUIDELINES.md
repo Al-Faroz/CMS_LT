@@ -183,3 +183,17 @@ Setiap layar dan komponen data wajib mendefinisikan: initial/loading, populated,
 ## 12. Status keputusan visual
 
 Struktur tugas, pemisahan modul, dan aturan interaksi diturunkan dari requirement Tahap 2. Palet brand, logo, font brand, ilustrasi, dan gaya visual final belum diberikan; token pada Design System adalah baseline netral usulan, bukan identitas brand yang telah disetujui.
+
+## 13. Object authoring: pola 1 Step dan 2 Step
+
+Ikuti matriks dan kontrak [Object Authoring Specification](13-OBJECT-AUTHORING-SPECIFICATION.md).
+
+- 1 Step: CTA Button, Embed Internal, Embed HTML.
+- 2 Step: 11 Object koleksi/data lainnya; pisahkan tab/step **Pengaturan** dan **Kelola Data** dalam satu workspace instance.
+- Di tahap Kelola Data, sediakan daftar item, tambah, edit, hapus, urutkan bila relevan, empty state, indikator jumlah, dan feedback simpan.
+- Pengelola tidak boleh diminta mengedit JSON mentah atau mengisi ulang konfigurasi untuk mengubah satu item.
+- Pengubahan struktur yang berdampak pada item (terutama key kolom Datatable) harus menampilkan dampak dan meminta pemetaan/konfirmasi.
+- Simpan konfigurasi dan item secara terpisah dengan state yang jelas; unsaved warning berlaku pada konteks yang sedang diedit.
+- Perubahan pada instance Aktif tetap menampilkan halaman terdampak sebelum commit.
+- Hindari memaksa seluruh tipe koleksi ke satu editor seragam; gunakan grid untuk Datatable, editor agenda untuk Kalender, pasangan Q/A untuk FAQ, dan form item yang sesuai tipe.
+- Dua tahap bukan wizard yang mengunci navigasi. Pengelola dapat kembali ke Pengaturan tanpa kehilangan data yang telah tersimpan di Kelola Data.
