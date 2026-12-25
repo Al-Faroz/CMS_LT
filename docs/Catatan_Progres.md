@@ -766,3 +766,21 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Memperbaiki tombol yang sebelumnya disabled sampai callback SortableJS onEnd terpicu. Tombol sekarang selalu aktif dan submit menyusun payload dari struktur DOM saat itu.
 - Kegagalan pemuatan CDN tidak lagi membuat tombol simpan nonaktif. Pengujian statis ditambah untuk mencegah atribut disabled kembali.
 - Penambahan item dan perubahan melalui form CRUD tetap tersimpan langsung; tombol Simpan Susunan berlaku untuk urutan/perpindahan drag-and-drop.
+
+
+## 2026-12-25 — Tahap 7: Object Library / Object Manager V1
+
+### Pekerjaan pada repository
+- Menambahkan SQL 007 untuk registry 14 jenis Object, reusable Object Instance, Object Item, dan relasi Page Block–Object Instance. Tidak ada instance/konten dummy.
+- Menambahkan Object Manager V1: daftar, buat, ubah konfigurasi JSON tervalidasi, lifecycle Draft → Aktif → Nonaktif, Trash, restore, dan permanent purge dengan permission khusus.
+- Menambahkan pemeriksaan halaman terdampak sebelum perubahan instance aktif; mencegah nonaktif bila dipakai halaman Terbit dan mencegah Trash/purge selama masih memiliki placement.
+- Menambahkan route permission, sidebar, akses cepat Dashboard, dan pemeriksaan akses anonim.
+
+### File utama
+- Baru: `database/sql/007_object_library_schema.sql`, `app/Controllers/Objects.php`, `app/Views/objects/index.php`, `app/Views/objects/form.php`.
+- Diubah: Routes, BaseController, Dashboard, IdentityAccessTest, SQL README, Master, ATURAN_KERJA, Changelog, dan tahapan.
+
+### Batas verifikasi
+- SQL 007 belum dijalankan pada database lokal pengguna.
+- CI/PHPUnit dan browser belum diverifikasi untuk commit unit ini.
+- UI Page Editor untuk memasang Object dan public renderer 14 jenis belum termasuk unit ini.
