@@ -665,3 +665,8 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Shared shell dan dashboard sudah di-commit. Perubahan terakhir setelah baseline test menambahkan quick link **Buat Halaman** yang hanya tampil dengan permission `pages.create`.
 - CI run #256 pada commit `e5d5e4362c816a16901b6279122e200ce290e679` lulus pada PHP 8.2 dan PHP 8.4, masing-masing 14 tests / 45 assertions. CI run #263 untuk perubahan quick link terbaru masih queued saat pembaruan ini dibuat.
 - Pemilik perlu pull setelah CI #263 success dan memverifikasi dashboard serta shell pada desktop/mobile. Belum mengklaim visual acceptance.
+
+
+## 2026-12-25 — Koreksi permission Dashboard V1
+- CI run #263 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 14 tests / 45 assertions.
+- Pemeriksaan source setelah itu menemukan permission `pages.create` belum masuk daftar permission yang diteruskan ke Dashboard; akibatnya shortcut Buat Halaman tidak akan tampil walau user berhak. Konteks permission diperbaiki pada commit `e5c11a7` dan CI #268 menunggu hasil.
