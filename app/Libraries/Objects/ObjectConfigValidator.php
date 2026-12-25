@@ -261,6 +261,10 @@ class ObjectConfigValidator
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Judul pengumuman', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Isi pengumuman', 5000, $errors, $requireComplete);
+                    $date = trim((string) ($item['date'] ?? ''));
+                    if ($date !== '' && ! $this->validDate($date)) {
+                        $errors["items.$i.date"] = 'Tanggal pengumuman tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
+                    }
                     $this->itemUrl($item, 'url', "items.$i.url", 'URL terkait', $errors);
                 }
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu pengumuman.', $requireComplete, $errors);
