@@ -97,7 +97,7 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertStringContainsString('sortablejs@1.15.6', $navigationView);
         $this->assertStringContainsString("site_url('admin/navigation/tree')", $navigationView);
         $this->assertStringContainsString('tree_payload', $navigationView);
-        $this->assertTrue(class_exists('App\\\\Controllers\\\\PublicPages'));
+        $this->assertTrue(class_exists('App\Controllers\PublicPages'));
         $this->assertFileExists(ROOTPATH . 'app/Views/public/page.php');
         $routes = file_get_contents(ROOTPATH . 'app/Config/Routes.php');
         $this->assertStringContainsString("PublicPages::home", $routes);
