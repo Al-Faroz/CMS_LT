@@ -887,3 +887,13 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Menambahkan `tests/unit/ObjectConfigFormContractTest.php` untuk memastikan 14 schema form dan kesesuaian nama key renderer.
 - Tidak ada SQL, perubahan schema, Migration/Seeder, dependency baru, maupun integrasi Google Drive/provider. Preview renderer dan sanitasi tetap menjadi batas keamanan.
 - Status: commit implementasi telah masuk `main`; CI dan verifikasi browser lokal belum dikonfirmasi pada saat pencatatan.
+
+
+## 2026-12-25 — Perbaikan SQL syntax error pada Object Edit
+- Pengguna melaporkan MariaDB error 1064 saat membuka `/admin/objects/1/edit`; potongan SQL menunjukkan query daftar halaman terdampak gagal pada daftar kolom `p.id, p.title, p.slug, p.status`.
+- Pemeriksaan source aktual `app/Controllers/Objects.php` dan schema `database/sql/007_object_library_schema.sql` mengisolasi sumbernya pada `Objects::affectedPages()`: keyword `DISTINCT` digabung ke string `select()`, sehingga diproses sebagai identifier oleh Query Builder.
+- Memperbaiki query dengan `distinct()->select('p.id, p.title, p.slug, p.status')`. Join tetap melalui `page_block_object_refs` → `page_blocks` → `pages`, filter Object ID dan soft-deleted Page dipertahankan.
+- Menambahkan `tests/unit/ObjectsAffectedPagesQueryTest.php` untuk mengunci pola Query Builder yang benar dan mencegah regresi.
+- Commit implementasi: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`. Commit regression test: `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
+- Tidak ada perubahan schema/database, SQL, Migration, Seeder, dependency, atau data.
+- Validasi: source dan schema diperiksa melalui GitHub. PHPUnit/CI belum dijalankan/diperiksa; browser dan MariaDB lokal belum diverifikasi. Tindakan lokal setelah pull: buka kembali `/admin/objects/1/edit`; kemudian uji daftar Object, perubahan status, Trash, dan Purge karena semuanya memakai pemeriksaan halaman terdampak.
