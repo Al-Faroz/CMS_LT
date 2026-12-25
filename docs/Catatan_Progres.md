@@ -1047,3 +1047,19 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 - PHP 8.2.37 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
 - PHP 8.4.29 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
 - Browser/MariaDB acceptance lokal masih menunggu; belum mengklaim alur visual/runtime telah diuji.
+
+
+## 2026-12-25 — Verifikasi lokal OA-03 dan implementasi OA-04
+
+### Bukti lokal OA-03 dari pemilik
+- Pull dari `origin/main` berhasil fast-forward ke commit `825414f`.
+- PHP 8.2.12 / PHPUnit 10.5.67: **51 tests, 308 assertions — OK**.
+- Hasil lokal satu assertion lebih banyak daripada CI #555 (51 tests/307 assertions); keduanya lulus.
+
+### Implementasi OA-04
+1. Grafik memiliki editor label kategori dan seri numerik pada workspace Kelola Data. Tambah/hapus/reorder label dan seri tersedia; penghapusan label menghapus nilai pada posisi yang sama di semua seri agar pasangan data tetap konsisten.
+2. Statistik, Kalender, FAQ, Pengumuman, Testimoni, dan Card Collection memiliki editor item terstruktur, tambah/edit/hapus dengan konfirmasi, dan reorder menggunakan tombol Naik/Turun.
+3. Data tetap disimpan dalam `config_json` melalui key `labels`, `series`, dan `items`; tidak ada schema/SQL/Migration/Seeder/dependency change.
+4. Empty state tidak memuat konten contoh.
+5. Contract test ditambahkan pada `tests/unit/DataCollectionsWorkspaceContractTest.php`. CI masih menunggu; status test case OA-04 belum Pass.
+6. Browser/MariaDB acceptance belum dilakukan dan tidak diklaim.
