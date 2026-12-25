@@ -399,3 +399,5 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - No database changes or dummy content.
 
 - Added a static controller-file assertion for public renderer wiring; the test no longer forces controller autoload in the isolated feature-test bootstrap.
+
+- Fixed Navigation Manager save button: it is no longer gated by SortableJS drag callbacks; every submit serializes the current tree. CDN failure no longer disables the save action.
