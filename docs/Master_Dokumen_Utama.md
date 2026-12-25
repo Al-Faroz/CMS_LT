@@ -573,3 +573,11 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Implementasi berikutnya menambahkan endpoint penyimpanan susunan tree secara atomik: server memeriksa seluruh ID Menu/Submenu, menolak duplikasi/item hilang, mengizinkan perubahan parent Submenu, lalu menyimpan urutan dan relasi dalam satu transaksi. Route dilindungi permission `navigation.reorder`.
 - UI drag-and-drop belum dipasang; endpoint tree-save belum digunakan oleh antarmuka. Kontrol naik/turun dan form ubah parent yang sudah ada tetap menjadi jalur UI aktif saat ini.
 - CI untuk endpoint dan seluruh suite setelah commit terakhir masih menunggu hasil. Belum ada acceptance browser Navigation Manager.
+
+
+## 2026-12-25 — Navigation Manager dan Public Renderer V1
+- Navigation Manager kini menghubungkan SortableJS 1.15.6 ke endpoint POST /admin/navigation/tree. Menu dapat diurutkan dengan drag-and-drop; Submenu dapat diurutkan dan dipindahkan lintas Menu. Tombol naik/turun dan ubah parent tetap tersedia sebagai alternatif keyboard/tanpa JavaScript.
+- Penyimpanan tree tetap memakai validasi seluruh ID dan transaksi server-side yang sudah tersedia. Tidak ada perubahan schema atau SQL.
+- Public Renderer V1 menampilkan halaman berstatus Terbit berdasarkan slug, konten Rich Text yang disanitasi ulang pada sisi server, serta navigasi aktif sesuai urutan database. Target Page hanya ditampilkan bila halaman target sudah Terbit; target internal dan HTTPS eksternal didukung.
+- Root website menampilkan halaman dengan slug beranda jika sudah Terbit; jika belum, tampil empty state yang jujur. Tidak ada konten contoh.
+- Permanent purge, preview Draft, SEO lanjutan, dan Object renderer tetap di luar unit ini.
