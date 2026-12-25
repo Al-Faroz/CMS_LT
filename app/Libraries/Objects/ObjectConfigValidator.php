@@ -466,7 +466,7 @@ class ObjectConfigValidator
 
     private function isHttpsUrl(string $url): bool
     {
-        if (preg_match('/[\\x00-\\x20\\\\\\\\]/', $url)) return false;
+        if (preg_match('/[\x00-\x20\\\\]/', $url)) return false;
         $parts = parse_url($url);
         return is_array($parts)
             && strtolower((string) ($parts['scheme'] ?? '')) === 'https'
