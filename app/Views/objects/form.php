@@ -155,7 +155,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  form.addEventListener('change',()=>{dirty=true;});
  window.addEventListener('beforeunload',event=>{if(dirty&&!submitting){event.preventDefault();event.returnValue='';}});
  document.querySelectorAll('.object-workspace-nav a').forEach(link=>link.addEventListener('click',event=>{
-  if(dirty&&!window.confirm('Perubahan pada tahap ini belum disimpan. Tinggalkan tahap dan buang perubahan tersebut?'))event.preventDefault();
+  if(dirty){if(!window.confirm('Perubahan pada tahap ini belum disimpan. Tinggalkan tahap dan buang perubahan tersebut?'))event.preventDefault();else dirty=false;}
  }));
  form.addEventListener('submit',event=>{
   const type=currentType(),config=collect();
