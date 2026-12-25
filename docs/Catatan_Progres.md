@@ -1078,3 +1078,13 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 4. Ketiganya menggunakan editor item terstruktur, konfirmasi hapus, reorder Naik/Turun, dan key `items` pada `config_json`.
 5. Contract test ditambahkan pada `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; CI masih pending, TC-OBJ-044–047 belum Pass.
 6. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Browser/MariaDB acceptance belum dilakukan.
+
+
+## 2026-12-25 — Implementasi OA-06 Single-step Objects
+
+1. CTA Button mendapat pengaturan satu layar untuk label dan URL tujuan, plus pemeriksaan client-side kelengkapan field.
+2. Embed Internal mendapat pengaturan satu layar untuk URL/path dengan panduan same-origin/HTTPS.
+3. Embed HTML mendapat textarea satu layar dan penjelasan bahwa konten melewati sanitizer server-side; integrasi `RichTextSanitizer` yang sudah ada tetap menjadi otoritas.
+4. Ketiga jenis tetap one-step, tanpa navigasi workspace dua tahap.
+5. Contract test ditambahkan pada `tests/unit/SingleStepObjectWorkspaceContractTest.php`; CI pending, TC-OBJ-048–051 belum Pass.
+6. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Browser acceptance belum dilakukan.
