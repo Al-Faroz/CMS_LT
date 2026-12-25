@@ -18,6 +18,14 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Kelola Data', $view);
     }
 
+    public function testExternalCollectionSchemaClosesOnlyItsDefinitionArray(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString("['video_url','URL video','url']]}};", $view);
+        $this->assertStringNotContainsString("['video_url','URL video','url']]}}};", $view);
+    }
+
     public function testWorkspaceStepIsReadAndValidatedOnServer(): void
     {
         $controller = file_get_contents(APPPATH . 'Controllers/Objects.php');
