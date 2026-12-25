@@ -706,3 +706,10 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Menambahkan regression test kontrak view: seluruh fragment modul wajib memakai root .admin-module dan tidak boleh menghasilkan dokumen HTML lengkap; view legacy admin landing harus tidak ada.
 - CI run #324 pada commit b67f680fc2cdb15818210b611d42d1b76acff84b **success** untuk PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**. CI run #325 pada commit 77c2f8f0ce54fbfa67e298a59c862c9b89c111ff juga **success** pada PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**; perubahan halaman status root tervalidasi.
 - Browser visual acceptance untuk seluruh route tetap dilakukan setelah pull lokal; CI tidak membuktikan hasil visual runtime.
+
+
+### Hasil akhir pemeriksaan UI — 25 Desember 2026
+- Perbaikan lanjutan: CSS Dashboard di-scope ke root .dashboard-module; ukuran input bersama mengecualikan hidden field; instruksi SEO fallback dan CKEditor license key dikoreksi agar sesuai perilaku sistem; Login dan Page Editor tidak lagi mengulang branding shell.
+- CI run #336 pada commit e6e84bd113b512a83d6a488e409471d2590b422c **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**.
+- CI #324/#325 juga success (15 tests / 78 assertions masing-masing). Pemeriksaan otomatis menjaga kontrak shared shell untuk seluruh view menu manajemen.
+- Kode dan dokumentasi sudah berada di main. Langkah tersisa hanya sinkronisasi dan pemeriksaan visual browser lokal setelah pull; tidak ada klaim browser lokal telah diuji oleh assistant.
