@@ -646,3 +646,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ## 2026-12-25 — CI #727
 - Test suite setelah penambahan empat regression case Object Authoring: 80 tests / 451 assertions, PHP 8.2 dan 8.4 Pass.
+
+
+## 2026-12-25 — CI #736
+- CI setelah penambahan dan pembaruan traceability: PHP 8.2/8.4 Pass.
