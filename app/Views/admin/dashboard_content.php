@@ -29,7 +29,7 @@
 <?php if ($canViewAudit): ?><a class="quick-link" href="<?= site_url('admin/audit') ?>"><span class="quick-icon" aria-hidden="true">◷</span><span><strong>Audit Log</strong></span></a><?php endif; ?>
 <?php if (in_array('settings.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong></span></a><?php endif; ?>
 </div>
-<?php if (count(array_intersect(['pages.view', 'navigation.view', 'accounts.view', 'roles.manage', 'audit.view', 'settings.manage'], $permissionCodes ?? [])) === 0): ?><div class="empty-state">Belum ada modul yang dapat ditampilkan untuk akun ini.</div><?php endif; ?>
+<?php if (count(array_intersect(['pages.view', 'navigation.view', 'objects.view', 'accounts.view', 'roles.manage', 'audit.view', 'settings.manage'], $permissionCodes ?? [])) === 0): ?><div class="empty-state">Belum ada modul yang dapat ditampilkan untuk akun ini.</div><?php endif; ?>
 </section>
 <section class="panel">
 <div class="panel-head"><h2>Halaman Terakhir Diperbarui</h2><?php if ($canViewPages): ?><a class="panel-link" href="<?= site_url('admin/pages') ?>">Semua halaman</a><?php endif; ?></div>
