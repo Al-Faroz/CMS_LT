@@ -98,3 +98,16 @@ File: `006_navigation_schema.sql`
 Run after SQL 001, 002, and 003. Creates `navigation_menus` and `navigation_submenus` only. The script inserts no menu, submenu, URL, or sample content. Menu parents may have no target; submenus must target a Page, internal path, or HTTPS URL. Page references are protected by foreign keys. Both tables support Active/Inactive state, ordering, and Trash timestamps.
 
 After execution, verify that both tables exist and both counts are initially zero. The Navigation Manager UI is available to users with the relevant `navigation.*` permissions. The current implementation provides create/update, activate/deactivate, Trash/restore, ordering controls, and submenu parent selection. Drag-and-drop tree interaction and public navigation rendering are subsequent work.
+
+
+## 007 — Object Library V1
+
+Jalankan `007_object_library_schema.sql` setelah SQL 001–004. Skrip membuat registry 14 jenis Object, reusable Object Instance, Object Item, dan relasi Page Block ke Object Instance. Registry adalah data sistem; tidak ada instance/konten contoh. Verifikasi:
+
+```sql
+SELECT COUNT(*) AS total_object_types FROM object_types;
+SELECT COUNT(*) AS total_instances FROM object_instances;
+SELECT COUNT(*) AS total_placements FROM page_block_object_refs;
+```
+
+Hasil awal yang diharapkan: 14 jenis, 0 instance, 0 placement.
