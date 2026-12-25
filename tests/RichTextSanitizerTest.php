@@ -3,6 +3,7 @@
 namespace Tests\App;
 
 use App\Libraries\Pages\RichTextSanitizer;
+use App\Controllers\PageEditor;
 use CodeIgniter\Test\CIUnitTestCase;
 
 /**
@@ -10,6 +11,11 @@ use CodeIgniter\Test\CIUnitTestCase;
  */
 final class RichTextSanitizerTest extends CIUnitTestCase
 {
+    public function testPageEditorControllerClassLoads(): void
+    {
+        $this->assertTrue(class_exists(PageEditor::class));
+    }
+
     public function testKeepsAllowedFormattingAndRemovesExecutableMarkup(): void
     {
         $html = '<p onclick="alert(1)">Halo <strong>CMS</strong><script>alert(1)</script></p>'
