@@ -979,3 +979,37 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 - CI menemukan assertion test ObjectsAffectedPagesQueryTest masih menginterpolasi variabel $id; koreksi final dilakukan pada commit d99f7c1825d5ce373e9163bbc8f64367c611f2df. Pada commit yang sama, kedua runtime lulus.
 - TC-OBJ-025–030 ditandai Pass berdasarkan unit/contract suite. Ini bukan bukti uji browser, database lokal MariaDB, atau acceptance manual.
 - OA-01: source implemented dan CI Pass; menunggu pengguna menjalankan pull serta verifikasi lokal XAMPP/PHP 8.2.12 dan alur Object. Tidak ada SQL yang perlu dijalankan.
+
+
+## 2026-12-25 — Verifikasi lokal OA-01 dan implementasi OA-02
+
+### Bukti lokal OA-01 dari pemilik
+- Pull dari `origin/main` berhasil fast-forward dari `3c7335c` ke `b02f8fb`.
+- PHP lokal: 8.2.12 CLI.
+- PHPUnit 10.5.67: **42 tests, 273 assertions — OK**.
+- OA-01 automated CI #521 juga Pass pada PHP 8.2.37 dan 8.4.29 (42 tests / 272 assertions masing-masing).
+- Ini membuktikan suite unit/contract; browser dan pemeriksaan alur MariaDB tetap terpisah.
+
+### Implementasi OA-02
+1. Menambahkan navigasi workspace Pengaturan Object/Kelola Data untuk 11 jenis two-step; CTA Button, Embed Internal, dan Embed HTML tetap one-step.
+2. Memisahkan tampilan field identitas/pengaturan dari repeater data. Pada tahap Kelola Data, konfigurasi Pengaturan tetap dipertahankan dalam payload.
+3. Create two-step menyimpan instance sebagai Draft, lalu redirect ke workspace Kelola Data. Tidak ada aktivasi atau placement otomatis.
+4. Save parsial menggabungkan konfigurasi tahap aktif dengan konfigurasi tersimpan menggunakan `array_replace`; data tahap lain tidak dihapus.
+5. Menambahkan `config_version` pada form dan conditional update; stale version ditolak dan halaman diarahkan untuk memuat versi terbaru.
+6. Menambahkan unsaved-change guard untuk navigasi tab/keluar halaman; input dan aksi tambah/hapus repeater menandai perubahan.
+7. Route create dan update tetap dilindungi permission `objects.create` dan `objects.update`.
+8. Menambahkan `tests/unit/ObjectWorkspaceContractTest.php` dan TC-OBJ-031–035.
+9. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+### Commit OA-02
+- Controller workspace + version guard: `8048e2d7f1637b9aa3acd937c8e2352cc472387e`
+- Form workspace navigation: `1ebf819aa65f73e3c9bc6ba05a9d7eb39c8d5267`
+- Reload latest version on conflict: `8f70928e502e5566472ae9c4cf44669cf78918ed`
+- Save feedback: `53bfb8b384b022f15c04bd5a060dd0e26cb09a51`
+- Workspace contract tests: `75cbb7ce7ad7ff714e83d8454d9b81bd33139402`, `8a415016726b4d49e067390f0d0c0f255299693d`
+- Dirty tracking for repeater add/remove: `a1c660bbaebe0694068fc4b4c0fa20c49495cd0c`
+
+### Status dan batas
+- OA-02 source implemented; CI menunggu. PHPUnit lokal belum dijalankan pada perubahan OA-02.
+- CRUD per-item final, Datatable grid/key mapping, concurrency merge UI, dan provider integrations tidak diklaim selesai; tetap tahap OA-03–OA-05.
+- Tidak ada SQL yang perlu dijalankan.
