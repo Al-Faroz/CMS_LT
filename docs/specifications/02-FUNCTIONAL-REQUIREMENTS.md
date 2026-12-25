@@ -173,3 +173,5 @@ Detail normatif per jenis berada di [Object Authoring Specification](13-OBJECT-A
 | FR-067 | Perubahan struktur Datatable mempertahankan nilai berdasarkan stable column key; rename/remove key yang digunakan memerlukan pemetaan eksplisit dan konfirmasi. | P0 |
 | FR-068 | Aktivasi memvalidasi konfigurasi dan data sesuai jenis; hanya Object Aktif yang dapat dipasang dan dirender publik. | P0 |
 | FR-069 | Konflik perubahan konfigurasi/item terdeteksi melalui version check; sistem tidak menimpa perubahan bersamaan secara diam-diam. | P0 |
+
+| FR-070 | Sistem memvalidasi dan menormalisasi konfigurasi 14 jenis Object di server; Draft boleh disimpan bertahap, aktivasi mensyaratkan konfigurasi lengkap, dan normalisasi konfigurasi lama tidak boleh membuang data. | P0 |
