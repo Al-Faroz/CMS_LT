@@ -79,7 +79,7 @@
                 Bold, Italic, Link, List, BlockQuote
             } = CKEDITOR;
 
-            this.editorPromise = ClassicEditor.create({
+            const editorConfig = {
                 attachTo: mount,
                 licenseKey,
                 plugins: [Essentials, Paragraph, Heading, Bold, Italic, Link, List, BlockQuote],
@@ -91,6 +91,18 @@
                     { model: 'heading4', view: 'h4', title: 'Judul 4', class: 'ck-heading_heading4' }
                 ]},
                 root: { placeholder: 'Tulis konten halaman...' }
+            };
+
+            // Editor.js calls render() before attaching the returned element.
+            // Wait one animation frame so CKEditor receives a connected source element.
+            this.editorPromise = new Promise((resolve, reject) => {
+                requestAnimationFrame(() => {
+                    if (!mount.isConnected) {
+                        reject(new Error('Elemen Teks Kaya belum terpasang pada halaman.'));
+                        return;
+                    }
+                    ClassicEditor.create(editorConfig).then(resolve, reject);
+                });
             });
             this.editorPromise.then((editor) => {
                 editor.model.document.on('change:data', markDirty);
