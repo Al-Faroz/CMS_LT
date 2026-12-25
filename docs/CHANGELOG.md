@@ -444,3 +444,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Memperbaiki false positive pada assertion URL berbahaya: pemeriksaan kini menargetkan atribut `class="object-cta"`, bukan substring yang juga terdapat pada wrapper.
 - Tidak ada perubahan perilaku aplikasi, schema, SQL, dependency, atau data.
 - Pengujian ulang dan CI menunggu hasil.
+
+
+## [Unreleased] — Object Configuration Editor
+- Added type-specific structured configuration forms for all 14 reusable Object types.
+- Added repeatable item editors, structured Datatable columns/rows, and Chart labels/series while retaining the existing `config_json` storage contract.
+- Added a regression contract test for the configuration form. Provider integrations remain out of scope.
