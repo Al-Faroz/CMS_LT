@@ -747,3 +747,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
   - PHP 8.2: 15 tests / 96 assertions.
   - PHP 8.4: 15 tests / 96 assertions.
 - Hasil CI memvalidasi suite yang tersedia, bukan pengujian transaksi tree-save terhadap database MariaDB lokal. Pengujian browser lokal masih diperlukan.
+
+
+## 2026-12-25 — Navigation drag-and-drop dan Public Renderer V1
+- Menghubungkan UI Navigation Manager ke endpoint tree-save dengan SortableJS 1.15.6. Menu dapat diurutkan; Submenu dapat diurutkan serta dipindahkan lintas Menu. Tombol naik/turun dan edit parent dipertahankan sebagai alternatif non-drag.
+- Menambahkan public page renderer untuk halaman berstatus published, route slug publik, root page berdasarkan slug beranda, dan layout publik responsif.
+- Renderer mengambil Menu/Submenu berstatus aktif sesuai urutan, mengabaikan target Page yang belum Terbit, mendukung internal URL dan external HTTPS, serta menyanitasi ulang HTML Rich Text sebelum output.
+- Tidak ada perubahan database dan tidak ada SQL yang perlu dijalankan. Tidak ada konten dummy.
+- Kode telah di-commit ke main; hasil CI dan verifikasi browser lokal menunggu.
