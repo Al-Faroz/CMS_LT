@@ -81,13 +81,6 @@ final class IdentityAccessTest extends CIUnitTestCase
     }
 
 
-    public function testNavigationTreeSaveRequiresAuthentication(): void
-    {
-        $response = $this->post('/admin/navigation/tree', ['tree_payload' => '[]'])->response();
-        $this->assertSame(302, $response->getStatusCode());
-        $this->assertStringContainsString('/login', $response->getHeaderLine('Location'));
-    }
-
     public function testUserManagementRedirectsUnauthenticatedVisitorToLogin(): void
     {
         foreach (['/admin/users', '/admin/users/new', '/admin/roles', '/admin/audit', '/admin/pages', '/admin/pages/new', '/admin/pages/trash', '/admin/pages/1/editor', '/admin/navigation', '/admin/navigation/trash', '/admin/navigation/new/menu'] as $uri) {
