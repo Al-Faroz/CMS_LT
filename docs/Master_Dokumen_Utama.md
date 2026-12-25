@@ -338,3 +338,9 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Metadata tidak menyimpan password maupun password hash. Catatan menyimpan identitas pelaku, kode peristiwa, objek, ringkasan, metadata perubahan, IP, user-agent, dan waktu UTC.
 - Menambahkan layar Audit Log dengan filter kode aktivitas/username, maksimal 200 catatan terbaru, hanya dapat diakses melalui permission `audit.view` (baseline Administrator Sistem).
 - Belum ada hasil CI untuk rangkaian perubahan ini dan SQL 002 belum dilaporkan dieksekusi pada database lokal. Jangan menyatakan Audit Log aktif sebelum SQL dijalankan dan diverifikasi.
+
+
+### Hasil CI Audit Log V1 — 25 Desember 2026
+- GitHub Actions run #105 pada commit `efc15cbc2bef306e8c0554b6e643280da808e3e5`: **success**.
+- PHP 8.2.37 dan PHP 8.4.29 masing-masing: **9 tests / 22 assertions lulus**; Composer validation dan install lockfile berhasil.
+- Ini membuktikan suite CI dan route protection yang tersedia lulus. Eksekusi SQL 002 dan verifikasi event pada database lokal masih menunggu.
