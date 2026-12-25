@@ -50,7 +50,7 @@ class Objects extends BaseController
    if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
    if((int)$old['object_type_id']!==$typeId)return redirect()->back()->withInput()->with('error','Jenis Object tidak dapat diubah setelah instance dibuat.');
    $expectedVersion=(int)$this->request->getPost('config_version');
-   if($expectedVersion<1||$expectedVersion!==(int)$old['config_version'])return redirect()->back()->withInput()->with('error','Konfigurasi Object telah berubah sejak halaman dibuka. Muat ulang sebelum menyimpan agar perubahan terbaru tidak tertimpa.');
+   if($expectedVersion<1||$expectedVersion!==(int)$old['config_version'])return redirect()->to(site_url('admin/objects/'.$id.'/edit?step='.$step))->with('error','Konfigurasi Object telah berubah sejak halaman dibuka. Data terbaru dimuat ulang; terapkan kembali perubahan Anda setelah meninjau versi terkini.');
    $stored=json_decode((string)$old['config_json'],true);
    if(!is_array($stored)||($stored!==[]&&array_is_list($stored)))return redirect()->back()->withInput()->with('error','Konfigurasi tersimpan tidak valid; penyimpanan dibatalkan.');
    // Merge only the submitted workspace fields with the latest stored config.
