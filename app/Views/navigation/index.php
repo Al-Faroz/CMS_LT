@@ -10,7 +10,7 @@
 <?php if ($menus === []): ?><div class="empty">Belum ada Menu navigasi.</div><?php else: ?>
 <form id="navigation-tree-form" method="post" action="<?= site_url('admin/navigation/tree') ?>">
 <?= $csrf ?><input type="hidden" name="tree_payload" id="tree-payload">
-<div class="tree-toolbar"><button class="primary" type="submit" id="save-tree" disabled>Simpan Susunan</button><span class="tree-status" id="tree-status" role="status" aria-live="polite">Gunakan pegangan untuk menggeser Menu atau Submenu. Tombol naik/turun tetap tersedia.</span></div>
+<div class="tree-toolbar"><button class="primary" type="submit" id="save-tree">Simpan Susunan</button><span class="tree-status" id="tree-status" role="status" aria-live="polite">Gunakan pegangan untuk menggeser Menu atau Submenu. Tombol naik/turun tetap tersedia.</span></div>
 </form>
 <div class="tree" id="navigation-tree">
 <?php foreach ($menus as $menu): ?>
@@ -26,13 +26,13 @@
 (() => {
  const tree=document.getElementById('navigation-tree'),form=document.getElementById('navigation-tree-form'),payload=document.getElementById('tree-payload'),save=document.getElementById('save-tree'),status=document.getElementById('tree-status');
  if(!tree||!form||!save)return;
- if(typeof window.Sortable!=='function'){status.textContent='Drag-and-drop tidak dapat dimuat. Gunakan tombol naik/turun dan ubah parent submenu.';return;}
- let changed=false;
- const markChanged=()=>{changed=true;save.disabled=false;status.textContent='Susunan berubah. Klik “Simpan Susunan” untuk menerapkan perubahan.';};
- new Sortable(tree,{animation:150,handle:'.menu-drag-handle',draggable:'.menu-card',ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',onEnd:markChanged});
- tree.querySelectorAll('.submenu-list').forEach(list=>new Sortable(list,{group:{name:'navigation-submenus',pull:true,put:true},animation:150,handle:'.submenu-drag-handle',draggable:'.submenu-item',ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',onEnd:markChanged}));
+ if(typeof window.Sortable!=='function'){status.textContent='Drag-and-drop tidak dapat dimuat. Tombol simpan tetap tersedia untuk mengirim susunan saat ini; gunakan tombol naik/turun atau Ubah untuk memindahkan submenu.';}
+ const markChanged=()=>{status.textContent='Susunan berubah. Klik “Simpan Susunan” untuk menerapkan perubahan.';};
+ if(typeof window.Sortable==='function'){
+  new Sortable(tree,{animation:150,handle:'.menu-drag-handle',draggable:'.menu-card',ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',onEnd:markChanged});
+  tree.querySelectorAll('.submenu-list').forEach(list=>new Sortable(list,{group:{name:'navigation-submenus',pull:true,put:true},animation:150,handle:'.submenu-drag-handle',draggable:'.submenu-item',ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',onEnd:markChanged}));
+ }
  form.addEventListener('submit',event=>{
-  if(!changed){event.preventDefault();return;}
   const nodes=[...tree.querySelectorAll(':scope > .menu-card')].map(menu=>({id:Number(menu.dataset.menuId),submenus:[...menu.querySelectorAll(':scope > .submenu-list > .submenu-item')].map(item=>Number(item.dataset.submenuId))}));
   if(nodes.some(node=>!Number.isInteger(node.id)||node.submenus.some(id=>!Number.isInteger(id)))){event.preventDefault();status.textContent='Susunan tidak valid. Muat ulang halaman sebelum mencoba kembali.';return;}
   payload.value=JSON.stringify(nodes);save.disabled=true;status.textContent='Menyimpan susunan…';
