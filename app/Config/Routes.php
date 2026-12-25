@@ -22,5 +22,15 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('users/(:num)', 'Users::update/$1', ['filter' => 'permission:accounts.update']);
     $routes->get('roles', 'Users::roles', ['filter' => 'permission:roles.manage']);
     $routes->get('audit', 'Audit::index', ['filter' => 'permission:audit.view']);
+
+    $routes->get('pages', 'Pages::index', ['filter' => 'permission:pages.view']);
+    $routes->get('pages/new', 'Pages::createForm', ['filter' => 'permission:pages.create']);
+    $routes->post('pages', 'Pages::create', ['filter' => 'permission:pages.create']);
+    $routes->get('pages/trash', 'Pages::trash', ['filter' => 'permission:pages.view']);
+    $routes->get('pages/(:num)/edit', 'Pages::edit/$1', ['filter' => 'permission:pages.update']);
+    $routes->post('pages/(:num)', 'Pages::update/$1', ['filter' => 'permission:pages.update']);
+    $routes->post('pages/(:num)/publish', 'Pages::publish/$1', ['filter' => 'permission:pages.publish']);
+    $routes->post('pages/(:num)/delete', 'Pages::delete/$1', ['filter' => 'permission:pages.delete']);
+    $routes->post('pages/(:num)/restore', 'Pages::restore/$1', ['filter' => 'permission:pages.restore']);
     $routes->post('roles/(:num)/permissions', 'Users::saveRolePermissions/$1', ['filter' => 'permission:roles.manage']);
 });
