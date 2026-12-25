@@ -160,3 +160,16 @@ Catatan_siANJING_ke-2.md §§2, 10–15; Master_Dokumen_Utama.md §§4–13; Pro
 | Versi | Tanggal | Status |
 |---|---|---|
 | 0.3.0-draft | 22-12-2026 | Keputusan tambahan Menu/Submenu, lifecycle Object, saved preview, Trash, dan SEO V1 direkonsiliasi |
+
+## 17. Object Authoring — pola satu dan dua tahap
+
+Detail normatif per jenis berada di [Object Authoring Specification](13-OBJECT-AUTHORING-SPECIFICATION.md).
+
+| ID | Requirement | Prioritas |
+|---|---|---:|
+| FR-064 | Object Manager menggunakan pola authoring 1 Step untuk CTA Button, Embed Internal, dan Embed HTML; 2 Step untuk 11 jenis Object lainnya sesuai matriks spesifikasi authoring. | P0 |
+| FR-065 | Two-step authoring memisahkan Pengaturan Object dari Kelola Data pada satu Object Instance; membuat Object tidak otomatis mengaktifkan atau memasang ke Page. | P0 |
+| FR-066 | CRUD item dapat dilakukan individual tanpa mengulang konfigurasi; perubahan konfigurasi/data mempertahankan data lain dan memakai validasi server-side serta transaksi. | P0 |
+| FR-067 | Perubahan struktur Datatable mempertahankan nilai berdasarkan stable column key; rename/remove key yang digunakan memerlukan pemetaan eksplisit dan konfirmasi. | P0 |
+| FR-068 | Aktivasi memvalidasi konfigurasi dan data sesuai jenis; hanya Object Aktif yang dapat dipasang dan dirender publik. | P0 |
+| FR-069 | Konflik perubahan konfigurasi/item terdeteksi melalui version check; sistem tidak menimpa perubahan bersamaan secara diam-diam. | P0 |
