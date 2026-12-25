@@ -158,6 +158,44 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('series.0.data.1', $result['errors']);
     }
 
+    public function testStatisticValidatesNumberFormatUnitAndMetricSource(): void
+    {
+        $valid = $this->validator->validate('statistic', [
+            'number_format' => 'decimal',
+            'items' => [[
+                'label' => 'Jumlah siswa',
+                'value' => 120,
+                'unit' => 'orang',
+                'source' => 'Rekapitulasi data siswa',
+            ]],
+        ], true);
+
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+        $invalid = $this->validator->validate('statistic', [
+            'number_format' => ['not', 'text'],
+        ]);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('number_format', $invalid['errors']);
+    }
+
+    public function testCalendarValidatesTimezoneAndOptionalEndDate(): void
+    {
+        $valid = $this->validator->validate('calendar', [
+            'timezone' => 'Asia/Jakarta',
+            'date_format' => 'd-m-Y',
+            'items' => [[
+                'date' => '2026-12-25T09:00:00+07:00',
+                'end' => '2026-12-25T10:00:00+07:00',
+                'title' => 'Rapat',
+            ]],
+        ], true);
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalid = $this->validator->validate('calendar', ['timezone' => 'Mars/Olympus']);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('timezone', $invalid['errors']);
+    }
+
     public function testActivationRejectsIncompleteCollectionItems(): void
     {
         $result = $this->validator->validate('faq', [
