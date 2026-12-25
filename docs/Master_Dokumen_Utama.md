@@ -424,3 +424,9 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Waktu pembaruan berubah sesuai masing-masing aksi. Ini memverifikasi alur publish/unpublish pada UI dan perubahan status halaman.
 - Event Audit Log `page.published` dan `page.unpublished` belum diverifikasi melalui halaman Audit Log.
 - Belum diuji: Trash/restore, validasi slug duplikat, serta perilaku URL publik karena public renderer belum dibangun.
+
+
+## 2026-12-25 — Verifikasi Trash dan Restore Page Manager
+- Pemilik mengonfirmasi aksi Trash dan Pulihkan pada halaman berstatus Draft sudah berfungsi di lingkungan lokal.
+- Ini melengkapi verifikasi alur Page Manager yang telah dikonfirmasi: create Draft, update metadata, publish, unpublish, Trash, dan restore.
+- Hal yang belum dikonfirmasi terpisah: validasi slug duplikat/reserved pada UI, event Page Manager di Audit Log, dan public rendering/preview (belum diimplementasikan).
