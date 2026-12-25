@@ -49,6 +49,11 @@ if (! $isTwoStep) $workspaceStep = 'settings';
 .object-form .object-workspace-nav a{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d9e4dc;border-radius:10px;text-decoration:none;color:#355344;background:#fff}
 .object-form .object-workspace-nav a.active{border-color:#4c9472;background:#edf7f0;color:#14583f;font-weight:700}
 .object-form .object-workspace-nav a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e4eee7;font-size:.75rem}
+.object-form .datatable-grid-wrap{overflow-x:auto;max-width:100%}
+.object-form .datatable-edit-grid{width:100%;border-collapse:collapse;min-width:520px}
+.object-form .datatable-edit-grid th,.object-form .datatable-edit-grid td{padding:8px;border-bottom:1px solid #e1e9e4;text-align:left;vertical-align:middle}
+.object-form .datatable-edit-grid input{min-width:120px;width:100%;box-sizing:border-box}
+.object-form .datatable-column .repeat-head{justify-content:flex-end;flex-wrap:wrap}
 .object-form .config-section{background:#fff;border:1px solid #e1e9e4;border-radius:12px;padding:16px;margin:16px 0}
 .object-form .config-section h2{font-size:1rem;margin:0 0 12px}
 .object-form .config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -113,33 +118,106 @@ if (! $isTwoStep) $workspaceStep = 'settings';
   host.replaceChildren();
   if(!schemas[type]){const p=document.createElement('p');p.className='hint';p.textContent='Pilih jenis Object untuk menampilkan konfigurasi.';host.append(p);return;}
   const schema=schemas[type],twoStep=twoStepTypes.includes(type);
-  if(!twoStep||workspaceStep==='settings'){
-   const base=section('Identitas dan tampilan');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
-   common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
-   if(schema.fields?.length){const s=section('Pengaturan Object');const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
+  if(type==='datatable'){
+   if(workspaceStep==='settings'){
+    const base=section('Identitas dan tampilan'),grid=document.createElement('div');grid.className='config-grid';base.append(grid);
+    common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
+    const sec=section('Definisi kolom Datatable');
+    const list=document.createElement('div');list.className='datatable-columns';sec.append(list);
+    let columns=Array.isArray(config.columns)?config.columns.map(x=>({...x})):[], rows=Array.isArray(config.rows)?config.rows.map(x=>({...x})):[], changed=false;
+    const keyify=(label)=>{let key=String(label||'kolom').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,45)||'kolom';let n=2,base=key;while(columns.some(x=>x.key===key))key=base+'_'+n++;return key;};
+    const paint=()=>{
+     list.replaceChildren();
+     columns.forEach((col,i)=>{
+      const item=document.createElement('div');item.className='repeat-item datatable-column';
+      const g=document.createElement('div');g.className='config-grid';
+      const label=document.createElement('label');label.textContent='Judul kolom';
+      const input=document.createElement('input');input.value=col.label||'';input.maxLength=120;label.append(input);
+      const keyLabel=document.createElement('label');keyLabel.textContent='Stable key';
+      const key=document.createElement('input');key.value=col.key||'';key.readOnly=true;keyLabel.append(key);
+      g.append(label,keyLabel);item.append(g);
+      const actions=document.createElement('div');actions.className='repeat-head';
+      const up=document.createElement('button');up.type='button';up.textContent='Naik';up.disabled=i===0;
+      up.addEventListener('click',()=>{[columns[i-1],columns[i]]=[columns[i],columns[i-1]];changed=true;paint();});
+      const down=document.createElement('button');down.type='button';down.textContent='Turun';down.disabled=i===columns.length-1;
+      down.addEventListener('click',()=>{[columns[i+1],columns[i]]=[columns[i],columns[i+1]];changed=true;paint();});
+      const rename=document.createElement('button');rename.type='button';rename.textContent='Ubah key';
+      rename.addEventListener('click',()=>{
+       const next=window.prompt('Stable key baru (huruf kecil, angka, garis bawah):',col.key);
+       if(next===null||next===col.key)return;
+       if(!/^[a-z][a-z0-9_]{0,49}$/.test(next)||columns.some((x,j)=>j!==i&&x.key===next)){window.alert('Key tidak valid atau sudah digunakan.');return;}
+       const used=rows.some(row=>Object.prototype.hasOwnProperty.call(row,col.key));
+       if(used&&!window.confirm('Key ini telah digunakan oleh baris. Ubah key dan pindahkan seluruh nilainya ke key baru?'))return;
+       rows=rows.map(row=>{if(!Object.prototype.hasOwnProperty.call(row,col.key))return row;const copy={...row,[next]:row[col.key]};delete copy[col.key];return copy;});
+       col.key=next;changed=true;paint();
+      });
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';
+      remove.addEventListener('click',()=>{
+       const used=rows.some(row=>Object.prototype.hasOwnProperty.call(row,col.key));
+       if(used&&!window.confirm('Kolom ini memiliki nilai pada baris. Hapus kolom dan seluruh nilai terkait dari semua baris? Tindakan ini tidak dapat dibatalkan setelah disimpan.'))return;
+       rows=rows.map(row=>{const copy={...row};delete copy[col.key];return copy;});columns.splice(i,1);changed=true;paint();
+      });
+      input.addEventListener('input',()=>{col.label=input.value;changed=true;});
+      actions.append(up,down,rename,remove);item.append(actions);list.append(item);
+     });
+    };
+    paint();
+    const add=document.createElement('button');add.type='button';add.className='add-item';add.textContent='+ Tambah Kolom';
+    add.addEventListener('click',()=>{const label=window.prompt('Judul kolom baru:');if(label===null||!label.trim())return;columns.push({key:keyify(label),label:label.trim()});changed=true;paint();});
+    sec.append(add);
+    host.dataset.datatableState='settings';
+    host._datatableGet=()=>({columns,rows});
+   }else{
+    const sec=section('Kelola baris Datatable');
+    const columns=Array.isArray(config.columns)?config.columns:[];
+    let rows=Array.isArray(config.rows)?config.rows.map(x=>({...x})):[];
+    const tableWrap=document.createElement('div');tableWrap.className='datatable-grid-wrap';
+    const table=document.createElement('table');table.className='datatable-edit-grid';
+    const head=document.createElement('thead'),hr=document.createElement('tr');
+    columns.forEach(col=>{const th=document.createElement('th');th.textContent=col.label||col.key;hr.append(th);});const act=document.createElement('th');act.textContent='Aksi';hr.append(act);head.append(hr);table.append(head);
+    const body=document.createElement('tbody');
+    const draw=()=>{
+     body.replaceChildren();
+     rows.forEach((row,index)=>{
+      const tr=document.createElement('tr');
+      columns.forEach(col=>{const td=document.createElement('td'),input=document.createElement('input');input.type='text';input.maxLength=1000;input.value=row[col.key]??'';input.setAttribute('aria-label',(col.label||col.key)+' baris '+(index+1));input.addEventListener('input',()=>{row[col.key]=input.value;dirty=true;});td.append(input);tr.append(td);});
+      const td=document.createElement('td'),remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{rows.splice(index,1);dirty=true;draw();});td.append(remove);tr.append(td);body.append(tr);
+     });
+     if(rows.length===0){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=Math.max(1,columns.length+1);td.className='empty';td.textContent='Belum ada baris data.';tr.append(td);body.append(tr);}
+    };
+    table.append(body);tableWrap.append(table);sec.append(tableWrap);
+    const add=document.createElement('button');add.type='button';add.className='add-item';add.textContent='+ Tambah Baris';
+    add.addEventListener('click',()=>{const row={};columns.forEach(col=>row[col.key]='');rows.push(row);dirty=true;draw();});
+    sec.append(add);draw();
+    host.dataset.datatableState='data';
+    host._datatableGet=()=>({columns,rows});
+    if(columns.length===0){const note=document.createElement('p');note.className='config-note';note.textContent='Belum ada kolom. Kembali ke Pengaturan Object untuk menambahkan kolom.';host.append(note);}
+   }
+  }else{
+   if(!twoStep||workspaceStep==='settings'){
+    const base=section('Identitas dan tampilan');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
+    common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
+    if(schema.fields?.length){const s=section('Pengaturan Object');const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
+   }
+   if(!twoStep||workspaceStep==='data')(schema.repeaters||[]).forEach(rep=>{
+    const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
+    const rows=Array.isArray(config[rep.key])?config[rep.key]:[];
+    const add=(data={})=>{
+     const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{dirty=true;item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
+     const g=document.createElement('div');g.className='config-grid';item.append(g);rep.fields.forEach(d=>{let val=data[d[0]]??'';if(d[0]==='__data')val=Array.isArray(data.data)?data.data.join('\n'):'';field(g,d,val,d[2]==='textarea'||d[2]==='lines');});
+     list.append(item);
+    };
+    rows.forEach(add);
+    const button=document.createElement('button');button.type='button';button.className='add-item';button.textContent='+ Tambah';button.addEventListener('click',()=>{dirty=true;add();});s.append(button);
+   });
   }
-  if(!twoStep||workspaceStep==='data')(schema.repeaters||[]).forEach(rep=>{
-   const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
-   const rows=Array.isArray(config[rep.key])?config[rep.key]:[];
-   const add=(data={})=>{
-    const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{dirty=true;item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
-    if(rep.key==='rows'){
-      const cols=Array.isArray(config.columns)?config.columns:[];const label=document.createElement('label');label.textContent='Nilai kolom: '+cols.map(c=>c.label||c.key).join(' · ');const ta=document.createElement('textarea');ta.dataset.key='__row';ta.rows=2;ta.placeholder='Contoh: nilai 1[TAB]nilai 2';ta.value=Array.isArray(data)?data.join('\t'):(data&&typeof data==='object'?cols.map(c=>data[c.key]??'').join('\t'):'');item.append(label,ta);
-    }else{
-      const g=document.createElement('div');g.className='config-grid';item.append(g);rep.fields.forEach(d=>{let val=data[d[0]]??'';if(d[0]==='__data')val=Array.isArray(data.data)?data.data.join('\n'):'';field(g,d,val,d[2]==='textarea'||d[2]==='lines');});
-    }
-    list.append(item);
-   };
-   rows.forEach(add);
-   const button=document.createElement('button');button.type='button';button.className='add-item';button.textContent='+ Tambah';button.addEventListener('click',()=>{dirty=true;add();});s.append(button);
-  });
-  if(type==='datatable'){const note=document.createElement('p');note.className='config-note';note.textContent='Buat kolom terlebih dahulu. Setiap baris data mengikuti urutan kolom dan dipisahkan tombol TAB.';host.append(note);}
- }
  function renumber(list,title){[...list.children].forEach((el,i)=>{const strong=el.querySelector('strong');if(strong)strong.textContent=title+' '+(i+1);});}
  function currentType(){const opt=typeSelect.options[typeSelect.selectedIndex];return opt?.dataset.code||initialType;}
  function collect(){
   const type=currentType(),schema=schemas[type];if(!schema)return {};
-  const out=JSON.parse(JSON.stringify(initialConfig||{}));host.querySelectorAll('.config-section').forEach(sec=>{
+  const out=JSON.parse(JSON.stringify(initialConfig||{}));
+  if(type==='datatable'&&typeof host._datatableGet==='function'){const state=host._datatableGet();out.columns=state.columns;out.rows=state.rows;host.querySelectorAll('.config-section').forEach(sec=>sec.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;if(k==='title'||k==='description')out[k]=el.value.trim();}));return out;}
+  host.querySelectorAll('.config-section').forEach(sec=>{
    const repeater=sec.querySelector('[data-repeater]');
    if(repeater){
     const key=repeater.dataset.repeater;out[key]=[...repeater.children].map(item=>{
@@ -159,7 +237,11 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  }));
  form.addEventListener('submit',event=>{
   const type=currentType(),config=collect();
-  if(type==='datatable'&&Array.isArray(config.columns)&&config.columns.length&&Array.isArray(config.rows)&&config.rows.some(row=>Object.keys(row).length!==config.columns.length)){event.preventDefault();alert('Jumlah nilai pada setiap baris harus sama dengan jumlah kolom.');return;}
+  if(type==='datatable'){
+   const keys=config.columns.map(col=>col.key);
+   if(new Set(keys).size!==keys.length||config.columns.some(col=>! /^[a-z][a-z0-9_]{0,49}$/.test(col.key)||!String(col.label||'').trim())){event.preventDefault();alert('Setiap kolom harus memiliki stable key unik dan judul.');return;}
+   if(config.rows.some(row=>keys.some(key=>!Object.prototype.hasOwnProperty.call(row,key)))){event.preventDefault();alert('Setiap baris harus memiliki nilai untuk seluruh kolom.');return;}
+  }
   hidden.value=JSON.stringify(config);
   submitting=true;
  });
