@@ -585,3 +585,12 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Screenshot daftar halaman memperlihatkan notifikasi “Metadata halaman berhasil diperbarui.”; judul berubah dari **Beranda** menjadi **Home**, slug tetap `beranda`, status tetap **Draft**, dan waktu pembaruan berubah.
 - Ini memverifikasi alur update metadata serta bahwa perubahan judul tidak otomatis mengubah slug yang sudah tersimpan, sesuai keputusan desain.
 - Belum memverifikasi publish/unpublish, Trash/restore, validasi slug duplikat, dan event halaman di Audit Log.
+
+
+## 2026-12-25 — Verifikasi publish dan unpublish halaman
+- Pemilik mengirim dua screenshot berurutan untuk halaman **Home** dengan slug `beranda`.
+- Screenshot pertama menampilkan notifikasi “Halaman berhasil diterbitkan.” dan status **Terbit**.
+- Screenshot kedua menampilkan notifikasi “Halaman ditarik menjadi Draft.” dan status kembali **Draft**.
+- Waktu pembaruan berubah sesuai masing-masing aksi. Ini memverifikasi alur publish/unpublish pada UI dan perubahan status halaman.
+- Event Audit Log `page.published` dan `page.unpublished` belum diverifikasi melalui halaman Audit Log.
+- Belum diuji: Trash/restore, validasi slug duplikat, serta perilaku URL publik karena public renderer belum dibangun.
