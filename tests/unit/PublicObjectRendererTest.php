@@ -116,6 +116,43 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         }
     }
 
+    public function testStatisticRendersUnitAndMetricSource(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'statistic',
+            'config_json' => json_encode([
+                'items' => [[
+                    'value' => 120,
+                    'unit' => 'orang',
+                    'label' => 'Siswa',
+                    'source' => 'Rekapitulasi data siswa',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('120 orang', $html);
+        $this->assertStringContainsString('Rekapitulasi data siswa', $html);
+    }
+
+    public function testCalendarRendersConfiguredDateFormatAndEndTime(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'calendar',
+            'config_json' => json_encode([
+                'timezone' => 'Asia/Jakarta',
+                'date_format' => 'd-m-Y',
+                'items' => [[
+                    'date' => '2026-12-25T09:00:00+07:00',
+                    'end' => '2026-12-25T10:00:00+07:00',
+                    'title' => 'Rapat',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('25-12-2026', $html);
+        $this->assertStringContainsString('2026-12-25T10:00:00+07:00', $html);
+    }
+
     public function testSafeUrlRejectsCredentialsUnsafeSchemesAndMalformedHosts(): void
     {
         $cases = [
