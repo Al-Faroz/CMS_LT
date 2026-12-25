@@ -190,3 +190,18 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Belum mengklaim CRUD item final per jenis, grid Datatable, pemetaan perubahan kolom, concurrency merge UI, maupun integrasi provider; pekerjaan tersebut tetap pada OA-03–OA-05.
 - Test kontrak OA-02: `tests/unit/ObjectWorkspaceContractTest.php`; TC-OBJ-031–035 lulus pada CI #545 (PHP 8.2.37 dan 8.4.29; masing-masing 47 tests/289 assertions). Browser verification tetap menunggu.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+## 14. Status implementasi OA-03 — Datatable
+
+**Implemented in repository; automated CI Pass; local/browser acceptance pending.**
+
+- Tahap Pengaturan menyediakan definisi kolom dengan stable key dan label, tambah/hapus kolom, reorder kolom, serta rename key melalui konfirmasi eksplisit.
+- Rename stable key memindahkan nilai seluruh baris dari key lama ke key baru; remove key yang sudah digunakan meminta konfirmasi dan menghapus nilai terkait.
+- Tahap Kelola Data menggunakan grid semantik dengan edit nilai sel inline, tambah/hapus baris, dan reorder baris melalui tombol keyboard-accessible.
+- Baris disimpan sebagai object berdasarkan stable key; tidak lagi bergantung pada urutan input TAB.
+- Client memvalidasi keunikan/format key, label kolom, dan kelengkapan nilai per baris sebelum submit; validator server tetap menjadi otoritas saat simpan/aktivasi.
+- Reorder kolom hanya mengubah urutan definisi kolom; data baris tetap dipasangkan berdasarkan key.
+- Implementasi tidak mengubah schema/config_json contract dan tidak menambah SQL, Migration, Seeder, dependency, atau data.
+- Test kontrak: `tests/unit/DatatableWorkspaceContractTest.php`; TC-OBJ-036–039 Pass pada CI #555, PHP 8.2.37 dan 8.4.29 masing-masing 51 tests/307 assertions.
+- Belum ada klaim uji browser lokal, integrasi MariaDB, uji dua pengguna bersamaan, atau acceptance visual. Konflik stale `config_version` ditolak oleh mekanisme OA-02; penyelesaian konflik secara otomatis bukan bagian OA-03.
