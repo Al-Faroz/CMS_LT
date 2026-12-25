@@ -422,3 +422,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Memperjelas pesan prasyarat SQL dan empty state ketika belum ada Object Aktif.
 - Menambahkan skrip SQL 008 untuk constraint jenis Page Block; skrip tidak membuat instance atau konten.
 - Status verifikasi runtime/browser masih menunggu pengujian lokal dan CI.
+
+## 2026-12-25 — Page Editor Object Placement preview
+- Menambahkan endpoint preview Object yang memeriksa lifecycle dan registry di server.
+- Menampilkan preview reusable Object pada blok Editor.js dengan renderer yang sama seperti halaman publik.
+- Menolak penyimpanan placement tanpa pilihan instance; menjaga operasi preview bersifat read-only.
+- Belum menjalankan PHPUnit, CI, atau browser acceptance test.
