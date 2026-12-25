@@ -106,6 +106,45 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertNotEmpty($result['errors']);
     }
 
+    public function testDatatableNormalizesMissingOrMalformedKeysAndRemapsExistingRowValues(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['label' => 'Nama Dokumen'],
+                ['key' => 'Link Dokumen', 'label' => 'Link Dokumen'],
+            ],
+            'rows' => [
+                ['Nama Dokumen' => 'SK Personil', 'Link Dokumen' => 'https://example.test/sk.pdf'],
+            ],
+        ]);
+
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('nama_dokumen', $result['config']['columns'][0]['key']);
+        $this->assertSame('link_dokumen', $result['config']['columns'][1]['key']);
+        $this->assertSame([
+            'nama_dokumen' => 'SK Personil',
+            'link_dokumen' => 'https://example.test/sk.pdf',
+        ], $result['config']['rows'][0]);
+    }
+
+    public function testDatatableNormalizationMakesDuplicateLegacyKeysUniqueWithoutDroppingValues(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['key' => 'NAMA', 'label' => 'Nama'],
+                ['key' => 'NAMA', 'label' => 'Nama Kedua'],
+            ],
+            'rows' => [
+                ['NAMA' => 'Nilai lama'],
+            ],
+        ]);
+
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('nama', $result['config']['columns'][0]['key']);
+        $this->assertSame('nama_kedua', $result['config']['columns'][1]['key']);
+        $this->assertSame('Nilai lama', $result['config']['rows'][0]['nama']);
+    }
+
     public function testChartRequiresNumericSeriesMatchingCategoryCount(): void
     {
         $result = $this->validator->validate('chart', [
