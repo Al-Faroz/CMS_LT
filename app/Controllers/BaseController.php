@@ -70,7 +70,7 @@ abstract class BaseController extends Controller
             }
         }
 
-        $permissionCodes = array_values(array_filter(array_column($candidates, 'permission'), static fn (string $code): bool => $permission->allows($userId, $code)));
+        $permissionCodes = array_values(array_filter(array_unique(array_merge(array_column($candidates, 'permission'), ['pages.create'])), static fn (string $code): bool => $permission->allows($userId, $code)));
         $contentData = array_merge($data, [
             'permissionCodes' => $permissionCodes,
             'dashboardDisplayName' => (string) session()->get('auth_display_name'),
