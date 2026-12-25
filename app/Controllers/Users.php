@@ -18,7 +18,7 @@ class Users extends BaseController
         return view('users/index', ['users' => $users]);
     }
 
-    public function new(): string
+    public function createForm(): string
     {
         return view('users/form', ['user' => null, 'roles' => $this->availableRoles()]);
     }
@@ -31,6 +31,9 @@ class Users extends BaseController
         }
 
         $db = db_connect();
+        if ($db->table('users')->groupStart()->where('username', $data['username'])->orWhere('email', $data['email'] !== '' ? $data['email'] : null)->groupEnd()->countAllResults() > 0) {
+            return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan.');
+        }
         $db->transStart();
         $db->table('users')->insert([
             'username' => $data['username'],
@@ -107,6 +110,10 @@ class Users extends BaseController
             }
         }
 
+        if ($db->table('users')->groupStart()->where('username', $data['username'])->orWhere('email', $data['email'] !== '' ? $data['email'] : null)->groupEnd()->where('id !=', $id)->countAllResults() > 0) {
+            return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan akun lain.');
+        }
+
         $db->transStart();
         $update = [
             'username' => $data['username'],
@@ -170,11 +177,19 @@ class Users extends BaseController
 
         $submitted = $this->request->getPost('permissions');
         $submitted = is_array($submitted) ? array_values(array_unique(array_map('intval', $submitted))) : [];
-        $valid = $db->table('permissions')->select('id')->get()->getResultArray();
+        $allowedCodes = [
+            'dashboard.view',
+            'pages.view', 'pages.create', 'pages.update', 'pages.delete', 'pages.restore', 'pages.preview', 'pages.publish',
+            'navigation.view', 'navigation.create', 'navigation.update', 'navigation.delete', 'navigation.restore', 'navigation.reorder',
+            'page_blocks.view', 'page_blocks.create', 'page_blocks.update', 'page_blocks.delete', 'page_blocks.reorder',
+            'objects.view', 'objects.create', 'objects.update', 'objects.delete', 'objects.restore', 'objects.preview',
+            'media.view', 'media.create', 'media.update', 'media.delete', 'media.restore',
+        ];
+        $valid = $db->table('permissions')->select('id')->whereIn('code', $allowedCodes)->get()->getResultArray();
         $validIds = array_map(static fn ($row) => (int) $row['id'], $valid);
         foreach ($submitted as $permissionId) {
             if (! in_array($permissionId, $validIds, true)) {
-                return redirect()->back()->with('error', 'Daftar permission tidak valid.');
+                return redirect()->back()->with('error', 'Permission tersebut tidak dapat diberikan kepada Pengelola Konten.');
             }
         }
 
