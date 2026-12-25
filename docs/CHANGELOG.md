@@ -306,3 +306,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Penyebab sesuai lifecycle Editor.js: `render()` mengembalikan node blok sebelum Editor.js memasangnya ke DOM, sementara CKEditor langsung diinisialisasi pada node tersebut.
 - Perbaikan: tunda `ClassicEditor.create()` satu animation frame dan pastikan elemen mount sudah `isConnected` sebelum inisialisasi. Jika belum terpasang, tampilkan error spesifik.
 - Commit kode: `674f381509c25e8b5701cac3872e9541e307e171`. CI run #210 queued saat catatan dibuat. Verifikasi browser lokal setelah pull masih diperlukan.
+
+
+## 2026-12-25 — CKEditor settings dan Rich Text
+- Added SQL 005 system_settings and an Administrator Sistem-only settings page to set, replace, or clear the CKEditor license key.
+- Page Editor reads the key from the database; the UI does not reveal the stored key and Audit Log excludes its value.
+- Renamed the visible add-block action and Editor.js toolbox to Rich Text. Internal block type remains `richText`.
+- SQL 005 and local settings/editor browser verification remain pending.
