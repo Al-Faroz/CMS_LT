@@ -1188,3 +1188,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Nilai baru sekarang kosong; pengelola harus memasukkan angka aktual. Validasi server-side tetap menolak nilai nonnumerik/kosong saat aktivasi.
 - Contract test diperbarui. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
 - CI untuk perubahan ini belum diverifikasi.
+
+
+## 2026-12-25 — Object Authoring: validasi rentang waktu Kalender
+- Validator Kalender sebelumnya memvalidasi format tanggal/waktu tetapi belum membandingkan urutan mulai dan selesai.
+- Ditambahkan pemeriksaan server-side: waktu selesai tidak boleh lebih awal dari waktu mulai; waktu yang sama masih valid. Perbandingan memakai zona waktu konfigurasi dan menghormati offset ISO datetime.
+- Regression test mencakup tiga kasus. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. CI pascaperubahan menunggu.
