@@ -93,7 +93,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 ### 5.1 Aturan penggunaan baseline
 - Kode aplikasi wajib kompatibel PHP 8.2 untuk XAMPP lokal. PHP 8.2 upstream security support berakhir 31 Desember 2026; production disarankan PHP 8.4.1+ setelah verifikasi provider.
 - PHPUnit 11.5.x adalah tool sementara yang kompatibel PHP 8.2 tetapi hanya Life Support sejak 6 Februari 2026. Target toolchain bug-fix supported: PHP 8.4.1+ dan PHPUnit 13.5.x.
-- MySQL 8.4 LTS adalah baseline desain, bukan bukti hosting telah menyediakan versi tersebut. Jika hosting hanya menyediakan MariaDB atau versi lain, lakukan compatibility test dan catat keputusan sebelum deployment.
+- MySQL 8.4 LTS adalah baseline desain. SQL Identity V1 menggunakan collation `utf8mb4_unicode_ci` agar tidak bergantung pada collation khusus MySQL 8 (`utf8mb4_0900_ai_ci`) dan dapat diproses oleh MariaDB. Kompatibilitas keseluruhan terhadap versi MariaDB lokal tetap perlu dibuktikan melalui eksekusi SQL dan login lokal; jangan menganggapnya lulus sebelum verifikasi.
 - Vite dan Node hanya untuk build. Hosting PHP tidak memerlukan Node runtime.
 - Tidak mensyaratkan VPS, Nginx, root access, PHP-FPM khusus, SSH, cron, atau symlink untuk fungsi inti.
 - Source, `.env`, `vendor`, `writable`, dan media privat tidak boleh terekspos web. Document root mengekspos hanya `public/`.
@@ -268,3 +268,9 @@ Satu unit dokumentasi selesai bila:
 - batas yang belum disetujui/diuji tetap dinyatakan jelas.
 
 **Status akhir Tahap 6:** paket dokumentasi 34 file awal adalah baseline terpadu; satu dokumen aturan kerja ditambahkan pada Tahap 7 sehingga indeks saat ini berjumlah 35 file untuk pedoman implementasi. Status ini tidak berarti seluruh aplikasi telah dibangun atau seluruh teknologi telah disetujui. Verifikasi runtime awal Tahap 7 kini lulus terbatas pada 6 PHPUnit tests / 9 assertions dan CI run #9; hal ini tidak menyatakan modul yang belum dibangun telah diuji.
+
+
+### Catatan kompatibilitas database — Identity V1 (25 Desember 2026)
+- Eksekusi awal `database/sql/001_identity_schema.sql` pada phpMyAdmin pengguna gagal dengan `#1273 - Unknown collation: 'utf8mb4_0900_ai_ci'`, yang menunjukkan server database lokal tidak mengenali collation khusus MySQL 8 tersebut.
+- SQL diperbaiki menggunakan `utf8mb4_unicode_ci`, collation lintas MySQL/MariaDB yang sesuai untuk schema ini. Perubahan tidak mengubah struktur tabel, relasi, permission, atau data aplikasi.
+- Perbaikan sudah dikirim ke `main`. Eksekusi ulang SQL dan verifikasi tabel/role tetap menunggu pengguna; kompatibilitas runtime belum dinyatakan lulus.
