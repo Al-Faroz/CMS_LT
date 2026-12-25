@@ -196,3 +196,16 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`.
 - CI workflow belum selesai/terverifikasi. TC-OBJ-048–051 tetap Not Run sampai workflow memberi bukti.
 - Browser acceptance belum dilakukan.
+
+
+| TC-OBJ-052 | FR-072 | Object Preview | Preview read-only, memakai renderer publik yang sama, hanya Object Aktif dan type enabled | Contract | P0 | Not Run |
+| TC-OBJ-053 | FR-072 | Renderer URL | URL berbahaya, protocol-relative, host malformed, dan URL ber-kredensial ditolak; HTTPS valid/path relatif diterima | Unit | P0 | Not Run |
+| TC-OBJ-054 | FR-072 | Renderer collections | Data terstruktur untuk Statistik, Kalender, Album, FAQ, Dokumen, Video, Pengumuman, Testimoni, Card ditampilkan tanpa output mentah/undefined | Unit | P0 | Not Run |
+| TC-OBJ-055 | FR-072 | Renderer links | Action links memakai rel noopener noreferrer; HTML Embed tetap disanitasi | Unit | P0 | Not Run |
+| TC-OBJ-056 | FR-072 | Audit and cache | Existing audit write flows retained; cache invalidation only if an actual cache layer exists | Review | P1 | Not Run |
+| TC-OBJ-057 | FR-072 | Accessibility | Semantic tables, FAQ disclosure, image alt, keyboard and responsive behavior verified in browser | Browser | P0 | Not Run |
+
+### Evidence OA-07 — Pending
+- Tests: `tests/unit/PublicObjectRendererTest.php` and `tests/unit/ObjectPreviewContractTest.php`.
+- CI workflow belum selesai/terverifikasi; TC-OBJ-052–057 tetap Not Run.
+- Browser keyboard/screen-reader/responsive/visual acceptance belum dilakukan.
