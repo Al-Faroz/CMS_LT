@@ -531,3 +531,13 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 8. **Permission dan navigasi.** Item sidebar hanya ditambahkan setelah route dan permission server-side tersedia. Set active navigation key yang benar; jangan menyembunyikan akses hanya dengan CSS.
 9. **Pengecualian terbatas.** Workspace Page Editor boleh berdiri sendiri sesuai LYT-05 karena kebutuhan ruang kerja editor. Pengecualian ini tidak berlaku untuk menu manajemen biasa.
 10. **Checklist sebelum commit.** Periksa tampilan dan fungsi Dashboard, Page Manager (list/form/Trash), User Manager (list/form), Hak Akses, Audit Log, Settings, Page Editor, dan Login yang relevan; uji breakpoint desktop/mobile, navigasi, form, empty/setup/error state, serta permission. Catat hasil nyata pada Catatan Progres.
+
+
+## 2026-12-25 — Audit seluruh layar dan penyederhanaan antarmuka
+- Audit view mencakup Dashboard, Page Manager (daftar, form, Trash), Page Editor, User Manager (daftar/form), Hak Akses, Audit Log, Pengaturan Sistem, Login, halaman status root, dan pemeriksaan layout shell.
+- Menghapus teks pembuka/penjelas/footer yang mengulang fungsi, label, atau informasi yang sudah tersedia di topbar/sidebar. Helper text yang berpengaruh pada input atau aturan sistem tetap ada dalam bentuk ringkas. Empty/setup/error states tetap dipertahankan.
+- Menyeragamkan lebar field form, komponen warning Audit Log, palet Login, dan header Page Editor. Halaman root kini menyatakan secara singkat bahwa belum ada halaman yang diterbitkan; tidak menampilkan konten contoh.
+- Menghapus view admin landing lama yang tidak lagi dipakai. Route /admin tetap memakai Dashboard melalui shared shell.
+- Menambahkan regression test kontrak view: seluruh fragment modul wajib memakai root .admin-module dan tidak boleh menghasilkan dokumen HTML lengkap; view legacy admin landing harus tidak ada.
+- CI run #324 pada commit b67f680fc2cdb15818210b611d42d1b76acff84b **success** untuk PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**. Perubahan halaman status root setelah commit test berada di run #325 dan perlu menunggu hasilnya.
+- Browser visual acceptance untuk seluruh route tetap dilakukan setelah pull lokal; CI tidak membuktikan hasil visual runtime.
