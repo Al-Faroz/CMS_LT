@@ -298,3 +298,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — konsistensi format Kalender
 - Renderer menerapkan format tanggal yang dikonfigurasi pada tanggal mulai dan selesai; regression test memeriksa tampilan waktu selesai.
 - CI pascaperubahan menunggu.
+
+
+### Object Authoring — validasi ISO Kalender
+- Validasi Kalender memeriksa komponen waktu dan offset ISO, bukan hanya tanggal.
+- Regression test ditambahkan; CI menunggu.
