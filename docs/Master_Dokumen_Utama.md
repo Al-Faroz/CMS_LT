@@ -730,3 +730,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Regression contract ditambahkan pada `tests/unit/DatatableWorkspaceContractTest.php` untuk memastikan penghapusan baris Datatable tetap meminta konfirmasi.
 - Commit source: `0f83425ac39c2ad0421026493311ad52f5c4f489`; commit test: `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
 - CI dan browser acceptance pascaperubahan belum diverifikasi. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+
+
+### Object Authoring — pengayaan field Statistik dan Kalender
+- Workspace Statistik kini menyediakan field pengaturan `number_format` serta item `unit` dan `source`; renderer menampilkan satuan dan definisi/sumber bila diisi. `number_format` saat ini baru disimpan/ divalidasi sebagai teks; aturan format angka dan perilaku pemformatannya belum ditetapkan, sehingga belum diklaim aktif pada renderer.
+- Workspace Kalender kini menyediakan `timezone` (identifier IANA), `date_format`, dan tanggal/waktu selesai opsional pada item. Validator memeriksa identifier zona waktu serta format tanggal; renderer memformat tanggal sesuai konfigurasi dan menampilkan waktu selesai bila tersedia. Data lama dengan `date` tetap kompatibel.
+- Regression tests ditambahkan pada DataCollectionsWorkspaceContractTest, ObjectConfigValidatorTest, dan PublicObjectRendererTest.
+- Source commits: `d2fee111d3fa1e6467188bb5020f0fed298e6023`, `b9fadeae093845e3a0cf9aae29bc94f3fe8835a2`, `33a9128c324bb902b18fee26459a8a59801cfaed`; test commits: `c9d14a06b05772917013e2ef058ed8d6769fe8b0`, `137c1902398ebe9cd36c845b7c7af183f6f9d54a`, `c0daee964a4c8c25fb2676783b04d6d3cd904853`.
+- CI run #660 sedang berjalan saat catatan ini ditulis. Belum ada klaim lulus. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
