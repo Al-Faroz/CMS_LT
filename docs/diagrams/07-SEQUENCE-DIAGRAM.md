@@ -298,3 +298,28 @@ sequenceDiagram
     A-->>UI: Permanently deleted
   end
 ```
+
+## SQ-008 — Two-step Object data mutation
+
+```mermaid
+sequenceDiagram
+    actor Operator as Pengelola Konten
+    participant UI as Object Manager
+    participant Controller
+    participant Validator
+    participant DB as Object Instance/config_json
+    participant Audit as Audit Logger
+    Operator->>UI: Edit one item
+    UI->>Controller: Submit item + expected config_version
+    Controller->>Controller: Check session and permission
+    Controller->>DB: Read latest config/version
+    Controller->>Validator: Validate item against type schema
+    Validator-->>Controller: Valid / errors
+    alt Invalid or stale version
+        Controller-->>UI: Error/conflict; preserve user input
+    else Valid
+        Controller->>DB: Atomic update of item and config_version
+        Controller->>Audit: Record mutation in transaction
+        Controller-->>UI: Success + refreshed item list
+    end
+```
