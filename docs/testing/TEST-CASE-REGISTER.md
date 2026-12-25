@@ -255,3 +255,8 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Chart contract: DataCollectionsWorkspaceContractTest::testChartWorkspaceManagesLabelsAndNumericSeriesByCategory.
 - CI #711: PHP 8.2 dan PHP 8.4 masing-masing 80 tests / 451 assertions — Pass.
 - Status Pass hanya untuk automated unit/contract yang disebutkan; tidak menyatakan browser acceptance.
+
+
+### Evidence terbaru — CI #727
+- PHP 8.2 dan PHP 8.4: masing-masing 80 tests / 451 assertions — Pass.
+- TC-OBJ-060–063 termasuk dalam suite. Browser acceptance untuk TC-OBJ-040–051 dan TC-OBJ-057 tetap Not Run.
