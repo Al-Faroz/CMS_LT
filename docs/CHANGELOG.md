@@ -557,3 +557,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Fixed a missing closing brace in the shared `render()` JavaScript function in `app/Views/objects/form.php`. The parse error prevented all Object authoring editors from initializing; the Kelola Data screen therefore showed only its navigation/actions with an empty editor area.
 - No database schema, SQL, migration, seeder, dependency, or production data changes.
 - CI and browser regression verification are pending.
+
+### 2026-12-25 — Object Workspace JavaScript parse correction
+- Corrected an extra closing brace at the end of the external collection defs object in app/Views/objects/form.php. The extra brace prematurely closed the collection branch and caused a syntax error at the following else.
+- Verified the inline JavaScript parses successfully after substituting the three PHP-generated constants for parse-checking.
+- Added a regression contract in ObjectWorkspaceContractTest for the schema terminator.
+- Source commit: c1f06c538b0d8c9184fdfb18c6a71b6228d7e141; test commit: 4745e3b57814c3c0e7cbbcd912822160d2286eae.
+- PHPUnit, CI and browser acceptance after this correction remain pending.
