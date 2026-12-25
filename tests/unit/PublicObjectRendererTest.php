@@ -90,6 +90,67 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('<iframe', $html);
     }
 
+
+    public function testRendererCoversStructuredContentForAllCollectionObjectTypes(): void
+    {
+        $cases = [
+            'statistic' => ['items' => [['value' => '120', 'label' => 'Siswa']]],
+            'calendar' => ['items' => [['date' => '2026-12-25', 'title' => 'Rapat']]],
+            'google_drive_album' => ['items' => [['image_url' => 'https://cdn.example.test/foto.jpg', 'caption' => 'Kegiatan']]],
+            'faq' => ['items' => [['question' => 'Kapan?', 'answer' => 'Besok']]],
+            'document_library' => ['items' => [['title' => 'Panduan', 'description' => 'Dokumen resmi', 'url' => 'https://example.test/panduan.pdf']]],
+            'video_gallery' => ['items' => [['title' => 'Profil', 'description' => 'Video profil', 'video_url' => 'https://video.example.test/watch/1']]],
+            'announcement' => ['items' => [['title' => 'Pemberitahuan', 'description' => 'Informasi terbaru']]],
+            'testimonial' => ['items' => [['title' => 'Warga', 'description' => 'Pelayanan baik']]],
+            'card_collection' => ['items' => [['title' => 'Layanan', 'description' => 'Detail layanan', 'url' => '/layanan']]],
+        ];
+
+        foreach ($cases as $type => $config) {
+            $html = $this->renderer->render([
+                'type_code' => $type,
+                'config_json' => json_encode(['title' => 'Judul', ...$config]),
+            ]);
+            $this->assertStringContainsString('Judul', $html, $type);
+            $this->assertStringNotContainsString('undefined', $html, $type);
+            $this->assertStringNotContainsString('Array', $html, $type);
+        }
+    }
+
+    public function testSafeUrlRejectsCredentialsUnsafeSchemesAndMalformedHosts(): void
+    {
+        $cases = [
+            'https://user:pass@example.test/file',
+            'javascript:alert(1)',
+            '//evil.example/path',
+            'https://bad host.example/file',
+            'https://example.test\\\\@evil.example/path',
+        ];
+
+        foreach ($cases as $url) {
+            $html = $this->renderer->render([
+                'type_code' => 'cta_button',
+                'config_json' => json_encode(['label' => 'Buka', 'url' => $url]),
+            ]);
+            $this->assertStringNotContainsString('class="object-cta"', $html, $url);
+        }
+
+        $local = $this->renderer->render([
+            'type_code' => 'cta_button',
+            'config_json' => json_encode(['label' => 'Layanan', 'url' => '/layanan']),
+        ]);
+        $this->assertStringContainsString('href="/layanan"', $local);
+    }
+
+    public function testRendererAddsSafeLinkRelationshipToActionLinks(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'cta_button',
+            'config_json' => json_encode(['label' => 'Buka', 'url' => 'https://example.test']),
+        ]);
+
+        $this->assertStringContainsString('rel="noopener noreferrer"', $html);
+    }
+
     public function testRejectsInvalidConfigAndUnknownTypes(): void
     {
         $this->assertSame('', $this->renderer->render(['type_code' => 'faq', 'config_json' => '{']));
