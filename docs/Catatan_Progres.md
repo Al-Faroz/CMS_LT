@@ -801,3 +801,5 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Status: SQL 008 belum dijalankan lokal; CI untuk HEAD terakhir dan verifikasi browser belum dikonfirmasi. Jangan menguji placement sebelum SQL 008 dijalankan.
 
 - Koreksi kompatibilitas: Public Renderer tetap memakai jalur Rich Text lama jika tabel relasi/Object belum tersedia; halaman publik yang ada tidak bergantung pada SQL 008 sebelum skema placement diterapkan. Commit koreksi `0219e09`.
+
+- SQL 008 menggunakan `ALTER TABLE ... DROP CONSTRAINT` agar penggantian CHECK constraint kompatibel dengan target MariaDB/MySQL. Perubahan SQL ini memicu CI ulang.
