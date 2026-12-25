@@ -1122,3 +1122,12 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 3. Commit perbaikan source: `747e6653fd7dfac6b119a26b11b945220eb95259`.
 4. Belum menyatakan selesai: CI dan reproduksi browser lokal setelah perbaikan masih menunggu. Jalankan PHPUnit dan uji browser seluruh 14 jenis; verifikasi khusus Datatable harus memastikan tabel, tombol Tambah Baris, dan data yang disimpan tampil/bertahan setelah reload.
 5. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+
+## 2026-12-25 — Koreksi kedua Object Workspace: schema JavaScript
+
+1. Setelah commit 747e665, parsing ulang script menemukan penyebab yang masih tersisa: object literal defs untuk koleksi ditutup dengan satu kurung kurawal berlebih (}}}). Kurung berlebih menutup cabang else-if lebih awal sehingga parser gagal pada else berikutnya.
+2. Terminator diperbaiki menjadi }};. Script inline pada form.php kemudian berhasil diperiksa dengan JavaScript parser (new Function) setelah tiga ekspresi PHP diganti literal untuk keperluan parse check.
+3. Ditambahkan regression contract pada ObjectWorkspaceContractTest untuk mencegah terminator schema kembali memiliki kurung berlebih.
+4. Commit source: c1f06c538b0d8c9184fdfb18c6a71b6228d7e141; commit regression test: 4745e3b57814c3c0e7cbbcd912822160d2286eae.
+5. Status: JavaScript parse check Pass. PHPUnit dan CI pasca-koreksi menunggu; browser acceptance lokal tetap menunggu konfirmasi pemilik. Jangan menutup OA-07 sebelum pengujian browser.
+6. Tidak ada perubahan database, SQL, migration, seeder, dependency, atau data produksi.
