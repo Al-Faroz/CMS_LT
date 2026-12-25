@@ -417,3 +417,10 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Perbaikan SQL dan README sudah di-commit ke branch `main`.
 - SQL versi perbaikan **belum dijalankan ulang** pada database lokal. Belum ada klaim bahwa tabel telah berhasil dibuat atau login telah berfungsi.
 - Sebelum mengulang import, pengguna perlu memastikan database yang dipilih adalah `cms_lt`. Karena import sebelumnya gagal pada collation, periksa daftar tabel Identity terlebih dahulu; script menggunakan `CREATE TABLE IF NOT EXISTS` dan dapat dijalankan ulang setelah memastikan tidak ada kondisi parsial yang perlu ditangani.
+
+
+## 2026-12-25 — Penegasan baseline lingkungan XAMPP lokal
+- Memeriksa ulang Master Dokumen Utama setelah pengguna mengingatkan versi XAMPP.
+- Menegaskan lingkungan lokal CMS LT sebagai **XAMPP Control Panel v3.3.0 dengan PHP 8.2.12**. Versi Control Panel dan versi PHP dicatat terpisah.
+- Memperbaiki status aplikasi pada ringkasan Master agar tidak lagi menyatakan autentikasi/role/permission belum diimplementasikan; Identity V1 sudah dikirim ke GitHub, tetapi SQL dan login lokal masih menunggu verifikasi.
+- Menegaskan bahwa versi MySQL/MariaDB lokal belum diverifikasi dan tidak boleh ditebak dari versi XAMPP Control Panel. SQL Identity telah disesuaikan memakai `utf8mb4_unicode_ci`; hasil eksekusi ulang masih menunggu pengguna.
