@@ -30,9 +30,15 @@ class Objects extends BaseController
   if($name===''||mb_strlen($name)>180||strlen($raw)>500000) return redirect()->back()->withInput()->with('error','Nama wajib diisi (maks. 180 karakter) dan konfigurasi maksimal 500 KB.');
   $config=json_decode($raw,true); if(!str_starts_with(ltrim($raw),'{')||!is_array($config)||json_last_error()!==JSON_ERROR_NONE||($config!==[]&&array_is_list($config))) return redirect()->back()->withInput()->with('error','Konfigurasi harus berupa JSON object yang valid.');
   $type=$db->table('object_types')->where('id',$typeId)->where('is_enabled',1)->get()->getRowArray(); if(!$type) return redirect()->back()->withInput()->with('error','Jenis Object tidak valid.');
+  $old=null;
+  if($id!==null){$old=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');if((int)$old['object_type_id']!==$typeId)return redirect()->back()->withInput()->with('error','Jenis Object tidak dapat diubah setelah instance dibuat.');}
+  $validator=new ObjectConfigValidator();
+  $checked=$validator->validate($type['code'],$config,$old!==null&&$old['status']==='active');
+  if(!$checked['valid'])return redirect()->back()->withInput()->with('error','Konfigurasi tidak valid: '.implode(' ',array_values($checked['errors'])));
+  $config=$checked['config'];
+  if($type['code']==='html_embed')$config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
   $uid=(int)session()->get('auth_user_id'); $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
   if($id===null){$data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];$db->table('object_instances')->insert($data);$id=(int)$db->insertID();(new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');}
-  $old=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray(); if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
   $impact=$this->affectedPages($id); if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1') return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
   $db->transBegin(); try{$db->table('object_instances')->where('id',$id)->update($data+['config_version'=>(int)$old['config_version']+1]);(new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'affected_pages'=>count($impact)]);$db->transCommit();}catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
   return redirect()->to(site_url('admin/objects'))->with('success','Object berhasil diperbarui.');
@@ -40,8 +46,21 @@ class Objects extends BaseController
  public function changeStatus(int $id): RedirectResponse {
   $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
   $next=$o['status']==='draft'?'active':($o['status']==='active'?'inactive':'active');
-  if($next==='inactive'){$published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));}
-  $db->table('object_instances')->where('id',$id)->update(['status'=>$next,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next]);return redirect()->to(site_url('admin/objects'))->with('success','Status Object menjadi '.$next.'.');
+  if($next==='active'){
+   $type=$db->table('object_types')->where('id',$o['object_type_id'])->get()->getRowArray();
+   $config=json_decode((string)$o['config_json'],true);
+   if(!is_array($config)||($config!==[]&&array_is_list($config)))return redirect()->to(site_url('admin/objects'))->with('error','Konfigurasi tersimpan bukan JSON object yang valid.');
+   $checked=(new ObjectConfigValidator())->validate((string)$type['code'],$config,true);
+   if(!$checked['valid'])return redirect()->to(site_url('admin/objects'))->with('error','Object belum dapat diaktifkan: '.implode(' ',array_values($checked['errors'])));
+   $config=$checked['config'];
+   if($type['code']==='html_embed')$config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
+   $db->transBegin();
+   try{$db->table('object_instances')->where('id',$id)->update(['status'=>'active','config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'config_version'=>(int)$o['config_version']+1,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'active']);$db->transCommit();}
+   catch(\\Throwable $e){$db->transRollback();log_message('error','Object activation failed: {message}',['message'=>$e->getMessage()]);return redirect()->to(site_url('admin/objects'))->with('error','Object gagal diaktifkan.');}
+   return redirect()->to(site_url('admin/objects'))->with('success','Object menjadi Aktif.');
+  }
+  $published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));
+  $db->table('object_instances')->where('id',$id)->update(['status'=>'inactive','updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'inactive']);return redirect()->to(site_url('admin/objects'))->with('success','Object menjadi Nonaktif.');
  }
  public function delete(int $id): RedirectResponse {
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih dipasang pada halaman. Lepas placement terlebih dahulu.');
