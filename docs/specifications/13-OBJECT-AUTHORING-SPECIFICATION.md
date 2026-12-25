@@ -124,7 +124,7 @@ Tahap 1: identitas dan opsi layout/tampilan koleksi. Tahap 2: CRUD kartu, judul,
 - Draft dapat disimpan bertahap selama konfigurasi minimum valid untuk penyimpanan.
 - Aktivasi memvalidasi konfigurasi dan seluruh item sesuai kontrak jenis; konfigurasi tidak lengkap tidak dapat Aktif.
 - Hanya Object Aktif dapat dipasang pada Page baru dan dirender publik.
-- Perubahan data pada Object Aktif melalui pemeriksaan halaman terdampak dan konfirmasi; update atomik dan cache scope terkait diinval idasi setelah commit.
+- Perubahan data pada Object Aktif melalui pemeriksaan halaman terdampak dan konfirmasi; update atomik dan cache scope terkait diinvalidasi setelah commit.
 - Kegagalan validasi/penyimpanan mempertahankan versi tersimpan sebelumnya.
 - Trash/restore/purge tetap mengikuti Object lifecycle dan aturan relasi yang sudah ada.
 
