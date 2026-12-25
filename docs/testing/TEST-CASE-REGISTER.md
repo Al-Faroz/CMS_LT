@@ -111,3 +111,17 @@ P0 = blocker release; P1 = high; P2 = medium. Hasil aktual dan bukti hanya diisi
 - **Not Applicable:** disertai alasan dan persetujuan relevan.
 
 Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil Pass yang diklaim.
+
+| TC-OBJ-012 | FR-064 | Objects | Tepat 3 jenis memakai one-step dan 11 jenis memakai two-step sesuai spesifikasi | Contract/UI | P0 | Not Ready |
+| TC-OBJ-013 | FR-065, FR-046 | Objects | Create two-step menyimpan Draft lalu membuka Kelola Data; tidak membuat placement | E2E | P0 | Not Ready |
+| TC-OBJ-014 | FR-066 | Objects | Tambah/edit/hapus item tidak memerlukan pengisian ulang konfigurasi | E2E | P0 | Not Ready |
+| TC-OBJ-015 | FR-067 | Datatable | Reorder kolom mempertahankan nilai berdasarkan stable key | Unit/Integration | P0 | Not Ready |
+| TC-OBJ-016 | FR-067 | Datatable | Rename/remove key yang digunakan meminta explicit mapping/confirmation; data tidak hilang | Integration/E2E | P0 | Not Ready |
+| TC-OBJ-017 | FR-068 | Objects | Aktivasi menolak konfigurasi/item tidak valid dan menerima data valid | Unit/Integration | P0 | Not Ready |
+| TC-OBJ-018 | FR-069 | Objects | Dua edit bersamaan menghasilkan conflict/version rejection, bukan lost update | Integration | P0 | Not Ready |
+| TC-OBJ-019 | FR-043, FR-066 | Objects | Update item Object Aktif menampilkan halaman terdampak dan meminta konfirmasi | E2E | P0 | Not Ready |
+| TC-OBJ-020 | FR-066 | Objects | Kegagalan simpan item mempertahankan data tersimpan dan input pengguna | Integration/E2E | P0 | Not Ready |
+| TC-OBJ-021 | FR-055, FR-060 | Objects/Integrations | UI tidak mengklaim sinkronisasi provider jika hanya menyimpan URL manual | Contract/UI | P1 | Not Ready |
+| TC-OBJ-022 | FR-066, FR-074 | Objects | Empty state koleksi jujur, tanpa item contoh produksi | UI/E2E | P1 | Not Ready |
+| TC-OBJ-023 | FR-064, FR-066 | Objects | 1-step objects create/edit/preview dan server validation lulus | E2E | P0 | Not Ready |
+| TC-OBJ-024 | FR-065, FR-066 | Objects | 11 two-step types dapat berpindah Pengaturan/Kelola Data tanpa kehilangan data | E2E | P0 | Not Ready |
