@@ -1172,3 +1172,12 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-25 — Koreksi sintaks renderer Kalender
 - CI #660 mendeteksi ParseError pada namespace DateTime di renderer Kalender. Source diperbaiki pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
 - CI #665 dipicu ulang dan masih queued saat pencatatan. Status pengayaan Statistik/Kalender belum dinyatakan lulus sampai PHPUnit PHP 8.2 dan 8.4 selesai.
+
+
+## 2026-12-25 — Object Authoring: tanggal Pengumuman
+- Melanjutkan implementasi field yang secara eksplisit disebut dalam Object Authoring Specification §6.12.
+- Form Kelola Data Pengumuman menambahkan tanggal opsional (`date`, format `YYYY-MM-DD`/ISO datetime).
+- `ObjectConfigValidator` menolak tanggal kalender yang tidak valid; renderer menampilkan tanggal dalam elemen `<time>` dan tetap memvalidasi URL terkait.
+- Regression test validator dan renderer ditambahkan.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Tidak ada status moderasi maupun penjadwalan yang ditambahkan.
+- CI run #665 (koreksi sintaks Statistik/Kalender) lulus pada PHP 8.2 dan 8.4. CI untuk perubahan Pengumuman masih menunggu.
