@@ -408,3 +408,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan UI Object Library, konfigurasi JSON, lifecycle, Trash/restore/purge, permission route, sidebar, dan akses cepat Dashboard.
 - Tidak membuat instance atau konten contoh. SQL 007 dan test runtime menunggu verifikasi.
 - Integrasi placement di Page Editor dan public renderer per jenis belum termasuk unit ini.
+
+
+## 2026-12-25 — Page Editor Object Placement V1
+- Added SQL 008 to allow `objectReference` Page Blocks while reusing the SQL 007 placement relation.
+- Added an Editor.js reusable-object tool that lists active instances, restores selected instance IDs, and submits placement references with the page document.
+- Server-side save validates active/non-deleted instances and enabled object types, then replaces page blocks and placement references in one transaction. Public rendering resolves only active, non-deleted, enabled instances and escapes displayed values.
+- Generic rendering baseline is present; dedicated per-type authoring schemas and advanced Google Drive/embed/chart/calendar integrations remain future work.
+- SQL 008 and local browser acceptance are pending.
