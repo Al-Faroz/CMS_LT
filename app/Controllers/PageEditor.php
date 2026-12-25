@@ -16,12 +16,21 @@ class PageEditor extends BaseController
             return redirect()->to(site_url('admin/pages'))->with('error', 'Halaman tidak ditemukan.');
         }
 
+        $settingsReady = $db->tableExists('system_settings');
+        $ckeditorLicenseKey = '';
+        if ($settingsReady) {
+            $setting = $db->table('system_settings')->select('setting_value')
+                ->where('setting_key', 'ckeditor_license_key')->get()->getRowArray();
+            $ckeditorLicenseKey = trim((string) ($setting['setting_value'] ?? ''));
+        }
+
         if (! $db->tableExists('page_blocks')) {
             return view('pages/editor', [
                 'page' => $page,
                 'document' => ['time' => time() * 1000, 'blocks' => [], 'version' => '2.31.0'],
                 'schemaReady' => false,
-                'ckeditorLicenseKey' => '',
+                'ckeditorLicenseKey' => $ckeditorLicenseKey,
+                'settingsReady' => $settingsReady,
             ]);
         }
 
@@ -40,7 +49,8 @@ class PageEditor extends BaseController
             'page' => $page,
             'document' => ['time' => time() * 1000, 'blocks' => $blocks, 'version' => '2.31.0'],
             'schemaReady' => true,
-            'ckeditorLicenseKey' => (string) env('CKEDITOR_LICENSE_KEY', ''),
+            'ckeditorLicenseKey' => $ckeditorLicenseKey,
+            'settingsReady' => $settingsReady,
         ]);
     }
 
