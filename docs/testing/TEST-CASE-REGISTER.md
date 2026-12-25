@@ -174,3 +174,14 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`.
 - CI workflow belum selesai/terverifikasi. TC-OBJ-040–043 tetap Not Run sampai workflow memberi bukti.
 - Browser/MariaDB acceptance belum dilakukan.
+
+
+| TC-OBJ-044 | FR-066, FR-072 | Google Drive Album | URL folder tersimpan sebagai referensi; foto manual dapat dikelola dengan URL gambar dan caption tanpa klaim sync provider | Contract/UI | P0 | Not Run |
+| TC-OBJ-045 | FR-066, FR-072 | Document Library | Item dokumen memiliki judul, deskripsi, URL; tidak mengklaim upload/Media Library | Contract/UI | P0 | Not Run |
+| TC-OBJ-046 | FR-066, FR-072 | Video Gallery | Item video memiliki judul, deskripsi, URL video; tidak mengklaim embed otomatis/provider validation | Contract/UI | P0 | Not Run |
+| TC-OBJ-047 | FR-066, FR-072 | External collections | CRUD, delete confirmation, reorder, dan persist `items` berlaku untuk tiga jenis eksternal | Contract/UI | P0 | Not Run |
+
+### Evidence OA-05 — Pending
+- Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
+- CI workflow belum selesai/terverifikasi. TC-OBJ-044–047 tetap Not Run sampai workflow memberi bukti.
+- Browser/MariaDB acceptance belum dilakukan.
