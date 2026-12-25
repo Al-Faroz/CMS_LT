@@ -359,4 +359,4 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ### UI consistency audit — 2026-12-25
 - Audited all existing management and entry views; removed redundant helper copy and aligned shared form, alert, login, editor header, and empty-state presentation.
-- Added a regression test for the shared-shell fragment contract. CI #324 passed on PHP 8.2 and 8.4 (15 tests, 78 assertions).
+- Added a regression test for the shared-shell fragment contract. CI #324 and #325 passed on PHP 8.2 and 8.4 (15 tests, 78 assertions each).
