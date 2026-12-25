@@ -85,6 +85,17 @@ class PublicPages extends BaseController
     {
         $db = db_connect();
         if (! $db->tableExists('page_blocks')) return [];
+        if (! $db->tableExists('page_block_object_refs') || ! $db->tableExists('object_instances') || ! $db->tableExists('object_types')) {
+            $legacyRows = $db->table('page_blocks')->where('page_id', $pageId)->orderBy('position', 'ASC')->get()->getResultArray();
+            $sanitizer = new RichTextSanitizer();
+            $legacyBlocks = [];
+            foreach ($legacyRows as $row) {
+                if ($row['block_type'] !== 'richText') continue;
+                $payload = json_decode($row['payload_json'], true);
+                if (is_array($payload)) $legacyBlocks[] = ['type' => 'richText', 'html' => $sanitizer->sanitize((string) ($payload['html'] ?? ''))];
+            }
+            return $legacyBlocks;
+        }
         $rows = $db->table('page_blocks b')
             ->select('b.id,b.block_type,b.payload_json,r.object_instance_id,oi.name AS object_name,oi.config_json,oi.status AS object_status,ot.code AS type_code,ot.is_enabled')
             ->join('page_block_object_refs r', 'r.page_block_id = b.id', 'left')
