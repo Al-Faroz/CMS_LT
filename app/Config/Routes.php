@@ -3,7 +3,7 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
+$routes->get('/', 'PublicPages::home');
 $routes->get('health', 'Home::health');
 
 $routes->get('login', 'Auth::login');
