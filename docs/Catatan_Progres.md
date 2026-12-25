@@ -554,3 +554,13 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Screenshot halaman Hak Akses memperlihatkan matriks permission role Administrator Sistem dan Pengelola Konten; permission administratif seperti accounts/roles/audit dibatasi dari Pengelola Konten, sedangkan permission konten diberikan sesuai konfigurasi yang terlihat.
 - Pemilik juga menunjukkan hasil SQL `SHOW TABLES LIKE 'audit_logs'` yang mengonfirmasi tabel tersedia. Hasil `COUNT(*)` pada tangkapan SQL tersebut tercatat 0; tangkapan layar Audit Log yang ditunjukkan kemudian sudah menampilkan dua event autentikasi. Angka hitung nol diperlakukan sebagai hasil pada waktu eksekusi query, bukan disamakan dengan tangkapan layar yang lebih baru.
 - Status: Audit Log berhasil diaktifkan dan halaman pembacanya terverifikasi manual. Pemeriksaan konsistensi seluruh jenis event dan permission endpoint tetap dapat dilanjutkan saat modul terkait diimplementasikan.
+
+
+## 2026-12-25 — Page Manager V1 metadata foundation
+- Menambahkan SQL langsung `database/sql/003_pages_schema.sql` untuk tabel `pages`; tidak ada Migration/Seeder dan tidak ada data contoh.
+- Menambahkan daftar halaman dan Trash, form tambah/ubah metadata, slug otomatis dari judul saat pembuatan (tetap dapat diedit), validasi slug unik dan reserved route, ringkasan, SEO title, meta description.
+- Status publikasi Draft/Terbit, aksi publish/unpublish langsung, memindahkan Draft ke Trash, dan restore. Page Terbit wajib ditarik menjadi Draft sebelum Trash.
+- Menambahkan audit event `page.created`, `page.updated`, `page.published`, `page.unpublished`, `page.trashed`, dan `page.restored`.
+- Route setiap operasi dilindungi permission server-side; link Page Manager tersedia di dashboard pengelola, sedangkan endpoint tetap memeriksa permission.
+- Menambahkan test akses tanpa login untuk route Page Manager.
+- Batas V1 tahap ini: belum ada Page Editor/Editor.js, Rich Text/CKEditor 5, Page Blocks, preview, public renderer, OG image selection, permanent purge, atau integrasi Navigation. SQL 003 belum dilaporkan dijalankan di MariaDB lokal; CI untuk commit paling baru masih berjalan.
