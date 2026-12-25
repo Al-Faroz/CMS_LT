@@ -1223,3 +1223,8 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 ## 2026-12-25 — CI #721
 - Push terakhir setelah pembaruan dokumentasi Master dan status OA menjalankan CI #721. PHP 8.2 dan PHP 8.4 keduanya Pass; PHPUnit sukses pada kedua runtime.
+
+
+## 2026-12-25 — Test Case Register Object Authoring
+- Menambahkan TC-OBJ-060–063 untuk validasi waktu Kalender, kewajiban sumber Statistik saat aktivasi, pencegahan nilai sintetis Grafik, dan format tanggal selesai Kalender.
+- Total test case register menjadi 107. CI #711 meliputi 80 tests / 451 assertions per runtime; browser acceptance tetap terpisah.
