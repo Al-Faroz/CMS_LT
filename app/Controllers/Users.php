@@ -64,6 +64,12 @@ class Users extends BaseController
             return redirect()->back()->withInput()->with('error', 'Akun gagal disimpan. Periksa username/email agar tidak duplikat.');
         }
 
+        (new AuditLogger())->record('account.created', 'user', $userId, 'Akun baru dibuat.', [
+            'username' => $data['username'],
+            'role_code' => $data['role_code'],
+            'is_active' => $data['is_active'],
+        ]);
+
         return redirect()->to(site_url('admin/users'))->with('success', 'Akun berhasil dibuat.');
     }
 
@@ -91,7 +97,7 @@ class Users extends BaseController
 
         $db = db_connect();
         $current = $db->table('users u')
-            ->select('u.id, u.is_active, r.code AS role_code')
+            ->select('u.id, u.username, u.email, u.display_name, u.is_active, r.code AS role_code')
             ->join('user_roles ur', 'ur.user_id = u.id')
             ->join('roles r', 'r.id = ur.role_id')
             ->where('u.id', $id)->get()->getRowArray();
@@ -127,7 +133,7 @@ class Users extends BaseController
             return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan akun lain.');
         }
 
-        $db->transStart();
+        $passwordChanged = $data['password'] !== '';\n        $db->transStart();
         $update = [
             'username' => $data['username'],
             'email' => $data['email'] !== '' ? $data['email'] : null,
@@ -154,6 +160,28 @@ class Users extends BaseController
 
         if ($db->transStatus() === false) {
             return redirect()->back()->withInput()->with('error', 'Perubahan akun gagal disimpan. Periksa username/email agar tidak duplikat.');
+        }
+
+        $changes = [
+            'username_changed' => $current['username'] !== $data['username'],
+            'email_changed' => ($current['email'] ?? '') !== $data['email'],
+            'display_name_changed' => $current['display_name'] !== $data['display_name'],
+            'role_before' => $current['role_code'],
+            'role_after' => $data['role_code'],
+            'status_before' => (int) $current['is_active'],
+            'status_after' => $data['is_active'],
+            'password_changed' => $passwordChanged,
+        ];
+        (new AuditLogger())->record('account.updated', 'user', $id, 'Data akun diperbarui.', $changes);
+
+        if ((int) $current['is_active'] !== $data['is_active']) {
+            (new AuditLogger())->record($data['is_active'] === 1 ? 'account.activated' : 'account.deactivated', 'user', $id,
+                $data['is_active'] === 1 ? 'Akun diaktifkan.' : 'Akun dinonaktifkan.', ['username' => $data['username']]);
+        }
+        if ($current['role_code'] !== $data['role_code']) {
+            (new AuditLogger())->record('account.role_changed', 'user', $id, 'Role akun diubah.', [
+                'role_before' => $current['role_code'], 'role_after' => $data['role_code'],
+            ]);
         }
 
         return redirect()->to(site_url('admin/users'))->with('success', 'Akun berhasil diperbarui.');
@@ -206,6 +234,8 @@ class Users extends BaseController
             }
         }
 
+        $beforeIds = $db->table('role_permissions')->select('permission_id')->where('role_id', $roleId)->get()->getResultArray();
+        $beforeIds = array_map(static fn ($row) => (int) $row['permission_id'], $beforeIds);
         $db->transStart();
         $db->table('role_permissions')->where('role_id', $roleId)->delete();
         foreach ($submitted as $permissionId) {
@@ -216,6 +246,11 @@ class Users extends BaseController
         if ($db->transStatus() === false) {
             return redirect()->back()->with('error', 'Hak akses gagal disimpan.');
         }
+
+        (new AuditLogger())->record('role.permissions_updated', 'role', $roleId, 'Daftar permission role diperbarui.', [
+            'permission_ids_before' => $beforeIds,
+            'permission_ids_after' => $submitted,
+        ]);
 
         return redirect()->to(site_url('admin/roles'))->with('success', 'Hak akses role berhasil diperbarui.');
     }
