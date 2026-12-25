@@ -1088,3 +1088,14 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 4. Ketiga jenis tetap one-step, tanpa navigasi workspace dua tahap.
 5. Contract test ditambahkan pada `tests/unit/SingleStepObjectWorkspaceContractTest.php`; CI pending, TC-OBJ-048–051 belum Pass.
 6. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Browser acceptance belum dilakukan.
+
+
+## 2026-12-25 — Implementasi OA-07 Preview, renderer, dan regression
+
+1. Memeriksa alur preview Object yang sudah ada di `PageEditor::objectPreview`: endpoint read-only, route `permission:page_blocks.view`, hanya mengambil Object Aktif yang belum dihapus dan type enabled, lalu menggunakan `PublicObjectRenderer` yang sama dengan public page.
+2. Memperkuat `PublicObjectRenderer::safeUrl`: menerima HTTPS dengan host valid atau path relatif satu-origin; menolak protocol-relative, skema lain, whitespace/control/backslash, host malformed, serta URL dengan user/password. Action links diberi `rel=\"noopener noreferrer\"`.
+3. Memperluas `PublicObjectRendererTest` untuk structured content dan URL safety; menambahkan `ObjectPreviewContractTest` untuk memastikan preview read-only, permission-gated, dan active-only.
+4. Audit log untuk create/update/status dan page content save sudah ada pada controller terkait; tidak dibuat event duplikat.
+5. Tidak ditemukan cache layer khusus public page/Object pada jalur yang diperiksa. Tidak ada cache invalidation yang diklaim/ditambahkan; bila cache layer kelak hadir, invalidasinya memerlukan kontrak terpisah.
+6. Semantic markup yang sudah ada dipertahankan; browser keyboard, screen reader, responsive, dan visual acceptance masih pending.
+7. CI pending. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
