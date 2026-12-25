@@ -150,7 +150,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         ]);
 
         $this->assertStringContainsString('25-12-2026', $html);
-        $this->assertStringContainsString('2026-12-25T10:00:00+07:00', $html);
+        $this->assertStringContainsString('<time class="object-event-end" datetime="2026-12-25T10:00:00+07:00">25-12-2026</time>', $html);
     }
 
     public function testAnnouncementRendersDateAndRelatedLinkSafely(): void
