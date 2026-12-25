@@ -531,3 +531,13 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Confirmed the three types remain one-step and do not display the two-step workspace navigation.
 - Added `tests/unit/SingleStepObjectWorkspaceContractTest.php`; CI verification pending.
 - No schema, SQL, Migration, Seeder, dependency, or production data changes.
+
+
+## 2026-12-25 — OA-07 preview, renderer hardening, and regression
+- Reviewed the existing read-only Object preview endpoint and route permission; preview is active-only and uses the same `PublicObjectRenderer` as public pages.
+- Hardened renderer URL handling: only valid HTTPS URLs with a host or same-origin relative paths are rendered; reject protocol-relative URLs, unsafe schemes, control/whitespace/backslash characters, malformed hosts, and embedded credentials.
+- Added `rel=\"noopener noreferrer\"` to rendered action links.
+- Expanded `PublicObjectRendererTest` for structured collection output and unsafe URL rejection; added `ObjectPreviewContractTest` for read-only, permission-gated, active-only preview.
+- Existing audit logging remains in Object and Page Editor write flows; no duplicate events added.
+- No dedicated public Object/Page cache layer was found in the reviewed path, so no cache invalidation is claimed or introduced.
+- Browser keyboard, screen-reader, responsive and visual acceptance remain pending. No schema, SQL, Migration, Seeder, dependency, or production data changes.
