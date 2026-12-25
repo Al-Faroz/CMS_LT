@@ -84,7 +84,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 | Frontend build | Vite 8.x; JS modules, TypeScript untuk modul kompleks | Rekomendasi TDR |
 | Rendering | Server-side rendering CI4 | Rekomendasi arsitektur |
 | UI | Bootstrap 5 | Mapping dependency arah produk |
-| Editor | Editor.js + CKEditor 5 | Arah produk disetujui; lisensi CKEditor belum dituntaskan |
+| Editor | Editor.js + CKEditor 5 | Arah produk disetujui; lisensi CKEditor dikelola melalui Pengaturan Sistem setelah SQL 005 dijalankan |
 | Drag-and-drop | SortableJS | Arah produk disetujui |
 | Media | Local persistent filesystem di luar webroot via Storage Adapter | Rekomendasi V1 |
 | Hosting | cPanel 138.0.46; Apache/LiteSpeed sesuai konfigurasi hosting; HTTPS | Versi panel ditetapkan pemilik; paket server dikelola pemilik |
