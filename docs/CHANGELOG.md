@@ -608,3 +608,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Object Authoring: no synthetic chart values
 - Editor Grafik tidak lagi membuat angka nol otomatis pada baris data baru; field dibiarkan kosong sampai diisi dengan nilai aktual.
 - Regression contract ditambahkan. CI menunggu hasil.
+
+
+## 2026-12-25 — Object Authoring: calendar range validation
+- Kalender kini menolak waktu selesai yang lebih awal daripada waktu mulai; regression tests untuk rentang waktu ditambahkan.
+- CI pascaperubahan menunggu.
