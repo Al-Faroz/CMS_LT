@@ -11,12 +11,12 @@
 <p class="notice warn"><strong>Schema Page Blocks belum tersedia.</strong> Jalankan <code>database/sql/004_page_blocks_schema.sql</code> pada database <code>cms_lt</code>, lalu muat ulang halaman.</p>
 <?php else: ?>
 <?php if ($ckeditorLicenseKey === ''): ?>
-<p class="notice warn"><strong>CKEditor 5 belum diaktifkan.</strong> Konfigurasikan <code>CKEDITOR_LICENSE_KEY</code> pada file <code>.env</code>. Gunakan key komersial CKEditor Cloud CDN yang sesuai untuk domain dan lingkungan. Jangan gunakan key trial untuk produksi.</p>
+<p class="notice warn"><strong>CKEditor 5 belum diaktifkan.</strong> Konfigurasikan license key melalui <a href="<?= site_url('admin/settings') ?>">Pengaturan Sistem</a> terlebih dahulu.</p>
 <?php endif; ?>
 <form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
 <?= csrf_field() ?><input type="hidden" id="document_json" name="document_json">
 <div class="toolbar"><button class="primary" id="save-editor" type="submit" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>Simpan Konten</button><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah Metadata</a><span class="save-state" id="save-state">Belum ada perubahan.</span></div>
-<div class="editor-actions"><button type="button" id="add-rich-text">+ Tambah Teks Kaya</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
+<div class="editor-actions"><button type="button" id="add-rich-text">+ Tambah Rich Text</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
 </form>
 <?php endif; ?>
 </main>
@@ -61,7 +61,7 @@
 
     class RichTextTool {
         static get toolbox() {
-            return { title: 'Teks Kaya', icon: '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12M9 3v12M5 15h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>' };
+            return { title: 'Rich Text', icon: '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12M9 3v12M5 15h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>' };
         }
         constructor({ data }) {
             this.data = data || { html: '<p></p>' };
@@ -98,7 +98,7 @@
             this.editorPromise = new Promise((resolve, reject) => {
                 requestAnimationFrame(() => {
                     if (!mount.isConnected) {
-                        reject(new Error('Elemen Teks Kaya belum terpasang pada halaman.'));
+                        reject(new Error('Elemen Rich Text belum terpasang pada halaman.'));
                         return;
                     }
                     ClassicEditor.create(editorConfig).then(resolve, reject);
@@ -152,7 +152,7 @@
             await editorInstance.blocks.insert('richText', { html: '<p></p>' });
             markDirty();
         } catch (error) {
-            showRuntimeError('Blok Teks Kaya gagal ditambahkan.', error);
+            showRuntimeError('Blok Rich Text gagal ditambahkan.', error);
         }
     });
 
