@@ -330,3 +330,11 @@ Pengguna mengonfirmasi tiga hasil pengujian berikut pada lingkungan lokal:
 3. Aktivasi dan nonaktivasi akun melalui Administrator Sistem berhasil.
 
 Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan ini tidak otomatis membuktikan seluruh permission pada modul konten, audit log persisten, atau acceptance keamanan produksi.
+
+
+### Audit Log V1 — Implementasi 25 Desember 2026
+- Menambahkan SQL langsung `database/sql/002_audit_log.sql` untuk tabel `audit_logs`; harus dijalankan setelah SQL Identity V1. Tidak menggunakan Migration/Seeder dan tidak menghapus/mengubah data yang sudah ada.
+- Menambahkan AuditLogger dan pencatatan login sukses/gagal, logout, pembuatan akun, perubahan akun, perubahan status aktif/nonaktif, perubahan role akun, serta perubahan permission role.
+- Metadata tidak menyimpan password maupun password hash. Catatan menyimpan identitas pelaku, kode peristiwa, objek, ringkasan, metadata perubahan, IP, user-agent, dan waktu UTC.
+- Menambahkan layar Audit Log dengan filter kode aktivitas/username, maksimal 200 catatan terbaru, hanya dapat diakses melalui permission `audit.view` (baseline Administrator Sistem).
+- Belum ada hasil CI untuk rangkaian perubahan ini dan SQL 002 belum dilaporkan dieksekusi pada database lokal. Jangan menyatakan Audit Log aktif sebelum SQL dijalankan dan diverifikasi.
