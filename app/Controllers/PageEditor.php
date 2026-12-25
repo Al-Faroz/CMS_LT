@@ -68,6 +68,7 @@ class PageEditor extends BaseController
         $sanitizer = new RichTextSanitizer();
         $prepared = [];
         $totalLength = 0;
+        $seenBlockKeys = [];
         foreach ($document['blocks'] as $index => $block) {
             if (! is_array($block) || ($block['type'] ?? '') !== 'richText' || ! is_array($block['data'] ?? null)) {
                 return redirect()->back()->with('error', 'Jenis blok tidak dikenali. V1 hanya menerima blok Teks Kaya.');
@@ -83,9 +84,10 @@ class PageEditor extends BaseController
             }
 
             $blockKey = preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($block['id'] ?? ''));
-            if ($blockKey === '' || strlen($blockKey) > 64) {
+            if ($blockKey === '' || strlen($blockKey) > 64 || isset($seenBlockKeys[$blockKey])) {
                 $blockKey = bin2hex(random_bytes(16));
             }
+            $seenBlockKeys[$blockKey] = true;
 
             $prepared[] = [
                 'page_id' => $pageId,
