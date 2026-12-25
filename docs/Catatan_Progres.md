@@ -1023,3 +1023,27 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 - TC-OBJ-031–035 ditandai Pass berdasarkan unit/contract suite.
 - Test pertama kali menemukan kesalahan quoting pada test kontrak, bukan pada source aplikasi. Test diperbaiki; commit final suite `f9d282705a641fa0274b42e270a36d55c09ba037` lulus di kedua runtime.
 - OA-02 source implemented dan CI Pass. Browser/local UI verification oleh pemilik masih menunggu. Tidak ada SQL yang perlu dijalankan.
+
+
+## 2026-12-25 — OA-02 local verification and OA-03 Datatable
+
+### Bukti lokal OA-02 dari pemilik
+- Pull dari origin/main berhasil fast-forward dari `b02f8fb` ke `9b5e1ff`.
+- PHP 8.2.12 / PHPUnit 10.5.67: **47 tests, 290 assertions — OK**.
+- Suite lokal ini satu assertion lebih banyak daripada CI #545 (47 tests/289 assertions); keduanya lulus.
+
+### Implementasi OA-03
+1. Pengaturan Datatable memiliki editor definisi kolom stable key dan label, tambah/hapus, reorder, serta rename key.
+2. Rename key yang telah digunakan meminta konfirmasi dan memindahkan nilai seluruh baris ke key baru. Remove key yang telah digunakan meminta konfirmasi dan menghapus nilai terkait.
+3. Kelola Data menggunakan grid: tambah baris, edit sel inline, hapus baris, dan reorder baris melalui tombol Naik/Turun.
+4. Data baris dikumpulkan/disimpan berdasarkan stable key, bukan urutan TAB.
+5. Client memvalidasi stable key unik/valid, label kolom, dan kelengkapan nilai setiap baris; server-side ObjectConfigValidator tetap otoritatif.
+6. Reorder kolom tidak mengubah pasangan nilai karena row object menggunakan key.
+7. Test kontrak ditambahkan pada `tests/unit/DatatableWorkspaceContractTest.php`; TC-OBJ-036–039 Pass berdasarkan CI.
+8. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+
+### Bukti CI OA-03
+- CI run #555: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788956615 — **success**.
+- PHP 8.2.37 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
+- PHP 8.4.29 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
+- Browser/MariaDB acceptance lokal masih menunggu; belum mengklaim alur visual/runtime telah diuji.
