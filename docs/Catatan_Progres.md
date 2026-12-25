@@ -720,3 +720,12 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Daftar aktivitas disusun tiga kolom pada desktop, dua kolom pada tablet, dan satu kolom pada mobile. Panel Halaman Terakhir Diperbarui tidak lagi dipaksa setinggi panel Akses Cepat.
 - Format waktu pembaruan halaman diringkas menjadi tanggal dan jam lokal aplikasi, tanpa pecahan detik yang tidak diperlukan.
 - Perubahan kode: commit `558d62352498015a43539bcf0186166697f652cf`. CI run #340 pada commit `558d62352498015a43539bcf0186166697f652cf` **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**. Browser lokal belum diverifikasi.
+
+
+## 2026-12-25 — Navigation Manager V1 (implementasi awal)
+- Tahap implementasi berikutnya setelah Page Manager, Page Editor Rich Text, Management Shell, dan Dashboard adalah Navigation Manager V1 sesuai FR-010 s.d. FR-019 dan WF-006/007.
+- Menambahkan SQL langsung `database/sql/006_navigation_schema.sql` untuk `navigation_menus` dan `navigation_submenus`; tidak ada Migration/Seeder maupun data menu dummy.
+- Menambahkan UI dalam shared Management Shell: tree Menu/Submenu, form target Page/internal URL/external HTTPS, status Aktif/Nonaktif, edit, Trash/restore, pengurutan naik/turun, dan pemilihan Menu induk untuk memindahkan Submenu.
+- Permission `navigation.*` yang sudah terdaftar pada SQL Identity digunakan untuk route server-side. Navigation Manager ditambahkan ke sidebar dan akses cepat Dashboard sesuai permission.
+- Batas implementasi saat ini: drag-and-drop tree, permanent purge, preview struktur sebelum simpan, dan public navigation renderer belum termasuk unit ini. Pengurutan naik/turun dan pemilihan parent tersedia sebagai kontrol non-drag.
+- SQL 006 harus dijalankan lokal sebelum membuka menu. CI dan verifikasi runtime lokal masih harus dilakukan; belum menyatakan tahap Navigation Manager accepted.
