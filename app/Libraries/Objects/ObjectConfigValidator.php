@@ -536,10 +536,29 @@ class ObjectConfigValidator
 
     private function validDate(string $date): bool
     {
-        if (! preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ][0-9:.+Z-]+)?$/', $date, $parts)) {
+        if (! preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.(\\d{1,6}))?)?(Z|[+-]\\d{2}:\\d{2})?)?$/', $date, $parts)) {
             return false;
         }
 
-        return checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]);
+        if (! checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
+            return false;
+        }
+
+        if (isset($parts[4]) && $parts[4] !== '') {
+            if ((int) $parts[4] > 23 || (int) $parts[5] > 59 || (isset($parts[6]) && $parts[6] !== '' && (int) $parts[6] > 59)) {
+                return false;
+            }
+        }
+
+        $offset = $parts[8] ?? '';
+        if ($offset !== '' && $offset !== 'Z') {
+            $offsetHour = (int) substr($offset, 1, 2);
+            $offsetMinute = (int) substr($offset, 4, 2);
+            if ($offsetHour > 14 || $offsetMinute > 59 || ($offsetHour === 14 && $offsetMinute !== 0)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
