@@ -283,3 +283,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — tindak lanjut OA-04
 - Pengumuman: field tanggal opsional `date` telah ditambahkan pada form, validator, dan renderer; regression tests ditambahkan.
 - Batasan tetap: tidak ada penjadwalan atau status moderasi. CI perubahan terbaru dan browser acceptance masih menunggu bukti.
+
+
+### Object Authoring — integritas data Grafik
+- Nilai pada kategori/seri baru Grafik kini kosong, bukan `0` sintetis. Validasi aktivasi menuntut nilai numerik aktual.
+- Regression contract ditambahkan; CI perubahan terbaru belum diverifikasi.
