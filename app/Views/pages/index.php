@@ -1,5 +1,5 @@
 <section class="admin-module">
-<div class="head"><div><h1><?= $trash ? 'Trash Halaman' : 'Manajemen Halaman' ?></h1><p class="muted">Kelola metadata halaman secara terpisah dari Navigation Manager.</p></div><div class="actions"><?php if (! $trash): ?><a href="<?= site_url('admin/pages/trash') ?>">Trash</a><a class="primary" href="<?= site_url('admin/pages/new') ?>">Tambah Halaman</a><?php else: ?><a href="<?= site_url('admin/pages') ?>">Kembali ke Halaman</a><?php endif; ?></div></div>
+<div class="head"><div><h1><?= $trash ? 'Trash Halaman' : 'Manajemen Halaman' ?></h1></div><div class="actions"><?php if (! $trash): ?><a href="<?= site_url('admin/pages/trash') ?>">Trash</a><a class="primary" href="<?= site_url('admin/pages/new') ?>">Tambah Halaman</a><?php else: ?><a href="<?= site_url('admin/pages') ?>">Kembali ke Halaman</a><?php endif; ?></div></div>
 <?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="notice error"><?= esc($message) ?></p><?php endif; ?>
 <table><thead><tr><th>Judul</th><th>Slug</th><th>Status</th><th><?= $trash ? 'Dihapus' : 'Diperbarui' ?></th><th>Aksi</th></tr></thead><tbody>
@@ -9,6 +9,6 @@
 <form class="inline" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/publish') ?>"><?= csrf_field() ?><button type="submit"><?= $page['status'] === 'published' ? 'Tarik' : 'Terbitkan' ?></button></form>
 <?php if ($page['status'] === 'draft'): ?><form class="inline" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/delete') ?>"><?= csrf_field() ?><button type="submit">Trash</button></form><?php endif; ?><?php endif; ?>
 </div></td></tr><?php endforeach; ?>
-<?php if ($pages === []): ?><tr><td colspan="5" class="muted" style="text-align:center;padding:32px"><?= $trash ? 'Trash kosong.' : 'Belum ada halaman. Buat halaman pertama untuk memulai.' ?></td></tr><?php endif; ?>
+<?php if ($pages === []): ?><tr><td colspan="5" class="muted" style="text-align:center;padding:32px"><?= $trash ? 'Trash kosong.' : 'Belum ada halaman.' ?></td></tr><?php endif; ?>
 </tbody></table>
 </section>
