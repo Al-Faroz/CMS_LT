@@ -1,0 +1,65 @@
+<?php
+namespace App\Controllers;
+use App\Libraries\Identity\AuditLogger;
+use CodeIgniter\HTTP\RedirectResponse;
+class Objects extends BaseController
+{
+ public function index(): string {
+  $db=db_connect(); $ready=$db->tableExists('object_types')&&$db->tableExists('object_instances'); $rows=[];
+  if($ready) $rows=$db->table('object_instances oi')->select('oi.id,oi.name,oi.status,oi.updated_at,ot.name AS type_name')->join('object_types ot','ot.id=oi.object_type_id')->where('oi.deleted_at',null)->orderBy('oi.updated_at','DESC')->get()->getResultArray();
+  return $this->renderAdmin('objects/index',['schemaReady'=>$ready,'objects'=>$rows,'trash'=>false],'Object Library','objects');
+ }
+ public function trash(): string {
+  $db=db_connect(); $ready=$db->tableExists('object_types')&&$db->tableExists('object_instances'); $rows=[];
+  if($ready) $rows=$db->table('object_instances oi')->select('oi.id,oi.name,oi.status,oi.deleted_at,ot.name AS type_name')->join('object_types ot','ot.id=oi.object_type_id')->where('oi.deleted_at IS NOT NULL',null,false)->orderBy('oi.deleted_at','DESC')->get()->getResultArray();
+  return $this->renderAdmin('objects/index',['schemaReady'=>$ready,'objects'=>$rows,'trash'=>true],'Trash Object','objects');
+ }
+ public function createForm(): string|RedirectResponse {
+  $db=db_connect(); if(!$db->tableExists('object_types')) return redirect()->to(site_url('admin/objects'))->with('error','Jalankan SQL 007 terlebih dahulu.');
+  return $this->renderAdmin('objects/form',['object'=>null,'types'=>$db->table('object_types')->where('is_enabled',1)->orderBy('name')->get()->getResultArray(),'configText'=>'{}','affectedPages'=>[]],'Buat Object Instance','objects');
+ }
+ public function edit(int $id): string|RedirectResponse {
+  $db=db_connect(); $o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
+  if(!$o) return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+  $type=$db->table('object_types')->where('id',$o['object_type_id'])->get()->getRowArray();
+  return $this->renderAdmin('objects/form',['object'=>$o,'types'=>[$type],'configText'=>json_encode(json_decode($o['config_json'],true),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'affectedPages'=>$this->affectedPages($id)],'Ubah Object Instance','objects');
+ }
+ public function save(?int $id=null): RedirectResponse {
+  $db=db_connect(); if(!$db->tableExists('object_instances')) return redirect()->to(site_url('admin/objects'))->with('error','Schema Object Library belum tersedia. Jalankan SQL 007.');
+  $name=trim((string)$this->request->getPost('name')); $typeId=(int)$this->request->getPost('object_type_id'); $raw=trim((string)$this->request->getPost('config_json'));
+  if($name===''||mb_strlen($name)>180||strlen($raw)>500000) return redirect()->back()->withInput()->with('error','Nama wajib diisi (maks. 180 karakter) dan konfigurasi maksimal 500 KB.');
+  $config=json_decode($raw,true); if(!is_array($config)||json_last_error()!==JSON_ERROR_NONE||($config!==[]&&array_is_list($config))) return redirect()->back()->withInput()->with('error','Konfigurasi harus berupa JSON object yang valid.');
+  $type=$db->table('object_types')->where('id',$typeId)->where('is_enabled',1)->get()->getRowArray(); if(!$type) return redirect()->back()->withInput()->with('error','Jenis Object tidak valid.');
+  $uid=(int)session()->get('auth_user_id'); $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
+  if($id===null){$data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];$db->table('object_instances')->insert($data);$id=(int)$db->insertID();(new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');}
+  $old=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray(); if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+  $impact=$this->affectedPages($id); if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1') return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
+  $db->transBegin(); try{$db->table('object_instances')->where('id',$id)->update($data+['config_version'=>(int)$old['config_version']+1]);(new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'affected_pages'=>count($impact)]);$db->transCommit();}catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
+  return redirect()->to(site_url('admin/objects'))->with('success','Object berhasil diperbarui.');
+ }
+ public function changeStatus(int $id): RedirectResponse {
+  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+  $next=$o['status']==='draft'?'active':($o['status']==='active'?'inactive':'active');
+  if($next==='inactive'){$published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));}
+  $db->table('object_instances')->where('id',$id)->update(['status'=>$next,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next]);return redirect()->to(site_url('admin/objects'))->with('success','Status Object menjadi '.$next.'.');
+ }
+ public function delete(int $id): RedirectResponse {
+  if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih dipasang pada halaman. Lepas placement terlebih dahulu.');
+  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+  $db->table('object_instances')->where('id',$id)->update(['deleted_at'=>gmdate('Y-m-d H:i:s.v'),'deleted_by'=>(int)session()->get('auth_user_id'),'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.');return redirect()->to(site_url('admin/objects'))->with('success','Object dipindahkan ke Trash.');
+ }
+ public function restore(int $id): RedirectResponse {
+  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
+  $db->table('object_instances')->where('id',$id)->update(['deleted_at'=>null,'deleted_by'=>null,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.');return redirect()->to(site_url('admin/objects/trash'))->with('success','Object berhasil dipulihkan.');
+ }
+ public function purge(int $id): RedirectResponse {
+  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
+  if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects/trash'))->with('error','Object masih memiliki placement.');
+  $db->transBegin();try{$db->table('object_instances')->where('id',$id)->delete();(new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']]);$db->transCommit();}catch(\Throwable $e){$db->transRollback();return redirect()->to(site_url('admin/objects/trash'))->with('error','Purge gagal.');}
+  return redirect()->to(site_url('admin/objects/trash'))->with('success','Object dihapus permanen.');
+ }
+ private function affectedPages(int $id): array {
+  $db=db_connect();if(!$db->tableExists('page_block_object_refs')||!$db->tableExists('page_blocks'))return [];
+  return $db->table('page_block_object_refs r')->select('DISTINCT p.id,p.title,p.slug,p.status')->join('page_blocks b','b.id=r.page_block_id')->join('pages p','p.id=b.page_id')->where('r.object_instance_id',$id)->where('p.deleted_at',null)->orderBy('p.title')->get()->getResultArray();
+ }
+}
