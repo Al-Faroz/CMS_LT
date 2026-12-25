@@ -13,8 +13,8 @@
         h1 { margin: 0; font-size: 1.8rem; letter-spacing: -.04em; }
         .muted { color: #65738a; line-height: 1.6; }
         label { display: block; margin: 18px 0 7px; font-size: .9rem; font-weight: 650; }
-        input { width: 100%; padding: 12px 13px; border: 1px solid #ccd5e1; border-radius: 9px; font: inherit; }
-        input:focus { outline: 3px solid rgb(54 105 190 / 15%); border-color: #3669be; }
+        input { width: 100%; padding: 12px 13px; border: 1px solid #cbd8d0; border-radius: 9px; font: inherit; }
+        input:focus { outline: 3px solid rgb(23 107 74 / 15%); border-color: #176b4a; }
         button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 9px; background: #176b4a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
         .error { margin: 18px 0 0; padding: 11px 13px; border-radius: 8px; background: #fff0f0; color: #9b2525; font-size: .9rem; }
         .eyebrow { margin: 0 0 9px; color: #52627a; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
