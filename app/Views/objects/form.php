@@ -197,7 +197,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
       const td=document.createElement('td');
       const up=document.createElement('button');up.type='button';up.textContent='Naik';up.disabled=index===0;up.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke atas');up.addEventListener('click',()=>{[rows[index-1],rows[index]]=[rows[index],rows[index-1]];dirty=true;draw();});
       const down=document.createElement('button');down.type='button';down.textContent='Turun';down.disabled=index===rows.length-1;down.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke bawah');down.addEventListener('click',()=>{[rows[index+1],rows[index]]=[rows[index],rows[index+1]];dirty=true;draw();});
-      const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{rows.splice(index,1);dirty=true;draw();});
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{if(!window.confirm('Hapus baris ini? Data pada seluruh sel di baris ini akan dihapus.'))return;rows.splice(index,1);dirty=true;draw();});
       td.append(up,down,remove);tr.append(td);body.append(tr);
      });
      if(rows.length===0){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=Math.max(1,columns.length+1);td.className='empty';td.textContent='Belum ada baris data.';tr.append(td);body.append(tr);}
@@ -220,7 +220,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
     const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
     const rows=Array.isArray(config[rep.key])?config[rep.key]:[];
     const add=(data={})=>{
-     const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{dirty=true;item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
+     const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{if(!window.confirm('Hapus item '+(list.children.length)+'?'))return;dirty=true;item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
      const g=document.createElement('div');g.className='config-grid';item.append(g);rep.fields.forEach(d=>{let val=data[d[0]]??'';if(d[0]==='__data')val=Array.isArray(data.data)?data.data.join('\n'):'';field(g,d,val,d[2]==='textarea'||d[2]==='lines');});
      list.append(item);
     };
