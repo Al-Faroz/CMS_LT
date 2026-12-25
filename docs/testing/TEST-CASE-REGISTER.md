@@ -170,10 +170,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 | TC-OBJ-042 | FR-066, FR-072 | FAQ/Pengumuman/Testimoni | CRUD item, konfirmasi hapus, reorder, dan empty state jujur | Contract/UI | P0 | Not Run |
 | TC-OBJ-043 | FR-066, FR-072 | Card Collection | CRUD kartu terstruktur, URL opsional, konfirmasi hapus, dan reorder | Contract/UI | P1 | Not Run |
 
-### Evidence OA-04 — Pending
+### Evidence OA-04 — automated contract pass, browser pending
 - Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`.
-- CI workflow belum selesai/terverifikasi. TC-OBJ-040–043 tetap Not Run sampai workflow memberi bukti.
-- Browser/MariaDB acceptance belum dilakukan.
+- CI #711 pada PHP 8.2 dan PHP 8.4: masing-masing 80 tests / 451 assertions — Pass. Ini membuktikan suite unit/contract, bukan interaksi browser.
+- TC-OBJ-040–043 tetap Not Run untuk acceptance UI/browser aktual; MariaDB dan responsive/keyboard acceptance belum dilakukan.
 
 
 | TC-OBJ-044 | FR-066, FR-072 | Google Drive Album | URL folder tersimpan sebagai referensi; foto manual dapat dikelola dengan URL gambar dan caption tanpa klaim sync provider | Contract/UI | P0 | Not Run |
@@ -181,10 +181,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 | TC-OBJ-046 | FR-066, FR-072 | Video Gallery | Item video memiliki judul, deskripsi, URL video; tidak mengklaim embed otomatis/provider validation | Contract/UI | P0 | Not Run |
 | TC-OBJ-047 | FR-066, FR-072 | External collections | CRUD, delete confirmation, reorder, dan persist `items` berlaku untuk tiga jenis eksternal | Contract/UI | P0 | Not Run |
 
-### Evidence OA-05 — Pending
+### Evidence OA-05 — automated contract pass, browser pending
 - Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
-- CI workflow belum selesai/terverifikasi. TC-OBJ-044–047 tetap Not Run sampai workflow memberi bukti.
-- Browser/MariaDB acceptance belum dilakukan.
+- CI #711 pada PHP 8.2 dan PHP 8.4: masing-masing 80 tests / 451 assertions — Pass. Tes memeriksa kontrak form dan batas provider, bukan akses Google Drive/provider runtime.
+- TC-OBJ-044–047 tetap Not Run untuk acceptance UI/browser aktual; MariaDB/provider acceptance belum dilakukan.
 
 
 | TC-OBJ-048 | FR-066, FR-072 | CTA Button | Form satu layar menyimpan label dan URL tujuan; field wajib diperiksa di browser dan server | Contract/UI | P0 | Not Run |
@@ -192,10 +192,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 | TC-OBJ-050 | FR-066, FR-072 | Embed HTML | Form satu layar mengirim konten untuk sanitasi server; markup berbahaya tidak lolos sanitizer | Contract/Unit | P0 | Not Run |
 | TC-OBJ-051 | FR-066, FR-072 | Single-step Objects | Ketiga jenis tidak menampilkan navigasi dua tahap dan tetap memakai satu form/workspace | Contract/UI | P0 | Not Run |
 
-### Evidence OA-06 — Pending
+### Evidence OA-06 — automated contract pass, browser pending
 - Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`.
-- CI workflow belum selesai/terverifikasi. TC-OBJ-048–051 tetap Not Run sampai workflow memberi bukti.
-- Browser acceptance belum dilakukan.
+- CI #711 pada PHP 8.2 dan PHP 8.4: masing-masing 80 tests / 451 assertions — Pass. Tes memeriksa source contract dan validator/sanitizer wiring, bukan acceptance browser.
+- TC-OBJ-048–051 tetap Not Run untuk acceptance UI/browser aktual.
 
 
 | TC-OBJ-052 | FR-072 | Object Preview | Preview read-only, memakai renderer publik yang sama, hanya Object Aktif dan type enabled | Contract | P0 | Pass |
