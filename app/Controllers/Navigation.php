@@ -138,7 +138,7 @@ class Navigation extends BaseController
             $seenMenus[(int) $menuId] = true;
             foreach ($node['submenus'] as $submenuIndex => $submenuId) {
                 $validId = filter_var($submenuId, FILTER_VALIDATE_INT);
-                if (! $validId || ! isset($expectedSubmenus[(int) $validId]) || $expectedSubmenus[(int) $validId] !== (int) $menuId || isset($seenSubmenus[(int) $validId])) {
+                if (! $validId || ! array_key_exists((int) $validId, $expectedSubmenus) || isset($seenSubmenus[(int) $validId])) {
                     return redirect()->to(site_url('admin/navigation'))->with('error', 'Submenu tidak valid atau ditempatkan pada induk yang salah.');
                 }
                 $seenSubmenus[(int) $validId] = true;
