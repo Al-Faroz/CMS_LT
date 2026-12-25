@@ -723,3 +723,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Temuan lintas jenis: field opsi tampilan yang diwajibkan spesifikasi belum tersedia secara merata; Grafik belum memiliki tipe/opsi visualisasi; Statistik belum memiliki format/satuan/definisi metrik; Kalender belum memiliki preferensi tampilan/zona waktu/format dan waktu mulai-selesai; Album belum memiliki opsi tampilan; Embed Internal masih berupa tautan; Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection belum mencakup seluruh metadata/pengaturan yang tercantum dalam §6 spesifikasi.
 - Batas: detail yang belum ditetapkan (Google Drive provider/picker/sync, provider Video, kebijakan moderasi/status item, perilaku embed, upload sebelum Media Library, recurrence, tipe kolom) tidak boleh direka.
 - Audit bersifat statis; bukan browser acceptance. Tidak ada perubahan kode, schema, SQL, dependency, atau data. Commit laporan audit: `327c904205bcd0b644675cf00c636ea8bfe843b9`.
+
+
+### Object Authoring — konfirmasi penghapusan item
+- Kontrak UX spesifikasi OA §4 butir 6 mewajibkan konfirmasi sebelum penghapusan item. Workspace Datatable kini meminta konfirmasi sebelum menghapus baris; repeater pengaturan generik juga meminta konfirmasi sebelum item dihapus.
+- Regression contract ditambahkan pada `tests/unit/DatatableWorkspaceContractTest.php` untuk memastikan penghapusan baris Datatable tetap meminta konfirmasi.
+- Commit source: `0f83425ac39c2ad0421026493311ad52f5c4f489`; commit test: `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
+- CI dan browser acceptance pascaperubahan belum diverifikasi. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
