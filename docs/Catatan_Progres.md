@@ -803,3 +803,23 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Koreksi kompatibilitas: Public Renderer tetap memakai jalur Rich Text lama jika tabel relasi/Object belum tersedia; halaman publik yang ada tidak bergantung pada SQL 008 sebelum skema placement diterapkan. Commit koreksi `0219e09`.
 
 - SQL 008 menggunakan `ALTER TABLE ... DROP CONSTRAINT` agar penggantian CHECK constraint kompatibel dengan target MariaDB/MySQL. Perubahan SQL ini memicu CI ulang.
+
+
+## 2026-12-25 — Implementasi Page Editor Object Placement V1
+
+### Bukti dan kondisi awal
+- Pemilik mengonfirmasi SQL Object Library dan perubahan constraint `page_blocks.block_type` berhasil dieksekusi pada database lokal `cms_lt`.
+- Hasil pemeriksaan yang dilaporkan: `object_reference_blocks = 0` dan `object_placements = 0`. Kondisi nol adalah benar karena belum ada placement yang disimpan; tidak dibuat konten contoh.
+
+### Implementasi repository
+- Page Editor sudah memuat Object Instance berstatus Aktif dan belum dihapus dari registry yang aktif.
+- Editor.js memiliki tool `objectReference` untuk memasang referensi reusable Object; referensi disimpan pada `page_block_object_refs` dan urutan tetap dikelola oleh Page Blocks.
+- Penyimpanan memvalidasi ulang status Aktif, soft-delete, dan status registry di server, lalu menyimpan Page Blocks serta relasi placement dalam satu transaksi.
+- Perbaikan unit ini: pesan setup schema dibuat eksplisit menyebut SQL 007 dan SQL 008; pemilih Object diberi atribut required/accessible; editor menampilkan empty state ketika belum ada Object Aktif untuk dipasang.
+- Menambahkan skrip SQL bernama `database/sql/008_page_editor_object_placement_v1.sql` sebagai dokumentasi eksekusi constraint yang sebelumnya telah dijalankan pemilik. Skrip ini tidak memasukkan data.
+
+### Batas verifikasi
+- Perubahan source dan dokumentasi dikirim ke GitHub pada commit unit ini.
+- Belum menjalankan PHPUnit, CI, atau browser test pada komputer pemilik.
+- Belum ada Object Instance atau placement nyata yang dibuat; belum mengklaim acceptance placement selesai.
+- Public renderer per jenis Object, preview visual Object di canvas, dan pembuatan Object dari konteks Page tetap di luar unit placement dasar ini.
