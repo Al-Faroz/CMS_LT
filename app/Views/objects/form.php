@@ -181,7 +181,11 @@ if (! $isTwoStep) $workspaceStep = 'settings';
      rows.forEach((row,index)=>{
       const tr=document.createElement('tr');
       columns.forEach(col=>{const td=document.createElement('td'),input=document.createElement('input');input.type='text';input.maxLength=1000;input.value=row[col.key]??'';input.setAttribute('aria-label',(col.label||col.key)+' baris '+(index+1));input.addEventListener('input',()=>{row[col.key]=input.value;dirty=true;});td.append(input);tr.append(td);});
-      const td=document.createElement('td'),remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{rows.splice(index,1);dirty=true;draw();});td.append(remove);tr.append(td);body.append(tr);
+      const td=document.createElement('td');
+      const up=document.createElement('button');up.type='button';up.textContent='Naik';up.disabled=index===0;up.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke atas');up.addEventListener('click',()=>{[rows[index-1],rows[index]]=[rows[index],rows[index-1]];dirty=true;draw();});
+      const down=document.createElement('button');down.type='button';down.textContent='Turun';down.disabled=index===rows.length-1;down.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke bawah');down.addEventListener('click',()=>{[rows[index+1],rows[index]]=[rows[index],rows[index+1]];dirty=true;draw();});
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{rows.splice(index,1);dirty=true;draw();});
+      td.append(up,down,remove);tr.append(td);body.append(tr);
      });
      if(rows.length===0){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=Math.max(1,columns.length+1);td.className='empty';td.textContent='Belum ada baris data.';tr.append(td);body.append(tr);}
     };
