@@ -367,3 +367,12 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Commit: `5965b73`, `3040672`, `54ae1b2`, `d1280f7`.
 - Tetap diperlukan eksekusi SQL 002 oleh pemilik. Tanpa tabel, halaman akan menampilkan setup notice dan pencatatan event tidak tersimpan (kegagalan ditulis ke application log).
 - CI terbaru masih perlu diperiksa; verifikasi runtime lokal menunggu pull dan uji pemilik.
+
+
+### Hasil perbaikan loop error Audit Log — 25 Desember 2026
+- Akar penyebab dipastikan: tabel `audit_logs` belum ada karena SQL `database/sql/002_audit_log.sql` belum dijalankan pada database lokal. Writer sudah dibuat fail-safe untuk tidak memblokir logout; reader `Audit::index()` sebelumnya masih query langsung dan memicu error 1146.
+- Reader kini memeriksa keberadaan tabel dan menampilkan instruksi setup SQL jika belum tersedia.
+- Format timestamp audit diperbaiki menggunakan `DateTimeImmutable` UTC agar token milidetik valid untuk kolom DATETIME(3).
+- Regression test diperbaiki agar kompatibel PHPUnit 10.5.
+- CI run #135 pada commit `54bb1a768d6c618278aa85fdb0aa1c78aac7252a`: **success**, PHP 8.2.37 dan 8.4.29 masing-masing **10 tests / 23 assertions**.
+- Sisa tindakan yang wajib dilakukan di lokal: jalankan SQL 002 pada database `cms_lt`; sampai itu dilakukan, UI akan aman menampilkan pesan setup tetapi event audit tidak tersimpan.
