@@ -564,3 +564,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added a regression contract in ObjectWorkspaceContractTest for the schema terminator.
 - Source commit: c1f06c538b0d8c9184fdfb18c6a71b6228d7e141; test commit: 4745e3b57814c3c0e7cbbcd912822160d2286eae.
 - PHPUnit, CI and browser acceptance after this correction remain pending.
+
+
+### 2026-12-25 — Object Workspace CI verification
+- GitHub Actions run #623 passed on PHP 8.2 and PHP 8.4 for the schema-closure regression test: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492.
+- JavaScript parse check passed. Browser acceptance remains pending.
