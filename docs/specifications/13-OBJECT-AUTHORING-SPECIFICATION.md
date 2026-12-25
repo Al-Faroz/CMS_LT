@@ -1,0 +1,162 @@
+# Object Authoring Specification — CMS LT
+
+**Versi:** 1.0.0 | **Tanggal:** 25 Desember 2026  
+**Status:** Baseline desain V1 disetujui pemilik; implementasi dua tahap belum dikerjakan.  
+**Cakupan:** pola authoring, konfigurasi, pengelolaan data, validasi, preview, dan pemeliharaan 14 jenis Object.
+
+## 1. Tujuan dan prinsip
+
+Memisahkan pengaturan Object dari pekerjaan mengelola konten/item ketika keduanya memiliki kebutuhan berbeda. Pola ditentukan karakteristik data, bukan keseragaman UI. Semua Object tetap satu Object Instance reusable dengan lifecycle Draft/Aktif/Nonaktif. Step bukan Object, Page, atau status bisnis baru.
+
+## 2. Matriks pola authoring
+
+| No. | Jenis Object | Pola | Tahap 1 | Tahap 2 |
+|---:|---|---|---|---|
+| 1 | CTA Button | 1 Step | Konfigurasi tombol | — |
+| 2 | Datatable | 2 Step | Identitas, tampilan, definisi kolom | Kelola baris data |
+| 3 | Grafik | 2 Step | Identitas, tipe/opsi grafik, struktur kategori dan seri | Kelola label kategori dan nilai seri |
+| 4 | Statistik | 2 Step | Identitas, format, satuan, definisi/sumber metrik | Kelola nilai dan item metrik |
+| 5 | Kalender | 2 Step | Identitas, tampilan, zona waktu dan preferensi kalender | Kelola agenda/event |
+| 6 | Album Foto Google Drive | 2 Step | Identitas, referensi folder/sumber, opsi tampilan | Kelola item foto/metadata galeri |
+| 7 | Embed Internal | 1 Step | URL internal dan opsi tampilan | — |
+| 8 | Embed HTML | 1 Step | Konten HTML dan opsi penyajian | — |
+| 9 | FAQ / Tanya Jawab | 2 Step | Identitas dan opsi tampilan FAQ | Kelola pertanyaan/jawaban |
+| 10 | Document Library | 2 Step | Identitas dan opsi tampilan pustaka | Kelola dokumen, metadata, dan tautan/file |
+| 11 | Video / Video Gallery | 2 Step | Identitas dan opsi tampilan galeri | Kelola video, metadata, dan urutan |
+| 12 | Pengumuman | 2 Step | Identitas dan opsi tampilan daftar | Kelola item pengumuman |
+| 13 | Testimoni / Ulasan | 2 Step | Identitas dan opsi tampilan | Kelola item testimoni |
+| 14 | Card Collection | 2 Step | Identitas dan opsi tampilan koleksi | Kelola kartu |
+
+**Ringkasan: 3 jenis 1 Step dan 11 jenis 2 Step.**
+
+## 3. Definisi Step
+
+### 3.1 One-step authoring
+
+Satu layar/form menyimpan semua field yang diperlukan. Berlaku untuk CTA Button, Embed Internal, dan Embed HTML. Field umum (nama instance, judul tampilan, deskripsi bila relevan) berada bersama konfigurasi spesifik.
+
+### 3.2 Two-step authoring
+
+Dua ruang kerja yang terhubung pada satu instance:
+
+- **Tahap 1 — Pengaturan Object:** nama/identitas, judul, deskripsi, opsi tampilan, sumber, struktur, dan definisi yang relatif stabil.
+- **Tahap 2 — Kelola Data:** CRUD item/record individual, pengurutan, dan aksi relevan untuk jenis data.
+
+Untuk instance baru, Tahap 1 menyimpan instance Draft terlebih dahulu. Setelah berhasil, pengelola diarahkan ke Tahap 2. Instance tidak otomatis Aktif dan tidak otomatis ditempatkan pada Page. Pengelola dapat kembali ke Tahap 1 tanpa kehilangan item yang telah disimpan. Untuk instance yang sudah ada, workspace menyediakan navigasi jelas antara Pengaturan dan Kelola Data dengan aksi simpan dan feedback terpisah.
+
+## 4. Kontrak UX lintas jenis
+
+1. Jangan meminta pengelola mengedit JSON mentah.
+2. Pertahankan input saat validasi gagal; kegagalan simpan tidak boleh menghapus data lama atau input yang sedang diedit.
+3. Aksi tambah/edit/hapus item berada di konteks daftar item; tidak mengharuskan pengelola mengulang konfigurasi.
+4. Pengelolaan item mendukung urutan bila urutan memengaruhi presentasi.
+5. Empty state menjelaskan bahwa belum ada item dan menyediakan aksi tambah; jangan memasukkan contoh produksi.
+6. Konfirmasi diperlukan untuk penghapusan item dan perubahan struktur yang berpotensi menghilangkan atau mengubah pemetaan data.
+7. Tampilkan indikator jumlah item bila berguna, status simpan, error, dan perubahan belum tersimpan.
+8. Form responsif dan memiliki alternatif keyboard; jangan mengandalkan drag-and-drop saja.
+9. Perubahan instance reusable menampilkan halaman terdampak sebelum mutasi konfigurasi maupun data.
+10. Preview menggunakan konfigurasi dan data tersimpan; preview tidak mengubah lifecycle atau memasang Object ke Page.
+
+## 5. Kontrak data dan penyimpanan
+
+- Object Instance tetap pemilik konfigurasi dan data. Page Block hanya menyimpan referensi instance.
+- Implementasi saat ini menyimpan konfigurasi dalam `object_instances.config_json`. Key harus kompatibel dengan `PublicObjectRenderer`.
+- Tidak ada tabel per jenis Object yang otomatis dibuat hanya karena UI dipisah menjadi dua tahap.
+- CRUD item pada implementasi JSON membaca konfigurasi tersimpan terbaru, memvalidasi payload, menerapkan perubahan pada key terkait, menaikkan `config_version`, dan menyimpan secara atomik.
+- Mutasi dilindungi permission server-side, transaksi, optimistic concurrency/version check, dan Audit Event. Audit tidak mencatat payload pribadi atau secret secara penuh.
+- Perubahan bersamaan tidak boleh menimpa konfigurasi/item lain. Konflik versi harus ditampilkan dan pengguna diminta memuat ulang/menggabungkan, bukan last-write-wins diam-diam.
+- Batas ukuran, jumlah item, strategi pagination, dan pemisahan ke tabel relasional diputuskan berdasarkan pengukuran; jangan mengklaim pagination server-side bila seluruh data masih berada dalam satu JSON.
+- Perubahan penyimpanan/schema wajib memiliki ADR, SQL langsung (bukan Migration/Seeder), strategi kompatibilitas data lama, backup/rollback, serta update ERD dan test.
+
+## 6. Kontrak spesifik per jenis
+
+### 6.1 CTA Button — 1 Step
+Field: label, URL/tujuan, dan opsi tampilan. Validasi label wajib dan URL HTTPS atau path relatif satu-origin sesuai kebijakan. Tidak memerlukan koleksi item.
+
+### 6.2 Datatable — 2 Step
+Tahap 1: judul/deskripsi, definisi kolom (stable key dan label), urutan kolom, opsi tampilan tabel. Tahap 2: daftar baris; tambah/edit/hapus satu baris, dan urutkan bila bermakna. Nilai baris disimpan sebagai object berdasarkan stable key kolom, bukan string TAB yang bergantung urutan kolom.
+
+Aturan perubahan kolom:
+- Reorder kolom tidak mengubah pasangan nilai dengan key.
+- Mengubah label tidak mengubah key.
+- Mengubah/menghapus key yang sudah dipakai baris memerlukan pemetaan eksplisit atau penanganan data terdampak yang ditinjau dan dikonfirmasi.
+- Validasi setiap baris terhadap definisi kolom dan tipe nilainya.
+- Tabel publik memakai semantic table dan empty state jujur.
+
+### 6.3 Grafik — 2 Step
+Tahap 1: tipe/opsi visualisasi, judul, deskripsi, definisi kategori dan seri. Tahap 2: kelola label kategori dan nilai setiap seri. Jumlah nilai harus konsisten dengan kategori; nilai numerik divalidasi. Fallback tabel aksesibel tetap tersedia. Grafik interaktif memerlukan dependency/keputusan terpisah.
+
+### 6.4 Statistik — 2 Step
+Tahap 1: format angka, satuan, label, definisi/sumber metrik. Tahap 2: kelola item metrik dan nilai aktualnya. Jangan menghasilkan angka otomatis atau data contoh. Nilai harus memiliki sumber/definisi yang dapat dijelaskan.
+
+### 6.5 Kalender — 2 Step
+Tahap 1: preferensi tampilan, zona waktu, format tanggal. Tahap 2: CRUD agenda dengan judul, tanggal/waktu mulai-selesai, deskripsi, dan lokasi/tautan bila disepakati. Validasi rentang waktu dan zona waktu; recurrence di luar baseline sampai disetujui.
+
+### 6.6 Album Foto Google Drive — 2 Step
+Tahap 1: referensi folder/sumber dan opsi tampilan. Tahap 2: kelola foto/metadata/caption/urutan. Implementasi saat ini hanya URL folder dan URL gambar manual; jangan mengklaim sinkronisasi/API Google Drive sebelum integrasi dibangun dan diuji.
+
+### 6.7 Embed Internal — 1 Step
+Field URL/path internal dan opsi penyajian. Validasi same-origin/allowlist dan cegah open redirect/SSRF. Tidak memerlukan koleksi item.
+
+### 6.8 Embed HTML — 1 Step
+Editor konten HTML dan opsi penyajian dalam satu layar. Seluruh HTML wajib melewati sanitizer server-side; larang script, event handler, dan URL berbahaya.
+
+### 6.9 FAQ — 2 Step
+Tahap 1: judul/deskripsi dan opsi tampilan. Tahap 2: CRUD pertanyaan/jawaban, urutan, validasi field, dan empty state.
+
+### 6.10 Document Library — 2 Step
+Tahap 1: identitas pustaka dan opsi tampilan. Tahap 2: CRUD dokumen, judul, deskripsi, tipe, file/URL, ukuran/metadata, urutan. Upload mengikuti kontrak Media Library; tautan tidak otomatis berarti file tersimpan ke Media Library.
+
+### 6.11 Video Gallery — 2 Step
+Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD video, judul, deskripsi, provider, URL/video ID, thumbnail/metadata yang didukung, dan urutan. Provider wajib allowlist.
+
+### 6.12 Pengumuman — 2 Step
+Tahap 1: identitas dan opsi daftar/tampilan. Tahap 2: CRUD item pengumuman, judul, isi, tanggal, tautan terkait, dan status item sesuai lifecycle yang kelak disepakati. Penjadwalan otomatis belum termasuk.
+
+### 6.13 Testimoni — 2 Step
+Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD isi, atribusi yang diizinkan, urutan, dan status moderasi hanya setelah kebijakan identitas/izin ditetapkan. Jangan mengarang identitas atau testimoni.
+
+### 6.14 Card Collection — 2 Step
+Tahap 1: identitas dan opsi layout/tampilan koleksi. Tahap 2: CRUD kartu, judul, deskripsi, gambar opsional, tautan, dan urutan. Validasi URL dan referensi Media.
+
+## 7. Validasi dan lifecycle
+
+- Draft dapat disimpan bertahap selama konfigurasi minimum valid untuk penyimpanan.
+- Aktivasi memvalidasi konfigurasi dan seluruh item sesuai kontrak jenis; konfigurasi tidak lengkap tidak dapat Aktif.
+- Hanya Object Aktif dapat dipasang pada Page baru dan dirender publik.
+- Perubahan data pada Object Aktif melalui pemeriksaan halaman terdampak dan konfirmasi; update atomik dan cache scope terkait diinval idasi setelah commit.
+- Kegagalan validasi/penyimpanan mempertahankan versi tersimpan sebelumnya.
+- Trash/restore/purge tetap mengikuti Object lifecycle dan aturan relasi yang sudah ada.
+
+## 8. Tahapan implementasi Object Authoring
+
+1. **OA-01 — Kontrak dan validator:** schema per jenis, normalisasi, server-side validation, kompatibilitas config lama.
+2. **OA-02 — Workspace authoring:** one-step dan two-step navigation, state, permission, unsaved handling.
+3. **OA-03 — Datatable:** definisi kolom, grid CRUD baris, key mapping, concurrency.
+4. **OA-04 — Data collections:** Grafik, Statistik, Kalender, FAQ, Pengumuman, Testimoni, Card Collection.
+5. **OA-05 — External/content collections:** Album Foto Google Drive, Document Library, Video Gallery; integrasi provider tetap unit terpisah.
+6. **OA-06 — Single-step objects:** CTA Button, Embed Internal, Embed HTML.
+7. **OA-07 — Preview, renderer, audit, cache, accessibility, regression:** uji semua 14 jenis dan seluruh alur.
+
+Urutan teknis dapat disesuaikan bila dependency aktual mengharuskan; perubahan urutan dicatat. Jangan mengerjakan integrasi provider sebagai bagian implisit dari UI collection.
+
+## 9. Acceptance criteria
+
+- Tepat 3 jenis memakai 1 Step dan 11 jenis memakai 2 Step sesuai matriks §2.
+- Semua jenis mempunyai field terstruktur, tanpa editor JSON mentah.
+- Two-step Object dapat dibuat, disimpan sebagai Draft, dibuka kembali, berpindah tahap, dan mengelola item tanpa kehilangan data.
+- CRUD item tidak mengharuskan konfigurasi Object diisi ulang.
+- Validasi dilakukan di browser untuk usability dan di server sebagai otoritas.
+- Perubahan kolom Datatable menjaga pemetaan data atau meminta pemetaan eksplisit.
+- Konflik update tidak menimpa perubahan pihak lain secara diam-diam.
+- Aktivasi memvalidasi konfigurasi dan data; hanya Aktif yang dapat dipasang/render.
+- Halaman terdampak, audit, transaksi, dan cache invalidation mengikuti kontrak reusable Object.
+- Empty state tidak berisi data dummy.
+- Seluruh alur keyboard dan responsive diuji; bukti dicatat per test case.
+
+## 10. Batas dan isu lanjutan
+
+Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library interaktif, recurring calendar, penjadwalan pengumuman, moderasi/consent testimoni, file upload khusus, dan pagination server-side untuk dataset besar bukan otomatis bagian pemisahan step. Perubahan dari JSON ke tabel relasional tidak boleh dilakukan tanpa ADR dan SQL langsung terpisah. Field rinci/provider allowlist/limit item dapat berkembang melalui versi spesifikasi dan test terkait.
+
+## 11. Riwayat
+- 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik; implementasi masih perlu dikerjakan dan diuji.
