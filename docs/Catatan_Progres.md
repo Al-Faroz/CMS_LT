@@ -686,3 +686,13 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Page Editor sengaja tetap memakai workspace mandiri sesuai spesifikasi LYT-05, bukan dibungkus ulang oleh shell umum.
 - Validasi GitHub Actions run #296 pada commit `91a8631c308ac523ca10cb05b83c6c913b8b745e`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **14 tests / 45 assertions**. Run #294 untuk Hak Akses juga success pada kedua versi PHP.
 - Status: perbaikan kode sudah di `main` dan CI lulus. Pemeriksaan screenshot/browser ulang setelah pengguna pull masih diperlukan untuk acceptance visual.
+
+## 2026-12-25 — Pemeriksaan menyeluruh halaman yang sudah tersedia dan perapian UI
+- Meninjau seluruh view aplikasi: Dashboard, legacy admin landing, Login, Page Manager list/form/Trash, Page Editor, User Manager list/form, Hak Akses, Audit Log, Pengaturan Sistem, dan halaman status root.
+- Menyederhanakan Dashboard: menghapus subtitle/welcome copy, catatan metrik yang mengulang label, keterangan kecil di setiap quick link, serta footer yang tidak menambah informasi. Data, empty state, dan setup notice tetap dipertahankan.
+- Menyederhanakan Page Manager, form metadata, User Manager, form pengguna, Hak Akses, Audit Log, dan Settings dengan menghapus deskripsi/footnote yang mengulang fungsi atau judul. Helper text yang menjelaskan aturan slug, SEO fallback, dan panjang kata sandi tetap dipertahankan secara ringkas.
+- Menyatukan alert Audit Log dengan komponen warning bersama; menormalkan lebar input form lintas modul dan memperbaiki tampilan field di form grid.
+- Login diselaraskan ke palet hijau CMS. Header branding ganda di Page Editor dihilangkan; workspace editor tetap mandiri sesuai spesifikasi.
+- Menghapus app/Views/admin/index.php yang sudah tidak digunakan karena /admin dirender oleh Admin::index() melalui shared shell.
+- Menambahkan standar wajib di Master Dokumen, Aturan Kerja, dan Layout Specification: seluruh menu manajemen baru harus memakai renderAdmin() + shared shell, fragment .admin-module, komponen bersama, teks ringkas, empty state jujur, permission-aware navigation, dan checklist desktop/mobile. Page Editor adalah pengecualian yang telah ditetapkan.
+- Perubahan kode dilakukan langsung pada main; CI harus diperiksa sebelum menyatakan validasi selesai. Browser acceptance tetap memerlukan pull dan pemeriksaan pemilik pada layar lokal.
