@@ -180,10 +180,12 @@ class ObjectConfigValidator
 
             case 'internal_embed':
                 $path = trim((string) ($config['url'] ?? ''));
-                if ($path !== '' && ! $this->isLocalPath($path)) {
-                    $errors['url'] = 'Embed Internal hanya menerima path relatif satu-origin (contoh: /layanan).';
+                // Existing V1 instances may contain HTTPS URLs from the first form;
+                // keep them readable while new relative paths remain same-origin.
+                if ($path !== '' && ! $this->isLocalPath($path) && ! $this->isHttpsUrl($path)) {
+                    $errors['url'] = 'URL Embed Internal harus HTTPS atau path relatif satu-origin.';
                 } elseif ($requireComplete && $path === '') {
-                    $errors['url'] = 'Path internal wajib diisi.';
+                    $errors['url'] = 'URL internal wajib diisi.';
                 }
                 break;
 
@@ -301,7 +303,16 @@ class ObjectConfigValidator
                     if (empty($column['key']) && ! empty($column['name'])) {
                         $column['key'] = $this->legacyColumnKey((string) $column['name'], $index);
                     }
+                    if (empty($column['label']) && ! empty($column['name'])) {
+                        $column['label'] = (string) $column['name'];
+                    }
                     $config['columns'][$index] = $column;
+                } elseif (is_scalar($column)) {
+                    $label = trim((string) $column);
+                    $config['columns'][$index] = [
+                        'key' => $this->legacyColumnKey($label, $index),
+                        'label' => $label,
+                    ];
                 }
             }
 
@@ -439,6 +450,17 @@ class ObjectConfigValidator
             && ! str_starts_with($path, '//')
             && ! preg_match('/[\x00-\x20\\\\]/', $path)
             && parse_url($path, PHP_URL_SCHEME) === null;
+    }
+
+    private function isHttpsUrl(string $url): bool
+    {
+        if (preg_match('/[\\x00-\\x20\\\\\\\\]/', $url)) return false;
+        $parts = parse_url($url);
+        return is_array($parts)
+            && strtolower((string) ($parts['scheme'] ?? '')) === 'https'
+            && ! empty($parts['host'])
+            && ! isset($parts['user'])
+            && ! isset($parts['pass']);
     }
 
     private function isGoogleDriveUrl(string $url): bool
