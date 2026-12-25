@@ -541,3 +541,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Existing audit logging remains in Object and Page Editor write flows; no duplicate events added.
 - No dedicated public Object/Page cache layer was found in the reviewed path, so no cache invalidation is claimed or introduced.
 - Browser keyboard, screen-reader, responsive and visual acceptance remain pending. No schema, SQL, Migration, Seeder, dependency, or production data changes.
+
+
+## 2026-12-25 — OA-07 regression test correction
+- Fixed `ObjectPreviewContractTest` assertion to search for the literal `$html` token instead of interpolating an undefined PHP variable.
+- Root cause was a double-quoted test expectation; production preview controller was not implicated by this error.
+- Local PHPUnit and CI rerun evidence is pending; OA-07 acceptance remains open.
