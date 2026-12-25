@@ -137,16 +137,26 @@ class PublicObjectRenderer
                     $body = trim((string) ($item['description'] ?? ''));
                     if ($date === '' && $end === '' && $label === '' && $body === '') continue;
                     $displayDate = $date;
-                    if ($date !== '' && $dateFormat !== '') {
-                        try {
-                            $displayDate = (new \DateTimeImmutable($date, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
-                        } catch (\Throwable) {
-                            $displayDate = $date;
+                    $displayEnd = $end;
+                    if ($dateFormat !== '') {
+                        if ($date !== '') {
+                            try {
+                                $displayDate = (new \DateTimeImmutable($date, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
+                            } catch (\Throwable) {
+                                $displayDate = $date;
+                            }
+                        }
+                        if ($end !== '') {
+                            try {
+                                $displayEnd = (new \DateTimeImmutable($end, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
+                            } catch (\Throwable) {
+                                $displayEnd = $end;
+                            }
                         }
                     }
                     $html .= '<article class="object-event">';
                     if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($displayDate) . '</time>';
-                    if ($end !== '') $html .= '<time class="object-event-end" datetime="' . esc($end) . '">' . esc($end) . '</time>';
+                    if ($end !== '') $html .= '<time class="object-event-end" datetime="' . esc($end) . '">' . esc($displayEnd) . '</time>';
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
                     $html .= '</article>';
