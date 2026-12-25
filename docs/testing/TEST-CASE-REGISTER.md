@@ -242,3 +242,16 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 
 ### Verifikasi ulang CI — 25 Desember 2026
 - CI #721 pada branch `main` setelah pembaruan Master/roadmap/test register: PHP 8.2 dan PHP 8.4 Pass. Ini tidak mengubah status browser acceptance yang masih Not Run.
+
+
+| TC-OBJ-060 | FR-070, FR-072 | Kalender | Menolak komponen waktu/offset ISO tidak valid dan waktu selesai sebelum mulai; menerima waktu selesai sama/setelah mulai | Unit | P0 | Pass |
+| TC-OBJ-061 | FR-070, FR-072 | Statistik | Aktivasi menolak metrik tanpa sumber/definisi; Draft parsial tetap dapat disimpan | Unit | P0 | Pass |
+| TC-OBJ-062 | FR-066, FR-072 | Grafik | Tambah kategori/seri tidak menghasilkan nilai 0 sintetis; nilai baru tetap kosong sampai diisi pengelola | Contract | P0 | Pass |
+| TC-OBJ-063 | FR-072 | Kalender Renderer | date_format diterapkan pada tanggal mulai dan selesai; atribut datetime mempertahankan ISO asli | Unit | P1 | Pass |
+
+### Evidence TC-OBJ-060–063
+- Validator tests: ObjectConfigValidatorTest::testCalendarRejectsInvalidClockAndTimezoneOffsetValues, testCalendarRejectsEndBeforeStartAndAcceptsEqualOrLaterEnd, testStatisticActivationRequiresMetricSourceDefinition.
+- Renderer test: PublicObjectRendererTest::testCalendarRendersConfiguredDateFormatAndEndTime.
+- Chart contract: DataCollectionsWorkspaceContractTest::testChartWorkspaceManagesLabelsAndNumericSeriesByCategory.
+- CI #711: PHP 8.2 dan PHP 8.4 masing-masing 80 tests / 451 assertions — Pass.
+- Status Pass hanya untuk automated unit/contract yang disebutkan; tidak menyatakan browser acceptance.
