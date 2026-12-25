@@ -438,3 +438,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan regression test untuk registry 14 jenis, data tabular, sanitasi, URL berbahaya, konfigurasi invalid, dan jenis tak dikenal.
 - Integrasi Google Drive, embed interaktif, dan grafik interaktif tetap belum tersedia; tidak ada simulasi provider.
 - PHPUnit/CI dan browser acceptance belum dijalankan pada saat commit dokumentasi.
+
+
+## 2026-12-25 — Koreksi regression test CTA Object
+- Memperbaiki false positive pada assertion URL berbahaya: pemeriksaan kini menargetkan atribut `class="object-cta"`, bukan substring yang juga terdapat pada wrapper.
+- Tidak ada perubahan perilaku aplikasi, schema, SQL, dependency, atau data.
+- Pengujian ulang dan CI menunggu hasil.
