@@ -95,7 +95,7 @@ class PageEditor extends BaseController
             ]);
         }
 
-        $html = (new \\App\\Libraries\\Pages\\PublicObjectRenderer())->render($instance);
+        $html = (new \App\Libraries\Pages\PublicObjectRenderer())->render($instance);
 
         return $this->response->setJSON([
             'status' => 'ok',
