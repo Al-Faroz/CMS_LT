@@ -1,7 +1,7 @@
 <section class="admin-module">
 <div class="head"><div><h1>Audit Log</h1></div></div>
 <?php if (! $tableReady): ?>
-<div style="padding:16px;border:1px solid #e7c98a;background:#fff8e8;border-radius:10px;margin:20px 0">
+<div class="warning">
 <strong>Tabel Audit Log belum tersedia.</strong>
 <p>Jalankan <code>database/sql/002_audit_log.sql</code> pada database <code>cms_lt</code>.</p>
 </div>
