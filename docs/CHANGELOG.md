@@ -242,3 +242,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan Draft/Terbit, publish/unpublish, Trash/restore, audit event, dan permission server-side.
 - Page Editor, blok, preview, renderer publik, OG image, purge permanen, dan integrasi Navigation belum termasuk perubahan ini.
 - Menambahkan test route terlindungi; SQL lokal dan CI final masih menunggu.
+
+
+## 2026-12-25 — Verifikasi SQL Page Manager V1
+- Pemilik menjalankan `database/sql/003_pages_schema.sql` pada database lokal `cms_lt` melalui phpMyAdmin.
+- Hasil eksekusi menunjukkan `CREATE TABLE` berhasil dan verifikasi `SHOW TABLES LIKE 'pages'` mengembalikan tabel `pages`.
+- `SELECT COUNT(*) AS pages_count FROM pages` menghasilkan 0. Ini adalah kondisi awal yang diharapkan karena SQL tidak memasukkan konten dummy; belum ada halaman yang dibuat.
+- CI untuk koreksi slug dan reserved route terakhir, commit `de2cbb9` (run #160), **success**. CI #159/#158 juga success.
+- Status: schema Pages terverifikasi tersedia pada database lokal. Langkah berikutnya adalah uji UI CRUD, validasi slug, publish/unpublish, Trash/restore, serta pemeriksaan Audit Log untuk setiap event. Page Manager belum accepted sampai skenario tersebut diuji.
