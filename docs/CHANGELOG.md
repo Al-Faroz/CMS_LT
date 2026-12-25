@@ -458,3 +458,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - No schema, SQL script, dependency, or data changes.
 - Commits: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`, `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
 - Runtime/browser and PHPUnit/CI verification remain pending.
+
+## 2026-12-25 — Object Authoring V1
+- Menetapkan pola 1 Step untuk CTA Button, Embed Internal, Embed HTML; pola 2 Step untuk 11 jenis Object koleksi.
+- Menambahkan Object Authoring Specification sebagai acuan tunggal field, workflow, validasi, penyimpanan, dan acceptance per jenis.
+- Memperbarui Master, roadmap, FR, Data Rules, UI/UX, Layout, Workflow, IA, diagram activity/sequence/lifecycle, ADR-022, dan 13 test case Object Authoring.
+- Tidak mengubah source aplikasi, schema, SQL, dependency, atau data. Implementasi dan acceptance authoring masih menunggu.
