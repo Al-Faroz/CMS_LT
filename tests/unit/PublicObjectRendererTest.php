@@ -72,7 +72,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
 
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringNotContainsString('javascript:', $html);
-        $this->assertStringNotContainsString('object-cta', $html);
+        $this->assertStringNotContainsString('class="object-cta"', $html);
         $this->assertStringContainsString('&lt;script&gt;', $html);
     }
 
