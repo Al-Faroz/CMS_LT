@@ -2,38 +2,189 @@
 
 namespace App\Libraries\Pages;
 
+/**
+ * Server-side renderer for reusable Object instances.
+ *
+ * The renderer deliberately consumes a small, documented configuration
+ * vocabulary. Provider-backed features remain links/status text until their
+ * integrations are implemented; no external content is fetched while rendering.
+ */
 class PublicObjectRenderer
 {
+    private const ITEM_TYPES = [
+        'calendar', 'google_drive_album', 'document_library', 'video_gallery',
+        'announcement', 'testimonial', 'card_collection',
+    ];
+
     public function render(array $instance): string
     {
         $config = json_decode((string) ($instance['config_json'] ?? ''), true);
-        if (! is_array($config)) return '';
+        if (! is_array($config) || array_is_list($config) && $config !== []) {
+            return '';
+        }
+
         $type = (string) ($instance['type_code'] ?? '');
+        $allowed = [
+            'cta_button', 'datatable', 'chart', 'statistic', 'calendar',
+            'google_drive_album', 'internal_embed', 'html_embed', 'faq',
+            'document_library', 'video_gallery', 'announcement', 'testimonial',
+            'card_collection',
+        ];
+        if (! in_array($type, $allowed, true)) {
+            return '';
+        }
+
         $title = trim((string) ($config['title'] ?? $instance['name'] ?? ''));
         $description = trim((string) ($config['description'] ?? ''));
         $html = '<section class="public-object public-object-' . esc($type) . '">';
         if ($title !== '') $html .= '<h2>' . esc($title) . '</h2>';
         if ($description !== '') $html .= '<p>' . esc($description) . '</p>';
+
         $items = is_array($config['items'] ?? null) ? $config['items'] : [];
-        if ($type === 'cta_button') {
-            $url = $this->safeUrl((string) ($config['url'] ?? ''));
-            if ($url !== '') $html .= '<p><a class="object-cta" href="' . esc($url) . '">' . esc((string) ($config['label'] ?? 'Selengkapnya')) . '</a></p>';
-        } elseif ($type === 'faq') {
-            foreach ($items as $item) if (is_array($item)) $html .= '<details><summary>' . esc((string) ($item['question'] ?? '')) . '</summary><p>' . esc((string) ($item['answer'] ?? '')) . '</p></details>';
-        } elseif ($type === 'statistic') {
-            foreach ($items as $item) if (is_array($item)) $html .= '<div class="object-stat"><strong>' . esc((string) ($item['value'] ?? '')) . '</strong><span>' . esc((string) ($item['label'] ?? '')) . '</span></div>';
-        } elseif (in_array($type, ['datatable', 'chart', 'calendar', 'google_drive_album', 'internal_embed', 'html_embed', 'document_library', 'video_gallery', 'announcement', 'testimonial', 'card_collection'], true)) {
-            foreach ($items as $item) {
-                if (! is_array($item)) continue;
-                $label = (string) ($item['title'] ?? $item['label'] ?? $item['name'] ?? '');
-                $body = (string) ($item['description'] ?? $item['text'] ?? $item['content'] ?? '');
-                $url = $this->safeUrl((string) ($item['url'] ?? ''));
-                $html .= '<article class="object-item"><h3>' . esc($label) . '</h3>';
-                if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
-                if ($url !== '') $html .= '<p><a href="' . esc($url) . '">Buka</a></p>';
-                $html .= '</article>';
-            }
+        switch ($type) {
+            case 'cta_button':
+                $url = $this->safeUrl((string) ($config['url'] ?? ''));
+                if ($url !== '') {
+                    $html .= '<p><a class="object-cta" href="' . esc($url) . '">' .
+                        esc((string) ($config['label'] ?? 'Selengkapnya')) . '</a></p>';
+                }
+                break;
+
+            case 'statistic':
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $html .= '<div class="object-stat"><strong>' . esc((string) ($item['value'] ?? '')) .
+                        '</strong><span>' . esc((string) ($item['label'] ?? '')) . '</span></div>';
+                }
+                break;
+
+            case 'faq':
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $question = trim((string) ($item['question'] ?? ''));
+                    $answer = trim((string) ($item['answer'] ?? ''));
+                    if ($question === '' && $answer === '') continue;
+                    $html .= '<details><summary>' . esc($question) . '</summary><p>' . esc($answer) . '</p></details>';
+                }
+                break;
+
+            case 'datatable':
+                $columns = is_array($config['columns'] ?? null) ? $config['columns'] : [];
+                $rows = is_array($config['rows'] ?? null) ? $config['rows'] : $items;
+                if ($columns !== [] && $rows !== []) {
+                    $html .= '<div class="object-table-wrap"><table><thead><tr>';
+                    foreach ($columns as $column) {
+                        $label = is_array($column) ? ($column['label'] ?? $column['name'] ?? '') : $column;
+                        $html .= '<th scope="col">' . esc((string) $label) . '</th>';
+                    }
+                    $html .= '</tr></thead><tbody>';
+                    foreach ($rows as $row) {
+                        if (! is_array($row)) continue;
+                        $html .= '<tr>';
+                        foreach ($columns as $column) {
+                            $key = is_array($column) ? (string) ($column['key'] ?? $column['name'] ?? '') : (string) $column;
+                            $value = $row[$key] ?? '';
+                            $html .= '<td>' . esc(is_scalar($value) ? (string) $value : '') . '</td>';
+                        }
+                        $html .= '</tr>';
+                    }
+                    $html .= '</tbody></table></div>';
+                }
+                break;
+
+            case 'chart':
+                // Accessible data fallback; an interactive chart library is not bundled here.
+                $labels = is_array($config['labels'] ?? null) ? $config['labels'] : [];
+                $series = is_array($config['series'] ?? null) ? $config['series'] : [];
+                if ($labels !== [] && $series !== []) {
+                    $html .= '<div class="object-chart-data"><table><thead><tr><th scope="col">Kategori</th>';
+                    foreach ($series as $entry) {
+                        if (! is_array($entry)) continue;
+                        $html .= '<th scope="col">' . esc((string) ($entry['name'] ?? 'Seri')) . '</th>';
+                    }
+                    $html .= '</tr></thead><tbody>';
+                    foreach ($labels as $index => $label) {
+                        $html .= '<tr><th scope="row">' . esc((string) $label) . '</th>';
+                        foreach ($series as $entry) {
+                            if (! is_array($entry)) continue;
+                            $values = is_array($entry['data'] ?? null) ? $entry['data'] : [];
+                            $value = $values[$index] ?? '';
+                            $html .= '<td>' . esc(is_scalar($value) ? (string) $value : '') . '</td>';
+                        }
+                        $html .= '</tr>';
+                    }
+                    $html .= '</tbody></table></div>';
+                }
+                break;
+
+            case 'calendar':
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $date = trim((string) ($item['date'] ?? $item['start'] ?? ''));
+                    $label = trim((string) ($item['title'] ?? $item['label'] ?? ''));
+                    $body = trim((string) ($item['description'] ?? ''));
+                    if ($date === '' && $label === '' && $body === '') continue;
+                    $html .= '<article class="object-event">';
+                    if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($date) . '</time>';
+                    if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
+                    if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
+                    $html .= '</article>';
+                }
+                break;
+
+            case 'google_drive_album':
+                $folderUrl = $this->safeUrl((string) ($config['folder_url'] ?? $config['url'] ?? ''));
+                if ($folderUrl !== '') {
+                    $html .= '<p><a href="' . esc($folderUrl) . '" rel="noopener noreferrer">Lihat album foto di Google Drive</a></p>';
+                }
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
+                    $caption = trim((string) ($item['caption'] ?? $item['title'] ?? ''));
+                    if ($image === '') continue;
+                    $html .= '<figure><img loading="lazy" src="' . esc($image) . '" alt="' . esc($caption) . '">';
+                    if ($caption !== '') $html .= '<figcaption>' . esc($caption) . '</figcaption>';
+                    $html .= '</figure>';
+                }
+                break;
+
+            case 'internal_embed':
+                $url = $this->safeUrl((string) ($config['url'] ?? ''));
+                if ($url !== '') {
+                    $html .= '<p><a href="' . esc($url) . '">Buka konten terkait</a></p>';
+                }
+                break;
+
+            case 'html_embed':
+                // Only the existing RichTextSanitizer allowlist is permitted here.
+                $html .= (new RichTextSanitizer())->sanitize((string) ($config['html'] ?? ''));
+                break;
+
+            case 'document_library':
+            case 'video_gallery':
+            case 'announcement':
+            case 'testimonial':
+            case 'card_collection':
+                foreach ($items as $item) {
+                    if (! is_array($item)) continue;
+                    $label = trim((string) ($item['title'] ?? $item['label'] ?? $item['name'] ?? ''));
+                    $body = trim((string) ($item['description'] ?? $item['text'] ?? $item['content'] ?? ''));
+                    $url = $this->safeUrl((string) ($item['url'] ?? $item['video_url'] ?? ''));
+                    $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
+                    if ($label === '' && $body === '' && $url === '' && $image === '') continue;
+                    $html .= '<article class="object-item">';
+                    if ($image !== '') $html .= '<img loading="lazy" src="' . esc($image) . '" alt="' . esc($label) . '">';
+                    if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
+                    if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
+                    if ($url !== '') {
+                        $linkLabel = $type === 'video_gallery' ? 'Tonton video' : ($type === 'document_library' ? 'Buka dokumen' : 'Buka');
+                        $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';
+                    }
+                    $html .= '</article>';
+                }
+                break;
         }
+
         $html .= '</section>';
         return $html === '<section class="public-object public-object-' . esc($type) . '"></section>' ? '' : $html;
     }
@@ -42,8 +193,7 @@ class PublicObjectRenderer
     {
         $url = trim($url);
         if ($url === '' || preg_match('/[\x00-\x20]/', $url)) return '';
-        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) return $url;
-        return $scheme === 'https' ? $url : '';
+        return strtolower((string) parse_url($url, PHP_URL_SCHEME)) === 'https' ? $url : '';
     }
 }
