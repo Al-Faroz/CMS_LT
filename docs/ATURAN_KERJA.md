@@ -165,3 +165,15 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - CSS komponen modul harus di-scope pada root `.admin-module` atau komponen unik modul agar tidak menimpa shell maupun modul lain.
 - Page Editor adalah pengecualian yang disengaja: workspace mandiri sesuai LYT-05.
 - Sebelum menambah/mengubah modul, periksa konsistensi tampilan bersama minimal pada Dashboard, Page Manager, User Manager, Hak Akses, Audit Log, dan Settings.
+
+## Standar Konsistensi Semua Menu Manajemen (wajib)
+1. **Satu shell untuk semua menu.** Setiap halaman/menu manajemen baru wajib dirender melalui BaseController::renderAdmin() dan app/Views/layouts/admin_shell.php. Jangan membuat sidebar, topbar, breadcrumb, brand header, atau layout halaman manajemen sendiri.
+2. **View berupa fragment.** View modul hanya berisi konten di dalam root .admin-module. Dilarang menambahkan doctype, html, head, body, atau CSS global untuk :root, *, body, main, a, dan button pada view yang dirender oleh shell.
+3. **Gunakan komponen bersama.** Judul dan aksi halaman memakai pola .head dan .actions; tabel, form, tombol, panel, alert, status, dan empty state memakai primitive/class bersama di admin_shell.php. Jangan membuat varian visual baru tanpa kebutuhan yang jelas dan persetujuan desain.
+4. **Hierarki sederhana.** Judul halaman cukup satu kali. Aksi utama berada di area header; gunakan satu tombol primary untuk aksi utama. Jangan mengulang nama aplikasi, nama area, breadcrumb, tombol Dashboard, atau identitas role di isi halaman karena sudah tersedia di shell.
+5. **Hilangkan teks yang tidak bekerja.** Jangan menambahkan paragraf pembuka, penjelasan fitur, catatan footer, atau helper text yang hanya mengulang judul/label. Pertahankan hanya instruksi yang diperlukan untuk mencegah kesalahan, menjelaskan aturan input, status integrasi, konsekuensi aksi, atau kebutuhan setup.
+6. **Data jujur.** Empty state menyebutkan kondisi secara singkat. Dilarang menampilkan dummy, angka simulasi, atau status yang tidak bersumber dari database/runtime.
+7. **Responsif dan aksesibel.** Semua menu baru harus berfungsi pada desktop, tablet, dan mobile; tabel lebar memakai scroll terkontrol atau pola responsif; form tidak boleh overflow; kontrol harus memiliki label, focus-visible, dan alternatif keyboard untuk aksi drag/reorder.
+8. **Permission dan navigasi.** Item sidebar hanya ditambahkan setelah route dan permission server-side tersedia. Set active navigation key yang benar; jangan menyembunyikan akses hanya dengan CSS.
+9. **Pengecualian terbatas.** Workspace Page Editor boleh berdiri sendiri sesuai LYT-05 karena kebutuhan ruang kerja editor. Pengecualian ini tidak berlaku untuk menu manajemen biasa.
+10. **Checklist sebelum commit.** Periksa tampilan dan fungsi Dashboard, Page Manager (list/form/Trash), User Manager (list/form), Hak Akses, Audit Log, Settings, Page Editor, dan Login yang relevan; uji breakpoint desktop/mobile, navigasi, form, empty/setup/error state, serta permission. Catat hasil nyata pada Catatan Progres.
