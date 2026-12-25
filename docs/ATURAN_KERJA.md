@@ -157,3 +157,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Sidebar dibangun dari permission aktif di server; menyembunyikan tautan bukan pengganti filter server-side. Jangan menambahkan tautan modul sebelum route dan permission-nya tersedia.
 - Dashboard hanya menampilkan statistik dari tabel nyata dan permission yang dimiliki pengguna. Tabel kosong/tidak tersedia ditangani dengan empty/setup state; dilarang membuat data simulasi.
 - Setiap perubahan shell/dashboard wajib menjaga desktop sidebar collapse, mobile drawer, logout POST+CSRF, focus-visible, reduced motion, dan pembatasan akses server-side.
+
+
+## 2026-12-25 — Kontrak view untuk shared Management Shell
+- View yang dirender melalui `BaseController::renderAdmin()` wajib berupa fragment konten, bukan dokumen HTML lengkap. Jangan keluarkan `<!doctype>`, `<html>`, `<head>`, `<body>`, atau CSS global untuk `body`, `main`, `a`, `button`, `:root`, dan universal selector.
+- Layout global (sidebar, topbar, workspace, background, typography dasar, dan navigasi) hanya dimiliki `app/Views/layouts/admin_shell.php`.
+- CSS komponen modul harus di-scope pada root `.admin-module` atau komponen unik modul agar tidak menimpa shell maupun modul lain.
+- Page Editor adalah pengecualian yang disengaja: workspace mandiri sesuai LYT-05.
+- Sebelum menambah/mengubah modul, periksa konsistensi tampilan bersama minimal pada Dashboard, Page Manager, User Manager, Hak Akses, Audit Log, dan Settings.
