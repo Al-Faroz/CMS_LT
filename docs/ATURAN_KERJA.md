@@ -247,3 +247,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 3. Statistik, Kalender, FAQ, Pengumuman, Testimoni, dan Card Collection menggunakan key konfigurasi yang sudah ditetapkan (`items`); jangan membuat schema baru untuk kebutuhan UI.
 4. Penghapusan item meminta konfirmasi. Empty state tidak boleh memuat item contoh.
 5. Validasi server-side `ObjectConfigValidator` tetap menjadi otoritas. Jangan menyatakan chart interaktif, sumber data otomatis, atau provider integration tersedia tanpa implementasi terpisah.
+
+
+## Aturan khusus OA-05 — Koleksi konten eksternal
+1. Google Drive Album hanya menyimpan URL folder sebagai referensi dan daftar foto manual (`image_url`, `caption`) sampai provider integration benar-benar diimplementasikan dan diuji. Jangan menyebutnya sinkronisasi otomatis.
+2. Document Library menyimpan metadata dokumen dan URL; jangan mengklaim upload, penyimpanan file, atau integrasi Media Library jika belum tersedia.
+3. Video Gallery menyimpan metadata dan URL video; jangan mengklaim provider validation atau embed player otomatis tanpa implementasi terpisah.
+4. Semua koleksi memakai key `items`, mendukung CRUD, konfirmasi hapus, dan reorder dengan kontrol tombol/keyboard.
+5. Validasi server-side `ObjectConfigValidator` tetap menjadi otoritas; input URL client tidak menggantikan pemeriksaan server.
