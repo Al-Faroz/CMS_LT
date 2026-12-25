@@ -208,3 +208,6 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 2. Data yang berasal dari konfigurasi Object harus di-escape sesuai konteks; HTML hanya boleh melewati sanitizer yang sudah ada. URL publik hanya boleh menggunakan kebijakan allowlist yang dinyatakan pada spesifikasi.
 3. Fitur yang memerlukan provider eksternal atau library visualisasi tidak boleh disimulasikan. Sampai integrasi nyata tersedia, tampilkan tautan/data fallback yang jujur dan catat batas implementasinya.
 4. Jangan menyatakan renderer diterima sebelum PHPUnit/CI dan pemeriksaan browser lokal memiliki bukti aktual.
+
+
+5. Assertion regression test harus memeriksa elemen/atribut target secara spesifik; hindari pencarian substring yang juga dapat cocok dengan nama class induk atau identifier lain.
