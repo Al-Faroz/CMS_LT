@@ -198,11 +198,11 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Browser acceptance belum dilakukan.
 
 
-| TC-OBJ-052 | FR-072 | Object Preview | Preview read-only, memakai renderer publik yang sama, hanya Object Aktif dan type enabled | Contract | P0 | Not Run |
-| TC-OBJ-053 | FR-072 | Renderer URL | URL berbahaya, protocol-relative, host malformed, dan URL ber-kredensial ditolak; HTTPS valid/path relatif diterima | Unit | P0 | Not Run |
-| TC-OBJ-054 | FR-072 | Renderer collections | Data terstruktur untuk Statistik, Kalender, Album, FAQ, Dokumen, Video, Pengumuman, Testimoni, Card ditampilkan tanpa output mentah/undefined | Unit | P0 | Not Run |
-| TC-OBJ-055 | FR-072 | Renderer links | Action links memakai rel noopener noreferrer; HTML Embed tetap disanitasi | Unit | P0 | Not Run |
-| TC-OBJ-056 | FR-072 | Audit and cache | Existing audit write flows retained; cache invalidation only if an actual cache layer exists | Review | P1 | Not Run |
+| TC-OBJ-052 | FR-072 | Object Preview | Preview read-only, memakai renderer publik yang sama, hanya Object Aktif dan type enabled | Contract | P0 | Pass |
+| TC-OBJ-053 | FR-072 | Renderer URL | URL berbahaya, protocol-relative, host malformed, dan URL ber-kredensial ditolak; HTTPS valid/path relatif diterima | Unit | P0 | Pass |
+| TC-OBJ-054 | FR-072 | Renderer collections | Data terstruktur untuk Statistik, Kalender, Album, FAQ, Dokumen, Video, Pengumuman, Testimoni, Card ditampilkan tanpa output mentah/undefined | Unit | P0 | Pass |
+| TC-OBJ-055 | FR-072 | Renderer links | Action links memakai rel noopener noreferrer; HTML Embed tetap disanitasi | Unit | P0 | Pass |
+| TC-OBJ-056 | FR-072 | Audit and cache | Existing audit write flows retained; cache invalidation only if an actual cache layer exists | Review | P1 | Pass |
 | TC-OBJ-057 | FR-072 | Accessibility | Semantic tables, FAQ disclosure, image alt, keyboard and responsive behavior verified in browser | Browser | P0 | Not Run |
 
 ### Evidence OA-07 — Pending
@@ -211,7 +211,14 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Browser keyboard/screen-reader/responsive/visual acceptance belum dilakukan.
 
 
-### OA-07 — koreksi test contract
-- `ObjectPreviewContractTest` awal gagal pada assertion source karena `$html` terinterpolasi di expected string, bukan karena endpoint preview gagal.
-- Assertion telah diperbaiki pada commit `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
-- TC-OBJ-052 tetap Not Run sampai PHPUnit ulang/CI berhasil; TC-OBJ-053–057 mengikuti bukti test dan browser masing-masing.
+### OA-07 — hasil koreksi dan verifikasi
+- `ObjectPreviewContractTest` awal gagal pada assertion source karena `$html` terinterpolasi di expected string, bukan karena endpoint preview gagal. Assertion diperbaiki pada commit `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
+- Pemilik mengonfirmasi PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67: **66 tests, 398 assertions — OK**.
+- GitHub Actions run #610 pada commit `ccb7a0a0423690382b73055da2b217c0350db7c5` **success**; job PHP 8.2 dan PHP 8.4 keduanya success.
+- TC-OBJ-052–056 berstatus Pass berdasarkan contract/unit tests dan review source. TC-OBJ-057 tetap Not Run karena keyboard, screen-reader, responsive, dan visual acceptance harus diuji di browser.
+
+
+### Evidence OA-07 — final automated verification
+- Local owner verification: PHP 8.2.12 / PHPUnit 10.5.67 — **66 tests / 398 assertions — OK**.
+- CI run #610: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629 — PHP 8.2 and PHP 8.4 jobs **success**.
+- TC-OBJ-052–056: Pass. TC-OBJ-057: Not Run (browser acceptance outstanding).
