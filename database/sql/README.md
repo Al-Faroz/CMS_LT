@@ -37,15 +37,15 @@ Run after SQL 001, 002, and 003. It creates `page_blocks` for Editor.js block id
 
 ### CKEditor 5 activation
 
-The Page Editor loads pinned Editor.js 2.31.0 and CKEditor 5 49.3.2 browser builds from their official CDNs. Set `CKEDITOR_LICENSE_KEY` in the local `.env` file; do not commit the key. The current integration uses the CKEditor Cloud CDN, which requires a commercial license key. CKEditor documents a free commercial Cloud plan with a limit of 1,000 editor loads per month; confirm its usage limit and domain/environment terms before production use. A GPL key is not accepted by the Cloud CDN. Do not switch to the self-hosted GPL build without an explicit project licensing decision.
+The Page Editor loads pinned Editor.js 2.31.0 and CKEditor 5 49.3.2 browser builds from their official CDNs. The CKEditor license key is managed through **Admin → Pengaturan Sistem**, not `.env`. Run SQL 005 below, then an Administrator Sistem can replace or clear the key at any time without editing files or redeploying. The key is stored in `system_settings` and is sent to authenticated Page Editor pages because CKEditor validates it in the browser. It is not a server-only secret; do not expose it in public pages, logs, screenshots, or source control.
 
-Example local setting (replace the placeholder with the key issued by CKEditor):
+## 005 — System Settings
 
-```ini
-CKEDITOR_LICENSE_KEY = your-issued-license-key
-```
+File: `005_system_settings_schema.sql`
 
-If the key is absent, Page Editor displays a setup notice and disables content saving. No trial key may be used for production. The CMS application does not include or commit any license key.
+Run after `001_identity_schema.sql` and `002_audit_log.sql`. Creates `system_settings` only; does not insert a license key or any dummy settings. The `settings.manage` permission protects the settings screen and update endpoint. Use Admin → Pengaturan Sistem to set, replace, or clear `ckeditor_license_key`. The application audit records whether a key was configured before/after, never the key value itself.
+
+The key field is write-only in the UI: the current key is never rendered back into the page. A blank field leaves the current key unchanged; the explicit checkbox clears it.
 
 ## Provision the first Administrator Sistem
 
