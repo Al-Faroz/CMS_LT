@@ -430,3 +430,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Belum menjalankan PHPUnit, CI, atau browser acceptance test.
 
 - Koreksi namespace PHP pada pemanggilan PublicObjectRenderer di endpoint preview (commit `8ca6b5ef00fa8157793976899196691659b4e83f`).
+
+
+## 2026-12-25 — Public Object Renderer per jenis
+- Menambahkan presentasi khusus untuk seluruh 14 jenis Object, termasuk tabel data aksesibel untuk Datatable/Grafik.
+- HTML Embed menggunakan RichTextSanitizer; output teks di-escape dan URL dibatasi ke HTTPS/path relatif satu-origin.
+- Menambahkan regression test untuk registry 14 jenis, data tabular, sanitasi, URL berbahaya, konfigurasi invalid, dan jenis tak dikenal.
+- Integrasi Google Drive, embed interaktif, dan grafik interaktif tetap belum tersedia; tidak ada simulasi provider.
+- PHPUnit/CI dan browser acceptance belum dijalankan pada saat commit dokumentasi.
