@@ -512,3 +512,13 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added structured item CRUD and accessible up/down ordering for Statistic, Calendar, FAQ, Announcement, Testimonial, and Card Collection.
 - Added `tests/unit/DataCollectionsWorkspaceContractTest.php`; CI verification is pending.
 - No schema, SQL, Migration, Seeder, dependency, or production data changes. No provider or interactive chart integration is implied.
+
+
+## 2026-12-25 — OA-04 local verification and OA-05 external collections
+- Owner confirmed OA-04 local suite: PHP 8.2.12 / PHPUnit 10.5.67, 54 tests / 330 assertions — OK.
+- Added structured Google Drive Album manual photo entries (`image_url`, `caption`) while retaining folder URL as a reference only.
+- Added Document Library item editor (`title`, `description`, `url`) and Video Gallery item editor (`title`, `description`, `video_url`).
+- External collection items support add/edit/delete confirmation and accessible up/down ordering; payload remains `config_json.items`.
+- Explicitly documented provider boundaries: no Drive folder sync, Media Library upload, provider validation, or automatic video embed.
+- Added `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; CI verification pending.
+- No schema, SQL, Migration, Seeder, dependency, or production data changes.
