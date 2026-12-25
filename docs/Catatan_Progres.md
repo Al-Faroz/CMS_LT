@@ -1153,3 +1153,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Hasil rinci: `docs/audits/OBJECT_AUTHORING_GAP_AUDIT_2026-12-25.md`.
 - Audit menemukan kesenjangan pada field opsi tampilan dan field spesifik beberapa Object. Integrasi provider dan kebijakan yang belum diputuskan tetap dipisahkan; tidak dibuat asumsi implementasi.
 - Commit: `327c904205bcd0b644675cf00c636ea8bfe843b9`. Audit statis saja; belum ada perubahan aplikasi atau acceptance browser.
+
+
+## 2026-12-25 — Perbaikan konfirmasi penghapusan Object
+- Memperbaiki dua jalur penghapusan yang belum mengikuti OA §4.6: hapus baris Datatable dan hapus item pada repeater pengaturan generik kini meminta konfirmasi eksplisit.
+- Menambahkan regression contract untuk konfirmasi penghapusan baris Datatable.
+- Source commit `0f83425ac39c2ad0421026493311ad52f5c4f489`; test commit `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
+- CI dan browser acceptance pascaperubahan belum diverifikasi. Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data.
