@@ -125,9 +125,9 @@ class PublicObjectRenderer
                 $timezoneName = trim((string) ($config['timezone'] ?? ''));
                 $dateFormat = trim((string) ($config['date_format'] ?? ''));
                 try {
-                    $calendarTimezone = new \\DateTimeZone($timezoneName !== '' ? $timezoneName : 'UTC');
-                } catch (\\Throwable) {
-                    $calendarTimezone = new \\DateTimeZone('UTC');
+                    $calendarTimezone = new \DateTimeZone($timezoneName !== '' ? $timezoneName : 'UTC');
+                } catch (\Throwable) {
+                    $calendarTimezone = new \DateTimeZone('UTC');
                 }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
@@ -139,8 +139,8 @@ class PublicObjectRenderer
                     $displayDate = $date;
                     if ($date !== '' && $dateFormat !== '') {
                         try {
-                            $displayDate = (new \\DateTimeImmutable($date, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
-                        } catch (\\Throwable) {
+                            $displayDate = (new \DateTimeImmutable($date, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
+                        } catch (\Throwable) {
                             $displayDate = $date;
                         }
                     }
