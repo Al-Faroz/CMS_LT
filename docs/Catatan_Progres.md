@@ -729,3 +729,12 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Permission `navigation.*` yang sudah terdaftar pada SQL Identity digunakan untuk route server-side. Navigation Manager ditambahkan ke sidebar dan akses cepat Dashboard sesuai permission.
 - Batas implementasi saat ini: drag-and-drop tree, permanent purge, preview struktur sebelum simpan, dan public navigation renderer belum termasuk unit ini. Pengurutan naik/turun dan pemilihan parent tersedia sebagai kontrol non-drag.
 - SQL 006 harus dijalankan lokal sebelum membuka menu. CI dan verifikasi runtime lokal masih harus dilakukan; belum menyatakan tahap Navigation Manager accepted.
+
+
+## 2026-12-25 — SQL Navigation Manager terverifikasi lokal
+- Pemilik menjalankan `database/sql/006_navigation_schema.sql` pada database lokal `cms_lt`.
+- Hasil phpMyAdmin: ketiga kueri verifikasi berhasil; tabel `navigation_menus` dan `navigation_submenus` ditemukan; jumlah awal masing-masing 0.
+- Ini mengonfirmasi schema Navigation Manager tersedia dan tidak ada konten navigasi dummy yang dibuat.
+- Implementasi berikutnya menambahkan endpoint penyimpanan susunan tree secara atomik: server memeriksa seluruh ID Menu/Submenu, menolak duplikasi/item hilang, mengizinkan perubahan parent Submenu, lalu menyimpan urutan dan relasi dalam satu transaksi. Route dilindungi permission `navigation.reorder`.
+- UI drag-and-drop belum dipasang; endpoint tree-save belum digunakan oleh antarmuka. Kontrol naik/turun dan form ubah parent yang sudah ada tetap menjadi jalur UI aktif saat ini.
+- CI untuk endpoint dan seluruh suite setelah commit terakhir masih menunggu hasil. Belum ada acceptance browser Navigation Manager.
