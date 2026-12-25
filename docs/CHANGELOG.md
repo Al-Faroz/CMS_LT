@@ -504,3 +504,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added Datatable contract coverage and TC-OBJ-036–039.
 - CI run #555 passed: PHP 8.2.37 and 8.4.29, each 51 tests / 307 assertions.
 - Local browser/MariaDB acceptance remains pending; no schema/SQL/Migration/Seeder/dependency/data changes.
+
+
+## 2026-12-25 — OA-03 local verification and OA-04 data collections
+- Owner confirmed local OA-03 suite: PHP 8.2.12 / PHPUnit 10.5.67, 51 tests / 308 assertions — OK.
+- Implemented structured data workspace for Chart labels and numeric series, including add/remove/reorder and positional value alignment.
+- Added structured item CRUD and accessible up/down ordering for Statistic, Calendar, FAQ, Announcement, Testimonial, and Card Collection.
+- Added `tests/unit/DataCollectionsWorkspaceContractTest.php`; CI verification is pending.
+- No schema, SQL, Migration, Seeder, dependency, or production data changes. No provider or interactive chart integration is implied.
