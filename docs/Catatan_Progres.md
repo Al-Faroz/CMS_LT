@@ -851,3 +851,21 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Kualitas presentasi khusus 14 jenis Object tetap perlu ditingkatkan pada pekerjaan renderer berikutnya.
 
 - Koreksi pemeriksaan source setelah commit awal: namespace `PublicObjectRenderer` pada controller diperbaiki agar valid sebagai PHP FQCN. Commit koreksi: `8ca6b5ef00fa8157793976899196691659b4e83f`.
+
+
+## 2026-12-25 — Public Object Renderer: presentasi spesifik 14 jenis
+
+### Implementasi
+- Mengganti renderer generik dengan cabang render spesifik untuk seluruh 14 kode registry: CTA Button, Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, FAQ, Document Library, Video/Video Gallery, Pengumuman, Testimoni/Ulasan, dan Card Collection.
+- Datatable dan Grafik menyajikan fallback data berbentuk tabel HTML yang dapat dibaca tanpa JavaScript. Ini bukan klaim grafik interaktif.
+- Embed HTML memakai RichTextSanitizer yang sudah tersedia. Semua teks di-escape; URL hanya menerima HTTPS atau path relatif satu-origin. Renderer tidak melakukan fetch ke provider eksternal.
+- Menambahkan `tests/unit/PublicObjectRendererTest.php` untuk cakupan 14 jenis, tabel data, sanitasi HTML, URL berbahaya, konfigurasi invalid, dan kode jenis tidak dikenal.
+
+### File dan commit
+- `app/Libraries/Pages/PublicObjectRenderer.php`: `89b11e5fd9e6bea0af7117c8d4484089115048f4`
+- `tests/unit/PublicObjectRendererTest.php`: `4f2aab13e540a79d438cd95bc171dab7cb6920f8`
+
+### Batas dan verifikasi
+- Belum menjalankan PHPUnit atau browser test; test baru merupakan regression coverage yang menunggu CI/lokal.
+- Integrasi Google Drive API/sinkronisasi, iframe/embed interaktif, dan grafik interaktif belum dibuat. Renderer hanya menampilkan data/tautan yang tersedia dalam konfigurasi tersimpan.
+- Tidak ada perubahan schema/database, SQL, Migration/Seeder, dependency, atau data produksi.
