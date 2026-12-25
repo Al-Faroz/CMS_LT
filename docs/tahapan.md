@@ -68,7 +68,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 4. Page Manager V1: SQL 003, daftar/tambah/ubah halaman, slug, SEO override, Draft/Terbit, Trash/restore, dan route permission. Pemilik telah menguji alur inti secara lokal.
 5. Page Editor V1: SQL 004, Editor.js + CKEditor 5 Rich Text, penyimpanan transaksional, reload konten, sanitasi server-side, dan license key melalui Pengaturan Sistem SQL 005. Pemilik telah mengonfirmasi alur tulis/simpan/buka ulang berhasil.
 6. Management Shell dan Dashboard V1: shell bersama untuk layar pengelolaan, sidebar berbasis permission, topbar, logout, collapse desktop, drawer mobile, ringkasan data nyata, aktivitas, dan quick access. Kode tersedia di main; CI terbaru dan verifikasi browser pemilik menunggu.
-7. Implementasikan Navigation Manager, Object Registry/Library, Media Library, Integrations, Public Renderer, dan pengembangan Site Settings sesuai dependency order.
+7. Navigation Manager V1 dan Object Manager V1 telah ditambahkan pada repository. Berikutnya integrasi Object placement ke Page Editor dan renderer publik per jenis, lalu Media Library, Integrations, dan Site Settings sesuai dependency order.
 8. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test.
 9. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
 
