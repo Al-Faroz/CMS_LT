@@ -3,31 +3,29 @@
 @media(max-width:1050px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}}
 @media(max-width:560px){.dashboard-grid{gap:9px}.metric{padding:14px}.metric-value{font-size:1.65rem}.quick-links{grid-template-columns:1fr}.panel{padding:15px}.dashboard-intro h1{font-size:1.55rem}}
 </style>
-<section class="dashboard-intro">
-<div><h1>Dashboard</h1><p>Ringkasan aktivitas dan akses cepat pengelolaan website.</p></div>
-<div class="dashboard-date">Selamat datang, <?= esc($dashboardDisplayName ?? '') ?>.</div>
-</section>
+<section class="admin-module dashboard-module">
+<div class="dashboard-intro"><h1>Dashboard</h1></div>
 <?php if ($canViewPages && ! $pagesTableReady): ?>
 <div class="setup-note">Tabel halaman belum tersedia. Jalankan <code>database/sql/003_pages_schema.sql</code> pada database CMS LT untuk mengaktifkan ringkasan halaman.</div>
 <?php endif; ?>
 <div class="dashboard-grid">
 <?php if ($canViewPages): ?>
-<div class="metric"><div class="metric-label">Total Halaman</div><div class="metric-value"><?= $stats['pages_total'] === null ? '—' : number_format((int) $stats['pages_total']) ?></div><div class="metric-note">Halaman aktif, tidak termasuk Trash</div></div>
-<div class="metric"><div class="metric-label">Draft</div><div class="metric-value"><?= $stats['pages_draft'] === null ? '—' : number_format((int) $stats['pages_draft']) ?></div><div class="metric-note">Belum diterbitkan</div></div>
-<div class="metric"><div class="metric-label">Terbit</div><div class="metric-value"><?= $stats['pages_published'] === null ? '—' : number_format((int) $stats['pages_published']) ?></div><div class="metric-note">Halaman berstatus publikasi</div></div>
+<div class="metric"><div class="metric-label">Total Halaman</div><div class="metric-value"><?= $stats['pages_total'] === null ? '—' : number_format((int) $stats['pages_total']) ?></div></div>
+<div class="metric"><div class="metric-label">Draft</div><div class="metric-value"><?= $stats['pages_draft'] === null ? '—' : number_format((int) $stats['pages_draft']) ?></div></div>
+<div class="metric"><div class="metric-label">Terbit</div><div class="metric-value"><?= $stats['pages_published'] === null ? '—' : number_format((int) $stats['pages_published']) ?></div></div>
 <?php endif; ?>
-<?php if ($canViewUsers): ?><div class="metric"><div class="metric-label">Pengguna Aktif</div><div class="metric-value"><?= $stats['users_active'] === null ? '—' : number_format((int) $stats['users_active']) ?></div><div class="metric-note">Akun internal aktif</div></div><?php endif; ?>
+<?php if ($canViewUsers): ?><div class="metric"><div class="metric-label">Pengguna Aktif</div><div class="metric-value"><?= $stats['users_active'] === null ? '—' : number_format((int) $stats['users_active']) ?></div></div><?php endif; ?>
 </div>
 <div class="dashboard-columns">
 <section class="panel">
 <div class="panel-head"><h2>Akses Cepat</h2></div>
 <div class="quick-links">
-<?php if (in_array('pages.create', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/pages/new') ?>"><span class="quick-icon" aria-hidden="true">＋</span><span><strong>Buat Halaman</strong><small>Mulai halaman baru</small></span></a><?php endif; ?>
-<?php if ($canViewPages): ?><a class="quick-link" href="<?= site_url('admin/pages') ?>"><span class="quick-icon" aria-hidden="true">▤</span><span><strong>Manajemen Halaman</strong><small>Buat dan kelola halaman</small></span></a><?php endif; ?>
-<?php if ($canViewUsers): ?><a class="quick-link" href="<?= site_url('admin/users') ?>"><span class="quick-icon" aria-hidden="true">♙</span><span><strong>Manajemen Pengguna</strong><small>Kelola akun internal</small></span></a><?php endif; ?>
-<?php if (in_array('roles.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong><small>Atur permission role</small></span></a><?php endif; ?>
-<?php if ($canViewAudit): ?><a class="quick-link" href="<?= site_url('admin/audit') ?>"><span class="quick-icon" aria-hidden="true">◷</span><span><strong>Audit Log</strong><small>Lihat riwayat aktivitas</small></span></a><?php endif; ?>
-<?php if (in_array('settings.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong><small>Konfigurasi CMS</small></span></a><?php endif; ?>
+<?php if (in_array('pages.create', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/pages/new') ?>"><span class="quick-icon" aria-hidden="true">＋</span><span><strong>Buat Halaman</strong></span></a><?php endif; ?>
+<?php if ($canViewPages): ?><a class="quick-link" href="<?= site_url('admin/pages') ?>"><span class="quick-icon" aria-hidden="true">▤</span><span><strong>Manajemen Halaman</strong></span></a><?php endif; ?>
+<?php if ($canViewUsers): ?><a class="quick-link" href="<?= site_url('admin/users') ?>"><span class="quick-icon" aria-hidden="true">♙</span><span><strong>Manajemen Pengguna</strong></span></a><?php endif; ?>
+<?php if (in_array('roles.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong></span></a><?php endif; ?>
+<?php if ($canViewAudit): ?><a class="quick-link" href="<?= site_url('admin/audit') ?>"><span class="quick-icon" aria-hidden="true">◷</span><span><strong>Audit Log</strong></span></a><?php endif; ?>
+<?php if (in_array('settings.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong></span></a><?php endif; ?>
 </div>
 <?php if (count(array_intersect(['pages.view', 'accounts.view', 'roles.manage', 'audit.view', 'settings.manage'], $permissionCodes ?? [])) === 0): ?><div class="empty-state">Belum ada modul yang dapat ditampilkan untuk akun ini.</div><?php endif; ?>
 </section>
@@ -46,4 +44,4 @@
 <?php else: ?><div class="data-list"><?php foreach ($recentActivity as $activity): ?><div class="data-row"><div><div class="activity-summary"><?= esc($activity['summary']) ?></div><small><?= esc($activity['actor_username']) ?> · <?= esc($activity['event_code']) ?></small><div class="activity-time"><?= esc($activity['created_at']) ?> UTC</div></div></div><?php endforeach; ?></div><?php endif; ?>
 </section>
 </div>
-<p class="dashboard-footer">Ringkasan ditampilkan dari data yang tersimpan di database CMS LT.</p>
+</section>
