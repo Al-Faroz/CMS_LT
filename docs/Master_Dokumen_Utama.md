@@ -26,7 +26,7 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
 - **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
 - **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal yang sudah masuk repository meliputi konfigurasi locale/timezone, filter CSRF dan Secure Headers, halaman status tanpa konten sintetis, endpoint health, feature test, serta workflow CI PHP 8.2/8.4. Pada 22 Desember 2026 pengguna mengonfirmasi Composer valid dan PHPUnit **6 tests / 9 assertions lulus tanpa failure/warning**; GitHub Actions untuk commit `0fa59ad` juga **success**. Database, autentikasi, role/permission, modul konten, NPM/Vite, dan deployment belum diimplementasikan.
+- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal mencakup konfigurasi locale/timezone, CSRF dan Secure Headers, endpoint health, serta workflow CI PHP 8.2/8.4. Identity V1 (SQL schema, login/logout, session, role/permission server-side, dan route admin terlindungi) sudah dikirim ke `main`; eksekusi SQL dan login lokal masih menunggu verifikasi pengguna. Pada 22 Desember 2026 pengguna mengonfirmasi Composer valid dan PHPUnit **6 tests / 9 assertions lulus tanpa failure/warning** pada fondasi awal; GitHub Actions Identity run #43 juga **success** dengan 8 tests / 14 assertions pada PHP 8.2 dan 8.4. Modul konten, NPM/Vite, dan deployment belum diimplementasikan.
 - **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
@@ -79,7 +79,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 | Area | Baseline rancangan | Status |
 |---|---|---|
 | Backend | CodeIgniter 4.7.7 | Rekomendasi TDR; belum persetujuan eksplisit pemilik |
-| Runtime | PHP 8.2 compatibility floor untuk XAMPP lokal; PHP 8.4.1+ production direkomendasikan (PHP 8.5 preferred bila tersedia) | Batas lokal dari pemilik; production mengikuti siklus security support |
+| Runtime | **Lingkungan lokal: XAMPP Control Panel v3.3.0, PHP 8.2.12**; aplikasi wajib kompatibel PHP 8.2. Production: PHP 8.4.1+ direkomendasikan (PHP 8.5 preferred bila tersedia) | Versi XAMPP/PHP lokal dikonfirmasi pemilik; production mengikuti siklus security support |
 | Database | MySQL 8.4 LTS, InnoDB, utf8mb4 | Rekomendasi TDR; versi hosting perlu verifikasi |
 | Frontend build | Vite 8.x; JS modules, TypeScript untuk modul kompleks | Rekomendasi TDR |
 | Rendering | Server-side rendering CI4 | Rekomendasi arsitektur |
@@ -91,7 +91,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 | Build | Node.js hanya di workstation/CI | Rekomendasi operasional; tidak diperlukan pada runtime hosting |
 
 ### 5.1 Aturan penggunaan baseline
-- Kode aplikasi wajib kompatibel PHP 8.2 untuk XAMPP lokal. PHP 8.2 upstream security support berakhir 31 Desember 2026; production disarankan PHP 8.4.1+ setelah verifikasi provider.
+- Lingkungan pengembangan lokal yang menjadi acuan adalah **XAMPP Control Panel v3.3.0 dengan PHP 8.2.12**. Versi Control Panel bukan versi PHP; keduanya dicatat terpisah agar tidak tertukar. Kode aplikasi wajib kompatibel PHP 8.2 untuk lingkungan tersebut. PHP 8.2 upstream security support berakhir 31 Desember 2026; production disarankan PHP 8.4.1+ setelah verifikasi provider.
 - PHPUnit 11.5.x adalah tool sementara yang kompatibel PHP 8.2 tetapi hanya Life Support sejak 6 Februari 2026. Target toolchain bug-fix supported: PHP 8.4.1+ dan PHPUnit 13.5.x.
 - MySQL 8.4 LTS adalah baseline desain. SQL Identity V1 menggunakan collation `utf8mb4_unicode_ci` agar tidak bergantung pada collation khusus MySQL 8 (`utf8mb4_0900_ai_ci`) dan dapat diproses oleh MariaDB. Kompatibilitas keseluruhan terhadap versi MariaDB lokal tetap perlu dibuktikan melalui eksekusi SQL dan login lokal; jangan menganggapnya lulus sebelum verifikasi.
 - Vite dan Node hanya untuk build. Hosting PHP tidak memerlukan Node runtime.
@@ -274,3 +274,9 @@ Satu unit dokumentasi selesai bila:
 - Eksekusi awal `database/sql/001_identity_schema.sql` pada phpMyAdmin pengguna gagal dengan `#1273 - Unknown collation: 'utf8mb4_0900_ai_ci'`, yang menunjukkan server database lokal tidak mengenali collation khusus MySQL 8 tersebut.
 - SQL diperbaiki menggunakan `utf8mb4_unicode_ci`, collation lintas MySQL/MariaDB yang sesuai untuk schema ini. Perubahan tidak mengubah struktur tabel, relasi, permission, atau data aplikasi.
 - Perbaikan sudah dikirim ke `main`. Eksekusi ulang SQL dan verifikasi tabel/role tetap menunggu pengguna; kompatibilitas runtime belum dinyatakan lulus.
+
+
+### Penegasan lingkungan lokal XAMPP — 25 Desember 2026
+- Lingkungan lokal proyek CMS LT adalah **XAMPP Control Panel v3.3.0** dengan **PHP 8.2.12**. Angka v3.3.0 adalah versi Control Panel XAMPP, bukan versi PHP, MySQL, atau MariaDB.
+- Versi server database yang terpasang (MySQL/MariaDB) belum dicatat sebagai fakta terverifikasi pada Master. Jangan menyimpulkan versinya dari versi Control Panel. Untuk memastikan kompatibilitas SQL, pengguna dapat memeriksa halaman utama phpMyAdmin atau menjalankan `SELECT VERSION();` setelah memilih database.
+- SQL Identity V1 kini menggunakan `utf8mb4_unicode_ci` agar tidak memakai collation khusus MySQL 8 yang menyebabkan error pada server lokal. Kecocokan seluruh sintaks terhadap server lokal baru dapat dinyatakan setelah SQL berhasil dijalankan.
