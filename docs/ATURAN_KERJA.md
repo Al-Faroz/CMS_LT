@@ -193,3 +193,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 3. Page Block menyimpan relasi ke reusable instance melalui `page_block_object_refs`; konfigurasi Object tidak diduplikasi ke payload Page Block.
 4. Simpan seluruh perubahan block dan placement dalam satu transaksi. Kegagalan harus rollback agar konten sebelumnya tetap utuh.
 5. Public renderer hanya menampilkan instance Aktif, tidak dihapus, dan type enabled. Semua output harus di-escape atau disanitasi sesuai tipe; URL hanya skema yang diizinkan.
+
+
+## 2026-12-25 — Aturan operasional Page Editor Object Placement V1
+- Page Editor hanya menawarkan Object Instance yang berstatus Aktif, belum masuk Trash, dan berasal dari Object Type yang enabled.
+- Pemilihan di browser bukan otoritas; server wajib memvalidasi ulang Object Instance sebelum menyimpan.
+- Page Block dan relasi `page_block_object_refs` disimpan dalam satu transaksi. Kegagalan harus mempertahankan susunan/konten sebelumnya.
+- Placement mengacu ke Object Instance reusable. Menghapus blok hanya melepas relasi placement, bukan menghapus Object Instance.
+- Nilai hitung nol pada tabel placement adalah empty state yang valid; dilarang membuat data contoh untuk mengubah hitungan.
