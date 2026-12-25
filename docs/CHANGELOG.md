@@ -386,3 +386,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added protected `POST /admin/navigation/tree` endpoint to validate complete Menu/Submenu membership and persist order plus submenu parent changes in one transaction.
 - Local SQL 006 execution was confirmed by the owner; both navigation tables exist and are empty as expected.
 - Drag-and-drop UI is not yet wired to the endpoint.
+
+
+## 2026-12-25 — Navigation CI verification
+- CI run #374 passed on PHP 8.2 and PHP 8.4: 15 tests / 96 assertions each.
+- A test-harness mismatch (GET to POST route, then CSRF rejection) was corrected by removing the invalid POST feature test; no application CSRF policy was weakened.
