@@ -25,6 +25,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
 <a href="<?= site_url('admin/objects/' . $object['id'] . '/edit?step=data') ?>" class="<?= $workspaceStep === 'data' ? 'active' : '' ?>" <?= $workspaceStep === 'data' ? 'aria-current="step"' : '' ?>><span>02</span> Kelola Data</a>
 </nav>
 <?php endif; ?>
+<?php if ($m = session()->getFlashdata('success')): ?><p class="notice"><?= esc($m) ?></p><?php endif; ?>
 <?php if ($m = session()->getFlashdata('error')): ?><p class="error"><?= esc($m) ?></p><?php endif; ?>
 <?php if ($object && $affectedPages): ?><div class="warning"><strong>Halaman terdampak:</strong><ul><?php foreach ($affectedPages as $p): ?><li><?= esc($p['title']) ?> — /<?= esc($p['slug']) ?> (<?= esc($p['status']) ?>)</li><?php endforeach; ?></ul>Perubahan instance reusable memengaruhi seluruh placement.</div><?php endif; ?>
 <form id="object-config-form" method="post" action="<?= $object ? site_url('admin/objects/' . $object['id']) : site_url('admin/objects') ?>">
