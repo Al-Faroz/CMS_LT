@@ -424,3 +424,10 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Menegaskan lingkungan lokal CMS LT sebagai **XAMPP Control Panel v3.3.0 dengan PHP 8.2.12**. Versi Control Panel dan versi PHP dicatat terpisah.
 - Memperbaiki status aplikasi pada ringkasan Master agar tidak lagi menyatakan autentikasi/role/permission belum diimplementasikan; Identity V1 sudah dikirim ke GitHub, tetapi SQL dan login lokal masih menunggu verifikasi.
 - Menegaskan bahwa versi MySQL/MariaDB lokal belum diverifikasi dan tidak boleh ditebak dari versi XAMPP Control Panel. SQL Identity telah disesuaikan memakai `utf8mb4_unicode_ci`; hasil eksekusi ulang masih menunggu pengguna.
+
+
+## 2026-12-25 — Konfirmasi database lokal MariaDB 10.4.32
+- Pengguna menjalankan `SELECT VERSION()` pada database `cms_lt`; hasil: **10.4.32-MariaDB**.
+- Baseline lokal terkonfirmasi: XAMPP Control Panel v3.3.0, PHP 8.2.12, MariaDB 10.4.32.
+- Master diperbarui untuk memisahkan fakta database lokal dari baseline rancangan/target production MySQL 8.4 LTS.
+- SQL Identity V1 memakai `utf8mb4_unicode_ci`; error collation sebelumnya sudah ditangani pada source. Import ulang belum dilaporkan berhasil, sehingga kompatibilitas keseluruhan dan login tetap berstatus menunggu verifikasi.
