@@ -81,3 +81,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Aturan aktif berlaku untuk pekerjaan berikutnya sampai pemilik mengubahnya.
 - Perubahan aturan harus dicatat pada dokumen ini, Master bila memengaruhi tata kelola normatif, dan Catatan Progres.
 - Jika ada konflik, hentikan hanya tindakan yang terdampak; pekerjaan lain yang aman tetap dilanjutkan.
+
+
+## 2026-12-25 — Perbaikan logout saat tabel Audit Log belum tersedia
+- Akar masalah: `Auth::logout()` menulis event `auth.logout` sebelum menghapus sesi; `AuditLogger` melempar exception ketika tabel `audit_logs` belum dibuat melalui SQL 002. Akibatnya proses logout terhenti.
+- Perbaikan: kegagalan penyimpanan audit kini ditangani di dalam `AuditLogger` dan dicatat ke application log; kegagalan audit tidak boleh menggagalkan login/logout maupun operasi akun. Logout tetap menghapus sesi dan mengarahkan pengguna ke halaman login.
+- Menambahkan feature/unit-level regression test pada kondisi tabel audit tidak tersedia.
+- Perubahan kode: `a136a20`, `ee44052`, `109ba6d`.
+- CI untuk commit pengujian terakhir masih menunggu. SQL 002 tetap perlu dijalankan agar event audit tersimpan; penanganan error hanya memastikan fitur autentikasi tidak rusak ketika tabel belum ada.
