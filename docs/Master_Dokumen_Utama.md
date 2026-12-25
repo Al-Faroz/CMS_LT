@@ -715,3 +715,11 @@ JavaScript parse check Pass setelah koreksi object literal `defs`. Regression co
 
 ### Koreksi kompatibilitas konfigurasi Datatable — 25 Desember 2026
 Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client karena konfigurasi kolom lama tidak memiliki stable key kanonis. Normalisasi sebelumnya hanya menangani key kosong bila field `name` tersedia; kolom dengan `label` saja atau key non-kanonis tidak dinormalisasi sebelum dirender. Kini `ObjectConfigValidator::normalize()` membentuk stable key valid dan unik dari label/name/key lama, memetakan ulang nilai baris associative/positional, dan view menormalisasi config sebelum membangun workspace. Regression test mencakup kasus tersebut. CI #638 Pass pada PHP 8.2 dan PHP 8.4 (69 tests / 407 assertions masing-masing). Pemeriksaan source meliputi seluruh 14 tipe Object, tetapi browser acceptance per tipe tetap wajib dan belum diklaim selesai.
+
+
+## 2026-12-25 — Audit kesenjangan Object Authoring 14 jenis
+- Audit statis membandingkan Master, `docs/specifications/13-OBJECT-AUTHORING-SPECIFICATION.md` §2–10, form, validator, controller, renderer, dan contract tests pada `main`.
+- Matriks rinci tersedia pada `docs/audits/OBJECT_AUTHORING_GAP_AUDIT_2026-12-25.md`.
+- Temuan lintas jenis: field opsi tampilan yang diwajibkan spesifikasi belum tersedia secara merata; Grafik belum memiliki tipe/opsi visualisasi; Statistik belum memiliki format/satuan/definisi metrik; Kalender belum memiliki preferensi tampilan/zona waktu/format dan waktu mulai-selesai; Album belum memiliki opsi tampilan; Embed Internal masih berupa tautan; Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection belum mencakup seluruh metadata/pengaturan yang tercantum dalam §6 spesifikasi.
+- Batas: detail yang belum ditetapkan (Google Drive provider/picker/sync, provider Video, kebijakan moderasi/status item, perilaku embed, upload sebelum Media Library, recurrence, tipe kolom) tidak boleh direka.
+- Audit bersifat statis; bukan browser acceptance. Tidak ada perubahan kode, schema, SQL, dependency, atau data. Commit laporan audit: `327c904205bcd0b644675cf00c636ea8bfe843b9`.
