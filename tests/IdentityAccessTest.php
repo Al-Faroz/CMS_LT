@@ -37,7 +37,7 @@ final class IdentityAccessTest extends CIUnitTestCase
 
     public function testManagementShellAndDashboardControllerArePresent(): void
     {
-        $this->assertTrue(class_exists(\\App\\Controllers\\Admin::class));
+        $this->assertTrue(class_exists(\App\Controllers\Admin::class));
         $this->assertFileExists(ROOTPATH . 'app/Views/layouts/admin_shell.php');
         $this->assertFileExists(ROOTPATH . 'app/Views/admin/dashboard_content.php');
     }
