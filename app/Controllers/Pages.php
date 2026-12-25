@@ -15,7 +15,7 @@ class Pages extends BaseController
             ->orderBy('updated_at', 'DESC')
             ->get()->getResultArray();
 
-        return view('pages/index', ['pages' => $pages, 'trash' => false]);
+        return $this->renderAdmin('pages/index', ['pages' => $pages, 'trash' => false], 'Manajemen Halaman', 'pages');
     }
 
     public function trash(): string
@@ -26,12 +26,12 @@ class Pages extends BaseController
             ->orderBy('deleted_at', 'DESC')
             ->get()->getResultArray();
 
-        return view('pages/index', ['pages' => $pages, 'trash' => true]);
+        return $this->renderAdmin('pages/index', ['pages' => $pages, 'trash' => true], 'Trash Halaman', 'pages');
     }
 
     public function createForm(): string
     {
-        return view('pages/form', ['page' => null]);
+        return $this->renderAdmin('pages/form', ['page' => null], 'Tambah Halaman', 'pages');
     }
 
     public function create(): RedirectResponse
@@ -73,7 +73,7 @@ class Pages extends BaseController
             return redirect()->to(site_url('admin/pages'))->with('error', 'Halaman tidak ditemukan.');
         }
 
-        return view('pages/form', ['page' => $page]);
+        return $this->renderAdmin('pages/form', ['page' => $page], 'Ubah Halaman', 'pages');
     }
 
     public function update(int $id): RedirectResponse
