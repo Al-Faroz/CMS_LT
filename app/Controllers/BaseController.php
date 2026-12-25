@@ -76,6 +76,8 @@ abstract class BaseController extends Controller
             'navigationItems' => $navigation,
             'displayName' => (string) session()->get('auth_display_name'),
             'roleCode' => (string) session()->get('auth_role_code'),
+            'permissionCodes' => array_values(array_filter(array_column($candidates, 'permission'), static fn (string $code): bool => $permission->allows($userId, $code))),
+            'displayName' => (string) session()->get('auth_display_name'),
             'content' => view($viewName, $data),
         ]);
     }
