@@ -26,7 +26,7 @@
 <?php if ($canViewUsers): ?><a class="quick-link" href="<?= site_url('admin/users') ?>"><span class="quick-icon" aria-hidden="true">♙</span><span><strong>Manajemen Pengguna</strong><small>Kelola akun internal</small></span></a><?php endif; ?>
 <?php if (in_array('roles.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong><small>Atur permission role</small></span></a><?php endif; ?>
 <?php if ($canViewAudit): ?><a class="quick-link" href="<?= site_url('admin/audit') ?>"><span class="quick-icon" aria-hidden="true">◷</span><span><strong>Audit Log</strong><small>Lihat riwayat aktivitas</small></span></a><?php endif; ?>
-<?php if (in_array('settings.manage', $availablePermissions ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong><small>Konfigurasi CMS</small></span></a><?php endif; ?>
+<?php if (in_array('settings.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong><small>Konfigurasi CMS</small></span></a><?php endif; ?>
 </div>
 <?php if (($canViewPages || $canViewUsers || $canViewAudit) === false): ?><div class="empty-state">Belum ada modul yang dapat ditampilkan untuk akun ini.</div><?php endif; ?>
 </section>
