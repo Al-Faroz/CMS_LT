@@ -24,18 +24,39 @@ class Objects extends BaseController
   $db=db_connect(); $o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
   if(!$o) return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
   $type=$db->table('object_types')->where('id',$o['object_type_id'])->get()->getRowArray();
-  return $this->renderAdmin('objects/form',['object'=>$o,'types'=>[$type],'configData'=>json_decode($o['config_json'],true) ?: [],'typeCode'=>$type['code'],'affectedPages'=>$this->affectedPages($id)],'Ubah Object Instance','objects');
+  $twoStep=!in_array($type['code'],['cta_button','internal_embed','html_embed'],true);
+  $step=(string)$this->request->getGet('step');
+  if(!$twoStep)$step='settings';
+  if(!in_array($step,['settings','data'],true))$step='settings';
+  return $this->renderAdmin('objects/form',['object'=>$o,'types'=>[$type],'configData'=>json_decode($o['config_json'],true) ?: [],'typeCode'=>$type['code'],'affectedPages'=>$this->affectedPages($id),'workspaceStep'=>$step,'configVersion'=>(int)$o['config_version']],'Ubah Object Instance','objects');
  }
  public function save(?int $id=null): RedirectResponse {
-  $db=db_connect(); if(!$db->tableExists('object_instances')) return redirect()->to(site_url('admin/objects'))->with('error','Schema Object Library belum tersedia. Jalankan SQL 007.');
-  $name=trim((string)$this->request->getPost('name')); $typeId=(int)$this->request->getPost('object_type_id'); $raw=trim((string)$this->request->getPost('config_json'));
-  if($name===''||mb_strlen($name)>180||strlen($raw)>500000) return redirect()->back()->withInput()->with('error','Nama wajib diisi (maks. 180 karakter) dan konfigurasi maksimal 500 KB.');
-  $config=json_decode($raw,true); if(!str_starts_with(ltrim($raw),'{')||!is_array($config)||json_last_error()!==JSON_ERROR_NONE||($config!==[]&&array_is_list($config))) return redirect()->back()->withInput()->with('error','Konfigurasi harus berupa JSON object yang valid.');
-  $type=$db->table('object_types')->where('id',$typeId)->where('is_enabled',1)->get()->getRowArray(); if(!$type) return redirect()->back()->withInput()->with('error','Jenis Object tidak valid.');
+  $db=db_connect();
+  if(!$db->tableExists('object_instances'))return redirect()->to(site_url('admin/objects'))->with('error','Schema Object Library belum tersedia. Jalankan SQL 007.');
+  $name=trim((string)$this->request->getPost('name'));
+  $typeId=(int)$this->request->getPost('object_type_id');
+  $raw=trim((string)$this->request->getPost('config_json'));
+  if($name===''||mb_strlen($name)>180||strlen($raw)>500000)return redirect()->back()->withInput()->with('error','Nama wajib diisi (maks. 180 karakter) dan konfigurasi maksimal 500 KB.');
+  $config=json_decode($raw,true);
+  if(!str_starts_with(ltrim($raw),'{')||!is_array($config)||json_last_error()!==JSON_ERROR_NONE||($config!==[]&&array_is_list($config)))return redirect()->back()->withInput()->with('error','Konfigurasi harus berupa JSON object yang valid.');
+  $type=$db->table('object_types')->where('id',$typeId)->where('is_enabled',1)->get()->getRowArray();
+  if(!$type)return redirect()->back()->withInput()->with('error','Jenis Object tidak valid.');
+  $twoStep=!in_array($type['code'],['cta_button','internal_embed','html_embed'],true);
+  $step=$twoStep?(string)$this->request->getPost('workspace_step'):'settings';
+  if(!in_array($step,['settings','data'],true))return redirect()->back()->withInput()->with('error','Tahap workspace tidak valid.');
   $old=null;
-  if($id!==null){$old=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');if((int)$old['object_type_id']!==$typeId)return redirect()->back()->withInput()->with('error','Jenis Object tidak dapat diubah setelah instance dibuat.');}
-  $validator=new ObjectConfigValidator();
-  $checked=$validator->validate($type['code'],$config,$old!==null&&$old['status']==='active');
+  if($id!==null){
+   $old=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
+   if(!$old)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+   if((int)$old['object_type_id']!==$typeId)return redirect()->back()->withInput()->with('error','Jenis Object tidak dapat diubah setelah instance dibuat.');
+   $expectedVersion=(int)$this->request->getPost('config_version');
+   if($expectedVersion<1||$expectedVersion!==(int)$old['config_version'])return redirect()->back()->withInput()->with('error','Konfigurasi Object telah berubah sejak halaman dibuka. Muat ulang sebelum menyimpan agar perubahan terbaru tidak tertimpa.');
+   $stored=json_decode((string)$old['config_json'],true);
+   if(!is_array($stored)||($stored!==[]&&array_is_list($stored)))return redirect()->back()->withInput()->with('error','Konfigurasi tersimpan tidak valid; penyimpanan dibatalkan.');
+   // Merge only the submitted workspace fields with the latest stored config.
+   $config=array_replace($stored,$config);
+  }
+  $checked=(new ObjectConfigValidator())->validate($type['code'],$config,$old!==null&&$old['status']==='active');
   if(!$checked['valid'])return redirect()->back()->withInput()->with('error','Konfigurasi tidak valid: '.implode(' ',array_values($checked['errors'])));
   $config=$checked['config'];
   if($type['code']==='html_embed'){
@@ -45,10 +66,25 @@ class Objects extends BaseController
     if(!$checked['valid'])return redirect()->back()->withInput()->with('error','Konten HTML tidak valid setelah sanitasi: '.implode(' ',array_values($checked['errors'])));
    }
   }
-  $uid=(int)session()->get('auth_user_id'); $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
-  if($id===null){$data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];$db->table('object_instances')->insert($data);$id=(int)$db->insertID();(new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');}
-  $impact=$this->affectedPages($id); if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1') return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
-  $db->transBegin(); try{$db->table('object_instances')->where('id',$id)->update($data+['config_version'=>(int)$old['config_version']+1]);(new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'affected_pages'=>count($impact)]);$db->transCommit();}catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
+  $uid=(int)session()->get('auth_user_id');
+  $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
+  if($id===null){
+   $data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];
+   $db->table('object_instances')->insert($data);$id=(int)$db->insertID();
+   (new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);
+   if($twoStep)return redirect()->to(site_url('admin/objects/'.$id.'/edit?step=data'))->with('success','Pengaturan Object tersimpan sebagai Draft. Lanjutkan ke Kelola Data.');
+   return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');
+  }
+  $impact=$this->affectedPages($id);
+  if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1')return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
+  $db->transBegin();
+  try{
+   $db->table('object_instances')->where('id',$id)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
+   if($db->affectedRows()!==1){$db->transRollback();return redirect()->back()->withInput()->with('error','Konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');}
+   (new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'step'=>$step,'affected_pages'=>count($impact)]);
+   $db->transCommit();
+  }catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
+  if($twoStep)return redirect()->to(site_url('admin/objects/'.$id.'/edit?step=data'))->with('success',$step==='settings'?'Pengaturan tersimpan. Kelola Data siap dibuka.':'Data Object berhasil disimpan.');
   return redirect()->to(site_url('admin/objects'))->with('success','Object berhasil diperbarui.');
  }
  public function changeStatus(int $id): RedirectResponse {
