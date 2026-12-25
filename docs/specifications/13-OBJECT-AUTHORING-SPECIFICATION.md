@@ -178,7 +178,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ## 13. Status implementasi OA-02 — Workspace authoring
 
-**Source implemented; automated CI and browser verification pending.**
+**Source implemented; automated CI Pass; browser verification pending.**
 
 - Workspace edit menyediakan navigasi Pengaturan Object dan Kelola Data untuk 11 jenis two-step; tiga jenis one-step tetap menggunakan satu layar Pengaturan.
 - Form menampilkan field identitas/konfigurasi pada tahap Pengaturan dan repeater koleksi pada tahap Kelola Data.
@@ -188,5 +188,5 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Perubahan belum tersimpan diperingatkan pada navigasi tahap dan saat meninggalkan halaman. Tambah/hapus repeater ikut menandai state dirty.
 - Route GET/POST workspace tetap menggunakan permission `objects.update`; create tetap memakai `objects.create`.
 - Belum mengklaim CRUD item final per jenis, grid Datatable, pemetaan perubahan kolom, concurrency merge UI, maupun integrasi provider; pekerjaan tersebut tetap pada OA-03–OA-05.
-- Test kontrak OA-02: `tests/unit/ObjectWorkspaceContractTest.php`; TC-OBJ-031–035 menunggu hasil CI.
+- Test kontrak OA-02: `tests/unit/ObjectWorkspaceContractTest.php`; TC-OBJ-031–035 lulus pada CI #545 (PHP 8.2.37 dan 8.4.29; masing-masing 47 tests/289 assertions). Browser verification tetap menunggu.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
