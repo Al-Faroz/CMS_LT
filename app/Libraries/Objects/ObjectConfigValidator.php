@@ -471,11 +471,10 @@ class ObjectConfigValidator
 
     private function validDate(string $date): bool
     {
-        try {
-            new DateTimeImmutable($date);
-            return (bool) preg_match('/^\d{4}-\d{2}-\d{2}(?:[T ][0-9:.+Z-]+)?$/', $date);
-        } catch (Throwable) {
+        if (! preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ][0-9:.+Z-]+)?$/', $date, $parts)) {
             return false;
         }
+
+        return checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]);
     }
 }
