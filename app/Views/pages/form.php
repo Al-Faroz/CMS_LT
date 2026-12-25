@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $page ? 'Ubah' : 'Tambah' ?> Halaman · CMS LT</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:26px}main{max-width:900px;margin:28px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:28px;box-shadow:0 18px 50px #163b2b0d}h1{margin:0}.muted{color:#64748b}.field{margin:18px 0}label{display:block;font-weight:650;margin-bottom:7px}input,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5d1;border-radius:8px;font:inherit;color:#172033}textarea{min-height:100px;resize:vertical}.hint{font-size:.86rem;color:#64748b;margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}button,a{font:inherit;text-decoration:none;border:1px solid #cbd5d1;border-radius:8px;padding:10px 14px;background:#fff;color:#183b2d;cursor:pointer}.primary{background:#176b4a;color:#fff;border-color:#176b4a}.error{padding:12px;background:#fff0f0;color:#9b2525;border-radius:8px}
-</style></head><body><main>
+<section class="admin-module">
 <p class="muted">LematTeles · CMS LT / Area Pengelola</p><h1><?= $page ? 'Ubah Metadata Halaman' : 'Tambah Halaman' ?></h1><p class="muted">Halaman baru dibuat sebagai Draft. Page Editor dan blok konten akan menjadi tahap implementasi berikutnya.</p>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="error"><?= esc($message) ?></p><?php endif; ?>
 <form method="post" action="<?= $page ? site_url('admin/pages/' . $page['id']) : site_url('admin/pages') ?>"><?= csrf_field() ?>
@@ -27,4 +23,4 @@
     });
 })();
 </script>
-</main></body></html>
+</section>
