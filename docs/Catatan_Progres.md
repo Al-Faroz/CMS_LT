@@ -1135,3 +1135,14 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 
 ### Bukti CI koreksi Object Workspace — 25 Desember 2026
 GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd912822160d2286eae` berhasil: job PHPUnit PHP 8.2 dan PHP 8.4 keduanya success. Rincian: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492. JavaScript parse check juga Pass. Browser acceptance lokal untuk dua tab Object Datatable masih menunggu pemilik; belum ada klaim visual/UI selesai.
+
+
+## 2026-12-25 — Pemeriksaan lintas Object dan perbaikan validasi Datatable
+
+1. Screenshot browser menunjukkan data baris dan header kolom sudah dirender, tetapi submit diblokir oleh validasi client `Setiap kolom harus memiliki stable key unik dan judul.` Ini bukan kegagalan insert database; payload di browser memiliki key kolom legacy/malformed yang tidak lolos pola stable key.
+2. Akar masalah: `ObjectConfigValidator::normalize()` sebelumnya hanya membuat key jika `key` kosong dan `name` tersedia. Konfigurasi lama yang hanya memiliki `label`, atau key non-kanonis seperti `Nama Dokumen`, tidak dinormalisasi. Workspace edit juga mengirim config mentah ke view, sehingga validasi JavaScript memblokir submit sebelum request mencapai controller.
+3. Perbaikan: normalisasi Datatable sekarang menghasilkan stable key valid dari label/name/key lama, memastikan keunikan, dan memetakan ulang nilai baris dari key lama maupun format positional tanpa menghilangkan nilai. View menjalankan normalisasi sebelum render workspace.
+4. Regression test baru mencakup kolom tanpa key, key malformed, remapping nilai baris, serta key hasil normalisasi yang unik.
+5. CI #638 berhasil pada PHP 8.2 dan PHP 8.4; keduanya **69 tests / 407 assertions — OK**: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792855550.
+6. Cakupan pemeriksaan source lintas 14 tipe: CTA Button, Datatable, Chart, Statistic, Calendar, Google Drive Album, Internal Embed, HTML Embed, FAQ, Document Library, Video Gallery, Announcement, Testimonial, Card Collection. Kontrak validator, schema form, pemisahan workspace, pengumpulan payload, dan renderer diperiksa; keterbatasan integrasi provider tetap sesuai spesifikasi. Browser acceptance per tipe masih perlu dilakukan; CI tidak menggantikan pengujian UI lokal.
+7. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
