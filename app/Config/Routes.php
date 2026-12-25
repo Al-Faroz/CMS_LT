@@ -22,6 +22,8 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('users/(:num)', 'Users::update/$1', ['filter' => 'permission:accounts.update']);
     $routes->get('roles', 'Users::roles', ['filter' => 'permission:roles.manage']);
     $routes->get('audit', 'Audit::index', ['filter' => 'permission:audit.view']);
+    $routes->get('settings', 'Settings::index', ['filter' => 'permission:settings.manage']);
+    $routes->post('settings/ckeditor', 'Settings::save', ['filter' => 'permission:settings.manage']);
 
     $routes->get('pages', 'Pages::index', ['filter' => 'permission:pages.view']);
     $routes->get('pages/new', 'Pages::createForm', ['filter' => 'permission:pages.create']);
