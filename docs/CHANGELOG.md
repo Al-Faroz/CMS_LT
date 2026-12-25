@@ -496,3 +496,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-031–035 marked Pass based on the automated unit/contract suite.
 - Browser verification of workspace navigation, partial saves, and unsaved-change prompts remains pending.
 - CI evidence: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788607002
+
+## 2026-12-25 — OA-03 Datatable authoring
+- Replaced TAB-position row editing with stable-key column definitions and an editable data grid.
+- Added column add/reorder, stable-key rename with explicit confirmation/value remapping, and remove with explicit confirmation/value removal.
+- Added row create, inline cell edit, delete, and accessible up/down reorder controls.
+- Added Datatable contract coverage and TC-OBJ-036–039.
+- CI run #555 passed: PHP 8.2.37 and 8.4.29, each 51 tests / 307 assertions.
+- Local browser/MariaDB acceptance remains pending; no schema/SQL/Migration/Seeder/dependency/data changes.
