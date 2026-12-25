@@ -450,3 +450,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added type-specific structured configuration forms for all 14 reusable Object types.
 - Added repeatable item editors, structured Datatable columns/rows, and Chart labels/series while retaining the existing `config_json` storage contract.
 - Added a regression contract test for the configuration form. Provider integrations remain out of scope.
+
+
+## 2026-12-25 — Fix Object affected-pages SQL query
+- Fixed MariaDB syntax failure by moving `DISTINCT` from the Query Builder select string to `distinct()`.
+- Added a regression contract test for `Objects::affectedPages()` query construction.
+- No schema, SQL script, dependency, or data changes.
+- Commits: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`, `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
+- Runtime/browser and PHPUnit/CI verification remain pending.
