@@ -358,3 +358,12 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Menambahkan feature/unit-level regression test pada kondisi tabel audit tidak tersedia.
 - Perubahan kode: `a136a20`, `ee44052`, `109ba6d`.
 - CI untuk commit pengujian terakhir masih menunggu. SQL 002 tetap perlu dijalankan agar event audit tersimpan; penanganan error hanya memastikan fitur autentikasi tidak rusak ketika tabel belum ada.
+
+
+## 2026-12-25 — Analisis dan perbaikan Audit Log yang belum memiliki tabel
+- Akar error 1146 terkonfirmasi dari source: halaman `Audit::index()` langsung melakukan query ke `audit_logs` tanpa memeriksa keberadaan tabel. AuditLogger sudah menangani kegagalan INSERT agar tidak mengganggu logout, tetapi halaman pembaca belum memiliki fallback. Karena SQL 002 belum dijalankan pada database lokal, halaman Audit Log tetap melempar exception.
+- Perbaikan: controller memeriksa `tableExists('audit_logs')` sebelum query. Jika belum ada, halaman menampilkan instruksi menjalankan `database/sql/002_audit_log.sql` pada database `cms_lt`, bukan exception.
+- Pemeriksaan tambahan menemukan format waktu `gmdate('Y-m-d H:i:s.v')` tidak menghasilkan pecahan milidetik yang benar karena `gmdate()` tidak mendukung token `v`. Diganti dengan `DateTimeImmutable` UTC dan format milidetik.
+- Commit: `5965b73`, `3040672`, `54ae1b2`, `d1280f7`.
+- Tetap diperlukan eksekusi SQL 002 oleh pemilik. Tanpa tabel, halaman akan menampilkan setup notice dan pencatatan event tidak tersimpan (kegagalan ditulis ke application log).
+- CI terbaru masih perlu diperiksa; verifikasi runtime lokal menunggu pull dan uji pemilik.
