@@ -187,3 +187,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Implementasi drag-and-drop Navigation Manager dan public page/navigation renderer berada di main.
 - Tidak ada perubahan schema/SQL.
 - Acceptance lokal menunggu: pindah Menu, pindah Submenu lintas parent, simpan dan reload; kemudian uji halaman Terbit, link Page/internal/external, dan halaman Draft yang tidak boleh tampil publik.
+
+
+## Tahap 7 — Integrasi Object Placement Page Editor
+**Status: Implementasi awal di `main`; menunggu SQL 008, CI, dan verifikasi lokal.**
+- Page Editor mendukung blok referensi Reusable Object Instance; hanya instance Aktif yang tersedia untuk placement baru.
+- Relasi disimpan pada `page_block_object_refs`, bukan sebagai salinan konfigurasi pada Page Block.
+- Save memvalidasi server-side dan menyimpan block serta relasi dalam transaksi.
+- Public renderer menampilkan placement hanya jika instance Aktif, tidak dihapus, dan type enabled.
+- Rendering konfigurasi masih generik; form authoring spesifik 14 jenis serta integrasi layanan eksternal belum selesai.
+- Jalankan SQL 008 setelah SQL 007 sebelum mencoba placement lokal.
