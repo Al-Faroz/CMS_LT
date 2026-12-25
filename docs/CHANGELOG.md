@@ -161,3 +161,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Run #74 menemukan ParseError pada namespace PermissionService di controller pengguna; kedua matrix gagal pada tahap PHPUnit, sedangkan Composer validation dan install berhasil.
 - Memperbaiki import class dan pemanggilan PermissionService pada commit `82e751d`.
 - CI run #79 untuk commit perbaikan sedang berjalan; status akhir belum tersedia.
+
+
+## 2026-12-25 — CI Manajemen Pengguna dan Hak Akses lulus
+- Setelah memperbaiki ParseError yang ditemukan run #74, GitHub Actions run #79 pada commit `82e751d` berhasil pada PHP 8.2.37 dan PHP 8.4.29.
+- Masing-masing runtime: 9 tests / 20 assertions lulus; Composer validation dan install lockfile berhasil.
+- Pengujian ini belum membuktikan alur CRUD dan perubahan permission terhadap database lokal.
