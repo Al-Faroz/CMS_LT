@@ -695,3 +695,7 @@ Datatable authoring menyediakan editor kolom stable key pada Pengaturan dan grid
 
 ### Catatan koreksi OA-07 — 25 Desember 2026
 Regression test `ObjectPreviewContractTest` sebelumnya memicu `Undefined variable $html` karena expected string menggunakan interpolasi PHP. Test diperbaiki untuk mencari token literal `$html` (commit `d30bafdaeabfeae0b35c15bcdb515db01fb89403`). Hasil PHPUnit setelah koreksi dan CI masih menunggu bukti; OA-07 belum berstatus Pass.
+
+
+### OA-07 — status verifikasi otomatis, 25 Desember 2026
+Pemilik mengonfirmasi PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67 **66 tests / 398 assertions — OK**. GitHub Actions run #610 pada PHP 8.2 dan PHP 8.4 berhasil: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629. TC-OBJ-052–056 berstatus Pass; TC-OBJ-057 tetap Not Run sampai acceptance browser untuk keyboard, screen reader, responsive, dan visual selesai. Dengan demikian automated verification OA-07 Pass, tetapi acceptance OA-07 belum ditutup.
