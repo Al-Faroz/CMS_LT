@@ -1115,3 +1115,10 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 2. GitHub Actions run #610 pada commit `ccb7a0a0423690382b73055da2b217c0350db7c5` berhasil; job PHP 8.2 dan PHP 8.4 keduanya success: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629.
 3. TC-OBJ-052–056 diperbarui menjadi Pass berdasarkan automated tests dan review source. TC-OBJ-057 tetap Not Run karena keyboard, screen-reader, responsive, dan visual acceptance belum diuji di browser.
 4. OA-07 automated verification dinyatakan Pass. OA-07 keseluruhan belum ditutup sampai browser acceptance selesai.
+### 2026-12-25 — Perbaikan runtime Object Workspace
+
+1. Reproduksi dari source `app/Views/objects/form.php` menunjukkan JavaScript gagal diparse karena fungsi `render()` tidak ditutup sebelum deklarasi `renumber()`. Akibatnya parser menemukan `else` pada cabang berikutnya sebagai token tidak valid dan seluruh inisialisasi editor berhenti.
+2. Menambahkan penutup fungsi `render()` pada batas yang benar. Perubahan ini memperbaiki pemuatan editor seluruh jenis Object yang menggunakan fungsi render bersama, termasuk Datatable pada tahap Kelola Data.
+3. Commit perbaikan source: `747e6653fd7dfac6b119a26b11b945220eb95259`.
+4. Belum menyatakan selesai: CI dan reproduksi browser lokal setelah perbaikan masih menunggu. Jalankan PHPUnit dan uji browser seluruh 14 jenis; verifikasi khusus Datatable harus memastikan tabel, tombol Tambah Baris, dan data yang disimpan tampil/bertahan setelah reload.
+5. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
