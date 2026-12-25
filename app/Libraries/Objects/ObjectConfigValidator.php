@@ -162,6 +162,17 @@ class ObjectConfigValidator
                     $end = trim((string) ($item['end'] ?? ''));
                     if ($end !== '' && ! $this->validDate($end)) {
                         $errors["items.$i.end"] = 'Tanggal/waktu selesai tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
+                    } elseif ($date !== '' && $end !== '' && $this->validDate($date) && $this->validDate($end)) {
+                        try {
+                            $zone = new \\DateTimeZone($timezone !== '' ? $timezone : 'UTC');
+                            $startAt = new \\DateTimeImmutable($date, $zone);
+                            $endAt = new \\DateTimeImmutable($end, $zone);
+                            if ($endAt < $startAt) {
+                                $errors["items.$i.end"] = 'Waktu selesai harus sama dengan atau setelah waktu mulai.';
+                            }
+                        } catch (\\Throwable) {
+                            $errors["items.$i.end"] = 'Rentang tanggal/waktu agenda tidak valid.';
+                        }
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Nama kegiatan', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Deskripsi agenda', 2000, $errors);
