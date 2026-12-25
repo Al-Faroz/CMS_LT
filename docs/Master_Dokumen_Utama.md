@@ -707,3 +707,7 @@ Pemeriksaan terhadap screenshot Kelola Data menemukan kegagalan JavaScript bersa
 
 ### Koreksi kedua Object Workspace — 25 Desember 2026
 Koreksi pertama hanya menambahkan penutup fungsi render(), tetapi belum mengatasi syntax error utama. Pemeriksaan ulang menemukan satu kurung kurawal berlebih pada akhir object literal defs untuk koleksi (video_gallery) yang menutup cabang render terlalu awal. Terminator dikoreksi menjadi }}; pada commit c1f06c538b0d8c9184fdfb18c6a71b6228d7e141. Script inline kemudian lolos JavaScript parse check. Regression contract ditambahkan pada commit 4745e3b57814c3c0e7cbbcd912822160d2286eae. PHPUnit/CI pasca-koreksi dan browser acceptance masih menunggu; OA-07 tetap terbuka.
+
+
+### Verifikasi koreksi Object Workspace — 25 Desember 2026
+JavaScript parse check Pass setelah koreksi object literal `defs`. Regression contract pada `ObjectWorkspaceContractTest` dan CI run #623 (PHP 8.2 dan PHP 8.4) Pass: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492. Browser acceptance lokal tetap wajib sebelum OA-07 ditutup; khususnya `/admin/objects/3/edit?step=settings` dan `?step=data` harus menampilkan editor sesuai jenis Object dan menyimpan konfigurasi.
