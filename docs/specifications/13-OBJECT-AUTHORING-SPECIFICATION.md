@@ -257,3 +257,9 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Regression tests: expanded `tests/unit/PublicObjectRendererTest.php`; new `tests/unit/ObjectPreviewContractTest.php`.
 - Semantic table/FAQ markup and lazy image behavior remain; browser keyboard, screen-reader, responsive, and visual acceptance pending.
 - No schema/SQL/Migration/Seeder/dependency/production-data changes.
+
+
+### Revisi OA-04 — tanggal Pengumuman
+- Item Pengumuman kini mendukung field tanggal opsional `date` dengan format `YYYY-MM-DD` atau ISO datetime.
+- Tanggal divalidasi server-side; tanggal kalender yang tidak mungkin ditolak. Renderer menampilkan tanggal melalui elemen `<time datetime>` dan mempertahankan tautan terkait yang aman.
+- Tanggal bersifat metadata publikasi; tidak mengubah status item, tidak menambahkan penjadwalan, dan tidak mengubah lifecycle Object.
