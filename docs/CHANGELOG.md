@@ -593,3 +593,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan pengaturan dan metadata Statistik (format angka, satuan, sumber metrik) serta preferensi Kalender (zona waktu, format tanggal, waktu selesai).
 - Renderer Statistik menampilkan satuan/sumber; renderer Kalender memakai format tanggal yang disimpan dan menampilkan waktu selesai.
 - Validasi dan regression tests diperluas. CI #660 menunggu hasil.
+
+
+## 2026-12-25 — Koreksi CI renderer Kalender
+- Memperbaiki namespace PHP yang tertulis dengan backslash ganda pada renderer Kalender setelah terdeteksi oleh CI #660.
+- Commit koreksi: `83eed7bc6d3b760a81fda2a09adae21b89527203`. CI #665 menunggu hasil.
