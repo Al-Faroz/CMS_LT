@@ -173,3 +173,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pengguna berhasil membuat akun Operator-1 melalui Manajemen Pengguna.
 - Daftar pengguna menampilkan akun dengan role Pengelola Konten dan status Aktif serta notifikasi sukses.
 - Pembuatan akun dan assignment role terverifikasi secara manual; pengujian login akun baru dan permission masih menyusul.
+
+
+## 2026-12-25 — Verifikasi role Pengelola Konten dan aktivasi akun
+- Login akun Operator-1 berhasil.
+- Menu Manajemen Pengguna/Hak Akses tidak ditampilkan pada akun Pengelola Konten.
+- Aktivasi dan nonaktivasi akun melalui Administrator Sistem berhasil.
+- Ketiga skenario dikonfirmasi pengguna pada lingkungan lokal.
