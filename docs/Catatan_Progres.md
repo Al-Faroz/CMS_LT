@@ -1107,3 +1107,11 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 2. Akar masalah berada pada test contract, bukan pada endpoint preview: variabel `$html` dimaksudkan sebagai teks literal untuk dicari di source controller.
 3. Diperbaiki dengan escaping `$html` pada string assertion. Commit: `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
 4. Hasil PHPUnit setelah koreksi dan CI untuk commit koreksi belum tersedia; status OA-07 tidak dinaikkan menjadi Pass sebelum ada bukti baru.
+
+
+## 2026-12-25 — Verifikasi final OA-07
+
+1. Pemilik menjalankan ulang PHPUnit setelah koreksi assertion: PHP 8.2.12 / PHPUnit 10.5.67, **66 tests / 398 assertions — OK**.
+2. GitHub Actions run #610 pada commit `ccb7a0a0423690382b73055da2b217c0350db7c5` berhasil; job PHP 8.2 dan PHP 8.4 keduanya success: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629.
+3. TC-OBJ-052–056 diperbarui menjadi Pass berdasarkan automated tests dan review source. TC-OBJ-057 tetap Not Run karena keyboard, screen-reader, responsive, dan visual acceptance belum diuji di browser.
+4. OA-07 automated verification dinyatakan Pass. OA-07 keseluruhan belum ditutup sampai browser acceptance selesai.
