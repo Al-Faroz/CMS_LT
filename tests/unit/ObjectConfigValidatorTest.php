@@ -1,0 +1,154 @@
+<?php
+
+use App\Libraries\Objects\ObjectConfigValidator;
+use CodeIgniter\Test\CIUnitTestCase;
+
+/**
+ * @internal
+ */
+final class ObjectConfigValidatorTest extends CIUnitTestCase
+{
+    private ObjectConfigValidator $validator;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->validator = new ObjectConfigValidator();
+    }
+
+    public function testAllFourteenRegisteredTypesAcceptAnEmptyDraftConfiguration(): void
+    {
+        foreach (ObjectConfigValidator::TYPES as $type) {
+            $result = $this->validator->validate($type, []);
+            $this->assertTrue($result['valid'], $type . ': ' . json_encode($result['errors']));
+            $this->assertSame([], $result['errors'], $type);
+        }
+    }
+
+    public function testUnknownTypeIsRejected(): void
+    {
+        $result = $this->validator->validate('unknown_type', []);
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('type', $result['errors']);
+    }
+
+    public function testActivationRequiresCompleteConfigurationForSingleStepTypes(): void
+    {
+        foreach (['cta_button', 'internal_embed', 'html_embed'] as $type) {
+            $result = $this->validator->validate($type, [], true);
+            $this->assertFalse($result['valid'], $type);
+        }
+
+        $this->assertTrue($this->validator->validate('cta_button', [
+            'label' => 'Buka layanan',
+            'url' => '/layanan',
+        ], true)['valid']);
+
+        $this->assertTrue($this->validator->validate('internal_embed', [
+            'url' => '/layanan',
+        ], true)['valid']);
+
+        $this->assertTrue($this->validator->validate('html_embed', [
+            'html' => '<p>Informasi</p>',
+        ], true)['valid']);
+    }
+
+    public function testRejectsUnsafeSchemesAndExternalProtocolRelativeUrls(): void
+    {
+        $unsafe = [
+            'cta_button' => ['label' => 'Klik', 'url' => 'javascript:alert(1)'],
+            'internal_embed' => ['url' => '//evil.example/path'],
+            'google_drive_album' => ['folder_url' => 'https://evil.example/folder'],
+        ];
+
+        foreach ($unsafe as $type => $config) {
+            $result = $this->validator->validate($type, $config);
+            $this->assertFalse($result['valid'], $type);
+        }
+
+        $this->assertTrue($this->validator->validate('cta_button', [
+            'label' => 'Buka',
+            'url' => 'https://example.test/layanan',
+        ])['valid']);
+    }
+
+    public function testDatatableLegacyColumnNamesAndPositionalRowsAreNormalizedWithoutLosingValues(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['name' => 'Nama Siswa'],
+                ['name' => 'Jumlah'],
+            ],
+            'rows' => [
+                ['Nara', 32],
+            ],
+        ]);
+
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('nama_siswa', $result['config']['columns'][0]['key']);
+        $this->assertSame('Nama Siswa', $result['config']['columns'][0]['label']);
+        $this->assertSame(['nama_siswa' => 'Nara', 'jumlah' => 32], $result['config']['rows'][0]);
+    }
+
+    public function testDatatableRejectsDuplicateOrMalformedColumnKeysAndUnknownRowKeys(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['key' => 'name', 'label' => 'Nama'],
+                ['key' => 'name', 'label' => 'Nama lain'],
+            ],
+            'rows' => [
+                ['name' => 'A', 'unexpected' => 'B'],
+            ],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertNotEmpty($result['errors']);
+    }
+
+    public function testChartRequiresNumericSeriesMatchingCategoryCount(): void
+    {
+        $result = $this->validator->validate('chart', [
+            'labels' => ['Januari', 'Februari'],
+            'series' => [
+                ['name' => 'Pengunjung', 'data' => [10, 'bukan angka']],
+            ],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('series.0.data.1', $result['errors']);
+    }
+
+    public function testActivationRejectsIncompleteCollectionItems(): void
+    {
+        $result = $this->validator->validate('faq', [
+            'items' => [
+                ['question' => 'Jam layanan?'],
+            ],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('items.0.answer', $result['errors']);
+    }
+
+    public function testCalendarRejectsImpossibleDates(): void
+    {
+        $result = $this->validator->validate('calendar', [
+            'items' => [
+                ['date' => '2026-02-31', 'title' => 'Agenda'],
+            ],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('items.0.date', $result['errors']);
+    }
+
+    public function testCollectionLimitsAreEnforced(): void
+    {
+        $items = array_fill(0, 501, ['question' => 'Q', 'answer' => 'A']);
+        $result = $this->validator->validate('faq', ['items' => $items]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('items', $result['errors']);
+    }
+}
