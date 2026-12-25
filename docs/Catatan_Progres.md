@@ -719,4 +719,4 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Menata ulang panel Dashboard agar Aktivitas Terbaru menggunakan lebar penuh di bawah dua panel utama, bukan menyisakan setengah area kerja kosong.
 - Daftar aktivitas disusun tiga kolom pada desktop, dua kolom pada tablet, dan satu kolom pada mobile. Panel Halaman Terakhir Diperbarui tidak lagi dipaksa setinggi panel Akses Cepat.
 - Format waktu pembaruan halaman diringkas menjadi tanggal dan jam lokal aplikasi, tanpa pecahan detik yang tidak diperlukan.
-- Perubahan kode: commit `558d62352498015a43539bcf0186166697f652cf`. Menunggu CI run #340; browser lokal belum diverifikasi.
+- Perubahan kode: commit `558d62352498015a43539bcf0186166697f652cf`. CI run #340 pada commit `558d62352498015a43539bcf0186166697f652cf` **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**. Browser lokal belum diverifikasi.
