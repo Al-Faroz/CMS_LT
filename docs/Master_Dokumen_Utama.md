@@ -84,7 +84,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 | Frontend build | Vite 8.x; JS modules, TypeScript untuk modul kompleks | Rekomendasi TDR |
 | Rendering | Server-side rendering CI4 | Rekomendasi arsitektur |
 | UI | Bootstrap 5 | Mapping dependency arah produk |
-| Editor | Editor.js + CKEditor 5 | Arah produk disetujui; lisensi CKEditor dikelola melalui Pengaturan Sistem setelah SQL 005 dijalankan |
+| Editor | Editor.js + CKEditor 5 | Arah produk disetujui; key CKEditor dikelola melalui Pengaturan Sistem dan telah digunakan pada Page Editor lokal |
 | Drag-and-drop | SortableJS | Arah produk disetujui |
 | Media | Local persistent filesystem di luar webroot via Storage Adapter | Rekomendasi V1 |
 | Hosting | cPanel 138.0.46; Apache/LiteSpeed sesuai konfigurasi hosting; HTTPS | Versi panel ditetapkan pemilik; paket server dikelola pemilik |
@@ -489,3 +489,12 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Quick access dibatasi permission yang sama. Tidak ada perubahan schema atau Migration/Seeder.
 - Regression test menambahkan pemeriksaan keberadaan controller Dashboard dan aset shell. CI run #254 gagal karena referensi class test ditulis dengan separator namespace ganda; diperbaiki pada commit `e5d5e436`. CI run #256 masih queued ketika catatan ini dibuat. CI run #253 (sebelum test tambahan) success; menunggu run terkini untuk validasi final.
 - Status implementasi GitHub: kode shell dan dashboard sudah berada di `main`. Status browser lokal belum diverifikasi; pengguna perlu pull dan menguji Dashboard serta setiap modul yang sudah dibungkus shell.
+
+
+## 2026-12-25 — Rekonsiliasi status implementasi lokal dan CI
+- Catatan historis sebelum ini yang menyebut SQL 004/005 belum dijalankan, license key belum tersedia, atau Page Editor belum diuji adalah status pada waktu pencatatan dan telah disupersede oleh bukti setelahnya.
+- Pemilik mengonfirmasi Page Editor lokal berhasil membuat blok Rich Text, menulis konten, menyimpan, kembali ke Page Manager, membuka Editor lagi, dan melihat konten tersimpan. Ini memverifikasi alur Rich Text save/reload dan secara operasional mengonfirmasi SQL 004 serta konfigurasi license key database telah tersedia.
+- Pemilik mengonfirmasi `/admin/settings` berhasil digunakan dan menetapkannya sebagai pusat pengaturan CMS yang dapat diperluas.
+- Management Shell dan Dashboard V1 diimplementasikan: shared shell pada layar admin yang sudah ada (kecuali workspace khusus Page Editor), sidebar permission-aware, topbar, logout POST+CSRF, collapse desktop, drawer mobile; dashboard memuat ringkasan halaman, akun aktif, recent pages, recent audit, dan quick links dari data nyata.
+- CI run #256 pada commit `e5d5e4362c816a16901b6279122e200ce290e679`: **success**, PHP 8.2 dan PHP 8.4 masing-masing **14 tests / 45 assertions**. Perubahan quick link Buat Halaman pada commit `2826d98` masih menunggu CI run #263.
+- Status Dashboard V1: implementasi repository tersedia; belum diverifikasi visual/browser oleh pemilik. CI #263 adalah gate berikutnya sebelum pull.
