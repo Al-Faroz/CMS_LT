@@ -273,3 +273,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Kalender: zona waktu IANA, format tanggal, waktu selesai opsional; validasi dan renderer diperbarui.
 - Regression tests form, validator, dan renderer ditambahkan. CI #660 menunggu hasil saat pembaruan ini.
 - Belum ada perubahan schema/SQL/dependency atau data.
+
+
+### Koreksi renderer Kalender — 25 Desember 2026
+- CI #660 gagal karena ParseError namespace PHP di renderer Kalender. Source dikoreksi pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
+- CI #665 masih queued saat catatan diperbarui; verifikasi tetap terbuka.
