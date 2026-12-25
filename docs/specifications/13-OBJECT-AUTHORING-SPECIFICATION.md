@@ -268,3 +268,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 ### Revisi OA-04 — pencegahan nilai sintetis Grafik
 - Aksi tambah kategori dan tambah seri tidak lagi mengisi angka `0` secara otomatis. Sel baru dikosongkan agar pengelola memasukkan nilai aktual.
 - Validasi numerik server-side tetap menolak nilai kosong saat konfigurasi diaktifkan; tidak ada angka contoh yang tersimpan sebagai data.
+
+
+### OA-04 — validasi rentang waktu Kalender
+- Bila agenda memiliki waktu mulai dan selesai, validator membandingkan keduanya dengan zona waktu yang dikonfigurasi (UTC bila tidak diisi). Waktu selesai yang lebih awal ditolak; waktu yang sama atau setelahnya diterima.
