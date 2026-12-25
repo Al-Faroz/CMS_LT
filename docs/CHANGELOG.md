@@ -180,3 +180,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menu Manajemen Pengguna/Hak Akses tidak ditampilkan pada akun Pengelola Konten.
 - Aktivasi dan nonaktivasi akun melalui Administrator Sistem berhasil.
 - Ketiga skenario dikonfirmasi pengguna pada lingkungan lokal.
+
+
+## 2026-12-25 — Audit Log V1
+- Menambahkan SQL langsung untuk tabel audit_logs melalui `database/sql/002_audit_log.sql`.
+- Menambahkan pencatatan autentikasi, logout, pembuatan/perubahan akun, perubahan status akun, perubahan role, dan perubahan permission.
+- Menambahkan halaman Audit Log yang dilindungi permission `audit.view`, dengan filter event/pelaku dan batas 200 catatan terbaru.
+- Metadata tidak menyimpan password/hash; tidak ada Migration/Seeder atau penghapusan data lama.
+- SQL dan CI masih menunggu verifikasi.
