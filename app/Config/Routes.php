@@ -52,3 +52,6 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('pages/(:num)/restore', 'Pages::restore/$1', ['filter' => 'permission:pages.restore']);
     $routes->post('roles/(:num)/permissions', 'Users::saveRolePermissions/$1', ['filter' => 'permission:roles.manage']);
 });
+
+// Public page slugs are resolved after all reserved application routes.
+$routes->get('(:segment)', 'PublicPages::show/$1');
