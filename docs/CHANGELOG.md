@@ -134,3 +134,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Master Dokumen Utama kini menyebut XAMPP Control Panel v3.3.0 dan PHP 8.2.12 secara terpisah sebagai baseline lokal CMS LT.
 - Memperbaiki ringkasan status implementasi Identity agar sesuai kondisi repository terkini.
 - Versi MySQL/MariaDB lokal tetap ditandai belum diverifikasi; tidak disimpulkan dari versi XAMPP.
+
+
+## 2026-12-25 — Konfirmasi MariaDB lokal
+- Mencatat hasil `SELECT VERSION()` pengguna: MariaDB 10.4.32 pada XAMPP Control Panel v3.3.0 / PHP 8.2.12.
+- Memisahkan versi database lokal dari baseline rancangan/target production MySQL 8.4 LTS.
+- Status import ulang SQL Identity tetap menunggu bukti hasil eksekusi.
