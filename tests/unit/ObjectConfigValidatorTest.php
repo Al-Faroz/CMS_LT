@@ -178,6 +178,21 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('number_format', $invalid['errors']);
     }
 
+    public function testStatisticActivationRequiresMetricSourceDefinition(): void
+    {
+        $result = $this->validator->validate('statistic', [
+            'items' => [['label' => 'Jumlah siswa', 'value' => 120, 'unit' => 'orang']],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('items.0.source', $result['errors']);
+
+        $draft = $this->validator->validate('statistic', [
+            'items' => [['label' => 'Jumlah siswa', 'value' => 120, 'unit' => 'orang']],
+        ]);
+        $this->assertTrue($draft['valid'], json_encode($draft['errors']));
+    }
+
     public function testCalendarValidatesTimezoneAndOptionalEndDate(): void
     {
         $valid = $this->validator->validate('calendar', [
