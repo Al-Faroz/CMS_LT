@@ -224,3 +224,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - CI run #610 pada PHP 8.2 dan PHP 8.4 **success**.
 - TC-OBJ-052–056 Pass. TC-OBJ-057 masih Not Run karena acceptance browser (keyboard, screen reader, responsive, visual) belum dilakukan.
 - OA-07 automated verification Pass; penutupan OA-07 tetap menunggu acceptance browser.
+
+
+### Perbaikan Object Workspace — 25 Desember 2026
+- Fixed missing closing brace pada JavaScript `render()` yang menyebabkan editor Object tidak terinisialisasi (termasuk Kelola Data Datatable).
+- Commit: `747e6653fd7dfac6b119a26b11b945220eb95259`.
+- Status: source fix committed; CI, PHPUnit pasca-perbaikan, dan browser acceptance masih pending. OA-07 belum ditutup.
