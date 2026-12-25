@@ -4,6 +4,7 @@ namespace Tests\App;
 
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
+use App\Libraries\Identity\AuditLogger;
 
 /**
  * @internal
