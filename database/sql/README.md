@@ -13,6 +13,14 @@ Creates:
 
 The script does not create an account, set a default password, or modify unrelated application data. Back up the database before execution. It uses the portable `utf8mb4_unicode_ci` collation and is intended for MySQL 8.4 / InnoDB and the confirmed local MariaDB 10.4.32 / InnoDB environment. This avoids the MySQL-only `utf8mb4_0900_ai_ci` collation, which MariaDB does not recognize. The full SQL script must still be executed and verified on the local server before compatibility is marked as proven.
 
+## 002 — Audit Log
+
+File: `002_audit_log.sql`
+
+Run after `001_identity_schema.sql`. It creates the append-only application audit table `audit_logs` without altering Identity tables or existing records. The application records successful and failed login, logout, account creation/update, account activation/deactivation, role changes, and role permission changes. Password values and password hashes are never written to audit metadata.
+
+The Audit Log screen is available to users with the `audit.view` permission (baseline Administrator Sistem only). Records are not editable or deletable through the application. The UI currently displays the newest 200 matching records.
+
 ## Provision the first Administrator Sistem
 
 After executing 001, generate a password hash locally. Do not send the password or hash to the assistant and do not store it in source control.
