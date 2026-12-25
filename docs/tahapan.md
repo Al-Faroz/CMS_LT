@@ -210,3 +210,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 7. OA-07 Preview, renderer, audit, cache invalidation, accessibility, regression dan acceptance 14 jenis.
 
 **Gate:** setiap OA unit memperbarui Master, Catatan Progres, Changelog, dan test case; schema database tidak berubah tanpa ADR dan SQL langsung terpisah. Pengguna melakukan pull dan uji lokal setelah commit; status test/acceptance hanya naik dengan evidence.
+
+
+### Koreksi OA-07 — 25 Desember 2026
+- Ditemukan error test lokal pada `ObjectPreviewContractTest`: `$html` pada expected string terinterpolasi sebagai variabel PHP yang tidak terdefinisi.
+- Assertion diperbaiki agar mencari token literal `$html`.
+- Commit koreksi: `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
+- PHPUnit ulang dan CI belum diverifikasi; OA-07 belum dinyatakan lulus.
