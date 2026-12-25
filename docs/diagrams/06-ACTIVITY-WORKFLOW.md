@@ -148,3 +148,36 @@ flowchart TD
 ## Catatan
 
 Diagram menggambarkan alur desain, bukan bukti implementasi. Permission, validasi, dan integritas transaksi tetap otoritas server. Jalur login, preview, object create-from-page, account/role, dan integration test dijelaskan dalam Workflow Specification dan Sequence Diagram.
+
+## WF-016 — One-step Object authoring
+
+```mermaid
+flowchart TD
+    A[Select one-step type] --> B[Render type-specific form]
+    B --> C[Client validation]
+    C --> D[Server validation and permission]
+    D --> E{Valid?}
+    E -- No --> F[Preserve input and show errors]
+    E -- Yes --> G[Persist Object config and audit]
+    G --> H[Preview saved instance]
+```
+
+## WF-017 — Two-step Object authoring and item management
+
+```mermaid
+flowchart TD
+    A[Select two-step type] --> B[Edit Object settings]
+    B --> C[Validate settings]
+    C --> D{Create or update valid?}
+    D -- No --> E[Preserve input and show errors]
+    D -- Yes --> F[Save Object Draft/config]
+    F --> G[Open Manage Data]
+    G --> H[Add/Edit/Delete individual item]
+    H --> I[Validate type schema and version]
+    I --> J{Valid and no conflict?}
+    J -- No --> K[Preserve stored version; show conflict/error]
+    J -- Yes --> L[Atomic save + audit + cache job]
+    L --> G
+    G --> M[Return to Settings or Preview]
+    M --> N[Activate after full validation]
+```
