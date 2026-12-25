@@ -217,3 +217,17 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Validasi server tetap menggunakan `ObjectConfigValidator`; client editor tidak menggantikan validasi jumlah label/nilai, tipe numerik, tanggal, teks, dan URL.
 - Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`. Automated CI belum tersedia pada saat catatan ini dibuat; browser acceptance juga pending.
 - Tidak ada schema/SQL/Migration/Seeder/dependency/data change. Tidak ada provider sync atau chart library interaktif yang ditambahkan.
+
+
+## 16. Status implementasi OA-05 — External/content collections
+
+**Source implemented; contract test added; CI and browser verification pending.**
+
+- Google Drive Album settings retain `folder_url` as a folder reference. Kelola Data provides manual photo entries with `image_url` and `caption`.
+- Document Library provides structured entries with `title`, `description`, and `url`.
+- Video Gallery provides structured entries with `title`, `description`, and `video_url`.
+- All three collections support add/edit, delete confirmation, and accessible up/down ordering; payload remains `config_json.items`.
+- UI notes explicitly state that Drive folder sync, Media Library upload, provider validation, and automatic video player embedding are not implemented.
+- Server-side validation remains `ObjectConfigValidator`; no provider/API integration is implied.
+- Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`. CI pending; browser/MariaDB acceptance pending.
+- No schema/SQL/Migration/Seeder/dependency/production-data changes.
