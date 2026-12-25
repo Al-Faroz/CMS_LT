@@ -219,3 +219,13 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Repeater item harus mendukung tambah/hapus, memuat ulang konfigurasi tersimpan, mempertahankan urutan, dan tidak mengarang konten bawaan.
 - Datatable memetakan nilai baris ke key kolom; Grafik menjaga jumlah data seri sesuai label kategori. Validasi UI tidak menggantikan validasi server-side dan output escaping/sanitization renderer.
 - Fitur provider yang belum tersedia harus ditampilkan sebagai input referensi/manual atau status keterbatasan, bukan diklaim sebagai sinkronisasi otomatis.
+
+
+## Aturan Workspace Object Authoring
+1. Tepat tiga jenis one-step (CTA Button, Embed Internal, Embed HTML); sebelas jenis lainnya two-step sesuai Object Authoring Specification.
+2. Route create memakai `objects.create`; akses workspace/edit dan penyimpanan instance memakai `objects.update`. Jangan mengandalkan penyembunyian tombol sebagai kontrol permission.
+3. Save tahap Pengaturan/Kelola Data wajib merge hanya key tahap yang diedit dengan konfigurasi terbaru; jangan mengganti seluruh config_json dari payload parsial.
+4. Setiap edit mengirim `config_version`; server menolak stale version dan tidak melakukan last-write-wins.
+5. Unsaved-change guard mencakup perubahan field dan aksi tambah/hapus repeater. Perpindahan tahap tanpa simpan harus meminta konfirmasi eksplisit.
+6. Create two-step menyimpan Draft terlebih dahulu; tidak mengaktifkan dan tidak memasang Object ke Page secara otomatis.
+7. Jangan menganggap workspace shell sebagai bukti CRUD final tiap jenis. Datatable grid, perubahan stable key, koleksi spesifik, dan provider tetap mengikuti OA-03–OA-05.
