@@ -266,3 +266,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Regression contract ditambahkan untuk penghapusan baris Datatable.
 - Commit source `0f83425ac39c2ad0421026493311ad52f5c4f489`; test `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
 - Verifikasi CI/browser pascaperubahan masih terbuka.
+
+
+### Pengayaan Object Authoring — 25 Desember 2026
+- Statistik: field format angka (tersimpan; perilaku formatting belum ditetapkan), satuan, dan sumber metrik; satuan/sumber dirender.
+- Kalender: zona waktu IANA, format tanggal, waktu selesai opsional; validasi dan renderer diperbarui.
+- Regression tests form, validator, dan renderer ditambahkan. CI #660 menunggu hasil saat pembaruan ini.
+- Belum ada perubahan schema/SQL/dependency atau data.
