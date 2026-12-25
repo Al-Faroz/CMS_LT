@@ -16,13 +16,13 @@ class Objects extends BaseController
  }
  public function createForm(): string|RedirectResponse {
   $db=db_connect(); if(!$db->tableExists('object_types')) return redirect()->to(site_url('admin/objects'))->with('error','Jalankan SQL 007 terlebih dahulu.');
-  return $this->renderAdmin('objects/form',['object'=>null,'types'=>$db->table('object_types')->where('is_enabled',1)->orderBy('name')->get()->getResultArray(),'configText'=>'{}','affectedPages'=>[]],'Buat Object Instance','objects');
+  return $this->renderAdmin('objects/form',['object'=>null,'types'=>$db->table('object_types')->where('is_enabled',1)->orderBy('name')->get()->getResultArray(),'configData'=>[],'typeCode'=>'','affectedPages'=>[]],'Buat Object Instance','objects');
  }
  public function edit(int $id): string|RedirectResponse {
   $db=db_connect(); $o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
   if(!$o) return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
   $type=$db->table('object_types')->where('id',$o['object_type_id'])->get()->getRowArray();
-  return $this->renderAdmin('objects/form',['object'=>$o,'types'=>[$type],'configText'=>json_encode(json_decode($o['config_json'],true),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'affectedPages'=>$this->affectedPages($id)],'Ubah Object Instance','objects');
+  return $this->renderAdmin('objects/form',['object'=>$o,'types'=>[$type],'configData'=>json_decode($o['config_json'],true) ?: [],'typeCode'=>$type['code'],'affectedPages'=>$this->affectedPages($id)],'Ubah Object Instance','objects');
  }
  public function save(?int $id=null): RedirectResponse {
   $db=db_connect(); if(!$db->tableExists('object_instances')) return redirect()->to(site_url('admin/objects'))->with('error','Schema Object Library belum tersedia. Jalankan SQL 007.');
