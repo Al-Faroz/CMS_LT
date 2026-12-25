@@ -140,8 +140,15 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - PHP 8.4.29 / PHPUnit 10.5.67: **42 tests, 272 assertions — Pass**.
 - Evidence covers automated unit/contract suite only; local browser, MariaDB, and manual acceptance remain pending.
 
-| TC-OBJ-031 | FR-064, FR-065 | Objects | Tepat 3 tipe single-step dan 11 tipe two-step menampilkan pola workspace sesuai spesifikasi | Contract/UI | P0 | Not Ready |
-| TC-OBJ-032 | FR-065 | Objects | Create two-step menyimpan Draft lalu membuka workspace Kelola Data; tidak membuat placement | Contract/HTTP | P0 | Not Ready |
-| TC-OBJ-033 | FR-065, FR-066 | Objects | Simpan Pengaturan atau Kelola Data hanya mengganti key tahap aktif dan mempertahankan konfigurasi tahap lain | Contract/Integration | P0 | Not Ready |
-| TC-OBJ-034 | FR-069, FR-071 | Objects | Stale config_version ditolak dan workspace memuat ulang versi terbaru, bukan menimpa perubahan | Contract/Integration | P0 | Not Ready |
-| TC-OBJ-035 | FR-071 | Objects | Perubahan belum disimpan memunculkan peringatan sebelum navigasi tahap/keluar; submit menandai state tersimpan | Contract/UI | P1 | Not Ready |
+| TC-OBJ-031 | FR-064, FR-065 | Objects | Tepat 3 tipe single-step dan 11 tipe two-step menampilkan pola workspace sesuai spesifikasi | Contract/UI | P0 | Pass |
+| TC-OBJ-032 | FR-065 | Objects | Create two-step menyimpan Draft lalu membuka workspace Kelola Data; tidak membuat placement | Contract/HTTP | P0 | Pass |
+| TC-OBJ-033 | FR-065, FR-066 | Objects | Simpan Pengaturan atau Kelola Data hanya mengganti key tahap aktif dan mempertahankan konfigurasi tahap lain | Contract/Integration | P0 | Pass |
+| TC-OBJ-034 | FR-069, FR-071 | Objects | Stale config_version ditolak dan workspace memuat ulang versi terbaru, bukan menimpa perubahan | Contract/Integration | P0 | Pass |
+| TC-OBJ-035 | FR-071 | Objects | Perubahan belum disimpan memunculkan peringatan sebelum navigasi tahap/keluar; submit menandai state tersimpan | Contract/UI | P1 | Pass |
+
+
+### Evidence OA-02 — CI run 545
+- Workflow: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788607002
+- PHP 8.2.37 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
+- PHP 8.4.29 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
+- Evidence covers automated unit/contract suite; browser verification remains pending.
