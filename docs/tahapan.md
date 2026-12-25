@@ -174,9 +174,16 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 
 ## Tahap 8 — Navigation Manager V1
-**Status: Implementasi awal di main; menunggu SQL dan pengujian lokal.**
+**Status: Implementasi V1 di main; menunggu CI dan verifikasi browser lokal.**
 - SQL 006 membuat tabel Menu dan Submenu tanpa data contoh.
 - UI awal mendukung tree, target Page/internal/external HTTPS, CRUD, status, Trash/restore, pindah Submenu melalui pemilihan parent, dan urutan naik/turun.
-- Kontrol drag-and-drop dan preview tree belum dipasang ke UI; endpoint tree-save server-side kini tersedia dan tervalidasi struktur secara atomik.
-- Permanent purge dan renderer navigasi publik belum dibangun.
+- SortableJS 1.15.6 telah dihubungkan ke endpoint tree-save untuk drag-and-drop Menu dan Submenu, termasuk perpindahan Submenu lintas parent. Tombol naik/turun tetap tersedia sebagai alternatif.
+- Public Renderer V1 telah dibuat untuk halaman Terbit, Rich Text tersanitasi, dan navigasi aktif. Root memakai slug beranda; jika belum Terbit, tampil empty state jujur.
+- Permanent purge dan preview Draft belum dibangun.
 - SQL 006 telah dikonfirmasi berhasil dijalankan lokal; kedua tabel tersedia dan kosong.
+
+
+## Tahap 8A — Drag-and-drop dan renderer publik
+- Implementasi drag-and-drop Navigation Manager dan public page/navigation renderer berada di main.
+- Tidak ada perubahan schema/SQL.
+- Acceptance lokal menunggu: pindah Menu, pindah Submenu lintas parent, simpan dan reload; kemudian uji halaman Terbit, link Page/internal/external, dan halaman Draft yang tidak boleh tampil publik.
