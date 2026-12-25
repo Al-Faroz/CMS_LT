@@ -612,3 +612,9 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Dependency editor dipin dan dimuat dari CDN: Editor.js 2.31.0; CKEditor 5 49.3.2. Tidak menambahkan npm/Vite/build tooling yang belum menjadi bagian repo.
 - **License gate:** CKEditor Cloud CDN membutuhkan commercial license key. Key dibaca dari `CKEDITOR_LICENSE_KEY` di `.env` dan tidak dimasukkan ke repository. Tanpa key, editor menampilkan instruksi dan tombol simpan nonaktif. CKEditor menyatakan GPL key hanya berlaku untuk self-hosted, bukan Cloud CDN. Pilihan distribusi/lisensi self-hosted GPL tidak diambil diam-diam karena status lisensi proyek harus dijaga.
 - Status: kode awal sudah dikirim; SQL 004 belum dijalankan lokal, CKEditor key belum dikonfigurasi, dan CI terbaru perlu diperiksa. Belum mengklaim Page Editor aktif/accepted.
+
+
+### Validasi CI Page Editor — 25 Desember 2026
+- GitHub Actions run #191 pada commit `8e8613163e6b0c75042c99c12dd05737bbbacdb9`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **12 tests / 40 assertions**.
+- Setelah itu ditambahkan test pemuatan class controller PageEditor pada commit `fe18d94`; CI run #198 masih queued saat catatan ini dibuat.
+- Hasil CI tersebut belum menggantikan verifikasi SQL 004 dan pengujian browser lokal.
