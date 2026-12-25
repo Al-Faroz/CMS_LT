@@ -174,3 +174,19 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 ## 12. Riwayat
 - 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik.
 - 25-12-2026: OA-01 validator dan kompatibilitas konfigurasi lama diimplementasikan; menunggu CI dan uji lokal.
+
+
+## 13. Status implementasi OA-02 — Workspace authoring
+
+**Source implemented; automated CI and browser verification pending.**
+
+- Workspace edit menyediakan navigasi Pengaturan Object dan Kelola Data untuk 11 jenis two-step; tiga jenis one-step tetap menggunakan satu layar Pengaturan.
+- Form menampilkan field identitas/konfigurasi pada tahap Pengaturan dan repeater koleksi pada tahap Kelola Data.
+- Create two-step menyimpan Object sebagai Draft terlebih dahulu, lalu mengarahkan ke Kelola Data. Tidak ada placement otomatis.
+- Penyimpanan satu tahap menggabungkan field yang dikirim dengan konfigurasi tersimpan sehingga tahap lain tidak hilang.
+- Form membawa `config_version`; server menolak versi stale dan menggunakan conditional update untuk mencegah lost update.
+- Perubahan belum tersimpan diperingatkan pada navigasi tahap dan saat meninggalkan halaman. Tambah/hapus repeater ikut menandai state dirty.
+- Route GET/POST workspace tetap menggunakan permission `objects.update`; create tetap memakai `objects.create`.
+- Belum mengklaim CRUD item final per jenis, grid Datatable, pemetaan perubahan kolom, concurrency merge UI, maupun integrasi provider; pekerjaan tersebut tetap pada OA-03–OA-05.
+- Test kontrak OA-02: `tests/unit/ObjectWorkspaceContractTest.php`; TC-OBJ-031–035 menunggu hasil CI.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
