@@ -230,3 +230,11 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Inline JavaScript app/Views/objects/form.php lolos parse check setelah koreksi schema defs.
 - Regression contract testExternalCollectionSchemaClosesOnlyItsDefinitionArray ditambahkan; PHPUnit/CI pasca-koreksi belum dijalankan.
 - Browser acceptance untuk Pengaturan Object dan Kelola Data semua jenis masih Not Run.
+
+
+| TC-OBJ-059 | FR-066, FR-072 | Datatable legacy stable keys | Kolom label-only/malformed/duplicate dinormalisasi menjadi stable key unik dan seluruh nilai baris lama dipetakan tanpa kehilangan data | Unit/Contract | P0 | Pass |
+
+### Evidence TC-OBJ-059
+- `ObjectConfigValidatorTest::testDatatableNormalizesMissingOrMalformedKeysAndRemapsExistingRowValues`.
+- `ObjectConfigValidatorTest::testDatatableNormalizationMakesDuplicateLegacyKeysUniqueWithoutDroppingValues`.
+- CI #638 PHP 8.2 dan PHP 8.4: masing-masing 69 tests / 407 assertions — Pass.
