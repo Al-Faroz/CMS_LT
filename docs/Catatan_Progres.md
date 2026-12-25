@@ -1167,3 +1167,8 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Kalender: menambahkan zona waktu IANA, format tanggal, dan waktu selesai opsional. Validator memeriksa zona waktu/tanggal; renderer menerapkan format tanggal dan menampilkan waktu selesai. Konfigurasi lama tetap memakai fallback yang ada.
 - Regression coverage ditambahkan untuk form, validator, dan renderer.
 - CI #660 queued pada saat update; hasil menunggu. Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data.
+
+
+## 2026-12-25 — Koreksi sintaks renderer Kalender
+- CI #660 mendeteksi ParseError pada namespace DateTime di renderer Kalender. Source diperbaiki pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
+- CI #665 dipicu ulang dan masih queued saat pencatatan. Status pengayaan Statistik/Kalender belum dinyatakan lulus sampai PHPUnit PHP 8.2 dan 8.4 selesai.
