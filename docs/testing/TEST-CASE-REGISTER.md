@@ -125,3 +125,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 | TC-OBJ-022 | FR-066, FR-074 | Objects | Empty state koleksi jujur, tanpa item contoh produksi | UI/E2E | P1 | Not Ready |
 | TC-OBJ-023 | FR-064, FR-066 | Objects | 1-step objects create/edit/preview dan server validation lulus | E2E | P0 | Not Ready |
 | TC-OBJ-024 | FR-065, FR-066 | Objects | 11 two-step types dapat berpindah Pengaturan/Kelola Data tanpa kehilangan data | E2E | P0 | Not Ready |
+
+| TC-OBJ-025 | FR-070 | Objects | Validator mengenali seluruh 14 jenis dan mengizinkan penyimpanan Draft bertahap | Unit | P0 | Not Ready |
+| TC-OBJ-026 | FR-070 | Objects | Validator menolak tipe tidak dikenal, bentuk koleksi salah, batas item terlampaui, dan field dengan tipe salah | Unit | P0 | Not Ready |
+| TC-OBJ-027 | FR-070, FR-067 | Datatable | Konfigurasi lama dengan kolom name/scalar dan baris positional dinormalisasi ke stable key tanpa kehilangan nilai | Unit | P0 | Not Ready |
+| TC-OBJ-028 | FR-068, FR-070 | Objects | Aktivasi menolak konfigurasi wajib yang belum lengkap, tanggal tidak valid, dan seri grafik tidak konsisten | Unit/Integration | P0 | Not Ready |
+| TC-OBJ-029 | FR-070 | Objects/Security | URL unsafe dan URL Google Drive di luar host allowlist ditolak; path internal protocol-relative ditolak | Unit | P0 | Not Ready |
+| TC-OBJ-030 | FR-070 | Objects | HTML Embed disanitasi sebelum persist/aktif dan input config dipulihkan setelah validasi gagal | Contract/Feature | P0 | Not Ready |
