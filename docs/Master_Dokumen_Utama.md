@@ -463,3 +463,13 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Penyebab sesuai lifecycle Editor.js: `render()` mengembalikan node blok sebelum Editor.js memasangnya ke DOM, sementara CKEditor langsung diinisialisasi pada node tersebut.
 - Perbaikan: tunda `ClassicEditor.create()` satu animation frame dan pastikan elemen mount sudah `isConnected` sebelum inisialisasi. Jika belum terpasang, tampilkan error spesifik.
 - Commit kode: `674f381509c25e8b5701cac3872e9541e307e171`. CI run #210 queued saat catatan dibuat. Verifikasi browser lokal setelah pull masih diperlukan.
+
+
+## 2026-12-25 — CKEditor license management and Rich Text naming
+- Pemilik meminta CKEditor license key dapat diganti kapan pun melalui database/UI tanpa mengedit `.env`, karena key memiliki masa berlaku; label “Tambah Teks Kaya” diminta menjadi “Tambah Rich Text”.
+- Menambahkan SQL langsung `database/sql/005_system_settings_schema.sql` untuk `system_settings`; tidak ada Migration/Seeder, key awal, atau data dummy.
+- Menambahkan halaman Admin → Pengaturan Sistem (permission `settings.manage`) untuk menyimpan, mengganti, dan menghapus key CKEditor. Key lama tidak pernah ditampilkan kembali; audit hanya mencatat status configured sebelum/sesudah, bukan nilai key.
+- Page Editor sekarang membaca key dari database. Key dikirim ke browser editor karena CKEditor Cloud memvalidasinya di sisi client; jadi key bukan rahasia server-only. Jangan tampilkan pada halaman publik/log/repository.
+- Mengubah label tombol menjadi **Tambah Rich Text** dan toolbox Editor.js menjadi **Rich Text**; tipe block internal tetap `richText` agar data tersimpan kompatibel.
+- Menambahkan pemeriksaan class controller Settings ke test suite.
+- Status: implementasi dan SQL 005 sudah di-commit; SQL 005 belum dijalankan lokal dan UI pengaturan belum diverifikasi. CI terbaru perlu diperiksa.
