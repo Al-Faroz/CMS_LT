@@ -20,6 +20,7 @@ class RequireAuth implements FilterInterface
         session()->set([
             'auth_role_code' => $user['role_code'],
             'auth_display_name' => $user['display_name'],
+            'auth_username' => $user['username'],
         ]);
 
         return null;
