@@ -85,14 +85,32 @@ class PublicPages extends BaseController
     {
         $db = db_connect();
         if (! $db->tableExists('page_blocks')) return [];
-        $rows = $db->table('page_blocks')->where('page_id', $pageId)->orderBy('position', 'ASC')->get()->getResultArray();
+        $rows = $db->table('page_blocks b')
+            ->select('b.id,b.block_type,b.payload_json,r.object_instance_id,oi.name AS object_name,oi.config_json,oi.status AS object_status,ot.code AS type_code,ot.is_enabled')
+            ->join('page_block_object_refs r', 'r.page_block_id = b.id', 'left')
+            ->join('object_instances oi', 'oi.id = r.object_instance_id', 'left')
+            ->join('object_types ot', 'ot.id = oi.object_type_id', 'left')
+            ->where('b.page_id', $pageId)->orderBy('b.position', 'ASC')->get()->getResultArray();
         $sanitizer = new RichTextSanitizer();
+        $objectRenderer = new \App\Libraries\Pages\PublicObjectRenderer();
         $blocks = [];
         foreach ($rows as $row) {
-            if ($row['block_type'] !== 'richText') continue;
-            $payload = json_decode($row['payload_json'], true);
-            if (! is_array($payload)) continue;
-            $blocks[] = ['type' => 'richText', 'html' => $sanitizer->sanitize((string) ($payload['html'] ?? ''))];
+            if ($row['block_type'] === 'richText') {
+                $payload = json_decode($row['payload_json'], true);
+                if (is_array($payload)) $blocks[] = ['type' => 'richText', 'html' => $sanitizer->sanitize((string) ($payload['html'] ?? ''))];
+                continue;
+            }
+            if ($row['block_type'] === 'objectReference'
+                && $row['object_status'] === 'active'
+                && (int) $row['is_enabled'] === 1
+                && $row['config_json'] !== null) {
+                $html = $objectRenderer->render([
+                    'name' => $row['object_name'],
+                    'config_json' => $row['config_json'],
+                    'type_code' => $row['type_code'],
+                ]);
+                if ($html !== '') $blocks[] = ['type' => 'object', 'html' => $html];
+            }
         }
         return $blocks;
     }
