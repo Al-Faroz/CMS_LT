@@ -87,7 +87,9 @@
                 ]},
                 root: { placeholder: 'Tulis konten halaman...' }
             });
-            this.editorPromise.then(() => markDirty()).catch((error) => {
+            this.editorPromise.then((editor) => {
+                editor.model.document.on('change:data', markDirty);
+            }).catch((error) => {
                 showRuntimeError('CKEditor gagal diinisialisasi. Periksa license key dan Console browser.', error);
             });
             return this.wrapper;
