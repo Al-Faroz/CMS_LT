@@ -1,5 +1,5 @@
 <section class="admin-module">
-<div class="head"><div><p>LematTeles · CMS LT / Area Pengelola</p><h1>Audit Log</h1><p>Riwayat aktivitas administratif dan perubahan hak akses. Data ditampilkan terbaru, maksimal 200 catatan.</p></div><a href="<?= site_url('admin') ?>">Dashboard</a></div>
+<div class="head"><div><h1>Audit Log</h1><p>Riwayat aktivitas administratif dan perubahan hak akses. Data ditampilkan terbaru, maksimal 200 catatan.</p></div></div>
 <?php if (! $tableReady): ?>
 <div style="padding:16px;border:1px solid #e7c98a;background:#fff8e8;border-radius:10px;margin:20px 0">
 <strong>Tabel Audit Log belum tersedia.</strong>
