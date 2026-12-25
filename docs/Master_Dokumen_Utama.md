@@ -606,3 +606,11 @@ Regression test PublicObjectRenderer: assertion penolakan CTA diperketat agar me
 - Form mengubah input terstruktur menjadi `config_json` dengan nama field yang kompatibel dengan renderer. Data lama dimuat kembali; nilai baris Datatable dipetakan mengikuti urutan kolom.
 - Tidak ada perubahan database, Migration, Seeder, dependency, atau integrasi provider. Google Drive tetap berupa URL folder dan daftar URL gambar manual; grafik tetap menyediakan fallback data tabular; HTML Embed tetap melewati sanitizer pada renderer.
 - Regression contract test ditambahkan. CI dan pemeriksaan browser lokal menunggu hasil setelah commit.
+
+
+### Koreksi query daftar halaman terdampak Object — 25 Desember 2026
+- Diagnosis pada `Objects::affectedPages()` menemukan `DISTINCT` ditulis sebagai bagian dari string `select()`, sehingga Query Builder melakukan escaping yang menghasilkan SQL tidak valid pada MariaDB lokal.
+- Koreksi di `app/Controllers/Objects.php`: gunakan `distinct()` sebagai method Query Builder terpisah dan pilih kolom `p.id, p.title, p.slug, p.status` secara normal. Relasi placement dan filter halaman yang belum dihapus tetap dipertahankan.
+- Regression test source-contract ditambahkan pada `tests/unit/ObjectsAffectedPagesQueryTest.php` untuk mencegah pola query lama kembali.
+- Commit kode: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`; commit test: `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
+- Status: implementasi berada di `main`; PHPUnit/CI dan uji browser/database lokal belum diverifikasi. Jangan menyatakan bug selesai pada runtime sebelum pemilik menarik perubahan dan menguji `/admin/objects/1/edit` serta aksi yang memakai `affectedPages()`.
