@@ -1013,3 +1013,13 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 - OA-02 source implemented; CI menunggu. PHPUnit lokal belum dijalankan pada perubahan OA-02.
 - CRUD per-item final, Datatable grid/key mapping, concurrency merge UI, dan provider integrations tidak diklaim selesai; tetap tahap OA-03–OA-05.
 - Tidak ada SQL yang perlu dijalankan.
+
+
+
+### Hasil CI OA-02 — 25 Desember 2026
+- CI run #545: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788607002 — **success**.
+- PHP 8.2.37 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
+- PHP 8.4.29 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
+- TC-OBJ-031–035 ditandai Pass berdasarkan unit/contract suite.
+- Test pertama kali menemukan kesalahan quoting pada test kontrak, bukan pada source aplikasi. Test diperbaiki; commit final suite `f9d282705a641fa0274b42e270a36d55c09ba037` lulus di kedua runtime.
+- OA-02 source implemented dan CI Pass. Browser/local UI verification oleh pemilik masih menunggu. Tidak ada SQL yang perlu dijalankan.
