@@ -38,7 +38,13 @@ class Objects extends BaseController
   $checked=$validator->validate($type['code'],$config,$old!==null&&$old['status']==='active');
   if(!$checked['valid'])return redirect()->back()->withInput()->with('error','Konfigurasi tidak valid: '.implode(' ',array_values($checked['errors'])));
   $config=$checked['config'];
-  if($type['code']==='html_embed')$config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
+  if($type['code']==='html_embed'){
+   $config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
+   if($old!==null&&$old['status']==='active'){
+    $checked=(new ObjectConfigValidator())->validate($type['code'],$config,true);
+    if(!$checked['valid'])return redirect()->back()->withInput()->with('error','Konten HTML tidak valid setelah sanitasi: '.implode(' ',array_values($checked['errors'])));
+   }
+  }
   $uid=(int)session()->get('auth_user_id'); $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
   if($id===null){$data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];$db->table('object_instances')->insert($data);$id=(int)$db->insertID();(new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');}
   $impact=$this->affectedPages($id); if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1') return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
@@ -55,7 +61,11 @@ class Objects extends BaseController
    $checked=(new ObjectConfigValidator())->validate((string)$type['code'],$config,true);
    if(!$checked['valid'])return redirect()->to(site_url('admin/objects'))->with('error','Object belum dapat diaktifkan: '.implode(' ',array_values($checked['errors'])));
    $config=$checked['config'];
-   if($type['code']==='html_embed')$config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
+   if($type['code']==='html_embed'){
+    $config['html']=(new RichTextSanitizer())->sanitize((string)($config['html']??''));
+    $checked=(new ObjectConfigValidator())->validate($type['code'],$config,true);
+    if(!$checked['valid'])return redirect()->to(site_url('admin/objects'))->with('error','Konten HTML tidak valid setelah sanitasi: '.implode(' ',array_values($checked['errors'])));
+   }
    $db->transBegin();
    try{$db->table('object_instances')->where('id',$id)->update(['status'=>'active','config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'config_version'=>(int)$o['config_version']+1,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'active']);$db->transCommit();}
    catch(\\Throwable $e){$db->transRollback();log_message('error','Object activation failed: {message}',['message'=>$e->getMessage()]);return redirect()->to(site_url('admin/objects'))->with('error','Object gagal diaktifkan.');}
