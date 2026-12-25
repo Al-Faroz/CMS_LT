@@ -303,3 +303,9 @@ Satu unit dokumentasi selesai bila:
 - Tidak ada perubahan schema database dan tidak ada Migration/Seeder. Fitur menggunakan tabel Identity V1 yang sudah dipakai pada login lokal.
 - Implementasi sudah di-commit ke `main`; CI terbaru masih berjalan dan verifikasi lokal belum dilakukan.
 - Audit event persisten belum tersedia; perubahan akun/permission belum menghasilkan catatan audit tersimpan. Ini tetap menjadi pekerjaan keamanan lanjutan sebelum klaim audit-complete.
+
+
+### Catatan CI Manajemen Pengguna/Hak Akses — 25 Desember 2026
+- CI run #74 pada commit `2162292` gagal pada kedua matrix PHP karena ParseError pada pemanggilan PermissionService di `Users.php`; Composer validation dan dependency installation berhasil.
+- Sintaks namespace diperbaiki pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55` dengan import class eksplisit.
+- CI run #79 untuk commit perbaikan sudah terpicu dan masih berjalan pada saat pencatatan. Status lulus belum diklaim.
