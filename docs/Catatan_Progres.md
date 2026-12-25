@@ -1200,3 +1200,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Renderer Kalender sebelumnya menerapkan `date_format` hanya pada waktu mulai, sedangkan waktu selesai ditampilkan mentah.
 - Kini format yang dikonfigurasi diterapkan pada keduanya; atribut HTML `datetime` tetap menyimpan ISO original. Regression test diperbarui.
 - Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data. CI pascaperubahan menunggu.
+
+
+## 2026-12-25 — Object Authoring: validasi komponen ISO Kalender
+- Memperketat parser Kalender: bukan hanya tanggal kalender, tetapi juga jam, menit, detik, pecahan detik, dan offset UTC diperiksa.
+- Menolak jam 25, menit 60, detik 61, offset +15:00, dan offset +14:30; menerima ISO datetime dengan pecahan detik yang valid.
+- Regression tests ditambahkan. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data produksi. CI menunggu.
