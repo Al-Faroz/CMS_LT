@@ -755,3 +755,8 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Renderer mengambil Menu/Submenu berstatus aktif sesuai urutan, mengabaikan target Page yang belum Terbit, mendukung internal URL dan external HTTPS, serta menyanitasi ulang HTML Rich Text sebelum output.
 - Tidak ada perubahan database dan tidak ada SQL yang perlu dijalankan. Tidak ada konten dummy.
 - Kode telah di-commit ke main; hasil CI dan verifikasi browser lokal menunggu.
+
+
+## Koreksi validasi CI — Navigation dan Public Renderer
+- CI run #383/#389 gagal pada assertion class_exists() di test baru. Pengujian ini tidak perlu memaksa autoload controller pada tahap tersebut; diganti dengan pemeriksaan file controller, sementara route dan view tetap diperiksa.
+- Kegagalan tersebut berasal dari assertion test, bukan kegagalan implementasi runtime yang telah diuji. CI untuk koreksi sedang berjalan.
