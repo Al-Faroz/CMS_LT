@@ -509,3 +509,13 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - CI run #268 pada commit `e5c11a7` **success**: PHP 8.2 dan PHP 8.4 masing-masing **14 tests / 45 assertions**.
 - Perubahan Dashboard V1 yang sudah tervalidasi CI meliputi shared shell, permission-aware sidebar/quick links, shortcut Buat Halaman, data ringkasan aktual, dan responsive sidebar desktop/mobile.
 - Dashboard V1 siap untuk verifikasi browser lokal. Belum ada klaim visual acceptance sampai pemilik menguji desktop dan mobile.
+
+
+## 2026-12-25 — Konsistensi visual seluruh layar Management Shell
+- Pemilik mengirim tiga screenshot desktop Dashboard, Manajemen Halaman, dan Manajemen Pengguna. Perbedaan yang tampak: halaman modul menampilkan brand box putih, item navigasi putih, padding/layout bergeser, serta breadcrumb ganda; Dashboard sendiri tampil dengan shell hijau yang benar.
+- Akar masalah ditemukan pada view modul lama yang masih mengeluarkan dokumen HTML lengkap (`doctype/html/head/body`) beserta CSS global seperti `body`, `main`, `a`, dan `button`. View tersebut disisipkan ke dalam shared shell sehingga aturan globalnya menimpa tampilan sidebar, topbar, dan workspace.
+- Memperbaiki Pages index/form, Users index/form/roles, Audit Log, dan Settings menjadi fragment view di dalam shared shell. CSS modul dipusatkan dan di-scope di `.admin-module`; shell menjadi satu-satunya pemilik layout global, body, sidebar, topbar, warna dasar, dan navigasi.
+- Menghapus breadcrumb/brand modul dan tombol Dashboard yang redundan karena konteks sudah tersedia pada topbar/sidebar. Memperbarui deskripsi form Page agar sesuai kemampuan saat ini.
+- Page Editor sengaja tetap memakai workspace mandiri sesuai spesifikasi LYT-05, bukan dibungkus ulang oleh shell umum.
+- Validasi GitHub Actions run #296 pada commit `91a8631c308ac523ca10cb05b83c6c913b8b745e`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **14 tests / 45 assertions**. Run #294 untuk Hak Akses juga success pada kedua versi PHP.
+- Status: perbaikan kode sudah di `main` dan CI lulus. Pemeriksaan screenshot/browser ulang setelah pengguna pull masih diperlukan untuk acceptance visual.
