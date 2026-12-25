@@ -194,3 +194,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - GitHub Actions run #105 pada commit `efc15cbc` berhasil pada PHP 8.2.37 dan PHP 8.4.29.
 - Kedua runtime: 9 tests / 22 assertions lulus.
 - SQL 002 dan verifikasi pencatatan event di database lokal masih menunggu.
+
+
+## 2026-12-25 — Penyesuaian Audit Log
+- Menetapkan timestamp audit eksplisit UTC.
+- Memperbaiki deteksi perubahan email kosong agar tidak menghasilkan false positive.
+- CI untuk commit koreksi terakhir masih menunggu.
