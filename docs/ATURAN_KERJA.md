@@ -137,3 +137,9 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Penyebab sesuai lifecycle Editor.js: `render()` mengembalikan node blok sebelum Editor.js memasangnya ke DOM, sementara CKEditor langsung diinisialisasi pada node tersebut.
 - Perbaikan: tunda `ClassicEditor.create()` satu animation frame dan pastikan elemen mount sudah `isConnected` sebelum inisialisasi. Jika belum terpasang, tampilkan error spesifik.
 - Commit kode: `674f381509c25e8b5701cac3872e9541e307e171`. CI run #210 queued saat catatan dibuat. Verifikasi browser lokal setelah pull masih diperlukan.
+
+
+## 2026-12-25 — Aturan pengelolaan CKEditor license key
+- License key CKEditor yang perlu diganti berkala harus dikelola melalui Admin → Pengaturan Sistem dan tabel `system_settings`, bukan instruksi edit `.env` setiap kali key berganti.
+- Nilai key tidak boleh dimasukkan ke chat, repository, audit metadata, atau dokumentasi. UI hanya menerima key baru dan tidak menampilkan nilai tersimpan. Karena CKEditor Cloud memvalidasi di browser, key akan dikirim ke halaman Page Editor dan bukan rahasia server-only.
+- Setiap penggantian/penghapusan dicatat ke Audit Log tanpa menyimpan nilai key.
