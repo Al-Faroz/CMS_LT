@@ -312,3 +312,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — status verifikasi
 - CI #689, #704, #711 Pass pada PHP 8.2/8.4; run #711: 80 tests / 451 assertions per runtime.
 - Automated contract suite OA-04/OA-05/OA-06 telah diverifikasi CI. Browser/MariaDB/provider/accessibility/responsive acceptance tetap belum dilakukan; TC-OBJ-040–051 tidak dinaikkan menjadi Pass browser.
+
+
+### Verifikasi terakhir 25 Desember 2026
+- CI #721 pada source dan dokumentasi terkini: PHP 8.2/8.4 Pass.
