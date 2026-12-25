@@ -252,3 +252,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Regression tests: missing/malformed key, duplicate normalized key, dan preservasi nilai baris.
 - CI #638 Pass: PHP 8.2 dan PHP 8.4, masing-masing 69 tests / 407 assertions.
 - Source review mencakup seluruh 14 Object Type. Browser acceptance per tipe masih terbuka; jangan menutup OA-07 hanya berdasarkan CI.
+
+
+### Audit kesenjangan Object Authoring — 25 Desember 2026
+- Menambahkan `docs/audits/OBJECT_AUTHORING_GAP_AUDIT_2026-12-25.md` sebagai matriks pembanding 14 Object terhadap spesifikasi dan source aktual.
+- Kesenjangan field authoring dicatat terpisah dari integrasi provider dan kebijakan yang belum diputuskan.
+- Commit laporan: `327c904205bcd0b644675cf00c636ea8bfe843b9`.
+- Status: audit statis selesai; implementasi kesenjangan dan browser acceptance masih terbuka.
