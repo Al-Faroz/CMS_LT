@@ -14,7 +14,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Definisi kolom Datatable', $view);
         $this->assertStringContainsString('Stable key', $view);
         $this->assertStringContainsString('Tambah Kolom', $view);
-        $this->assertStringContainsString('key:label', $view);
+        $this->assertStringContainsString("columns.push({key:keyify(label),label:label.trim()})", $view);
     }
 
     public function testDatatableDataWorkspaceUsesInlineGridAndRowCrud(): void
@@ -23,7 +23,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
 
         $this->assertStringContainsString('datatable-edit-grid', $view);
         $this->assertStringContainsString('Tambah Baris', $view);
-        $this->assertStringContainsString('aria-label','', $view);
+        $this->assertStringContainsString("input.setAttribute('aria-label'", $view);
         $this->assertStringContainsString('Pindahkan baris', $view);
         $this->assertStringContainsString('rows.splice(index,1)', $view);
     }
