@@ -122,3 +122,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - GitHub Actions run #43 success pada PHP 8.2.37 dan PHP 8.4.29.
 - Kedua runtime: 8 tests / 14 assertions lulus; Composer validation dan install lockfile berhasil.
 - Verifikasi lokal dan eksekusi SQL tetap menunggu pemilik.
+
+
+## 2026-12-25 — Kompatibilitas SQL Identity V1 dengan MariaDB
+- Mengganti collation MySQL-only `utf8mb4_0900_ai_ci` dengan `utf8mb4_unicode_ci` pada seluruh tabel Identity setelah import phpMyAdmin pengguna gagal dengan error `#1273`.
+- Memperbarui panduan SQL agar menyebut dukungan collation untuk MySQL 8.4 dan MariaDB.
+- Eksekusi ulang pada database lokal masih menunggu; tidak mengklaim schema aktif atau login terverifikasi.
