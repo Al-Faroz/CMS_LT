@@ -564,3 +564,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Route setiap operasi dilindungi permission server-side; link Page Manager tersedia di dashboard pengelola, sedangkan endpoint tetap memeriksa permission.
 - Menambahkan test akses tanpa login untuk route Page Manager.
 - Batas V1 tahap ini: belum ada Page Editor/Editor.js, Rich Text/CKEditor 5, Page Blocks, preview, public renderer, OG image selection, permanent purge, atau integrasi Navigation. SQL 003 belum dilaporkan dijalankan di MariaDB lokal; CI untuk commit paling baru masih berjalan.
+
+
+## 2026-12-25 — Verifikasi SQL Page Manager V1
+- Pemilik menjalankan `database/sql/003_pages_schema.sql` pada database lokal `cms_lt` melalui phpMyAdmin.
+- Hasil eksekusi menunjukkan `CREATE TABLE` berhasil dan verifikasi `SHOW TABLES LIKE 'pages'` mengembalikan tabel `pages`.
+- `SELECT COUNT(*) AS pages_count FROM pages` menghasilkan 0. Ini adalah kondisi awal yang diharapkan karena SQL tidak memasukkan konten dummy; belum ada halaman yang dibuat.
+- CI untuk koreksi slug dan reserved route terakhir, commit `de2cbb9` (run #160), **success**. CI #159/#158 juga success.
+- Status: schema Pages terverifikasi tersedia pada database lokal. Langkah berikutnya adalah uji UI CRUD, validasi slug, publish/unpublish, Trash/restore, serta pemeriksaan Audit Log untuk setiap event. Page Manager belum accepted sampai skenario tersebut diuji.
