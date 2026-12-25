@@ -582,3 +582,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan matriks audit statis 14 Object yang membandingkan kontrak spesifikasi dengan source form, validator, controller, renderer, dan tests.
 - Mencatat kesenjangan field per jenis serta batas fitur provider/keputusan yang belum ditetapkan.
 - Tidak mengubah aplikasi, schema, SQL, dependency, atau data.
+
+
+## 2026-12-25 — Object Workspace: konfirmasi penghapusan
+- Hapus baris Datatable dan hapus item pada repeater pengaturan generik kini meminta konfirmasi sesuai kontrak UX OA.
+- Regression contract untuk hapus baris Datatable ditambahkan. CI/browser acceptance pascaperubahan menunggu.
