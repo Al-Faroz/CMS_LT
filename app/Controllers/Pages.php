@@ -179,7 +179,7 @@ class Pages extends BaseController
         if ($title === '' || mb_strlen($title) > 180) {
             return ['error' => 'Judul wajib diisi dan maksimal 180 karakter.'];
         }
-        if (! preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || mb_strlen($slug) > 190 || in_array($slug, ['admin', 'login', 'logout', 'health'], true)) {
+        if (! preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || mb_strlen($slug) > 190 || in_array($slug, ['admin', 'login', 'logout', 'health', 'pages', 'assets', 'uploads', 'api'], true)) {
             return ['error' => 'Slug tidak valid atau menggunakan alamat yang dicadangkan. Gunakan huruf kecil, angka, dan tanda hubung.'];
         }
         if (mb_strlen($seoTitle) > 70 || mb_strlen($metaDescription) > 320) {
