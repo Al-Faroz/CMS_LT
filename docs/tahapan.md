@@ -293,3 +293,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — validasi rentang Kalender
 - Waktu selesai Kalender divalidasi agar tidak mendahului waktu mulai, dengan regression test untuk rentang terbalik, sama, dan lebih akhir.
 - CI pascaperubahan menunggu.
+
+
+### Object Authoring — konsistensi format Kalender
+- Renderer menerapkan format tanggal yang dikonfigurasi pada tanggal mulai dan selesai; regression test memeriksa tampilan waktu selesai.
+- CI pascaperubahan menunggu.
