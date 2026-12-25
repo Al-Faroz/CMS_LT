@@ -313,3 +313,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Page Editor reads the key from the database; the UI does not reveal the stored key and Audit Log excludes its value.
 - Renamed the visible add-block action and Editor.js toolbox to Rich Text. Internal block type remains `richText`.
 - SQL 005 and local settings/editor browser verification remain pending.
+
+
+## 2026-12-25 — Keputusan Pengaturan CMS terpusat
+- `/admin/settings` ditetapkan sebagai pusat pengaturan CMS yang dapat diperluas untuk konfigurasi berikutnya, termasuk nama sekolah/identitas madrasah.
+- Saat ini halaman baru mengelola CKEditor license key. Field identitas sekolah belum diimplementasikan.
