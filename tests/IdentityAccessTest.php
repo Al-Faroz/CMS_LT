@@ -107,4 +107,22 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertStringContainsString("PublicPages::show/$1", $routes);
     }
 
+    public function testPageEditorObjectPlacementAndPublicRendererAreWired(): void
+    {
+        $controller = file_get_contents(ROOTPATH . 'app/Controllers/PageEditor.php');
+        $editor = file_get_contents(ROOTPATH . 'app/Views/pages/editor.php');
+        $renderer = file_get_contents(ROOTPATH . 'app/Controllers/PublicPages.php');
+        $objectRenderer = file_get_contents(ROOTPATH . 'app/Libraries/Pages/PublicObjectRenderer.php');
+        $sql = file_get_contents(ROOTPATH . 'database/sql/008_page_object_placement.sql');
+
+        $this->assertStringContainsString('objectReference', $controller);
+        $this->assertStringContainsString('page_block_object_refs', $controller);
+        $this->assertStringContainsString('id="add-object"', $editor);
+        $this->assertStringContainsString('ObjectReferenceTool', $editor);
+        $this->assertStringContainsString('PublicObjectRenderer', $renderer);
+        $this->assertStringContainsString("oi.status = 'active'", $renderer);
+        $this->assertStringContainsString('html_embed', $objectRenderer);
+        $this->assertStringContainsString('objectReference', $sql);
+    }
+
 }
