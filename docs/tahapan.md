@@ -259,3 +259,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Kesenjangan field authoring dicatat terpisah dari integrasi provider dan kebijakan yang belum diputuskan.
 - Commit laporan: `327c904205bcd0b644675cf00c636ea8bfe843b9`.
 - Status: audit statis selesai; implementasi kesenjangan dan browser acceptance masih terbuka.
+
+
+### Perbaikan Object Authoring — 25 Desember 2026
+- Konfirmasi penghapusan ditambahkan pada baris Datatable dan repeater pengaturan generik sesuai OA §4.6.
+- Regression contract ditambahkan untuk penghapusan baris Datatable.
+- Commit source `0f83425ac39c2ad0421026493311ad52f5c4f489`; test `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
+- Verifikasi CI/browser pascaperubahan masih terbuka.
