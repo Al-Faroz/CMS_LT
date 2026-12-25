@@ -401,3 +401,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added a static controller-file assertion for public renderer wiring; the test no longer forces controller autoload in the isolated feature-test bootstrap.
 
 - Fixed Navigation Manager save button: it is no longer gated by SortableJS drag callbacks; every submit serializes the current tree. CDN failure no longer disables the save action.
+
+
+## 2026-12-25 — Object Library / Object Manager V1
+- Menambahkan registry 14 jenis Object, schema SQL reusable Object Instance/Item, dan relasi Page Block–Object Instance.
+- Menambahkan UI Object Library, konfigurasi JSON, lifecycle, Trash/restore/purge, permission route, sidebar, dan akses cepat Dashboard.
+- Tidak membuat instance atau konten contoh. SQL 007 dan test runtime menunggu verifikasi.
+- Integrasi placement di Page Editor dan public renderer per jenis belum termasuk unit ini.
