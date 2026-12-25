@@ -22,9 +22,9 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
     {
         $controller = file_get_contents(APPPATH . 'Controllers/Objects.php');
 
-        $this->assertStringContainsString("$this->request->getGet('step')", $controller);
-        $this->assertStringContainsString("$this->request->getPost('workspace_step')", $controller);
-        $this->assertStringContainsString("in_array($step,['settings','data'],true)", $controller);
+        $this->assertStringContainsString('$this->request->getGet(\'step\')', $controller);
+        $this->assertStringContainsString('$this->request->getPost(\'workspace_step\')', $controller);
+        $this->assertStringContainsString('in_array($step,[\'settings\',\'data\'],true)', $controller);
     }
 
     public function testTwoStepCreationPersistsDraftThenRedirectsToDataWorkspace(): void
