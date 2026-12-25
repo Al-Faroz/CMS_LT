@@ -157,7 +157,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 - Navigation: Menu dan Submenu; dua tingkat pada baseline rancangan. Keduanya dapat menargetkan Page/internal URL/external URL; Menu parent dapat tanpa target.
 - Page Block: Rich Text atau Object; urutan tersimpan atomik.
 - Object Instance: reusable; lifecycle Draft/Aktif/Nonaktif; hanya Aktif dapat dipasang. Object yang masih direferensikan tidak dapat di-Trash/purge.
-- Object Item: koleksi spesifik jenis Object.
+- Object Item: koleksi spesifik jenis Object. Authoring V1: 1 Step untuk CTA Button, Embed Internal, Embed HTML; 2 Step (Pengaturan/Kelola Data) untuk 11 jenis sesuai Object Authoring Specification.
 - Media Asset: metadata dan storage key; file persisten disimpan di luar webroot sesuai visibility.
 - Integration: status provider/sync/error terpisah dari empty data.
 - Account: Administrator Sistem atau Pengelola Konten; satu role utama per akun adalah rekomendasi implementasi V1, bukan keputusan produk tambahan.
@@ -167,14 +167,14 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 75 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 88 skenario yang menautkan test ke FR, AC, atau TH.
 - Semua test case saat dokumentasi ini difinalisasi berstatus Not Ready karena source aplikasi dan environment belum dibangun.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
 - Acceptance pemilik terpisah dari test pass.
 - Tidak ada klaim automated test, browser test, security audit runtime, performance test, deployment, backup/restore drill, atau acceptance yang belum dilakukan.
 
-## 11. Otoritas dokumen dan indeks 35 file
+## 11. Otoritas dokumen dan indeks 36 file
 
 ### Root — 7 file
 1. [README.md](README.md) — pintu masuk dan ringkasan status.
@@ -185,7 +185,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 6. [DAFTAR_ISTILAH.md](DAFTAR_ISTILAH.md) — glosarium.
 7. [CHANGELOG.md](CHANGELOG.md) — riwayat perubahan dokumentasi.
 
-### Specifications — 12 file
+### Specifications — 13 file
 1. [01 Product Overview](specifications/01-PRODUCT-OVERVIEW.md)
 2. [02 Functional Requirements](specifications/02-FUNCTIONAL-REQUIREMENTS.md)
 3. [03 UI/UX Guidelines](specifications/03-UI-UX-GUIDELINES.md)
@@ -198,6 +198,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 10. [10 Data & Content Rules](specifications/10-DATA-AND-CONTENT-RULES.md)
 11. [11 Responsive Specification](specifications/11-RESPONSIVE-SPECIFICATION.md)
 12. [12 Acceptance Criteria](specifications/12-ACCEPTANCE-CRITERIA.md)
+13. [13 Object Authoring Specification](specifications/13-OBJECT-AUTHORING-SPECIFICATION.md) — pola input dan kontrak pengelolaan 14 jenis Object
 
 ### Decisions — 3 file
 1. [Architecture Decisions](decisions/ARCHITECTURE-DECISIONS.md)
@@ -223,7 +224,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ### References — 1 file
 1. [Reference Inventory](references/REFERENCE-INVENTORY.md)
 
-**Total: 7 + 12 + 3 + 10 + 2 + 1 = 35 file.** Jika file ditambah/dipindah, update indeks ini dan Reference Inventory dalam commit yang sama.
+**Total: 7 + 13 + 3 + 10 + 2 + 1 = 36 file.** Jika file ditambah/dipindah, update indeks ini dan Reference Inventory dalam commit yang sama.
 
 ## 12. Tahapan dan kriteria kesiapan implementasi
 
@@ -614,3 +615,10 @@ Regression test PublicObjectRenderer: assertion penolakan CTA diperketat agar me
 - Regression test source-contract ditambahkan pada `tests/unit/ObjectsAffectedPagesQueryTest.php` untuk mencegah pola query lama kembali.
 - Commit kode: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`; commit test: `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
 - Status: implementasi berada di `main`; PHPUnit/CI dan uji browser/database lokal belum diverifikasi. Jangan menyatakan bug selesai pada runtime sebelum pemilik menarik perubahan dan menguji `/admin/objects/1/edit` serta aksi yang memakai `affectedPages()`.
+
+
+## Keputusan normatif — Object Authoring V1 (25 Desember 2026)
+
+Pola authoring 14 jenis Object ditetapkan: **1 Step** untuk CTA Button, Embed Internal, Embed HTML; **2 Step** (Pengaturan Object dan Kelola Data) untuk Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection. Detail field, data contract, validasi, UI, workflow, dan acceptance berada pada `specifications/13-OBJECT-AUTHORING-SPECIFICATION.md`.
+
+Pemisahan dua tahap adalah pemisahan ruang kerja, bukan dua Object Instance. `config_json` tetap kontrak penyimpanan yang ada; tidak ada perubahan schema pada keputusan ini. Data item diedit individual dengan validasi server-side, transaksi, version check, audit, dan impact confirmation. Perubahan struktur Datatable wajib menjaga stable key atau meminta pemetaan eksplisit. Implementasi dua tahap belum selesai dan belum accepted; ikuti OA-01 sampai OA-07 pada roadmap.
