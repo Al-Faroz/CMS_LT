@@ -175,3 +175,5 @@ Detail normatif per jenis berada di [Object Authoring Specification](13-OBJECT-A
 | FR-069 | Konflik perubahan konfigurasi/item terdeteksi melalui version check; sistem tidak menimpa perubahan bersamaan secara diam-diam. | P0 |
 
 | FR-070 | Sistem memvalidasi dan menormalisasi konfigurasi 14 jenis Object di server; Draft boleh disimpan bertahap, aktivasi mensyaratkan konfigurasi lengkap, dan normalisasi konfigurasi lama tidak boleh membuang data. | P0 |
+
+| FR-071 | Workspace two-step Object memisahkan Pengaturan Object dan Kelola Data, menjaga konfigurasi tahap lain saat penyimpanan parsial, menolak stale config_version, dan memperingatkan perubahan belum tersimpan. Route setiap tahap tetap dilindungi permission Object yang sesuai. | P0 |
