@@ -231,3 +231,15 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Server-side validation remains `ObjectConfigValidator`; no provider/API integration is implied.
 - Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`. CI pending; browser/MariaDB acceptance pending.
 - No schema/SQL/Migration/Seeder/dependency/production-data changes.
+
+
+## 17. Status implementasi OA-06 — Single-step Objects
+
+**Source implemented; contract test added; CI and browser verification pending.**
+
+- CTA Button: dedicated one-screen label and destination URL fields, with basic client-side required-field feedback.
+- Internal Embed: dedicated one-screen URL/path field and same-origin/HTTPS guidance.
+- HTML Embed: one-screen HTML textarea and explicit server-sanitization guidance; controller continues to sanitize through `RichTextSanitizer` before persistence.
+- The three types remain one-step and do not expose the two-step workspace navigation.
+- Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`. CI pending; browser acceptance pending.
+- Server-side `ObjectConfigValidator` and `RichTextSanitizer` remain authoritative. No schema/SQL/Migration/Seeder/dependency/production-data changes.
