@@ -355,3 +355,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Page Editor sengaja tetap memakai workspace mandiri sesuai spesifikasi LYT-05, bukan dibungkus ulang oleh shell umum.
 - Validasi GitHub Actions run #296 pada commit `91a8631c308ac523ca10cb05b83c6c913b8b745e`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **14 tests / 45 assertions**. Run #294 untuk Hak Akses juga success pada kedua versi PHP.
 - Status: perbaikan kode sudah di `main` dan CI lulus. Pemeriksaan screenshot/browser ulang setelah pengguna pull masih diperlukan untuk acceptance visual.
+
+
+### UI consistency audit — 2026-12-25
+- Audited all existing management and entry views; removed redundant helper copy and aligned shared form, alert, login, editor header, and empty-state presentation.
+- Added a regression test for the shared-shell fragment contract. CI #324 passed on PHP 8.2 and 8.4 (15 tests, 78 assertions).
