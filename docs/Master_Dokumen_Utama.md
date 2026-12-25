@@ -598,3 +598,11 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 
 
 Regression test PublicObjectRenderer: assertion penolakan CTA diperketat agar memeriksa atribut `class="object-cta"` secara tepat, bukan substring `object-cta` yang juga muncul pada nama class wrapper `public-object-cta_button`.
+
+
+### Object Configuration Editor V1
+- Object Manager memakai form konfigurasi spesifik jenis untuk seluruh 14 jenis Object; tidak lagi meminta pengelola mengedit JSON mentah.
+- Konfigurasi umum: judul dan deskripsi. Field khusus mengikuti kontrak `PublicObjectRenderer`: CTA, Datatable (kolom/baris), Grafik (label/seri), Statistik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection.
+- Form mengubah input terstruktur menjadi `config_json` dengan nama field yang kompatibel dengan renderer. Data lama dimuat kembali; nilai baris Datatable dipetakan mengikuti urutan kolom.
+- Tidak ada perubahan database, Migration, Seeder, dependency, atau integrasi provider. Google Drive tetap berupa URL folder dan daftar URL gambar manual; grafik tetap menyediakan fallback data tabular; HTML Embed tetap melewati sanitizer pada renderer.
+- Regression contract test ditambahkan. CI dan pemeriksaan browser lokal menunggu hasil setelah commit.
