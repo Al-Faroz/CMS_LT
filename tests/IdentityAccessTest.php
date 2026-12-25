@@ -16,9 +16,12 @@ final class IdentityAccessTest extends CIUnitTestCase
     public function testAuditStorageFailureDoesNotThrowIntoAuthenticationFlow(): void
     {
         // The isolated CI test database has no audit_logs table by default.
-        $this->assertDoesNotThrow(static function (): void {
+        try {
             (new AuditLogger())->record('auth.logout', 'user', 1, 'Logout test.');
-        });
+        } catch (\\Throwable $exception) {
+            $this->fail('Audit storage failure escaped AuditLogger: ' . $exception->getMessage());
+        }
+        $this->assertTrue(true);
     }
 
     public function testLoginPageIsPublicAndRendersForm(): void
