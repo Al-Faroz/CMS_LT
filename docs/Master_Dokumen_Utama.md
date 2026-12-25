@@ -1,7 +1,7 @@
 # MASTER DOKUMEN UTAMA — CMS LT (LematTeles)
 
-> **Versi:** 1.1.0-draft (rekonsiliasi keputusan pemilik 22 Desember 2026)  
-> **Tanggal:** 22 Desember 2026  
+> **Versi:** 1.2.0-draft (rekonsiliasi Object Authoring V1, 25 Desember 2026)  
+> **Tanggal:** 25 Desember 2026  
 > **Status:** Baseline dokumentasi terpadu; siap menjadi pedoman implementasi setelah pemilik meninjau keputusan teknis yang masih berstatus rekomendasi.  
 > **Ruang lingkup:** CMS LT/LematTeles. Bukan CMS PPID.
 
