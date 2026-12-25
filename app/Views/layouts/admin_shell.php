@@ -25,12 +25,13 @@
 .admin-module tr:last-child td{border-bottom:0}
 .admin-module .row-actions{display:flex;gap:7px;flex-wrap:wrap}
 .admin-module .inline{display:inline-flex}
-.admin-module .notice,.admin-module .error{padding:12px 14px;border:1px solid #d7e9dc;border-radius:10px;background:#edf8f1;color:#285b40;line-height:1.5;margin:14px 0}
+.admin-module .notice,.admin-module .error,.admin-module .warning{padding:12px 14px;border:1px solid #d7e9dc;border-radius:10px;background:#edf8f1;color:#285b40;line-height:1.5;margin:14px 0}
 .admin-module .error{background:#fff1f0;border-color:#f1d1ce;color:#9b2525}
+.admin-module .warning{background:#fff8e8;border-color:#ead7a8;color:#73551e}
 .admin-module .field{margin:18px 0}
 .admin-module label{display:block;margin:15px 0 7px;font-weight:650;color:#30453a}
-.admin-module input:not([type=checkbox]):not([type=radio]),.admin-module select,.admin-module textarea{max-width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:9px;background:#fff;color:#172033;font:inherit}
-.admin-module .field input,.admin-module .field textarea,.admin-module>form input:not([type=checkbox]),.admin-module>form select,.admin-module>form textarea{width:100%}
+.admin-module input:not([type=checkbox]):not([type=radio]),.admin-module select,.admin-module textarea{width:100%;max-width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:9px;background:#fff;color:#172033;font:inherit}
+.admin-module .field input,.admin-module .field textarea,.admin-module .grid input,.admin-module .grid select,.admin-module>form input:not([type=checkbox]),.admin-module>form select,.admin-module>form textarea{width:100%}
 .admin-module textarea{min-height:100px;resize:vertical}
 .admin-module input:focus,.admin-module select:focus,.admin-module textarea:focus{outline:3px solid #d5ecdf;border-color:#5e9d79}
 .admin-module .hint{margin-top:6px;line-height:1.5}
