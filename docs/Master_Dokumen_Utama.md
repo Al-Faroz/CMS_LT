@@ -770,3 +770,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Validasi tanggal/waktu Kalender — pemeriksaan komponen ISO
 - Validasi kini menolak jam di atas 23, menit/detik di atas 59, dan offset di luar rentang ISO maksimum ±14:00; tanggal kalender tetap diperiksa. Pecahan detik hingga enam digit diterima.
 - Regression test mencakup nilai clock/offset invalid dan datetime pecahan detik yang valid. CI menunggu.
+
+
+### Validasi Statistik — sumber metrik wajib saat aktivasi
+- Validator kini mewajibkan `source` pada setiap item Statistik ketika Object diaktifkan. Penyimpanan Draft tetap mengizinkan item parsial.
+- Regression test memeriksa perbedaan validasi Draft dan aktivasi. CI menunggu.
