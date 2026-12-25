@@ -15,6 +15,19 @@ $routes->get('admin', 'Admin::index', [
 ]);
 
 $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
+    $routes->get('navigation', 'Navigation::index', ['filter' => 'permission:navigation.view']);
+    $routes->get('navigation/trash', 'Navigation::trash', ['filter' => 'permission:navigation.view']);
+    $routes->get('navigation/new/(:segment)', 'Navigation::form/$1', ['filter' => 'permission:navigation.create']);
+    $routes->get('navigation/(:segment)/(:num)/edit', 'Navigation::form/$1/$2', ['filter' => 'permission:navigation.update']);
+    $routes->post('navigation/menu', 'Navigation::saveMenu', ['filter' => 'permission:navigation.create']);
+    $routes->post('navigation/menu/(:num)', 'Navigation::saveMenu/$1', ['filter' => 'permission:navigation.update']);
+    $routes->post('navigation/submenu', 'Navigation::saveSubmenu', ['filter' => 'permission:navigation.create']);
+    $routes->post('navigation/submenu/(:num)', 'Navigation::saveSubmenu/$1', ['filter' => 'permission:navigation.update']);
+    $routes->post('navigation/(:segment)/(:num)/status', 'Navigation::changeStatus/$1/$2', ['filter' => 'permission:navigation.update']);
+    $routes->post('navigation/(:segment)/(:num)/delete', 'Navigation::delete/$1/$2', ['filter' => 'permission:navigation.delete']);
+    $routes->post('navigation/(:segment)/(:num)/restore', 'Navigation::restore/$1/$2', ['filter' => 'permission:navigation.restore']);
+    $routes->post('navigation/(:segment)/(:num)/reorder/(:segment)', 'Navigation::reorder/$1/$2/$3', ['filter' => 'permission:navigation.reorder']);
+
     $routes->get('users', 'Users::index', ['filter' => 'permission:accounts.view']);
     $routes->get('users/new', 'Users::createForm', ['filter' => 'permission:accounts.create']);
     $routes->post('users', 'Users::create', ['filter' => 'permission:accounts.create']);
