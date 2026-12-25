@@ -230,3 +230,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Fixed missing closing brace pada JavaScript `render()` yang menyebabkan editor Object tidak terinisialisasi (termasuk Kelola Data Datatable).
 - Commit: `747e6653fd7dfac6b119a26b11b945220eb95259`.
 - Status: source fix committed; CI, PHPUnit pasca-perbaikan, dan browser acceptance masih pending. OA-07 belum ditutup.
+
+
+### Koreksi kedua Object Workspace — 25 Desember 2026
+- Syntax error lanjutan ditemukan pada object literal defs: satu } berlebih menutup cabang koleksi sebelum waktunya dan membuat else berikutnya invalid.
+- Terminator diperbaiki (}};); JavaScript parse check berhasil.
+- Regression contract ditambahkan untuk menjaga terminator schema.
+- Commit source c1f06c538b0d8c9184fdfb18c6a71b6228d7e141; test 4745e3b57814c3c0e7cbbcd912822160d2286eae.
+- PHPUnit, CI, dan browser acceptance masih pending. OA-07 belum ditutup.
