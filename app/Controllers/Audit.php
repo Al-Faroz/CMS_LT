@@ -13,12 +13,12 @@ class Audit extends BaseController
         // SQL 002 is an explicit owner-run database step. Keep the admin UI
         // available and explain the missing prerequisite instead of throwing 1146.
         if (! $db->tableExists('audit_logs')) {
-            return view('audit/index', [
+            return $this->renderAdmin('audit/index', [
                 'logs' => [],
                 'event' => $event,
                 'actor' => $actor,
                 'tableReady' => false,
-            ]);
+            ], 'Audit Log', 'audit');
         }
 
         $builder = $db->table('audit_logs');
@@ -31,11 +31,11 @@ class Audit extends BaseController
 
         $logs = $builder->orderBy('id', 'DESC')->limit(200)->get()->getResultArray();
 
-        return view('audit/index', [
+        return $this->renderAdmin('audit/index', [
             'logs' => $logs,
             'event' => $event,
             'actor' => $actor,
             'tableReady' => true,
-        ]);
+        ], 'Audit Log', 'audit');
     }
 }
