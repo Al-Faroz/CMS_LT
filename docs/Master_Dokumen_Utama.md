@@ -792,3 +792,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Test Case Register — pembaruan 25 Desember 2026
 - Empat regression case baru TC-OBJ-060–063 menautkan validasi rentang/komponen ISO Kalender, sumber metrik Statistik saat aktivasi, pencegahan angka sintetis Grafik, dan format tanggal selesai Kalender.
 - Total skenario register menjadi 107. Automated tests tersebut tercakup dalam CI #711 (80 tests / 451 assertions per runtime); browser acceptance tetap terpisah.
+
+
+### CI #727 — regression traceability update
+- CI #727 sukses pada PHP 8.2 dan PHP 8.4. Kedua runtime menjalankan 80 tests / 451 assertions.
+- TC-OBJ-060–063 tercakup dalam suite tersebut. Browser acceptance tetap belum dilakukan.
