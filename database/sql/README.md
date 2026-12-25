@@ -29,6 +29,24 @@ Run after `001_identity_schema.sql` and `002_audit_log.sql`. It creates the Page
 
 The initial Page Manager supports metadata create/update, Draft/Published state, Trash, and restore. Page Editor, page blocks, public rendering, preview, OG media selection, and permanent purge are separate subsequent work.
 
+## 004 — Page Blocks schema
+
+File: `004_page_blocks_schema.sql`
+
+Run after SQL 001, 002, and 003. It creates `page_blocks` for Editor.js block identity, type, order, JSON payload, and audit ownership. It inserts no content. V1 currently accepts the `richText` block type only. The save endpoint replaces the page's block set in a single database transaction; a failed write rolls back and preserves the previous content.
+
+### CKEditor 5 activation
+
+The Page Editor loads pinned Editor.js 2.31.0 and CKEditor 5 49.3.2 browser builds from their official CDNs. Set `CKEDITOR_LICENSE_KEY` in the local `.env` file; do not commit the key. The current integration uses the CKEditor Cloud CDN, which requires a commercial license key. CKEditor documents a free commercial Cloud plan with a limit of 1,000 editor loads per month; confirm its usage limit and domain/environment terms before production use. A GPL key is not accepted by the Cloud CDN. Do not switch to the self-hosted GPL build without an explicit project licensing decision.
+
+Example local setting (replace the placeholder with the key issued by CKEditor):
+
+```ini
+CKEDITOR_LICENSE_KEY = your-issued-license-key
+```
+
+If the key is absent, Page Editor displays a setup notice and disables content saving. No trial key may be used for production. The CMS application does not include or commit any license key.
+
 ## Provision the first Administrator Sistem
 
 After executing 001, generate a password hash locally. Do not send the password or hash to the assistant and do not store it in source control.
