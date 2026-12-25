@@ -598,3 +598,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Koreksi CI renderer Kalender
 - Memperbaiki namespace PHP yang tertulis dengan backslash ganda pada renderer Kalender setelah terdeteksi oleh CI #660.
 - Commit koreksi: `83eed7bc6d3b760a81fda2a09adae21b89527203`. CI #665 menunggu hasil.
+
+
+## 2026-12-25 — Object Authoring: tanggal Pengumuman
+- Menambahkan field tanggal opsional pada item Pengumuman, validasi tanggal server-side, dan render semantik `<time>`.
+- Regression test validator dan renderer ditambahkan; hasil CI untuk commit ini menunggu.
