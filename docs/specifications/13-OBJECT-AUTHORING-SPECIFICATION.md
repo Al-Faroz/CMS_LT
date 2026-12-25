@@ -205,3 +205,15 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Implementasi tidak mengubah schema/config_json contract dan tidak menambah SQL, Migration, Seeder, dependency, atau data.
 - Test kontrak: `tests/unit/DatatableWorkspaceContractTest.php`; TC-OBJ-036–039 Pass pada CI #555, PHP 8.2.37 dan 8.4.29 masing-masing 51 tests/307 assertions.
 - Belum ada klaim uji browser lokal, integrasi MariaDB, uji dua pengguna bersamaan, atau acceptance visual. Konflik stale `config_version` ditolak oleh mekanisme OA-02; penyelesaian konflik secara otomatis bukan bagian OA-03.
+
+
+## 15. Status implementasi OA-04 — Data collections
+
+**Source implemented; contract test added; CI and browser verification pending.**
+
+- Chart Kelola Data menyediakan editor label kategori dan seri numerik, termasuk tambah/hapus/reorder. Penghapusan label menyelaraskan panjang seri dengan menghapus nilai pada indeks yang sama.
+- Statistic, Calendar, FAQ, Announcement, Testimonial, dan Card Collection menyediakan editor item terstruktur dengan add/edit/delete confirmation/reorder controls.
+- Pengaturan Object dan konfigurasi tersimpan lainnya tetap dipertahankan melalui payload konfigurasi awal; key data tetap `labels`, `series`, dan `items`.
+- Validasi server tetap menggunakan `ObjectConfigValidator`; client editor tidak menggantikan validasi jumlah label/nilai, tipe numerik, tanggal, teks, dan URL.
+- Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`. Automated CI belum tersedia pada saat catatan ini dibuat; browser acceptance juga pending.
+- Tidak ada schema/SQL/Migration/Seeder/dependency/data change. Tidak ada provider sync atau chart library interaktif yang ditambahkan.
