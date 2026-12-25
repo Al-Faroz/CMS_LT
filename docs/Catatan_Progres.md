@@ -520,3 +520,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Timestamp event diisi eksplisit dengan UTC dari aplikasi.
 - Perbandingan perubahan email menormalkan NULL menjadi string kosong untuk menghindari false positive.
 - Commit: `6b7bf94`, `6b5bae1`. CI untuk commit terakhir masih queued saat pencatatan.
+
+
+## 2026-12-25 — Perbaikan logout saat tabel Audit Log belum tersedia
+- Akar masalah: `Auth::logout()` menulis event `auth.logout` sebelum menghapus sesi; `AuditLogger` melempar exception ketika tabel `audit_logs` belum dibuat melalui SQL 002. Akibatnya proses logout terhenti.
+- Perbaikan: kegagalan penyimpanan audit kini ditangani di dalam `AuditLogger` dan dicatat ke application log; kegagalan audit tidak boleh menggagalkan login/logout maupun operasi akun. Logout tetap menghapus sesi dan mengarahkan pengguna ke halaman login.
+- Menambahkan feature/unit-level regression test pada kondisi tabel audit tidak tersedia.
+- Perubahan kode: `a136a20`, `ee44052`, `109ba6d`.
+- CI untuk commit pengujian terakhir masih menunggu. SQL 002 tetap perlu dijalankan agar event audit tersimpan; penanganan error hanya memastikan fitur autentikasi tidak rusak ketika tabel belum ada.
