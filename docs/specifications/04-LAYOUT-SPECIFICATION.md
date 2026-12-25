@@ -134,3 +134,10 @@ Keduanya dapat berbagi backend dan domain, tetapi shell, route, navigasi, sessio
 ## 8. Template spesifikasi layar
 
 Setiap layar implementasi harus melengkapi tujuan, role, route, entry/exit, komponen, aksi, state, permission, breakpoint behavior, keyboard, dan acceptance ID. Inventaris di atas adalah cakupan desain V1; detail field spesifik tiap jenis Objek dirujuk ke FR dan Data & Content Rules.
+
+
+### LYT-01A Kontrak integrasi view modul
+- Seluruh layar admin menggunakan satu `admin_shell` untuk dokumen HTML, sidebar, topbar, workspace, dan navigasi.
+- View modul yang dirender dalam shell hanya mengeluarkan fragment konten dengan root `.admin-module`; tidak mengeluarkan tag dokumen, body, atau CSS global.
+- Komponen modul menggunakan CSS ter-scope. Elemen tabel/form responsif harus tetap berada dalam lebar workspace dan tidak mengubah sidebar/topbar.
+- Page Editor merupakan workspace mandiri yang disengaja; jangan dipaksa ke shell generik bila mengganggu ruang kerja editor.
