@@ -595,3 +595,6 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Renderer V1 menyediakan presentasi generik berbasis `title`, `description`, `items`, `url`, `label`, `value`, `question`, dan `answer`. Ini merupakan baseline rendering, bukan editor konfigurasi khusus per 14 jenis. Integrasi Google Drive/API, grafik interaktif, kalender dinamis, dan embed pihak ketiga belum diimplementasikan.
 - SQL langsung baru: `database/sql/008_page_object_placement.sql`, untuk memperluas CHECK constraint block type. Harus dijalankan setelah SQL 007. Tidak ada Migration/Seeder dan tidak ada data contoh.
 - Automated test ditambah untuk kontrak placement dan renderer. CI setelah commit terakhir menunggu hasil; SQL 008 dan uji browser lokal belum dijalankan.
+
+
+Regression test PublicObjectRenderer: assertion penolakan CTA diperketat agar memeriksa atribut `class="object-cta"` secara tepat, bukan substring `object-cta` yang juga muncul pada nama class wrapper `public-object-cta_button`.
