@@ -586,3 +586,12 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 ## Navigation Manager — Koreksi tombol Simpan Susunan
 - Tombol Simpan Susunan selalu aktif ketika daftar navigasi memiliki Menu. Submit selalu menyusun payload dari DOM terbaru dan mengirimkannya ke endpoint tree-save; tidak lagi bergantung pada event SortableJS untuk mengaktifkan tombol.
 - Jika CDN SortableJS gagal dimuat, tombol simpan tetap tersedia dan status UI menjelaskan fallback. Perubahan melalui tombol naik/turun, Ubah parent, serta tambah/edit item tetap disimpan langsung oleh aksi masing-masing.
+
+
+## Page Editor Object Placement V1 — 25 Desember 2026
+- Page Editor kini menyediakan blok Reusable Object yang memilih instance berstatus Aktif dari Object Library. Pilihan disimpan sebagai referensi instance, bukan menyalin konfigurasi ke halaman.
+- Penyimpanan halaman memvalidasi ulang status instance dan registry type di server, lalu menyimpan block dan relasi `page_block_object_refs` dalam satu transaksi. Rich Text tetap disanitasi; rollback mempertahankan konten sebelumnya jika penyimpanan gagal.
+- Public renderer membaca relasi placement dan hanya merender instance yang masih Aktif, belum dihapus, dan jenisnya enabled. Output Object menggunakan escaping HTML; link dibatasi ke HTTPS atau path internal.
+- Renderer V1 menyediakan presentasi generik berbasis `title`, `description`, `items`, `url`, `label`, `value`, `question`, dan `answer`. Ini merupakan baseline rendering, bukan editor konfigurasi khusus per 14 jenis. Integrasi Google Drive/API, grafik interaktif, kalender dinamis, dan embed pihak ketiga belum diimplementasikan.
+- SQL langsung baru: `database/sql/008_page_object_placement.sql`, untuk memperluas CHECK constraint block type. Harus dijalankan setelah SQL 007. Tidak ada Migration/Seeder dan tidak ada data contoh.
+- Automated test ditambah untuk kontrak placement dan renderer. CI setelah commit terakhir menunggu hasil; SQL 008 dan uji browser lokal belum dijalankan.
