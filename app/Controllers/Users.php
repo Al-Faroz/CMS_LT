@@ -17,12 +17,12 @@ class Users extends BaseController
             ->orderBy('u.display_name', 'ASC')
             ->get()->getResultArray();
 
-        return view('users/index', ['users' => $users]);
+        return $this->renderAdmin('users/index', ['users' => $users], 'Manajemen Pengguna', 'users');
     }
 
     public function createForm(): string
     {
-        return view('users/form', ['user' => null, 'roles' => $this->availableRoles()]);
+        return $this->renderAdmin('users/form', ['user' => null, 'roles' => $this->availableRoles()], 'Tambah Pengguna', 'users');
     }
 
     public function create(): RedirectResponse
@@ -86,7 +86,7 @@ class Users extends BaseController
             return redirect()->to(site_url('admin/users'))->with('error', 'Akun tidak ditemukan.');
         }
 
-        return view('users/form', ['user' => $user, 'roles' => $this->availableRoles()]);
+        return $this->renderAdmin('users/form', ['user' => $user, 'roles' => $this->availableRoles()], 'Ubah Pengguna', 'users');
     }
 
     public function update(int $id): RedirectResponse
@@ -200,11 +200,11 @@ class Users extends BaseController
             $matrix[(int) $item['role_id']][(int) $item['permission_id']] = true;
         }
 
-        return view('users/roles', [
+        return $this->renderAdmin('users/roles', [
             'roles' => $roles,
             'permissions' => $permissions,
             'matrix' => $matrix,
-        ]);
+        ], 'Hak Akses', 'roles');
     }
 
     public function saveRolePermissions(int $roleId): RedirectResponse
