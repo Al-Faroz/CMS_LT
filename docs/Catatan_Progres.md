@@ -438,3 +438,24 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Hasil ini mengonfirmasi secara manual bahwa SQL/provisioning yang diperlukan sudah cukup berjalan untuk login dan bahwa sesi serta permission `dashboard.view` mengizinkan akses admin.
 - Status verifikasi diperbarui dari menunggu menjadi **lulus untuk alur login dan akses dashboard dasar**.
 - Cakupan ini tidak menyatakan seluruh permission, logout, throttling, manajemen akun/role, audit log, atau keamanan produksi sudah diverifikasi.
+
+
+## 2026-12-25 — Implementasi Manajemen Pengguna dan Hak Akses V1
+
+### Implementasi
+- Menambahkan `Users` controller untuk daftar akun, pembuatan akun, perubahan data akun, penggantian password, status aktif, penetapan satu role, dan pengaturan permission role.
+- Menambahkan UI daftar pengguna, form tambah/ubah pengguna, serta matriks Hak Akses.
+- Menambahkan route terlindungi untuk akun dan role. Filter permission diterapkan pada setiap endpoint, tidak hanya tampilan.
+- Menambahkan guard: akun sendiri tidak dapat dinonaktifkan/diturunkan role-nya; Administrator Sistem aktif terakhir tidak dapat dinonaktifkan/diturunkan role-nya; Administrator Sistem tidak dapat kehilangan permission administratifnya; Pengelola Konten tidak dapat diberi permission akun/role/konfigurasi/integrasi/audit melalui form ini.
+- Menambahkan feature test bahwa route pengguna dan role mengarahkan pengunjung tanpa login ke halaman login.
+- Tidak ada perubahan database, SQL tambahan, dependency, Migration, atau Seeder.
+
+### Commit implementasi
+- Controller: `df48fb5` dan perbaikan lanjutan hingga `2162292`.
+- View pengguna dan hak akses, route, dashboard navigation, dan feature test sudah dikirim ke `main`.
+
+### Status verifikasi dan batas
+- CI push untuk commit `2162292ececd50e966804313ff26f9b0f95979df` terdeteksi dengan run #74 dan masih berstatus **queued** pada saat catatan ini ditulis.
+- Belum ada hasil test lokal dari pengguna untuk modul baru.
+- Belum ada audit event persisten; pencatatan perubahan akun/permission masih menjadi pekerjaan lanjutan.
+- Belum mengklaim modul telah lulus acceptance/runtime sampai CI dan verifikasi lokal selesai.
