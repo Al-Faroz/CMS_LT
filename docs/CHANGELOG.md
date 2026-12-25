@@ -380,3 +380,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added SQL 006 for navigation menu/submenu tables and initial protected management UI, routes, status, Trash/restore, parent selection, and order controls.
 - Added Navigation Manager to the permission-aware shell and Dashboard quick access. No production navigation content was seeded.
 - Drag-and-drop, public rendering, and permanent purge remain out of scope for this foundation.
+
+
+## 2026-12-25 — Navigation tree persistence
+- Added protected `POST /admin/navigation/tree` endpoint to validate complete Menu/Submenu membership and persist order plus submenu parent changes in one transaction.
+- Local SQL 006 execution was confirmed by the owner; both navigation tables exist and are empty as expected.
+- Drag-and-drop UI is not yet wired to the endpoint.
