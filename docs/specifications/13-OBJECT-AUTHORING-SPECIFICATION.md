@@ -280,3 +280,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ### OA-04 — validasi ISO date-time Kalender
 - Parser tanggal/waktu memvalidasi tanggal kalender, jam, menit, detik, pecahan detik, dan offset UTC. Format yang diterima adalah `YYYY-MM-DD` atau ISO date-time `YYYY-MM-DDTHH:MM[:SS[.fraction]][Z|±HH:MM]` (spasi sebagai pemisah juga diterima).
+
+
+### OA-04 — kelengkapan sumber metrik Statistik
+- Pada aktivasi, setiap metrik Statistik wajib memiliki definisi/sumber (`source`) selain label dan nilai. Draft tetap dapat disimpan parsial.
