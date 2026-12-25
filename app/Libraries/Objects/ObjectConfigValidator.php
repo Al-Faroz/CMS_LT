@@ -147,6 +147,8 @@ class ObjectConfigValidator
                     $title = trim((string) ($item['title'] ?? $item['label'] ?? ''));
                     if ($date !== '' && ! $this->validDate($date)) {
                         $errors["items.$i.date"] = 'Tanggal agenda tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
+                    } elseif ($requireComplete && $date === '') {
+                        $errors["items.$i.date"] = 'Tanggal agenda wajib diisi.';
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Nama kegiatan', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Deskripsi agenda', 2000, $errors);
