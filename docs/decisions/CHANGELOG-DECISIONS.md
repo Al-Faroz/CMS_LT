@@ -22,3 +22,5 @@ Catat perubahan status keputusan. Dokumen ini tidak menggantikan isi ADR/TDR. Ba
 - CKEditor 5 license model, lisensi dependency transitive, dan security advisories harus diperiksa saat dependency dikunci.
 - Tidak ada baris changelog ini yang menyatakan package sudah terpasang atau implementasi telah diuji.
 
+
+| 25-12-2026 | ADR-022 | Accepted | Pola authoring 1 Step untuk 3 Object dan 2 Step untuk 11 Object; pemisahan Pengaturan/Kelola Data dalam satu instance; config_json tetap kontrak saat ini | Pemilik proyek |
