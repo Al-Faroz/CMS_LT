@@ -130,3 +130,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Konten lama harus tetap utuh jika penyimpanan gagal; perubahan susunan blok dilakukan dalam transaksi.
 - CKEditor Cloud CDN memerlukan license key. Simpan key hanya di `.env`/environment deployment, jangan commit atau kirim melalui chat. Jangan memakai GPL key pada Cloud CDN atau beralih ke GPL/self-hosted tanpa keputusan lisensi eksplisit.
 - Jangan menyatakan Page Editor selesai sebelum SQL 004, license gate, save/reload, sanitasi, urutan blok, dan akses role diuji lokal.
+
+
+## 2026-12-25 — CKEditor source-element attachment fix
+- Pengguna mengonfirmasi error `editor-source-element-not-attached` muncul tepat setelah menekan tombol **+ Tambah Teks Kaya**.
+- Penyebab sesuai lifecycle Editor.js: `render()` mengembalikan node blok sebelum Editor.js memasangnya ke DOM, sementara CKEditor langsung diinisialisasi pada node tersebut.
+- Perbaikan: tunda `ClassicEditor.create()` satu animation frame dan pastikan elemen mount sudah `isConnected` sebelum inisialisasi. Jika belum terpasang, tampilkan error spesifik.
+- Commit kode: `674f381509c25e8b5701cac3872e9541e307e171`. CI run #210 queued saat catatan dibuat. Verifikasi browser lokal setelah pull masih diperlukan.
