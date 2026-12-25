@@ -738,3 +738,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Regression tests ditambahkan pada DataCollectionsWorkspaceContractTest, ObjectConfigValidatorTest, dan PublicObjectRendererTest.
 - Source commits: `d2fee111d3fa1e6467188bb5020f0fed298e6023`, `b9fadeae093845e3a0cf9aae29bc94f3fe8835a2`, `33a9128c324bb902b18fee26459a8a59801cfaed`; test commits: `c9d14a06b05772917013e2ef058ed8d6769fe8b0`, `137c1902398ebe9cd36c845b7c7af183f6f9d54a`, `c0daee964a4c8c25fb2676783b04d6d3cd904853`.
 - CI run #660 sedang berjalan saat catatan ini ditulis. Belum ada klaim lulus. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+
+
+### Koreksi renderer Kalender dan status CI — 25 Desember 2026
+- CI #660 gagal karena penulisan namespace PHP pada `PublicObjectRenderer.php` menghasilkan backslash ganda (`\\DateTimeZone`, `\\Throwable`, `\\DateTimeImmutable`). Ini kesalahan sintaks, bukan kegagalan assertion/logic.
+- Namespace diperbaiki menjadi satu backslash pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
+- CI #665 dipicu untuk verifikasi ulang; status masih queued saat catatan dibuat. Jangan menganggap fitur ini lulus sebelum run tersebut selesai.
