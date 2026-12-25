@@ -155,3 +155,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan test route terlindungi tanpa autentikasi.
 - Tidak ada perubahan schema/database atau dependency.
 - CI run #74 untuk commit implementasi terakhir masih queued saat pencatatan; verifikasi lokal menunggu pengguna.
+
+
+## 2026-12-25 — Koreksi CI Manajemen Pengguna dan Hak Akses
+- Run #74 menemukan ParseError pada namespace PermissionService di controller pengguna; kedua matrix gagal pada tahap PHPUnit, sedangkan Composer validation dan install berhasil.
+- Memperbaiki import class dan pemanggilan PermissionService pada commit `82e751d`.
+- CI run #79 untuk commit perbaikan sedang berjalan; status akhir belum tersedia.
