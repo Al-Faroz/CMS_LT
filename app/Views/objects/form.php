@@ -92,7 +92,7 @@ $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
    const add=(data={})=>{
     const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
     if(rep.key==='rows'){
-      const cols=Array.isArray(config.columns)?config.columns:[];const label=document.createElement('label');label.textContent='Nilai kolom: '+cols.map(c=>c.label||c.key).join(' · ');const ta=document.createElement('textarea');ta.dataset.key='__row';ta.rows=2;ta.placeholder='Contoh: nilai 1[TAB]nilai 2';ta.value=Array.isArray(data)?data.join('\t'):'';item.append(label,ta);
+      const cols=Array.isArray(config.columns)?config.columns:[];const label=document.createElement('label');label.textContent='Nilai kolom: '+cols.map(c=>c.label||c.key).join(' · ');const ta=document.createElement('textarea');ta.dataset.key='__row';ta.rows=2;ta.placeholder='Contoh: nilai 1[TAB]nilai 2';ta.value=Array.isArray(data)?data.join('\t'):(data&&typeof data==='object'?cols.map(c=>data[c.key]??'').join('\t'):'');item.append(label,ta);
     }else{
       const g=document.createElement('div');g.className='config-grid';item.append(g);rep.fields.forEach(d=>{let val=data[d[0]]??'';if(d[0]==='__data')val=Array.isArray(data.data)?data.data.join('\n'):'';field(g,d,val,d[2]==='textarea'||d[2]==='lines');});
     }
