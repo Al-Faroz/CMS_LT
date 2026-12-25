@@ -36,7 +36,7 @@ class AuditLogger
                 'user_agent' => $userAgent,
                 'created_at' => gmdate('Y-m-d H:i:s.v'),
             ]);
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             // Audit storage must never block authentication or account operations.
             log_message('error', 'Audit log write failed ({event}): {message}', [
                 'event' => $eventCode,
