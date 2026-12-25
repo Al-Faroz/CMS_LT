@@ -124,3 +124,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Implementasi awal tersedia di `main`: SQL 004, route editor, UI Editor.js, custom rich-text block CKEditor 5, transactional save/reload, Audit Log event, dan server-side sanitizer.
 - Menunggu SQL 004 dieksekusi pada database lokal, CKEditor Cloud license key dimasukkan ke `.env`, CI akhir, dan pengujian lokal save/reload serta sanitasi.
 - Batas tahap ini: hanya blok Teks Kaya. Blok referensi Object, preview Draft tersimpan, Page Renderer, media/image upload, dan toolbar lanjutan belum dibangun.
+
+
+### Validasi CI Page Editor — 25 Desember 2026
+- GitHub Actions run #191 pada commit `8e8613163e6b0c75042c99c12dd05737bbbacdb9`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **12 tests / 40 assertions**.
+- Setelah itu ditambahkan test pemuatan class controller PageEditor pada commit `fe18d94`; CI run #198 masih queued saat catatan ini dibuat.
+- Hasil CI tersebut belum menggantikan verifikasi SQL 004 dan pengujian browser lokal.
