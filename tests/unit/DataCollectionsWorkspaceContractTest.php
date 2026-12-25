@@ -35,6 +35,17 @@ final class DataCollectionsWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("if(!confirm('Hapus item ini?'))return", $view);
     }
 
+    public function testStatisticAndCalendarHaveStructuredSettingsAndExpandedItemFields(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString("statistic:{fields:[['number_format','Format angka']]", $view);
+        $this->assertStringContainsString("['unit','Satuan']", $view);
+        $this->assertStringContainsString("['source','Definisi / sumber metrik','textarea']", $view);
+        $this->assertStringContainsString("calendar:{fields:[['timezone','Zona waktu (ID IANA)'],['date_format','Format tanggal']]", $view);
+        $this->assertStringContainsString("['end','Tanggal/waktu selesai (opsional)','date']", $view);
+    }
+
     public function testCollectionPayloadIsCollectedWithoutReplacingOtherConfiguration(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
