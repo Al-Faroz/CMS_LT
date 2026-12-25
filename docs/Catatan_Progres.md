@@ -760,3 +760,9 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 ## Koreksi validasi CI — Navigation dan Public Renderer
 - CI run #383/#389 gagal pada assertion class_exists() di test baru. Pengujian ini tidak perlu memaksa autoload controller pada tahap tersebut; diganti dengan pemeriksaan file controller, sementara route dan view tetap diperiksa.
 - Kegagalan tersebut berasal dari assertion test, bukan kegagalan implementasi runtime yang telah diuji. CI untuk koreksi sedang berjalan.
+
+
+## 2026-12-25 — Fix tombol Simpan Susunan Navigation
+- Memperbaiki tombol yang sebelumnya disabled sampai callback SortableJS onEnd terpicu. Tombol sekarang selalu aktif dan submit menyusun payload dari struktur DOM saat itu.
+- Kegagalan pemuatan CDN tidak lagi membuat tombol simpan nonaktif. Pengujian statis ditambah untuk mencegah atribut disabled kembali.
+- Penambahan item dan perubahan melalui form CRUD tetap tersimpan langsung; tombol Simpan Susunan berlaku untuk urutan/perpindahan drag-and-drop.
