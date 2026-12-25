@@ -877,3 +877,13 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Assertion diperbaiki menjadi pemeriksaan atribut tepat `class="object-cta"`.
 - Commit: `df5e0aa3a32f8b3775f4dce1d6e20160f29050aa`.
 - Pengujian ulang lokal dan CI menunggu hasil.
+
+
+## 2026-12-25 — Object Configuration Editor V1
+- Mengganti textarea JSON sebagai antarmuka utama pada form Object dengan editor konfigurasi spesifik untuk seluruh 14 jenis Object.
+- Field umum judul/deskripsi dan field khusus mengikuti kontrak renderer. Item koleksi mendukung tambah/hapus dan pemuatan data tersimpan. Datatable menyediakan editor kolom dan baris tab-separated; Grafik menyediakan label kategori dan seri data.
+- Controller mengirim konfigurasi terdekode ke view; penyimpanan tetap memakai kolom `config_json` dan alur CRUD/audit/lifecycle yang sudah ada.
+- Memperbaiki pemetaan agar baris Datatable tersimpan kembali dengan nilai sesuai urutan kolom.
+- Menambahkan `tests/unit/ObjectConfigFormContractTest.php` untuk memastikan 14 schema form dan kesesuaian nama key renderer.
+- Tidak ada SQL, perubahan schema, Migration/Seeder, dependency baru, maupun integrasi Google Drive/provider. Preview renderer dan sanitasi tetap menjadi batas keamanan.
+- Status: commit implementasi telah masuk `main`; CI dan verifikasi browser lokal belum dikonfirmasi pada saat pencatatan.
