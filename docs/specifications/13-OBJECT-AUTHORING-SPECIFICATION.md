@@ -243,3 +243,17 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - The three types remain one-step and do not expose the two-step workspace navigation.
 - Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`. CI pending; browser acceptance pending.
 - Server-side `ObjectConfigValidator` and `RichTextSanitizer` remain authoritative. No schema/SQL/Migration/Seeder/dependency/production-data changes.
+
+
+## 18. Status implementasi OA-07 — Preview, renderer, audit, accessibility, regression
+
+**Source implemented; regression contract tests added; CI and browser acceptance pending.**
+
+- Existing `PageEditor::objectPreview` is read-only, permission-gated (`page_blocks.view`), active-only, excludes deleted/disabled types, and uses the same `PublicObjectRenderer` as public pages.
+- `PublicObjectRenderer::safeUrl` now accepts only valid HTTPS URLs with a valid host or same-origin relative paths; it rejects protocol-relative URLs, unsafe schemes, whitespace/control/backslash characters, malformed hosts, and embedded credentials.
+- Rendered action links use `rel="noopener noreferrer"`; HTML Embed continues through `RichTextSanitizer`.
+- Existing audit events on Object/Page write flows are retained; no duplicate audit event was introduced.
+- No dedicated public Object/Page cache layer was found in the reviewed rendering path; cache invalidation is therefore not claimed or introduced.
+- Regression tests: expanded `tests/unit/PublicObjectRendererTest.php`; new `tests/unit/ObjectPreviewContractTest.php`.
+- Semantic table/FAQ markup and lazy image behavior remain; browser keyboard, screen-reader, responsive, and visual acceptance pending.
+- No schema/SQL/Migration/Seeder/dependency/production-data changes.
