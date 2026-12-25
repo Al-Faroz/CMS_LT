@@ -1,8 +1,8 @@
 <?php
 
-namespace App\\Controllers;
+namespace App\Controllers;
 
-use App\\Libraries\\Identity\\PermissionService;
+use App\Libraries\Identity\PermissionService;
 
 class Admin extends BaseController
 {
