@@ -465,3 +465,11 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - GitHub Actions run #74 pada commit `2162292` gagal pada PHP 8.2 dan 8.4 karena ParseError di `app/Controllers/Users.php` (namespace class PermissionService ditulis dengan escape ganda).
 - Memperbaiki import class menggunakan `use App\\Libraries\\Identity\\PermissionService;` dan pemanggilan `new PermissionService()` pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55`.
 - GitHub Actions run #79 untuk commit perbaikan terdeteksi **in progress** saat catatan diperbarui. Hasil test masih menunggu; jangan anggap lulus sebelum run selesai.
+
+
+### Hasil CI setelah koreksi — Manajemen Pengguna/Hak Akses
+- GitHub Actions run #79 untuk commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55`: **success**.
+- PHP 8.2.37: **9 tests / 20 assertions lulus**.
+- PHP 8.4.29: **9 tests / 20 assertions lulus**.
+- Composer validation dan install lockfile berhasil pada kedua matrix.
+- Cakupan CI belum menguji operasi CRUD dan penyimpanan permission terhadap database lokal; verifikasi manual pengguna tetap diperlukan.
