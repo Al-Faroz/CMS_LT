@@ -196,6 +196,20 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('timezone', $invalid['errors']);
     }
 
+    public function testAnnouncementAcceptsOptionalValidDateAndRejectsImpossibleDate(): void
+    {
+        $valid = $this->validator->validate('announcement', [
+            'items' => [['title' => 'Pemberitahuan', 'description' => 'Informasi', 'date' => '2026-12-25']],
+        ], true);
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalid = $this->validator->validate('announcement', [
+            'items' => [['title' => 'Pemberitahuan', 'description' => 'Informasi', 'date' => '2026-02-31']],
+        ]);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('items.0.date', $invalid['errors']);
+    }
+
     public function testActivationRejectsIncompleteCollectionItems(): void
     {
         $result = $this->validator->validate('faq', [
