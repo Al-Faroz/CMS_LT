@@ -790,3 +790,12 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - GitHub Actions run #412: sukses pada PHP 8.2 dan PHP 8.4. Kedua job menyelesaikan validasi Composer, instalasi dependency lockfile, dan PHPUnit.
 - Bukti: https://github.com/Al-Faroz/CMS_LT/actions/runs/51769498928
 - Keberhasilan CI tidak membuktikan SQL 007 telah dijalankan pada MariaDB lokal atau UI telah diuji di browser.
+
+
+## 2026-12-25 — Integrasi Page Editor Object Placement V1
+- Menambahkan SQL 008 untuk mengizinkan `objectReference` pada `page_blocks`; relasi tetap memakai `page_block_object_refs` dari SQL 007.
+- Page Editor memuat daftar reusable instance Aktif, menyediakan tool placement Editor.js, memuat kembali ID instance dari tabel relasi, dan menyimpan ulang block serta referensi secara transaksional. Validasi server menolak instance nonaktif, terhapus, atau type yang dinonaktifkan.
+- Public renderer menambahkan dukungan untuk object placement yang memenuhi lifecycle aktif. Renderer generik mengeluarkan konten terstruktur dengan escaping, termasuk CTA, FAQ, statistik, dan item daftar untuk tipe konten lain. Integrasi eksternal/visualisasi interaktif belum termasuk.
+- Menambahkan `PublicObjectRenderer`, styling publik, dan regression test kontrak.
+- Commit implementasi: SQL `2555a9f`, controller `61aa71c`, Page Editor UI `d187beb`, renderer `8824f46` + `0f30660`, styling `66ed555`, test `f16a479` + koreksi `831995c`.
+- Status: SQL 008 belum dijalankan lokal; CI untuk HEAD terakhir dan verifikasi browser belum dikonfirmasi. Jangan menguji placement sebelum SQL 008 dijalankan.
