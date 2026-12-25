@@ -31,7 +31,11 @@ class Users extends BaseController
         }
 
         $db = db_connect();
-        if ($db->table('users')->groupStart()->where('username', $data['username'])->orWhere('email', $data['email'] !== '' ? $data['email'] : null)->groupEnd()->countAllResults() > 0) {
+        $duplicate = $db->table('users')->where('username', $data['username'])->countAllResults() > 0;
+        if (! $duplicate && $data['email'] !== '') {
+            $duplicate = $db->table('users')->where('email', $data['email'])->countAllResults() > 0;
+        }
+        if ($duplicate) {
             return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan.');
         }
         $db->transStart();
@@ -110,7 +114,11 @@ class Users extends BaseController
             }
         }
 
-        if ($db->table('users')->groupStart()->where('username', $data['username'])->orWhere('email', $data['email'] !== '' ? $data['email'] : null)->groupEnd()->where('id !=', $id)->countAllResults() > 0) {
+        $duplicate = $db->table('users')->where('username', $data['username'])->where('id !=', $id)->countAllResults() > 0;
+        if (! $duplicate && $data['email'] !== '') {
+            $duplicate = $db->table('users')->where('email', $data['email'])->where('id !=', $id)->countAllResults() > 0;
+        }
+        if ($duplicate) {
             return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan akun lain.');
         }
 
