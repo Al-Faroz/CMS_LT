@@ -82,14 +82,14 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  const twoStepTypes=['datatable','chart','statistic','calendar','google_drive_album','faq','document_library','video_gallery','announcement','testimonial','card_collection'];
  let dirty=false,submitting=false;
  const schemas={
-  cta_button:{fields:[['label','Label tombol'],['url','URL tujuan','url']]},
+  cta_button:{title:'Pengaturan tombol CTA',note:'Tombol publik memerlukan label yang jelas dan tujuan HTTPS atau path relatif satu-origin. Gunakan path internal untuk halaman dalam situs ini.',fields:[['label','Label tombol'],['url','URL tujuan','url']]},
   datatable:{fields:[],repeaters:[{key:'columns',title:'Kolom tabel',fields:[['key','Kunci data'],['label','Judul kolom']]},{key:'rows',title:'Baris data',fields:[['__row','Data baris (pisahkan nilai dengan TAB)']]}]},
   chart:{fields:[['__labels','Label kategori (satu per baris','lines']],repeaters:[{key:'series',title:'Seri data',fields:[['name','Nama seri'],['__data','Nilai (satu per baris','lines']]}]},
   statistic:{repeaters:[{key:'items',title:'Metrik statistik',fields:[['value','Nilai'],['label','Label metrik']]}]},
   calendar:{repeaters:[{key:'items',title:'Agenda / event',fields:[['date','Tanggal atau waktu','date'],['title','Nama kegiatan'],['description','Deskripsi','textarea']]}]},
   google_drive_album:{fields:[['folder_url','URL folder Google Drive','url']],repeaters:[{key:'items',title:'Foto album',fields:[['image_url','URL gambar','url'],['caption','Keterangan']]}]},
-  internal_embed:{fields:[['url','URL internal','url']]},
-  html_embed:{fields:[['__html','HTML konten','textarea']]},
+  internal_embed:{title:'Pengaturan Embed Internal',note:'Gunakan path relatif satu-origin (misalnya /layanan) atau URL HTTPS tepercaya. Hindari URL protocol-relative dan skema selain HTTPS.',fields:[['url','URL atau path internal','url']]},
+  html_embed:{title:'Konten Embed HTML',note:'HTML akan disanitasi di server sebelum disimpan. Script, event handler, dan atribut/URL berbahaya tidak akan dipertahankan. Jangan menempelkan kredensial atau kode rahasia.',fields:[['__html','Markup HTML','textarea']]},
   faq:{repeaters:[{key:'items',title:'Pertanyaan dan jawaban',fields:[['question','Pertanyaan'],['answer','Jawaban','textarea']]}]},
   document_library:{repeaters:[{key:'items',title:'Dokumen',fields:[['title','Nama dokumen'],['description','Keterangan','textarea'],['url','URL dokumen','url']]}]},
   video_gallery:{repeaters:[{key:'items',title:'Video',fields:[['title','Judul video'],['description','Keterangan','textarea'],['video_url','URL video','url']]}]},
@@ -213,7 +213,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
    if(!twoStep||workspaceStep==='settings'){
     const base=section('Identitas dan tampilan');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
     common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
-    if(schema.fields?.length){const s=section('Pengaturan Object');const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
+    if(schema.fields?.length){const s=section(schema.title||'Pengaturan Object');if(schema.note){const note=document.createElement('p');note.className='config-note';note.textContent=schema.note;s.append(note);}const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
    }
    if(!twoStep||workspaceStep==='data')(schema.repeaters||[]).forEach(rep=>{
     const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
@@ -255,6 +255,9 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  }));
  form.addEventListener('submit',event=>{
   const type=currentType(),config=collect();
+  if(type==='cta_button'&&(!String(config.label||'').trim()||!String(config.url||'').trim())){event.preventDefault();alert('Label tombol dan URL tujuan wajib diisi.');return;}
+  if(type==='internal_embed'&&!String(config.url||'').trim()){event.preventDefault();alert('URL atau path internal wajib diisi.');return;}
+  if(type==='html_embed'&&!String(config.html||'').replace(/<[^>]*>/g,'').trim()){event.preventDefault();alert('Konten HTML wajib memiliki teks sebelum disimpan atau diaktifkan.');return;}
   if(type==='datatable'){
    const keys=config.columns.map(col=>col.key);
    if(new Set(keys).size!==keys.length||config.columns.some(col=>! /^[a-z][a-z0-9_]{0,49}$/.test(col.key)||!String(col.label||'').trim())){event.preventDefault();alert('Setiap kolom harus memiliki stable key unik dan judul.');return;}
