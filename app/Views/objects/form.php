@@ -1,6 +1,13 @@
 <?php
 $typeCode = (string) ($typeCode ?? '');
 $configData = is_array($configData ?? null) ? $configData : [];
+$oldConfigJson = old('config_json');
+if (is_string($oldConfigJson) && $oldConfigJson !== '') {
+    $decodedOldConfig = json_decode($oldConfigJson, true);
+    if (is_array($decodedOldConfig) && ($decodedOldConfig === [] || ! array_is_list($decodedOldConfig))) {
+        $configData = $decodedOldConfig;
+    }
+}
 $selectedType = $typeCode !== '' ? $typeCode : (string) old('object_type_id', '');
 $typesById = [];
 foreach ($types as $type) $typesById[(string) $type['id']] = $type['code'];
