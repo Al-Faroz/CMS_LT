@@ -2,7 +2,6 @@
 
 namespace App\Libraries\Objects;
 
-use DateTimeImmutable;
 use Throwable;
 
 /**
@@ -23,7 +22,6 @@ class ObjectConfigValidator
 
     private const MAX_ITEMS = 500;
     private const MAX_COLUMNS = 40;
-    private const MAX_TEXT = 5000;
 
     /**
      * @return array{valid: bool, config: array, errors: array<string, string>}
@@ -297,6 +295,10 @@ class ObjectConfigValidator
             }
         }
 
+        if ($type === 'google_drive_album' && empty($config['folder_url']) && ! empty($config['url'])) {
+            $config['folder_url'] = $config['url'];
+        }
+
         if ($type === 'datatable' && is_array($config['columns'] ?? null)) {
             foreach ($config['columns'] as $index => $column) {
                 if (is_array($column)) {
@@ -324,7 +326,7 @@ class ObjectConfigValidator
                     $keys[] = $this->legacyColumnKey((string) $column, count($keys));
                 }
             }
-            foreach ($config['rows'] ?? [] as $index => $row) {
+            foreach (is_array($config['rows'] ?? null) ? $config['rows'] : [] as $index => $row) {
                 if (! is_array($row) || ! array_is_list($row)) {
                     continue;
                 }
@@ -369,6 +371,10 @@ class ObjectConfigValidator
 
     private function url(array $config, string $key, string $label, array &$errors, bool $required = false): void
     {
+        if (isset($config[$key]) && ! is_scalar($config[$key])) {
+            $errors[$key] = $label . ' harus berupa URL teks.';
+            return;
+        }
         $value = trim((string) ($config[$key] ?? ''));
         if ($value === '') {
             if ($required) $errors[$key] = $label . ' wajib diisi.';
@@ -408,6 +414,10 @@ class ObjectConfigValidator
 
     private function itemUrl(array $item, string $key, string $path, string $label, array &$errors, bool $required = false): void
     {
+        if (isset($item[$key]) && ! is_scalar($item[$key])) {
+            $errors[$path] = $label . ' harus berupa URL teks.';
+            return;
+        }
         $value = trim((string) ($item[$key] ?? ''));
         if ($value === '') {
             if ($required) $errors[$path] = $label . ' wajib diisi.';
