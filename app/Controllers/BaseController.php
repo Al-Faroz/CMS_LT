@@ -46,4 +46,38 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
     }
+    /**
+     * Render an authenticated management page inside the shared CMS shell.
+     *
+     * @param array<string, mixed> $data
+     */
+    protected function renderAdmin(string $viewName, array $data, string $title, string $active): string
+    {
+        $permission = new \\App\\Libraries\\Identity\\PermissionService();
+        $userId = (int) session()->get('auth_user_id');
+        $candidates = [
+            ['label' => 'Dashboard', 'url' => 'admin', 'permission' => 'dashboard.view', 'key' => 'dashboard'],
+            ['label' => 'Halaman', 'url' => 'admin/pages', 'permission' => 'pages.view', 'key' => 'pages'],
+            ['label' => 'Pengguna', 'url' => 'admin/users', 'permission' => 'accounts.view', 'key' => 'users'],
+            ['label' => 'Hak Akses', 'url' => 'admin/roles', 'permission' => 'roles.manage', 'key' => 'roles'],
+            ['label' => 'Audit Log', 'url' => 'admin/audit', 'permission' => 'audit.view', 'key' => 'audit'],
+            ['label' => 'Pengaturan Sistem', 'url' => 'admin/settings', 'permission' => 'settings.manage', 'key' => 'settings'],
+        ];
+        $navigation = [];
+        foreach ($candidates as $item) {
+            if ($permission->allows($userId, $item['permission'])) {
+                $navigation[] = $item;
+            }
+        }
+
+        return view('layouts/admin_shell', [
+            'pageTitle' => $title,
+            'activeNavigation' => $active,
+            'navigationItems' => $navigation,
+            'displayName' => (string) session()->get('auth_display_name'),
+            'roleCode' => (string) session()->get('auth_role_code'),
+            'content' => view($viewName, $data),
+        ]);
+    }
+
 }
