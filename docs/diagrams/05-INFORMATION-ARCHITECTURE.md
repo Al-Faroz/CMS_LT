@@ -103,3 +103,27 @@ Navigation hanya menampilkan node aktif yang memiliki tujuan valid; Menu parent 
 ## 7. Acceptance
 
 Pengguna dapat membedakan Page, Navigation, Object Instance, Placement, dan Media; menemukan modul melalui shell; serta memahami hubungan reusable object dengan halaman tanpa menganggap menu sebagai parent konten.
+
+## 8. Object Manager authoring IA
+
+```text
+Object Library
+├── Buat Object
+│   ├── 1 Step: konfigurasi langsung
+│   └── 2 Step
+│       ├── Pengaturan Object
+│       └── Kelola Data
+│           ├── Daftar item
+│           ├── Tambah item
+│           ├── Ubah item
+│           └── Hapus item
+└── Object Instance
+    ├── Detail / Preview
+    ├── Pengaturan
+    ├── Kelola Data (untuk 11 jenis)
+    ├── Halaman terdampak
+    └── Lifecycle: Draft / Aktif / Nonaktif / Trash
+```
+
+1 Step: CTA Button, Embed Internal, Embed HTML.  
+2 Step: Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, Card Collection.
