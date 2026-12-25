@@ -302,40 +302,62 @@ class ObjectConfigValidator
         }
 
         if ($type === 'datatable' && is_array($config['columns'] ?? null)) {
+            $aliases = [];
+            $keys = [];
+            $used = [];
+
             foreach ($config['columns'] as $index => $column) {
                 if (is_array($column)) {
-                    if (empty($column['key']) && ! empty($column['name'])) {
-                        $column['key'] = $this->legacyColumnKey((string) $column['name'], $index);
-                    }
-                    if (empty($column['label']) && ! empty($column['name'])) {
-                        $column['label'] = (string) $column['name'];
-                    }
-                    $config['columns'][$index] = $column;
+                    $label = trim((string) ($column['label'] ?? $column['name'] ?? $column['title'] ?? ''));
+                    $oldKey = trim((string) ($column['key'] ?? ''));
                 } elseif (is_scalar($column)) {
                     $label = trim((string) $column);
-                    $config['columns'][$index] = [
-                        'key' => $this->legacyColumnKey($label, $index),
-                        'label' => $label,
-                    ];
+                    $oldKey = '';
+                    $column = [];
+                } else {
+                    $label = '';
+                    $oldKey = '';
+                    $column = [];
+                }
+
+                $candidate = $oldKey;
+                if (! preg_match('/^[a-z][a-z0-9_]{0,49}$/', $candidate) || isset($used[$candidate])) {
+                    $candidate = $this->legacyColumnKey($label !== '' ? $label : $oldKey, (int) $index);
+                }
+                $base = $candidate;
+                $suffix = 2;
+                while (isset($used[$candidate])) {
+                    $tail = '_' . $suffix++;
+                    $candidate = substr($base, 0, 50 - strlen($tail)) . $tail;
+                }
+
+                $column['key'] = $candidate;
+                if ($label !== '') {
+                    $column['label'] = $label;
+                }
+                $config['columns'][$index] = $column;
+                $used[$candidate] = true;
+                $keys[$index] = $candidate;
+                if ($oldKey !== '') {
+                    $aliases[$oldKey] = $candidate;
                 }
             }
 
-            $keys = [];
-            foreach ($config['columns'] as $column) {
-                if (is_array($column)) {
-                    $keys[] = (string) ($column['key'] ?? '');
-                } else {
-                    $keys[] = $this->legacyColumnKey((string) $column, count($keys));
-                }
-            }
             foreach (is_array($config['rows'] ?? null) ? $config['rows'] : [] as $index => $row) {
-                if (! is_array($row) || ! array_is_list($row)) {
+                if (! is_array($row)) {
                     continue;
                 }
                 $mapped = [];
-                foreach ($row as $columnIndex => $value) {
-                    if (isset($keys[$columnIndex]) && $keys[$columnIndex] !== '') {
-                        $mapped[$keys[$columnIndex]] = $value;
+                if (array_is_list($row)) {
+                    foreach ($row as $columnIndex => $value) {
+                        if (isset($keys[$columnIndex])) {
+                            $mapped[$keys[$columnIndex]] = $value;
+                        }
+                    }
+                } else {
+                    foreach ($row as $oldKey => $value) {
+                        $newKey = $aliases[(string) $oldKey] ?? (string) $oldKey;
+                        $mapped[$newKey] = $value;
                     }
                 }
                 $config['rows'][$index] = $mapped;
