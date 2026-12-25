@@ -628,3 +628,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Object Authoring: statistic source requirement
 - Sumber/definisi metrik Statistik diwajibkan saat aktivasi, tanpa menghalangi penyimpanan Draft parsial. Regression test ditambahkan.
 - CI menunggu.
+
+
+## 2026-12-25 — Object Authoring CI evidence
+- CI #689, #704, dan #711 sukses pada PHP 8.2 dan PHP 8.4.
+- Run #711: 80 tests / 451 assertions per runtime.
+- Test Case Register membedakan hasil automated contract dari browser acceptance; TC-OBJ-040–051 tetap Not Run untuk browser.
