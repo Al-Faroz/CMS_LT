@@ -765,3 +765,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Renderer Kalender — format tanggal selesai
 - Renderer sekarang menerapkan `date_format` ke waktu selesai juga, konsisten dengan waktu mulai. Atribut `datetime` tetap menyimpan ISO original; fallback teks menggunakan input asli jika parsing gagal.
 - Regression test diperbarui. CI perubahan ini menunggu.
+
+
+### Validasi tanggal/waktu Kalender — pemeriksaan komponen ISO
+- Validasi kini menolak jam di atas 23, menit/detik di atas 59, dan offset di luar rentang ISO maksimum ±14:00; tanggal kalender tetap diperiksa. Pecahan detik hingga enam digit diterima.
+- Regression test mencakup nilai clock/offset invalid dan datetime pecahan detik yang valid. CI menunggu.
