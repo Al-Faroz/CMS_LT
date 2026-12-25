@@ -234,3 +234,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Screenshot halaman Hak Akses memperlihatkan matriks permission role Administrator Sistem dan Pengelola Konten; permission administratif seperti accounts/roles/audit dibatasi dari Pengelola Konten, sedangkan permission konten diberikan sesuai konfigurasi yang terlihat.
 - Pemilik juga menunjukkan hasil SQL `SHOW TABLES LIKE 'audit_logs'` yang mengonfirmasi tabel tersedia. Hasil `COUNT(*)` pada tangkapan SQL tersebut tercatat 0; tangkapan layar Audit Log yang ditunjukkan kemudian sudah menampilkan dua event autentikasi. Angka hitung nol diperlakukan sebagai hasil pada waktu eksekusi query, bukan disamakan dengan tangkapan layar yang lebih baru.
 - Status: Audit Log berhasil diaktifkan dan halaman pembacanya terverifikasi manual. Pemeriksaan konsistensi seluruh jenis event dan permission endpoint tetap dapat dilanjutkan saat modul terkait diimplementasikan.
+
+
+## 2026-12-25 — Page Manager V1 (fondasi metadata)
+- Menambahkan SQL 003 dan tabel metadata halaman tanpa seed konten dummy.
+- Menambahkan UI daftar halaman/Trash, tambah/ubah metadata, slug otomatis dan validasi unik, SEO title/description override.
+- Menambahkan Draft/Terbit, publish/unpublish, Trash/restore, audit event, dan permission server-side.
+- Page Editor, blok, preview, renderer publik, OG image, purge permanen, dan integrasi Navigation belum termasuk perubahan ini.
+- Menambahkan test route terlindungi; SQL lokal dan CI final masih menunggu.
