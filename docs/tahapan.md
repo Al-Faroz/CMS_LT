@@ -118,3 +118,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Pemilik mengonfirmasi aksi Trash dan Pulihkan pada halaman berstatus Draft sudah berfungsi di lingkungan lokal.
 - Ini melengkapi verifikasi alur Page Manager yang telah dikonfirmasi: create Draft, update metadata, publish, unpublish, Trash, dan restore.
 - Hal yang belum dikonfirmasi terpisah: validasi slug duplikat/reserved pada UI, event Page Manager di Audit Log, dan public rendering/preview (belum diimplementasikan).
+
+
+### Tahap 7 — Page Editor V1 (Editor.js + CKEditor 5)
+- Implementasi awal tersedia di `main`: SQL 004, route editor, UI Editor.js, custom rich-text block CKEditor 5, transactional save/reload, Audit Log event, dan server-side sanitizer.
+- Menunggu SQL 004 dieksekusi pada database lokal, CKEditor Cloud license key dimasukkan ke `.env`, CI akhir, dan pengujian lokal save/reload serta sanitasi.
+- Batas tahap ini: hanya blok Teks Kaya. Blok referensi Object, preview Draft tersimpan, Page Renderer, media/image upload, dan toolbar lanjutan belum dibangun.
