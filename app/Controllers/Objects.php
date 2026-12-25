@@ -1,6 +1,8 @@
 <?php
 namespace App\Controllers;
 use App\Libraries\Identity\AuditLogger;
+use App\Libraries\Objects\ObjectConfigValidator;
+use App\Libraries\Pages\RichTextSanitizer;
 use CodeIgniter\HTTP\RedirectResponse;
 class Objects extends BaseController
 {
