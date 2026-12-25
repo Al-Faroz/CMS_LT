@@ -185,3 +185,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Status Aktif yang masih dipakai halaman Terbit tidak boleh dinonaktifkan. Instance yang masih memiliki placement tidak boleh dipindah ke Trash atau di-purge.
 - Permanent purge harus dibatasi permission `objects.purge`, dilakukan dari Trash, dan dicatat dalam audit.
 - Jangan menyatakan renderer atau integrasi Page Editor selesai sebelum alur placement dan render diuji.
+
+
+## Aturan tambahan — Object placement
+1. Page Editor hanya boleh menawarkan Object Instance berstatus Aktif dan tidak dihapus.
+2. Server wajib memvalidasi ulang status dan enabled type saat menyimpan; validasi browser bukan batas keamanan.
+3. Page Block menyimpan relasi ke reusable instance melalui `page_block_object_refs`; konfigurasi Object tidak diduplikasi ke payload Page Block.
+4. Simpan seluruh perubahan block dan placement dalam satu transaksi. Kegagalan harus rollback agar konten sebelumnya tetap utuh.
+5. Public renderer hanya menampilkan instance Aktif, tidak dihapus, dan type enabled. Semua output harus di-escape atau disanitasi sesuai tipe; URL hanya skema yang diizinkan.
