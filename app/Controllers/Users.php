@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\Identity\AuditLogger;
 use App\Libraries\Identity\PermissionService;
 use CodeIgniter\HTTP\RedirectResponse;
 
