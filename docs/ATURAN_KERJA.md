@@ -211,3 +211,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 
 
 5. Assertion regression test harus memeriksa elemen/atribut target secara spesifik; hindari pencarian substring yang juga dapat cocok dengan nama class induk atau identifier lain.
+
+
+## Form konfigurasi Object per jenis
+- Semua form Object baru wajib menyediakan field terstruktur sesuai jenis Object, bukan textarea JSON sebagai antarmuka utama.
+- Nama key konfigurasi harus konsisten dengan `PublicObjectRenderer`; perubahan kontrak harus memperbarui form, renderer, test, dan dokumentasi dalam satu unit.
+- Repeater item harus mendukung tambah/hapus, memuat ulang konfigurasi tersimpan, mempertahankan urutan, dan tidak mengarang konten bawaan.
+- Datatable memetakan nilai baris ke key kolom; Grafik menjaga jumlah data seri sesuai label kategori. Validasi UI tidak menggantikan validasi server-side dan output escaping/sanitization renderer.
+- Fitur provider yang belum tersedia harus ditampilkan sebagai input referensi/manual atau status keterbatasan, bukan diklaim sebagai sinkronisasi otomatis.
