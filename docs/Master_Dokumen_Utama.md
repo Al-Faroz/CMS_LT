@@ -321,3 +321,12 @@ Satu unit dokumentasi selesai bila:
 - Pengguna mengonfirmasi berhasil membuat akun baru melalui halaman Manajemen Pengguna.
 - Bukti tampilan memperlihatkan notifikasi **Akun berhasil dibuat** dan akun **Operator-1** tercatat dengan role **Pengelola Konten**, status **Aktif**, serta email terisi.
 - Ini memverifikasi alur pembuatan akun dan penyimpanan assignment role pada lingkungan lokal. Belum membuktikan login menggunakan akun baru, seluruh operasi edit/nonaktif, atau matriks permission secara menyeluruh.
+
+
+### Verifikasi lokal Manajemen Pengguna/Hak Akses — 25 Desember 2026
+Pengguna mengonfirmasi tiga hasil pengujian berikut pada lingkungan lokal:
+1. Login menggunakan akun Pengelola Konten baru berhasil; halaman Area Pengelola menyapa akun Operator-1.
+2. Menu/tautan Manajemen Pengguna dan Hak Akses tidak ditampilkan kepada Pengelola Konten.
+3. Aktivasi dan nonaktivasi akun melalui Administrator Sistem berhasil.
+
+Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan ini tidak otomatis membuktikan seluruh permission pada modul konten, audit log persisten, atau acceptance keamanan produksi.
