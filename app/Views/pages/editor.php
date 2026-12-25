@@ -74,10 +74,15 @@
             const mount = document.createElement('div');
             mount.innerHTML = this.data.html || '<p></p>';
             this.wrapper.appendChild(mount);
-            this.editorPromise = CKEDITOR.ClassicEditor.create({
+            const {
+                ClassicEditor, Essentials, Paragraph, Heading,
+                Bold, Italic, Link, List, BlockQuote
+            } = CKEDITOR;
+
+            this.editorPromise = ClassicEditor.create({
                 attachTo: mount,
                 licenseKey,
-                plugins: [CKEDITOR.Essentials, CKEDITOR.Paragraph, CKEDITOR.Heading, CKEDITOR.Bold, CKEDITOR.Italic, CKEDITOR.Link, CKEDITOR.List, CKEDITOR.BlockQuote],
+                plugins: [Essentials, Paragraph, Heading, Bold, Italic, Link, List, BlockQuote],
                 toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
                 heading: { options: [
                     { model: 'paragraph', title: 'Paragraf', class: 'ck-heading_paragraph' },
@@ -90,7 +95,7 @@
             this.editorPromise.then((editor) => {
                 editor.model.document.on('change:data', markDirty);
             }).catch((error) => {
-                showRuntimeError('CKEditor gagal diinisialisasi. Periksa license key dan Console browser.', error);
+                showRuntimeError('CKEditor gagal diinisialisasi: ' + (error && error.message ? error.message : 'periksa Console browser dan license key.'), error);
             });
             return this.wrapper;
         }
