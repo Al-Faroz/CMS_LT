@@ -321,3 +321,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Traceability Object Authoring — 25 Desember 2026
 - TC-OBJ-060–063 ditambahkan untuk regression Kalender, Statistik, dan Grafik. Total Test Case Register menjadi 107.
 - CI #711: 80 tests / 451 assertions per runtime, PHP 8.2 dan 8.4 Pass.
+
+
+### CI #727 — traceability
+- 80 tests / 451 assertions per runtime pada PHP 8.2/8.4 Pass setelah register bertambah menjadi 107 skenario.
