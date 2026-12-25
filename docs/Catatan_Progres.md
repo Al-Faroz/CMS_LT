@@ -799,3 +799,5 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Menambahkan `PublicObjectRenderer`, styling publik, dan regression test kontrak.
 - Commit implementasi: SQL `2555a9f`, controller `61aa71c`, Page Editor UI `d187beb`, renderer `8824f46` + `0f30660`, styling `66ed555`, test `f16a479` + koreksi `831995c`.
 - Status: SQL 008 belum dijalankan lokal; CI untuk HEAD terakhir dan verifikasi browser belum dikonfirmasi. Jangan menguji placement sebelum SQL 008 dijalankan.
+
+- Koreksi kompatibilitas: Public Renderer tetap memakai jalur Rich Text lama jika tabel relasi/Object belum tersedia; halaman publik yang ada tidak bergantung pada SQL 008 sebelum skema placement diterapkan. Commit koreksi `0219e09`.
