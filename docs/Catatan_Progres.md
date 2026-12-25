@@ -600,3 +600,15 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Pemilik mengonfirmasi aksi Trash dan Pulihkan pada halaman berstatus Draft sudah berfungsi di lingkungan lokal.
 - Ini melengkapi verifikasi alur Page Manager yang telah dikonfirmasi: create Draft, update metadata, publish, unpublish, Trash, dan restore.
 - Hal yang belum dikonfirmasi terpisah: validasi slug duplikat/reserved pada UI, event Page Manager di Audit Log, dan public rendering/preview (belum diimplementasikan).
+
+
+## 2026-12-25 — Page Editor V1 foundation (Editor.js + CKEditor 5)
+- Menambahkan SQL langsung `database/sql/004_page_blocks_schema.sql` untuk tabel `page_blocks`, relasi ke Page, block key, jenis, urutan, payload JSON, dan pemilik perubahan. Tidak ada Migration/Seeder dan tidak ada data dummy.
+- Menambahkan route editor `GET /admin/pages/{id}/editor` dengan `page_blocks.view` dan penyimpanan `POST` dengan `page_blocks.update`.
+- Menambahkan UI Editor.js 2.31.0 dan custom block `richText` yang menggunakan CKEditor 5 49.3.2 untuk Teks Kaya. V1 menerima maksimal 100 blok, ukuran request 1,5 MB, maksimum 200 KB per blok, total konten 1 MB.
+- Menambahkan penyimpanan seluruh susunan blok dalam transaksi; jika insert/update gagal, transaksi rollback agar konten lama tetap utuh. Event `page.content_saved` ditulis ke Audit Log setelah transaksi berhasil.
+- Menambahkan HTML sanitizer server-side berbasis DOMDocument: allowlist tag teks, membersihkan atribut, membuang script/style/iframe/object/SVG, dan hanya menerima tautan dengan skema aman.
+- Menambahkan regression test sanitizer untuk script, iframe, event handler, style, javascript URL, dan tautan HTTPS. Route editor juga masuk daftar pemeriksaan redirect auth.
+- Dependency editor dipin dan dimuat dari CDN: Editor.js 2.31.0; CKEditor 5 49.3.2. Tidak menambahkan npm/Vite/build tooling yang belum menjadi bagian repo.
+- **License gate:** CKEditor Cloud CDN membutuhkan commercial license key. Key dibaca dari `CKEDITOR_LICENSE_KEY` di `.env` dan tidak dimasukkan ke repository. Tanpa key, editor menampilkan instruksi dan tombol simpan nonaktif. CKEditor menyatakan GPL key hanya berlaku untuk self-hosted, bukan Cloud CDN. Pilihan distribusi/lisensi self-hosted GPL tidak diambil diam-diam karena status lisensi proyek harus dijaga.
+- Status: kode awal sudah dikirim; SQL 004 belum dijalankan lokal, CKEditor key belum dikonfigurasi, dan CI terbaru perlu diperiksa. Belum mengklaim Page Editor aktif/accepted.
