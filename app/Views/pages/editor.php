@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page Editor · <?= esc($page['title']) ?> · CMS LT</title>
 <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/49.3.2/ckeditor5.css">
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:1120px;margin:22px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:26px;box-shadow:0 18px 50px #163b2b0d}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0}.muted{color:#64748b}.notice{padding:12px 14px;border-radius:9px;background:#edf8f1}.warn{background:#fff7e6;border:1px solid #ead7a8}.error{background:#fff0f0;color:#9b2525}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}button,a{font:inherit;text-decoration:none;border:1px solid #cbd5d1;border-radius:8px;padding:10px 14px;background:#fff;color:#183b2d;cursor:pointer}.primary{background:#176b4a;color:#fff;border-color:#176b4a}.editor-shell{border:1px solid #dce6e2;border-radius:12px;padding:18px;min-height:250px}.editor-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.editor-status{padding:10px 12px;border-radius:8px;background:#f1f5f9;color:#475569}.editor-status.error{background:#fff0f0;color:#9b2525}.ce-toolbar{z-index:5}.ce-block__content,.ce-toolbar__content{max-width:100%}.codex-editor__redactor{padding-bottom:35px!important}.ce-block{margin-bottom:14px}.ce-toolbar__plus,.ce-toolbar__settings-btn{color:#176b4a}.ck-editor__editable{min-height:130px}.save-state{font-size:.9rem;color:#64748b;margin-left:auto}@media(max-width:700px){body{padding:8px}main{padding:14px}.editor-shell{padding:8px}}
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:1120px;margin:22px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:26px;box-shadow:0 18px 50px #163b2b0d}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0}.muted{color:#64748b}.notice{padding:12px 14px;border-radius:9px;background:#edf8f1}.warn{background:#fff7e6;border:1px solid #ead7a8}.error{background:#fff0f0;color:#9b2525}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}button,a{font:inherit;text-decoration:none;border:1px solid #cbd5d1;border-radius:8px;padding:10px 14px;background:#fff;color:#183b2d;cursor:pointer}.primary{background:#176b4a;color:#fff;border-color:#176b4a}.editor-shell{border:1px solid #dce6e2;border-radius:12px;padding:18px;min-height:250px}.editor-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.editor-status{padding:10px 12px;border-radius:8px;background:#f1f5f9;color:#475569}.editor-status.error{background:#fff0f0;color:#9b2525}.ce-toolbar{z-index:5}.ce-block__content,.ce-toolbar__content{max-width:100%}.codex-editor__redactor{padding-bottom:35px!important}.ce-block{margin-bottom:14px}.ce-toolbar__plus,.ce-toolbar__settings-btn{color:#176b4a}.ck-editor__editable{min-height:130px}.save-state{font-size:.9rem;color:#64748b;margin-left:auto}.object-reference-block{display:grid;gap:10px;padding:14px;border:1px solid #dce6e2;border-radius:10px;background:#fbfdfb}.object-reference-block label{font-weight:650}.object-reference-select{width:100%;padding:10px;border:1px solid #cbd5d1;border-radius:8px;background:#fff}.object-preview-panel{min-height:54px;padding:12px;border:1px dashed #cbd5d1;border-radius:8px;background:#fff}.object-preview-panel:empty{display:none}.object-preview-panel .public-object{margin:0;padding:12px}.object-preview-message{margin:0;color:#64748b;font-size:.9rem}.object-preview-panel .public-object h2{font-size:1.1rem}.object-preview-panel .public-object h3{font-size:1rem}@media(max-width:700px){body{padding:8px}main{padding:14px}.editor-shell{padding:8px}}
 </style></head><body><main>
 <div class="head"><div><h1><?= esc($page['title']) ?></h1><p class="muted">Slug: <code><?= esc($page['slug']) ?></code> · Status: <?= $page['status'] === 'published' ? 'Terbit' : 'Draft' ?></p></div><a href="<?= site_url('admin/pages') ?>">Kembali ke Manajemen Halaman</a></div>
 <?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
@@ -37,6 +37,7 @@
     const addButton = document.getElementById('add-rich-text');
     const addObjectButton = document.getElementById('add-object');
     const objectInstances = <?= json_encode($objectInstances ?? [], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const objectPreviewUrl = <?= json_encode(site_url('admin/pages/object-preview'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
 
     let dirty = false;
     let editorInstance = null;
@@ -130,16 +131,80 @@
 
     class ObjectReferenceTool {
         static get toolbox() { return { title: 'Reusable Object', icon: '<svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>' }; }
-        constructor({ data }) { this.data = data || { objectInstanceId: 0 }; this.wrapper = document.createElement('div'); }
+        static validate(data) { return Number(data && data.objectInstanceId) > 0; }
+        constructor({ data }) {
+            this.data = data || { objectInstanceId: 0 };
+            this.wrapper = document.createElement('div');
+            this.abortController = null;
+        }
         render() {
-            const label = document.createElement('label'); label.textContent = 'Reusable Object Instance';
-            const select = document.createElement('select'); select.style.width = '100%'; select.style.padding = '10px';
-            const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Pilih Object Aktif'; select.appendChild(empty); select.required = true; select.setAttribute('aria-label', 'Pilih reusable Object Instance aktif');
-            objectInstances.forEach((item) => { const option = document.createElement('option'); option.value = String(item.id); option.textContent = item.name + ' · ' + item.type_name; select.appendChild(option); });
-            select.value = String(this.data.objectInstanceId || ''); select.addEventListener('change', markDirty);
-            this.select = select; this.wrapper.append(label, select); return this.wrapper;
+            const label = document.createElement('label');
+            label.textContent = 'Reusable Object Instance';
+            const select = document.createElement('select');
+            select.className = 'object-reference-select';
+            select.required = true;
+            select.setAttribute('aria-label', 'Pilih reusable Object Instance aktif');
+            const empty = document.createElement('option');
+            empty.value = '';
+            empty.textContent = 'Pilih Object Aktif';
+            select.appendChild(empty);
+            objectInstances.forEach((item) => {
+                const option = document.createElement('option');
+                option.value = String(item.id);
+                option.textContent = item.name + ' · ' + item.type_name;
+                select.appendChild(option);
+            });
+            select.value = String(this.data.objectInstanceId || '');
+
+            const preview = document.createElement('div');
+            preview.className = 'object-preview-panel';
+            preview.setAttribute('aria-live', 'polite');
+            preview.setAttribute('aria-label', 'Preview Object');
+            this.select = select;
+            this.preview = preview;
+            select.addEventListener('change', () => {
+                markDirty();
+                this.loadPreview();
+            });
+            this.wrapper.className = 'object-reference-block';
+            this.wrapper.append(label, select, preview);
+            this.loadPreview();
+            return this.wrapper;
+        }
+        async loadPreview() {
+            const id = Number(this.select && this.select.value || 0);
+            if (this.abortController) this.abortController.abort();
+            if (!id) {
+                this.preview.innerHTML = '<p class="object-preview-message">Pilih Object Aktif untuk melihat preview.</p>';
+                return;
+            }
+
+            const controller = new AbortController();
+            this.abortController = controller;
+            this.preview.textContent = 'Memuat preview Object…';
+            try {
+                const response = await fetch(objectPreviewUrl + '/' + encodeURIComponent(String(id)), {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+                const result = await response.json();
+                if (!response.ok || result.status !== 'ok') {
+                    throw new Error(result.message || 'Preview Object tidak dapat dimuat.');
+                }
+                if (this.abortController !== controller) return;
+                this.preview.innerHTML = result.html || '<p class="object-preview-message">Object belum memiliki konten untuk ditampilkan.</p>';
+            } catch (error) {
+                if (error && error.name === 'AbortError') return;
+                if (this.abortController !== controller) return;
+                this.preview.textContent = error && error.message ? error.message : 'Preview Object gagal dimuat.';
+            }
         }
         save() { return { objectInstanceId: Number(this.select.value || 0) }; }
+        destroy() {
+            if (this.abortController) this.abortController.abort();
+        }
     }
 
     try {
@@ -184,6 +249,13 @@
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!editorReady) return;
+        const invalidPlacement = Array.from(document.querySelectorAll('.object-reference-select')).some((select) => !Number(select.value || 0));
+        if (invalidPlacement) {
+            state.textContent = 'Pilih Object Aktif pada setiap blok Object sebelum menyimpan.';
+            const firstInvalid = document.querySelector('.object-reference-select:not(:valid)');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+        }
         saveButton.disabled = true;
         state.textContent = 'Menyimpan...';
         try {
