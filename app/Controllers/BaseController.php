@@ -53,7 +53,7 @@ abstract class BaseController extends Controller
      */
     protected function renderAdmin(string $viewName, array $data, string $title, string $active): string
     {
-        $permission = new \\App\\Libraries\\Identity\\PermissionService();
+        $permission = new \App\Libraries\Identity\PermissionService();
         $userId = (int) session()->get('auth_user_id');
         $candidates = [
             ['label' => 'Dashboard', 'url' => 'admin', 'permission' => 'dashboard.view', 'key' => 'dashboard'],
@@ -70,14 +70,17 @@ abstract class BaseController extends Controller
             }
         }
 
+        $permissionCodes = array_values(array_filter(array_column($candidates, 'permission'), static fn (string $code): bool => $permission->allows($userId, $code)));
+        $data['permissionCodes'] = $permissionCodes;
+        $data['dashboardDisplayName'] = (string) session()->get('auth_display_name');
+
         return view('layouts/admin_shell', [
             'pageTitle' => $title,
             'activeNavigation' => $active,
             'navigationItems' => $navigation,
             'displayName' => (string) session()->get('auth_display_name'),
             'roleCode' => (string) session()->get('auth_role_code'),
-            'permissionCodes' => array_values(array_filter(array_column($candidates, 'permission'), static fn (string $code): bool => $permission->allows($userId, $code))),
-            'displayName' => (string) session()->get('auth_display_name'),
+            'permissionCodes' => $permissionCodes,
             'content' => view($viewName, $data),
         ]);
     }
