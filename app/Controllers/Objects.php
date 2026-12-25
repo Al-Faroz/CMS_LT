@@ -68,7 +68,7 @@ class Objects extends BaseController
    }
    $db->transBegin();
    try{$db->table('object_instances')->where('id',$id)->update(['status'=>'active','config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'config_version'=>(int)$o['config_version']+1,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'active']);$db->transCommit();}
-   catch(\\Throwable $e){$db->transRollback();log_message('error','Object activation failed: {message}',['message'=>$e->getMessage()]);return redirect()->to(site_url('admin/objects'))->with('error','Object gagal diaktifkan.');}
+   catch(\Throwable $e){$db->transRollback();log_message('error','Object activation failed: {message}',['message'=>$e->getMessage()]);return redirect()->to(site_url('admin/objects'))->with('error','Object gagal diaktifkan.');}
    return redirect()->to(site_url('admin/objects'))->with('success','Object menjadi Aktif.');
   }
   $published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));
