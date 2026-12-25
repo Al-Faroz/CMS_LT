@@ -52,3 +52,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - `app/Controllers/Objects.php` — save, version guard, activation, affected pages.
 - `app/Libraries/Pages/PublicObjectRenderer.php` — presentasi publik aktual.
 - `tests/unit/*Object*Test.php` — contract/regression coverage.
+
+
+## 6. Perubahan setelah audit — 25 Desember 2026
+- Pengumuman: tanggal opsional `date` telah ditambahkan pada form, validator, renderer, dan regression test.
+- Grafik: sel nilai baru tidak lagi diisi `0` otomatis; nilai aktual wajib dimasukkan sebelum aktivasi.
+- Kalender: validasi rentang mulai/selesai ditambahkan; waktu selesai tidak boleh mendahului waktu mulai.
+- Ketiga perubahan tersebut telah masuk `main`. CI #686 Pass untuk perubahan Pengumuman dan pencegahan nilai sintetis Grafik. CI khusus perubahan validasi rentang Kalender masih menunggu.
