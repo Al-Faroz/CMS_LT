@@ -7,10 +7,21 @@ class Audit extends BaseController
     public function index(): string
     {
         $db = db_connect();
-        $builder = $db->table('audit_logs');
-
         $event = trim((string) $this->request->getGet('event'));
         $actor = trim((string) $this->request->getGet('actor'));
+
+        // SQL 002 is an explicit owner-run database step. Keep the admin UI
+        // available and explain the missing prerequisite instead of throwing 1146.
+        if (! $db->tableExists('audit_logs')) {
+            return view('audit/index', [
+                'logs' => [],
+                'event' => $event,
+                'actor' => $actor,
+                'tableReady' => false,
+            ]);
+        }
+
+        $builder = $db->table('audit_logs');
         if ($event !== '') {
             $builder->like('event_code', $event);
         }
@@ -24,6 +35,7 @@ class Audit extends BaseController
             'logs' => $logs,
             'event' => $event,
             'actor' => $actor,
+            'tableReady' => true,
         ]);
     }
 }
