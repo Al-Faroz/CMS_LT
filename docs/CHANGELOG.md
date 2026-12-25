@@ -481,3 +481,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-025–030 marked Pass based on the automated unit/contract evidence.
 - Local XAMPP/PHP 8.2.12, MariaDB, browser, and manual activation checks remain pending.
 - Test correction commit: d99f7c1825d5ce373e9163bbc8f64367c611f2df.
+
+## 2026-12-25 — OA-02 Object Authoring Workspace
+- Added one-step/two-step workspace navigation: Pengaturan Object and Kelola Data.
+- Two-step create now persists a Draft before opening Kelola Data; no activation or Page placement is performed automatically.
+- Workspace saves merge submitted step fields with stored configuration; added config_version checks and conditional update to reject stale writes.
+- Added unsaved-change warning for navigation/unload and dirty tracking for repeater add/remove.
+- Added workspace contract tests and TC-OBJ-031–035.
+- No schema, SQL, Migration, Seeder, dependency, or production data changes.
+- CI and local browser verification pending.
