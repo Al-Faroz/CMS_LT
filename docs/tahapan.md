@@ -65,11 +65,12 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 1. Scaffold CI4 awal: konfigurasi Bahasa Indonesia/Asia Jakarta, CSRF/Secure Headers, endpoint health, halaman status, PHPUnit, dan GitHub Actions PHP 8.2/8.4.
 2. Identity V1: login/logout, session, role/permission, throttle, Manajemen Pengguna dan Hak Akses. Pengguna mengonfirmasi login Operator-1, pembatasan menu, dan aktivasi/nonaktivasi akun.
 3. Audit Log V1: SQL 002, event autentikasi dan manajemen akun/role/permission, halaman Audit Log. Pengguna mengonfirmasi tabel tersedia dan event login/logout tampil.
-4. Page Manager V1 metadata foundation: SQL 003, daftar/tambah/ubah halaman, slug, SEO override, Draft/Terbit, Trash/restore, audit event, dan route permission. Menunggu eksekusi SQL dan verifikasi lokal.
-5. PoC Editor.js + CKEditor 5; uji save/reload, license compliance, sanitasi, dan aksesibilitas. License gate CKEditor 5 tetap harus diselesaikan sebelum pemilihan build/distribusi.
-6. Implementasikan Page Editor/Page Blocks, Storage Adapter, Object Registry, Page Renderer, provider adapters, Navigation Manager, Object Manager, Media, Integrations, PublicSite, dan Settings sesuai dependency order.
-7. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test.
-8. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
+4. Page Manager V1: SQL 003, daftar/tambah/ubah halaman, slug, SEO override, Draft/Terbit, Trash/restore, dan route permission. Pemilik telah menguji alur inti secara lokal.
+5. Page Editor V1: SQL 004, Editor.js + CKEditor 5 Rich Text, penyimpanan transaksional, reload konten, sanitasi server-side, dan license key melalui Pengaturan Sistem SQL 005. Pemilik telah mengonfirmasi alur tulis/simpan/buka ulang berhasil.
+6. Management Shell dan Dashboard V1: shell bersama untuk layar pengelolaan, sidebar berbasis permission, topbar, logout, collapse desktop, drawer mobile, ringkasan data nyata, aktivitas, dan quick access. Kode tersedia di main; CI terbaru dan verifikasi browser pemilik menunggu.
+7. Implementasikan Navigation Manager, Object Registry/Library, Media Library, Integrations, Public Renderer, dan pengembangan Site Settings sesuai dependency order.
+8. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test.
+9. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
 
 ## Aturan status
 - **Dokumentasi selesai:** artefak dan konsistensi dokumen tersedia.
@@ -152,3 +153,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Administrator Sistem mengelola key melalui Admin → Pengaturan Sistem; dapat mengganti/menghapus tanpa mengedit `.env`.
 - Label blok pada UI: **Tambah Rich Text**; tipe internal tetap `richText`.
 - Menunggu SQL 005, CI, dan verifikasi lokal.
+
+
+## 2026-12-25 — Status aktual Page Editor dan Management Shell
+- Page Editor V1 tidak lagi berstatus PoC/menunggu SQL: pemilik telah mengonfirmasi Rich Text bisa ditambahkan, diisi, disimpan, dan dimuat kembali setelah kembali ke daftar halaman.
+- SQL 004 Page Blocks dan SQL 005 System Settings telah digunakan secara operasional; CKEditor license key dikelola melalui `/admin/settings`.
+- Management Shell dan Dashboard V1 tersedia di main; automated CI pada commit `e5d5e436` lulus 14 tests / 45 assertions di PHP 8.2 dan PHP 8.4. Perubahan quick link terbaru menunggu CI #263.
+- Dashboard belum accepted secara visual sampai pemilik pull, membuka dashboard dan modul-modul yang sudah memakai shell, serta mengirim hasil uji desktop/mobile.
