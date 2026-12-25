@@ -145,3 +145,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Penyebab sesuai lifecycle Editor.js: `render()` mengembalikan node blok sebelum Editor.js memasangnya ke DOM, sementara CKEditor langsung diinisialisasi pada node tersebut.
 - Perbaikan: tunda `ClassicEditor.create()` satu animation frame dan pastikan elemen mount sudah `isConnected` sebelum inisialisasi. Jika belum terpasang, tampilkan error spesifik.
 - Commit kode: `674f381509c25e8b5701cac3872e9541e307e171`. CI run #210 queued saat catatan dibuat. Verifikasi browser lokal setelah pull masih diperlukan.
+
+
+### Page Editor — Pengaturan CKEditor dan label Rich Text
+- SQL 005 menyiapkan tabel `system_settings`.
+- Administrator Sistem mengelola key melalui Admin → Pengaturan Sistem; dapat mengganti/menghapus tanpa mengedit `.env`.
+- Label blok pada UI: **Tambah Rich Text**; tipe internal tetap `richText`.
+- Menunggu SQL 005, CI, dan verifikasi lokal.
