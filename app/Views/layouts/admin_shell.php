@@ -69,7 +69,7 @@
 <nav class="nav">
 <?php foreach ($navigationItems as $item): ?>
 <a href="<?= site_url($item['url']) ?>" class="<?= $activeNavigation === $item['key'] ? 'active' : '' ?>" <?= $activeNavigation === $item['key'] ? 'aria-current="page"' : '' ?>>
-<span class="nav-icon" aria-hidden="true"><?= ['dashboard'=>'⌂','pages'=>'▤','users'=>'♙','roles'=>'⚿','audit'=>'◷','settings'=>'⚙'][$item['key']] ?? '•' ?></span><span><?= esc($item['label']) ?></span>
+<span class="nav-icon" aria-hidden="true"><?= ['dashboard'=>'⌂','pages'=>'▤','navigation'=>'☷','users'=>'♙','roles'=>'⚿','audit'=>'◷','settings'=>'⚙'][$item['key']] ?? '•' ?></span><span><?= esc($item['label']) ?></span>
 </a>
 <?php endforeach; ?>
 </nav>
