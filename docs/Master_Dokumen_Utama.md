@@ -760,3 +760,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Koreksi validasi Kalender — 25 Desember 2026
 - Validasi server-side sekarang memastikan waktu selesai agenda tidak mendahului waktu mulai, dengan mempertimbangkan offset waktu pada ISO datetime dan zona waktu konfigurasi.
 - Regression tests mencakup rentang terbalik, waktu sama, dan waktu selesai setelah mulai. Hasil CI pascaperubahan menunggu.
+
+
+### Renderer Kalender — format tanggal selesai
+- Renderer sekarang menerapkan `date_format` ke waktu selesai juga, konsisten dengan waktu mulai. Atribut `datetime` tetap menyimpan ISO original; fallback teks menggunakan input asli jika parsing gagal.
+- Regression test diperbarui. CI perubahan ini menunggu.
