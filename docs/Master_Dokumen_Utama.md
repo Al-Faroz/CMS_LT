@@ -691,3 +691,7 @@ Datatable authoring menyediakan editor kolom stable key pada Pengaturan dan grid
 - Tidak ditemukan cache layer khusus public Object/Page pada jalur yang diperiksa; karena itu tidak ada cache invalidation yang ditambahkan atau diklaim. Jika cache diperkenalkan kemudian, perlu kontrak invalidasi terpisah.
 - Accessibility yang sudah ada mencakup semantic table headers, details/summary FAQ, lazy image, dan link relationship; browser keyboard/responsive audit masih pending.
 - Test baru: `tests/unit/ObjectPreviewContractTest.php`; `tests/unit/PublicObjectRendererTest.php` diperluas. CI pending. Tidak ada schema/SQL/Migration/Seeder/dependency/data change.
+
+
+### Catatan koreksi OA-07 — 25 Desember 2026
+Regression test `ObjectPreviewContractTest` sebelumnya memicu `Undefined variable $html` karena expected string menggunakan interpolasi PHP. Test diperbaiki untuk mencari token literal `$html` (commit `d30bafdaeabfeae0b35c15bcdb515db01fb89403`). Hasil PHPUnit setelah koreksi dan CI masih menunggu bukti; OA-07 belum berstatus Pass.
