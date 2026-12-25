@@ -141,3 +141,11 @@ Setiap layar implementasi harus melengkapi tujuan, role, route, entry/exit, komp
 - View modul yang dirender dalam shell hanya mengeluarkan fragment konten dengan root `.admin-module`; tidak mengeluarkan tag dokumen, body, atau CSS global.
 - Komponen modul menggunakan CSS ter-scope. Elemen tabel/form responsif harus tetap berada dalam lebar workspace dan tidak mengubah sidebar/topbar.
 - Page Editor merupakan workspace mandiri yang disengaja; jangan dipaksa ke shell generik bila mengganggu ruang kerja editor.
+
+## LYT-01B Standar implementasi seluruh menu manajemen
+- Semua menu manajemen wajib memakai shared shell dan pola fragment .admin-module sebagaimana LYT-01A.
+- Header halaman hanya memuat judul dan aksi yang relevan. Hindari subtitle, penjelasan, footer, identitas, dan navigasi yang sudah tersedia di shell atau mengulang label.
+- Gunakan komponen bersama untuk tombol, tabel, form, panel, status, alert, dan empty state. Helper text hanya untuk aturan input/konsekuensi yang tidak dapat dipahami dari label.
+- Form dan tabel wajib responsif; input mengisi lebar area form, tabel lebar memiliki horizontal scroll terkontrol, dan tidak boleh menyebabkan shell melebar.
+- Checklist acceptance UI harus memeriksa semua layar yang sudah ada, serta seluruh breakpoint dan state (normal, empty, setup, validation error, success, permission denied).
+- Page Editor tetap workspace mandiri sesuai LYT-05; halaman Login adalah layar autentikasi mandiri, bukan menu internal.
