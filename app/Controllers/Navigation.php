@@ -123,8 +123,7 @@ class Navigation extends BaseController
         }
         $status = $item['status'] === 'active' ? 'inactive' : 'active';
         if ($type === 'menu' && $status === 'inactive') {
-            $hasPublishedSubmenu = $db->table('navigation_submenus')->where('menu_id', $id)->where('status', 'active')->where('deleted_at', null)->countAllResults();
-            // Parent may be disabled; children remain stored but are not rendered while parent is inactive.
+            // Children remain stored; public rendering will suppress them while the parent is inactive.
         }
         $db->table($table)->where('id', $id)->update(['status' => $status, 'updated_by' => (int) session()->get('auth_user_id')]);
         (new AuditLogger())->record('navigation.' . $type . '_status_changed', 'navigation_' . $type, $id, 'Status navigasi diubah.', ['status' => $status]);
