@@ -738,3 +738,12 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Implementasi berikutnya menambahkan endpoint penyimpanan susunan tree secara atomik: server memeriksa seluruh ID Menu/Submenu, menolak duplikasi/item hilang, mengizinkan perubahan parent Submenu, lalu menyimpan urutan dan relasi dalam satu transaksi. Route dilindungi permission `navigation.reorder`.
 - UI drag-and-drop belum dipasang; endpoint tree-save belum digunakan oleh antarmuka. Kontrol naik/turun dan form ubah parent yang sudah ada tetap menjadi jalur UI aktif saat ini.
 - CI untuk endpoint dan seluruh suite setelah commit terakhir masih menunggu hasil. Belum ada acceptance browser Navigation Manager.
+
+
+## 2026-12-25 — CI Navigation tree-save endpoint
+- CI run #372/#373 sempat gagal karena test mengirim GET ke endpoint POST, lalu test POST terkena filter CSRF global sebelum mencapai filter autentikasi. Kegagalan berasal dari bentuk test harness, bukan perubahan schema SQL.
+- Test yang tidak merepresentasikan perilaku browser/CSRF tersebut dihapus; test route GET yang relevan tetap mencakup proteksi halaman Navigation Manager.
+- CI run #374 pada commit `63aed73a268699c7db4aa1bb3e705bac1bbb1c05` **success**:
+  - PHP 8.2: 15 tests / 96 assertions.
+  - PHP 8.4: 15 tests / 96 assertions.
+- Hasil CI memvalidasi suite yang tersedia, bukan pengujian transaksi tree-save terhadap database MariaDB lokal. Pengujian browser lokal masih diperlukan.
