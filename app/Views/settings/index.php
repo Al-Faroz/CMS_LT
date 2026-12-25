@@ -12,7 +12,7 @@
 <?= csrf_field() ?>
 <label for="ckeditor_license_key">License key baru</label>
 <input type="password" id="ckeditor_license_key" name="ckeditor_license_key" autocomplete="new-password" placeholder="Masukkan license key">
-<p class="hint">Masukkan key baru untuk mengganti. Kosongkan untuk mempertahankan key saat ini.</p>
+<p class="hint">Masukkan key baru untuk mengganti key tersimpan. Pilih opsi hapus untuk menghapusnya.</p>
 <label><input type="checkbox" name="clear_ckeditor_license_key" value="1"> Hapus license key yang tersimpan</label>
 
 <button class="primary" type="submit">Simpan Pengaturan</button>
