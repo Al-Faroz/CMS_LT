@@ -263,3 +263,12 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 3. Embed Internal menerima path relatif satu-origin atau URL HTTPS sesuai validator server; jangan menerima protocol-relative URL atau skema berbahaya.
 4. Embed HTML wajib melewati `RichTextSanitizer` server-side sebelum persistensi; pemeriksaan browser hanya untuk usability dan tidak menggantikan sanitasi.
 5. Perubahan tampilan/form tidak boleh mengubah kontrak `config_json`, lifecycle, audit, transaksi, atau validasi server.
+
+
+## Aturan khusus OA-07 — Preview dan public renderer
+1. Preview Object harus read-only, hanya memuat instance Aktif yang belum dihapus dan Object Type enabled, serta dilindungi permission `page_blocks.view`.
+2. Preview dan public page harus memakai `PublicObjectRenderer` yang sama agar hasil preview tidak menyimpang dari output publik.
+3. Renderer hanya boleh mengeluarkan URL HTTPS valid atau path relatif satu-origin; tolak protocol-relative URL, skema berbahaya, whitespace/control/backslash, host malformed, dan user/password pada URL.
+4. Semua teks/atribut harus di-escape; HTML Embed tetap melewati `RichTextSanitizer`. Action links eksternal menggunakan `rel="noopener noreferrer"`.
+5. Pertahankan semantic HTML dan keyboard-accessible controls. Klaim screen-reader/responsive acceptance hanya setelah uji browser.
+6. Audit log yang sudah ada pada write flow dipertahankan; jangan menambahkan event duplikat. Jangan mengklaim cache invalidation tanpa cache layer yang nyata dan teruji.
