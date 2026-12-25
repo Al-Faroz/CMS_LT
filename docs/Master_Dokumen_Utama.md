@@ -473,3 +473,9 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Mengubah label tombol menjadi **Tambah Rich Text** dan toolbox Editor.js menjadi **Rich Text**; tipe block internal tetap `richText` agar data tersimpan kompatibel.
 - Menambahkan pemeriksaan class controller Settings ke test suite.
 - Status: implementasi dan SQL 005 sudah di-commit; SQL 005 belum dijalankan lokal dan UI pengaturan belum diverifikasi. CI terbaru perlu diperiksa.
+
+
+## 2026-12-25 — Keputusan pusat Pengaturan CMS
+- Pemilik menetapkan halaman `Admin → Pengaturan Sistem` (`/admin/settings`) sebagai pusat pengaturan CMS untuk konfigurasi sistem yang akan ditambahkan ke depannya, termasuk identitas website/madrasah seperti nama sekolah.
+- Pengaturan baru harus ditambahkan sebagai bagian/kelompok yang terstruktur pada halaman ini, bukan disebar ke halaman modul yang tidak terkait. Nilai yang memang khusus lingkungan/deployment tetap berada di konfigurasi environment; pengaturan operasional CMS dikelola dari database melalui UI.
+- Implementasi saat ini baru menyediakan pengaturan CKEditor license key. Field identitas sekolah dan kategori pengaturan lain belum dibuat; akan ditambahkan sesuai tahap implementasi masing-masing.
