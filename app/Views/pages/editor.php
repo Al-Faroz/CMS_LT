@@ -18,7 +18,7 @@
 <form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
 <?= csrf_field() ?><input type="hidden" id="document_json" name="document_json">
 <div class="toolbar"><button class="primary" id="save-editor" type="submit" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>Simpan Konten</button><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah Metadata</a><span class="save-state" id="save-state">Belum ada perubahan.</span></div>
-<div class="editor-actions"><button type="button" id="add-rich-text">+ Tambah Rich Text</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
+<div class="editor-actions"><button type="button" id="add-rich-text" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>+ Tambah Rich Text</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
 </form>
 <?php endif; ?>
 </main>
@@ -137,7 +137,7 @@
 
         editorInstance.isReady.then(async () => {
             editorReady = true;
-            runtimeStatus.textContent = 'Editor siap. Klik “Tambah Teks Kaya” untuk mulai menulis.';
+            runtimeStatus.textContent = 'Editor siap. Klik “Tambah Rich Text” untuk mulai menulis.';
             if (editorInstance.blocks.getBlocksCount() === 0) {
                 await editorInstance.blocks.insert('richText', { html: '<p></p>' });
             }
