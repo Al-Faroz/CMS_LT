@@ -77,3 +77,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - **Test lulus:** hasil aktual memiliki bukti yang dapat diulang.
 - **Accepted:** pemilik menyetujui hasil sesuai acceptance criteria.
 - Status satu kategori tidak otomatis mengubah status kategori lainnya.
+
+
+### Tahap 7 — Audit Log V1
+- Implementasi tersedia di repository: SQL 002, AuditLogger, event autentikasi dan manajemen akun/role/permission, serta halaman Audit Log dengan filter dan permission server-side.
+- Status belum accepted: SQL 002 perlu dijalankan pada database lokal dan CI perlu lulus; pemilik perlu memverifikasi catatan audit aktual.
