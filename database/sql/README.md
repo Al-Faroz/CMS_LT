@@ -21,6 +21,14 @@ Run after `001_identity_schema.sql`. It creates the append-only application audi
 
 The Audit Log screen is available to users with the `audit.view` permission (baseline Administrator Sistem only). Records are not editable or deletable through the application. The UI currently displays the newest 200 matching records.
 
+## 003 — Pages schema
+
+File: `003_pages_schema.sql`
+
+Run after `001_identity_schema.sql` and `002_audit_log.sql`. It creates the Page Manager metadata table only; it does not insert demo pages or alter existing content. Page records begin as Draft. Slugs are unique, including while a page is in Trash, to prevent conflicting restoration. Published pages must be changed back to Draft before moving to Trash.
+
+The initial Page Manager supports metadata create/update, Draft/Published state, Trash, and restore. Page Editor, page blocks, public rendering, preview, OG media selection, and permanent purge are separate subsequent work.
+
 ## Provision the first Administrator Sistem
 
 After executing 001, generate a password hash locally. Do not send the password or hash to the assistant and do not store it in source control.
