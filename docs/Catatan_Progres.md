@@ -869,3 +869,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Belum menjalankan PHPUnit atau browser test; test baru merupakan regression coverage yang menunggu CI/lokal.
 - Integrasi Google Drive API/sinkronisasi, iframe/embed interaktif, dan grafik interaktif belum dibuat. Renderer hanya menampilkan data/tautan yang tersedia dalam konfigurasi tersimpan.
 - Tidak ada perubahan schema/database, SQL, Migration/Seeder, dependency, atau data produksi.
+
+
+## 2026-12-25 — Koreksi assertion regression test CTA Object
+- Pengujian lokal pemilik menghasilkan 5 test / 40 assertion dengan 1 failure pada assertion yang mencari substring `object-cta`.
+- Renderer sudah menolak URL `javascript:`; failure terjadi karena substring tersebut juga cocok dengan class wrapper `public-object-cta_button`, bukan karena tombol CTA berbahaya dirender.
+- Assertion diperbaiki menjadi pemeriksaan atribut tepat `class="object-cta"`.
+- Commit: `df5e0aa3a32f8b3775f4dce1d6e20160f29050aa`.
+- Pengujian ulang lokal dan CI menunggu hasil.
