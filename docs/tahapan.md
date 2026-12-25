@@ -217,3 +217,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Assertion diperbaiki agar mencari token literal `$html`.
 - Commit koreksi: `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
 - PHPUnit ulang dan CI belum diverifikasi; OA-07 belum dinyatakan lulus.
+
+
+### OA-07 — hasil verifikasi otomatis, 25 Desember 2026
+- Koreksi test assertion `$html` telah diverifikasi pemilik: PHPUnit lokal PHP 8.2.12, **66 tests / 398 assertions — OK**.
+- CI run #610 pada PHP 8.2 dan PHP 8.4 **success**.
+- TC-OBJ-052–056 Pass. TC-OBJ-057 masih Not Run karena acceptance browser (keyboard, screen reader, responsive, visual) belum dilakukan.
+- OA-07 automated verification Pass; penutupan OA-07 tetap menunggu acceptance browser.
