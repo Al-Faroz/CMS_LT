@@ -143,6 +143,56 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.date', $result['errors']);
     }
 
+
+    public function testLegacyScalarDatatableColumnsAreConvertedToStableKeyDefinitions(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => ['Nama Siswa', 'Jumlah'],
+            'rows' => [['Nara', 32]],
+        ]);
+
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('nama_siswa', $result['config']['columns'][0]['key']);
+        $this->assertSame('Nama Siswa', $result['config']['columns'][0]['label']);
+        $this->assertSame(['nama_siswa' => 'Nara', 'jumlah' => 32], $result['config']['rows'][0]);
+    }
+
+    public function testActivationRequiresCompleteDatatableRows(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['key' => 'name', 'label' => 'Nama'],
+                ['key' => 'count', 'label' => 'Jumlah'],
+            ],
+            'rows' => [
+                ['name' => 'Kelas VII'],
+            ],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('rows.0', $result['errors']);
+    }
+
+    public function testActivationRequiresCalendarDateAndTitle(): void
+    {
+        $result = $this->validator->validate('calendar', [
+            'items' => [['title' => 'Rapat']],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('items.0.date', $result['errors']);
+    }
+
+    public function testLegacyGoogleDriveUrlIsRetainedAsFolderUrl(): void
+    {
+        $result = $this->validator->validate('google_drive_album', [
+            'url' => 'https://drive.google.com/drive/folders/abc123',
+        ]);
+
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('https://drive.google.com/drive/folders/abc123', $result['config']['folder_url']);
+    }
+
     public function testCollectionLimitsAreEnforced(): void
     {
         $items = array_fill(0, 501, ['question' => 'Q', 'answer' => 'A']);
