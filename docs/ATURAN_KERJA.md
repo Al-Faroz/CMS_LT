@@ -229,3 +229,13 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 5. Unsaved-change guard mencakup perubahan field dan aksi tambah/hapus repeater. Perpindahan tahap tanpa simpan harus meminta konfirmasi eksplisit.
 6. Create two-step menyimpan Draft terlebih dahulu; tidak mengaktifkan dan tidak memasang Object ke Page secara otomatis.
 7. Jangan menganggap workspace shell sebagai bukti CRUD final tiap jenis. Datatable grid, perubahan stable key, koleksi spesifik, dan provider tetap mengikuti OA-03–OA-05.
+
+
+## Aturan khusus Datatable Object
+1. Nilai baris disimpan sebagai object berdasarkan stable column key, tidak boleh bergantung pada urutan kolom atau posisi input.
+2. Reorder kolom hanya mengubah urutan definisi kolom; jangan memindahkan nilai antar-key.
+3. Perubahan label tidak mengubah stable key.
+4. Rename key yang telah dipakai baris harus meminta konfirmasi dan memindahkan seluruh nilai lama ke key baru secara atomik dalam payload Object.
+5. Remove key yang telah dipakai harus meminta konfirmasi eksplisit sebelum menghapus nilai terkait dari seluruh baris.
+6. Baris wajib divalidasi terhadap definisi kolom pada server; client-side validation hanya untuk usability.
+7. Grid menyediakan aksi tombol/keyboard untuk tambah, edit, hapus, dan reorder baris; jangan menjadikan drag-only sebagai satu-satunya cara.
