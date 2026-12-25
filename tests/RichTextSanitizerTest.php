@@ -4,6 +4,7 @@ namespace Tests\App;
 
 use App\Libraries\Pages\RichTextSanitizer;
 use App\Controllers\PageEditor;
+use App\Controllers\Settings;
 use CodeIgniter\Test\CIUnitTestCase;
 
 /**
@@ -14,6 +15,7 @@ final class RichTextSanitizerTest extends CIUnitTestCase
     public function testPageEditorControllerClassLoads(): void
     {
         $this->assertTrue(class_exists(PageEditor::class));
+        $this->assertTrue(class_exists(Settings::class));
     }
 
     public function testKeepsAllowedFormattingAndRemovesExecutableMarkup(): void
