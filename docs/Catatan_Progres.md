@@ -431,3 +431,10 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Baseline lokal terkonfirmasi: XAMPP Control Panel v3.3.0, PHP 8.2.12, MariaDB 10.4.32.
 - Master diperbarui untuk memisahkan fakta database lokal dari baseline rancangan/target production MySQL 8.4 LTS.
 - SQL Identity V1 memakai `utf8mb4_unicode_ci`; error collation sebelumnya sudah ditangani pada source. Import ulang belum dilaporkan berhasil, sehingga kompatibilitas keseluruhan dan login tetap berstatus menunggu verifikasi.
+
+
+## 2026-12-25 — Verifikasi lokal login dan akses admin Identity V1
+- Pengguna berhasil membuka `/index.php/admin` pada instalasi lokal dan melihat halaman **Area Pengelola** dengan identitas akun **FajriAR**.
+- Hasil ini mengonfirmasi secara manual bahwa SQL/provisioning yang diperlukan sudah cukup berjalan untuk login dan bahwa sesi serta permission `dashboard.view` mengizinkan akses admin.
+- Status verifikasi diperbarui dari menunggu menjadi **lulus untuk alur login dan akses dashboard dasar**.
+- Cakupan ini tidak menyatakan seluruh permission, logout, throttling, manajemen akun/role, audit log, atau keamanan produksi sudah diverifikasi.
