@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page Editor · <?= esc($page['title']) ?> · CMS LT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.31.0/dist/editor.css">
+<link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/49.3.2/ckeditor5.css">
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:1120px;margin:22px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:26px;box-shadow:0 18px 50px #163b2b0d}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0}.muted{color:#64748b}.notice{padding:12px 14px;border-radius:9px;background:#edf8f1}.warn{background:#fff7e6;border:1px solid #ead7a8}.error{background:#fff0f0;color:#9b2525}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}button,a{font:inherit;text-decoration:none;border:1px solid #cbd5d1;border-radius:8px;padding:10px 14px;background:#fff;color:#183b2d;cursor:pointer}.primary{background:#176b4a;color:#fff;border-color:#176b4a}.editor-shell{border:1px solid #dce6e2;border-radius:12px;padding:18px;min-height:250px}.codex-editor__redactor{padding-bottom:35px!important}.ce-block{margin-bottom:14px}.ce-toolbar__plus,.ce-toolbar__settings-btn{color:#176b4a}.ck-editor__editable{min-height:130px}.save-state{font-size:.9rem;color:#64748b;margin-left:auto}@media(max-width:700px){body{padding:8px}main{padding:14px}.editor-shell{padding:8px}}
+</style></head><body><main>
+<div class="head"><div><p class="muted">LematTeles · CMS LT / Page Editor</p><h1><?= esc($page['title']) ?></h1><p class="muted">Slug: <code><?= esc($page['slug']) ?></code> · Status: <?= $page['status'] === 'published' ? 'Terbit' : 'Draft' ?></p></div><a href="<?= site_url('admin/pages') ?>">Kembali ke Manajemen Halaman</a></div>
+<?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
+<?php if ($message = session()->getFlashdata('error')): ?><p class="notice error"><?= esc($message) ?></p><?php endif; ?>
+<?php if (! $schemaReady): ?>
+<p class="notice warn"><strong>Schema Page Blocks belum tersedia.</strong> Jalankan <code>database/sql/004_page_blocks_schema.sql</code> pada database <code>cms_lt</code>, lalu muat ulang halaman.</p>
+<?php else: ?>
+<?php if ($ckeditorLicenseKey === ''): ?>
+<p class="notice warn"><strong>CKEditor 5 belum diaktifkan.</strong> Konfigurasikan <code>CKEDITOR_LICENSE_KEY</code> pada file <code>.env</code>. Gunakan key komersial CKEditor Cloud CDN yang sesuai untuk domain dan lingkungan. Jangan gunakan key trial untuk produksi.</p>
+<?php endif; ?>
+<form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
+<?= csrf_field() ?><input type="hidden" id="document_json" name="document_json">
+<div class="toolbar"><button class="primary" id="save-editor" type="submit" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>Simpan Konten</button><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah Metadata</a><span class="save-state" id="save-state">Belum ada perubahan.</span></div>
+<div class="editor-shell"><div id="editorjs"></div></div>
+</form>
+<?php endif; ?>
+</main>
+<?php if ($schemaReady && $ckeditorLicenseKey !== ''): ?>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@2.31.0/dist/editor.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/49.3.2/ckeditor5.umd.js"></script>
+<script>
+(() => {
+    const initialData = <?= json_encode($document, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const licenseKey = <?= json_encode($ckeditorLicenseKey, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const state = document.getElementById('save-state');
+    const form = document.getElementById('page-editor-form');
+    const hidden = document.getElementById('document_json');
+    const saveButton = document.getElementById('save-editor');
+
+    class RichTextTool {
+        static get toolbox() {
+            return { title: 'Teks Kaya', icon: '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3h12M9 3v12M5 15h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>' };
+        }
+        constructor({ data }) {
+            this.data = data || { html: '<p></p>' };
+            this.wrapper = document.createElement('div');
+            this.wrapper.className = 'rich-text-block';
+            this.editorPromise = null;
+        }
+        render() {
+            this.wrapper.innerHTML = this.data.html || '<p></p>';
+            this.editorPromise = CKEDITOR.ClassicEditor.create({
+                attachTo: this.wrapper,
+                licenseKey,
+                plugins: [CKEDITOR.Essentials, CKEDITOR.Paragraph, CKEDITOR.Heading, CKEDITOR.Bold, CKEDITOR.Italic, CKEDITOR.Link, CKEDITOR.List, CKEDITOR.BlockQuote, CKEDITOR.Undo],
+                toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+                heading: { options: [
+                    { model: 'paragraph', title: 'Paragraf', class: 'ck-heading_paragraph' },
+                    { model: 'heading2', view: 'h2', title: 'Judul 2', class: 'ck-heading_heading2' },
+                    { model: 'heading3', view: 'h3', title: 'Judul 3', class: 'ck-heading_heading3' },
+                    { model: 'heading4', view: 'h4', title: 'Judul 4', class: 'ck-heading_heading4' }
+                ]},
+                root: { placeholder: 'Tulis konten halaman...' }
+            });
+            this.editorPromise.then(() => markDirty()).catch((error) => {
+                console.error(error);
+                state.textContent = 'Editor Teks Kaya gagal dimuat. Periksa lisensi dan koneksi CDN.';
+                saveButton.disabled = true;
+            });
+            return this.wrapper;
+        }
+        async save() {
+            const editor = await this.editorPromise;
+            return { html: editor.getData() };
+        }
+        async destroy() {
+            if (this.editorPromise) {
+                const editor = await this.editorPromise;
+                await editor.destroy();
+            }
+        }
+    }
+
+    let dirty = false;
+    function markDirty() {
+        dirty = true;
+        state.textContent = 'Ada perubahan yang belum disimpan.';
+    }
+
+    const editor = new EditorJS({
+        holder: 'editorjs',
+        data: initialData,
+        tools: { richText: RichTextTool },
+        minHeight: 180,
+        onChange: markDirty,
+        onReady: async () => {
+            if (editor.blocks.getBlocksCount() === 0) {
+                editor.blocks.insert('richText', { html: '<p></p>' });
+            }
+        }
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        saveButton.disabled = true;
+        state.textContent = 'Menyimpan...';
+        try {
+            const output = await editor.save();
+            hidden.value = JSON.stringify(output);
+            form.submit();
+        } catch (error) {
+            console.error(error);
+            state.textContent = 'Konten gagal diproses. Perubahan belum disimpan.';
+            saveButton.disabled = false;
+        }
+    });
+
+    window.addEventListener('beforeunload', (event) => {
+        if (!dirty) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
+})();
+</script>
+<?php endif; ?>
+</body></html>
