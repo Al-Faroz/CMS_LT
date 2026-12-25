@@ -71,8 +71,10 @@ abstract class BaseController extends Controller
         }
 
         $permissionCodes = array_values(array_filter(array_column($candidates, 'permission'), static fn (string $code): bool => $permission->allows($userId, $code)));
-        $data['permissionCodes'] = $permissionCodes;
-        $data['dashboardDisplayName'] = (string) session()->get('auth_display_name');
+        $contentData = array_merge($data, [
+            'permissionCodes' => $permissionCodes,
+            'dashboardDisplayName' => (string) session()->get('auth_display_name'),
+        ]);
 
         return view('layouts/admin_shell', [
             'pageTitle' => $title,
@@ -81,7 +83,7 @@ abstract class BaseController extends Controller
             'displayName' => (string) session()->get('auth_display_name'),
             'roleCode' => (string) session()->get('auth_role_code'),
             'permissionCodes' => $permissionCodes,
-            'content' => view($viewName, $data),
+            'content' => view($viewName, $contentData),
         ]);
     }
 
