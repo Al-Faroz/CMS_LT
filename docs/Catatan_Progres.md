@@ -1206,3 +1206,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Memperketat parser Kalender: bukan hanya tanggal kalender, tetapi juga jam, menit, detik, pecahan detik, dan offset UTC diperiksa.
 - Menolak jam 25, menit 60, detik 61, offset +15:00, dan offset +14:30; menerima ISO datetime dengan pecahan detik yang valid.
 - Regression tests ditambahkan. Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data produksi. CI menunggu.
+
+
+## 2026-12-25 — Object Authoring: sumber metrik Statistik
+- Spesifikasi §6.4 mewajibkan nilai Statistik memiliki sumber/definisi yang dapat dijelaskan. Validasi sebelumnya membiarkan field `source` kosong saat aktivasi.
+- Kini `source` wajib pada aktivasi untuk setiap item; Draft parsial tetap dapat disimpan. Regression test ditambahkan.
+- Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data. CI menunggu.
