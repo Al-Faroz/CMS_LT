@@ -29,7 +29,11 @@
         </form>
     </div>
     <p>Selamat datang, <?= esc($displayName) ?>.</p>
-    <p>Autentikasi dan pembatasan akses dasar aktif. Modul pengelolaan konten akan ditambahkan pada tahap berikutnya.</p>
+    <p>Autentikasi dan pembatasan akses dasar aktif.</p>
+    <?php if ((string) session()->get('auth_role_code') === 'administrator_sistem'): ?>
+        <p><a href="<?= site_url('admin/users') ?>">Manajemen Pengguna</a> · <a href="<?= site_url('admin/roles') ?>">Hak Akses</a></p>
+    <?php endif; ?>
+    <p>Modul pengelolaan konten akan ditambahkan pada tahap berikutnya.</p>
 </main>
 </body>
 </html>
