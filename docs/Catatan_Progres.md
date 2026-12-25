@@ -849,3 +849,5 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Belum menjalankan PHPUnit, CI, atau browser test. Belum mengklaim AC-030, AC-032, AC-044, atau AC-046 Passed.
 - Tidak ada perubahan SQL, Migration, Seeder, dependency, atau data lokal.
 - Kualitas presentasi khusus 14 jenis Object tetap perlu ditingkatkan pada pekerjaan renderer berikutnya.
+
+- Koreksi pemeriksaan source setelah commit awal: namespace `PublicObjectRenderer` pada controller diperbaiki agar valid sebagai PHP FQCN. Commit koreksi: `8ca6b5ef00fa8157793976899196691659b4e83f`.
