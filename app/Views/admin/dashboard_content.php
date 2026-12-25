@@ -22,6 +22,7 @@
 <section class="panel">
 <div class="panel-head"><h2>Akses Cepat</h2></div>
 <div class="quick-links">
+<?php if (in_array('pages.create', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/pages/new') ?>"><span class="quick-icon" aria-hidden="true">＋</span><span><strong>Buat Halaman</strong><small>Mulai halaman baru</small></span></a><?php endif; ?>
 <?php if ($canViewPages): ?><a class="quick-link" href="<?= site_url('admin/pages') ?>"><span class="quick-icon" aria-hidden="true">▤</span><span><strong>Manajemen Halaman</strong><small>Buat dan kelola halaman</small></span></a><?php endif; ?>
 <?php if ($canViewUsers): ?><a class="quick-link" href="<?= site_url('admin/users') ?>"><span class="quick-icon" aria-hidden="true">♙</span><span><strong>Manajemen Pengguna</strong><small>Kelola akun internal</small></span></a><?php endif; ?>
 <?php if (in_array('roles.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong><small>Atur permission role</small></span></a><?php endif; ?>
