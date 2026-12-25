@@ -166,7 +166,7 @@ class Users extends BaseController
 
         $changes = [
             'username_changed' => $current['username'] !== $data['username'],
-            'email_changed' => ($current['email'] ?? '') !== $data['email'],
+            'email_changed' => (string) ($current['email'] ?? '') !== $data['email'],
             'display_name_changed' => $current['display_name'] !== $data['display_name'],
             'role_before' => $current['role_code'],
             'role_after' => $data['role_code'],
