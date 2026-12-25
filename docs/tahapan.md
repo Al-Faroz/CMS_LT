@@ -68,7 +68,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 4. Page Manager V1: SQL 003, daftar/tambah/ubah halaman, slug, SEO override, Draft/Terbit, Trash/restore, dan route permission. Pemilik telah menguji alur inti secara lokal.
 5. Page Editor V1: SQL 004, Editor.js + CKEditor 5 Rich Text, penyimpanan transaksional, reload konten, sanitasi server-side, dan license key melalui Pengaturan Sistem SQL 005. Pemilik telah mengonfirmasi alur tulis/simpan/buka ulang berhasil.
 6. Management Shell dan Dashboard V1: shell bersama untuk layar pengelolaan, sidebar berbasis permission, topbar, logout, collapse desktop, drawer mobile, ringkasan data nyata, aktivitas, dan quick access. Kode tersedia di main; CI terbaru dan verifikasi browser pemilik menunggu.
-7. Navigation Manager V1 dan Object Manager V1 telah ditambahkan pada repository. Berikutnya integrasi Object placement ke Page Editor dan renderer publik per jenis, lalu Media Library, Integrations, dan Site Settings sesuai dependency order.
+7. Navigation Manager V1, Object Manager V1, Object Placement, dan Public Object Renderer awal tersedia di repository. Object Authoring V1 kini memiliki baseline pola 1 Step/2 Step dan roadmap OA-01–OA-07; implementasi authoring dua tahap menjadi pekerjaan berikutnya sebelum acceptance Object Manager. Setelahnya lanjutkan Media Library, Integrations, dan Site Settings sesuai dependency order.
 8. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test.
 9. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
 
@@ -197,3 +197,16 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Public renderer menampilkan placement hanya jika instance Aktif, tidak dihapus, dan type enabled.
 - Rendering konfigurasi masih generik; form authoring spesifik 14 jenis serta integrasi layanan eksternal belum selesai.
 - Jalankan SQL 008 setelah SQL 007 sebelum mencoba placement lokal.
+
+
+## Tahap 7A — Object Authoring V1 (perubahan plan 25 Desember 2026)
+**Status: Spesifikasi disetujui; implementasi belum dimulai/accepted.**
+1. OA-01 Kontrak schema per jenis, validator server-side, normalisasi, dan kompatibilitas konfigurasi lama.
+2. OA-02 Workspace 1 Step/2 Step, navigasi Pengaturan/Kelola Data, state simpan, permission, dan unsaved handling.
+3. OA-03 Datatable: stable column key, grid CRUD baris, perubahan kolom dengan pemetaan aman, concurrency.
+4. OA-04 Koleksi data: Grafik, Statistik, Kalender, FAQ, Pengumuman, Testimoni, Card Collection.
+5. OA-05 Koleksi konten eksternal: Album Foto Google Drive, Document Library, Video Gallery. Provider integration tetap pekerjaan terpisah.
+6. OA-06 Single-step: CTA Button, Embed Internal, Embed HTML.
+7. OA-07 Preview, renderer, audit, cache invalidation, accessibility, regression dan acceptance 14 jenis.
+
+**Gate:** setiap OA unit memperbarui Master, Catatan Progres, Changelog, dan test case; schema database tidak berubah tanpa ADR dan SQL langsung terpisah. Pengguna melakukan pull dan uji lokal setelah commit; status test/acceptance hanya naik dengan evidence.
