@@ -26,7 +26,7 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
 - **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
 - **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal mencakup konfigurasi locale/timezone, CSRF dan Secure Headers, endpoint health, serta workflow CI PHP 8.2/8.4. Identity V1 (SQL schema, login/logout, session, role/permission server-side, dan route admin terlindungi) sudah dikirim ke `main`; eksekusi SQL dan login lokal masih menunggu verifikasi pengguna. Pada 22 Desember 2026 pengguna mengonfirmasi Composer valid dan PHPUnit **6 tests / 9 assertions lulus tanpa failure/warning** pada fondasi awal; GitHub Actions Identity run #43 juga **success** dengan 8 tests / 14 assertions pada PHP 8.2 dan 8.4. Modul konten, NPM/Vite, dan deployment belum diimplementasikan.
+- **Aplikasi CMS LT:** Tahap 7 sedang berjalan. Fondasi awal mencakup konfigurasi locale/timezone, CSRF dan Secure Headers, endpoint health, serta workflow CI PHP 8.2/8.4. Identity V1 (SQL schema, login/logout, session, role/permission server-side, dan route admin terlindungi) sudah berjalan pada lingkungan lokal; pengguna mengonfirmasi login dan akses `/admin`. Modul Manajemen Pengguna dan Hak Akses V1 kini sudah diimplementasikan di `main`, tetapi masih menunggu pull, verifikasi lokal, dan hasil CI terbaru. Pada 22 Desember 2026 pengguna mengonfirmasi Composer valid dan PHPUnit **6 tests / 9 assertions lulus tanpa failure/warning** pada fondasi awal; GitHub Actions Identity run #43 juga **success** dengan 8 tests / 14 assertions pada PHP 8.2 dan 8.4. Modul konten, NPM/Vite, dan deployment belum diimplementasikan.
 - **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
@@ -294,3 +294,12 @@ Satu unit dokumentasi selesai bila:
 - Tampilan tersebut membuktikan bahwa pada lingkungan lokal, akun berhasil diautentikasi, sesi dikenali, dan akses ke route admin dengan permission dashboard berhasil diberikan.
 - Ini merupakan verifikasi alur login dan akses dasar secara manual. Belum membuktikan seluruh permission, throttling, logout, pengelolaan akun/role, audit log, atau keamanan produksi.
 - Eksekusi SQL Identity V1 dan provisioning akun administrator dianggap telah berhasil pada database lokal berdasarkan keberhasilan akses admin; detail seluruh tabel/record belum diaudit secara terpisah.
+
+
+### Implementasi Manajemen Pengguna dan Hak Akses V1 — 25 Desember 2026
+- Menambahkan halaman daftar akun, tambah akun, ubah akun, pengaturan status aktif, penggantian password oleh Administrator Sistem, dan penetapan tepat satu role per akun.
+- Menambahkan halaman Hak Akses untuk melihat permission dan mengatur permission Pengelola Konten. Permission administratif (akun, role, konfigurasi, integrasi, audit) dibatasi untuk Administrator Sistem; seluruh permission Administrator Sistem dikunci aktif agar tidak terjadi lockout administratif.
+- Semua route dan aksi dilindungi filter permission server-side. Akun yang sedang dipakai tidak dapat dinonaktifkan atau diturunkan role-nya; Administrator Sistem aktif terakhir tidak dapat dinonaktifkan/diturunkan role-nya.
+- Tidak ada perubahan schema database dan tidak ada Migration/Seeder. Fitur menggunakan tabel Identity V1 yang sudah dipakai pada login lokal.
+- Implementasi sudah di-commit ke `main`; CI terbaru masih berjalan dan verifikasi lokal belum dilakukan.
+- Audit event persisten belum tersedia; perubahan akun/permission belum menghasilkan catatan audit tersimpan. Ini tetap menjadi pekerjaan keamanan lanjutan sebelum klaim audit-complete.
