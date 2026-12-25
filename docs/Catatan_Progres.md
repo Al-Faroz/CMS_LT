@@ -897,3 +897,26 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Commit implementasi: `c6676b98eb13e48b57575b6c655cfb9cefdfcd10`. Commit regression test: `e0a251441442aad9e4a12bb613d32fe4b39f3706`.
 - Tidak ada perubahan schema/database, SQL, Migration, Seeder, dependency, atau data.
 - Validasi: source dan schema diperiksa melalui GitHub. PHPUnit/CI belum dijalankan/diperiksa; browser dan MariaDB lokal belum diverifikasi. Tindakan lokal setelah pull: buka kembali `/admin/objects/1/edit`; kemudian uji daftar Object, perubahan status, Trash, dan Purge karena semuanya memakai pemeriksaan halaman terdampak.
+
+
+## 2026-12-25 — Perubahan plan dan dokumentasi Object Authoring V1
+
+### Tujuan
+Memisahkan konfigurasi Object dari pengelolaan item/data pada jenis yang membutuhkan operasi koleksi berulang, serta menjadikan keputusan tersebut dapat ditelusuri saat perbaikan dan pengembangan berikutnya.
+
+### Pekerjaan dokumentasi
+1. Membaca ulang Master, ATURAN_KERJA, roadmap, FR, Data & Content Rules, UI/UX, Layout, Workflow, IA, diagram, ADR, dan Test Case Register.
+2. Menetapkan pola 1 Step untuk CTA Button, Embed Internal, Embed HTML.
+3. Menetapkan pola 2 Step (Pengaturan Object / Kelola Data) untuk Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection.
+4. Menambahkan `specifications/13-OBJECT-AUTHORING-SPECIFICATION.md` sebagai kontrak detail 14 jenis, termasuk field, workflow, data contract, stable key Datatable, concurrency, audit, lifecycle, acceptance, dan batas integrasi.
+5. Menambahkan ADR-022; memperbarui FR-064–FR-069, diagram IA/activity/sequence/lifecycle, roadmap OA-01–OA-07, dan 13 test case TC-OBJ-012–TC-OBJ-024.
+6. Memperbarui Master index dari 35 menjadi 36 file dan jumlah test case menjadi 88.
+
+### Batas perubahan
+- Hanya dokumentasi dan keputusan desain; source aplikasi tidak diubah.
+- Tidak ada SQL, schema, migration, seeder, dependency, atau perubahan data.
+- `config_json` tetap kontrak penyimpanan implementasi saat ini. Normalisasi ke tabel khusus memerlukan ADR dan SQL langsung terpisah.
+- Implementasi dua tahap belum dilakukan, belum diuji, dan belum accepted.
+
+### Langkah berikutnya
+Mulai OA-01: inspeksi source dan kontrak konfigurasi yang sudah ada, lalu bangun validator per jenis dan kompatibilitas data lama sebelum mengubah UI. Jalankan OA-02 dan seterusnya sesuai dependency; jangan lompat ke UI sebelum kontrak data tervalidasi.
