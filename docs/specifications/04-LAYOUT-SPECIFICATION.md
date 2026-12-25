@@ -149,3 +149,16 @@ Setiap layar implementasi harus melengkapi tujuan, role, route, entry/exit, komp
 - Form dan tabel wajib responsif; input mengisi lebar area form, tabel lebar memiliki horizontal scroll terkontrol, dan tidak boleh menyebabkan shell melebar.
 - Checklist acceptance UI harus memeriksa semua layar yang sudah ada, serta seluruh breakpoint dan state (normal, empty, setup, validation error, success, permission denied).
 - Page Editor tetap workspace mandiri sesuai LYT-05; halaman Login adalah layar autentikasi mandiri, bukan menu internal.
+
+## 9. LYT-08A — Object authoring workspace
+
+Rujukan detail field dan aturan per tipe: [Object Authoring Specification](13-OBJECT-AUTHORING-SPECIFICATION.md).
+
+- Object 1 Step memakai satu halaman form: CTA Button, Embed Internal, Embed HTML.
+- Object 2 Step memakai workspace satu instance dengan tab/step **Pengaturan** dan **Kelola Data**: Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, Card Collection.
+- Header workspace menampilkan nama/jenis Object, lifecycle, status simpan, preview, kembali ke Library, dan halaman terdampak bila instance reusable sudah dipakai.
+- Pengaturan berisi field umum dan definisi yang relatif stabil; Kelola Data berisi list/grid dan aksi CRUD item.
+- Datatable menggunakan grid/editor baris dengan label kolom yang jelas; bukan textarea TAB-separated.
+- Mobile: Pengaturan dan Kelola Data menjadi tab/section vertikal; tabel dapat memakai horizontal scroll terkontrol atau editor record satu baris; aksi item tidak boleh hilang.
+- Create flow menyimpan Draft setelah konfigurasi minimum valid lalu membuka Kelola Data. Instance tidak otomatis Aktif/placed.
+- Empty state koleksi memberi aksi Tambah; jangan menampilkan contoh item produksi.
