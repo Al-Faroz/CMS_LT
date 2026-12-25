@@ -553,3 +553,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Owner confirmed local PHP 8.2.12 / PHPUnit 10.5.67: 66 tests / 398 assertions — OK.
 - GitHub Actions run #610 passed on PHP 8.2 and PHP 8.4: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629.
 - TC-OBJ-052–056 marked Pass; TC-OBJ-057 remains Not Run pending browser accessibility/responsive/visual acceptance.
+### 2026-12-25 — Object Workspace runtime fix
+- Fixed a missing closing brace in the shared `render()` JavaScript function in `app/Views/objects/form.php`. The parse error prevented all Object authoring editors from initializing; the Kelola Data screen therefore showed only its navigation/actions with an empty editor area.
+- No database schema, SQL, migration, seeder, dependency, or production data changes.
+- CI and browser regression verification are pending.
