@@ -272,3 +272,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ### OA-04 — validasi rentang waktu Kalender
 - Bila agenda memiliki waktu mulai dan selesai, validator membandingkan keduanya dengan zona waktu yang dikonfigurasi (UTC bila tidak diisi). Waktu selesai yang lebih awal ditolak; waktu yang sama atau setelahnya diterima.
+
+
+### OA-04 — konsistensi format waktu Kalender
+- Format tanggal yang dikonfigurasi diterapkan pada tanggal mulai dan selesai. Nilai atribut `datetime` tetap menggunakan nilai ISO asli agar metadata mesin tetap akurat.
