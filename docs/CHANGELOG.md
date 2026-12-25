@@ -339,3 +339,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Koreksi permission Dashboard V1
 - CI run #263 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 14 tests / 45 assertions.
 - Pemeriksaan source setelah itu menemukan permission `pages.create` belum masuk daftar permission yang diteruskan ke Dashboard; akibatnya shortcut Buat Halaman tidak akan tampil walau user berhak. Konteks permission diperbaiki pada commit `e5c11a7` dan CI #268 menunggu hasil.
+
+
+## 2026-12-25 — Hasil CI final Management Shell dan Dashboard V1
+- CI run #268 pada commit `e5c11a7` **success**: PHP 8.2 dan PHP 8.4 masing-masing **14 tests / 45 assertions**.
+- Perubahan Dashboard V1 yang sudah tervalidasi CI meliputi shared shell, permission-aware sidebar/quick links, shortcut Buat Halaman, data ringkasan aktual, dan responsive sidebar desktop/mobile.
+- Dashboard V1 siap untuk verifikasi browser lokal. Belum ada klaim visual acceptance sampai pemilik menguji desktop dan mobile.
