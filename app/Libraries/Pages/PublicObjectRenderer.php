@@ -53,8 +53,12 @@ class PublicObjectRenderer
             case 'statistic':
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
+                    $unit = trim((string) ($item['unit'] ?? ''));
+                    $source = trim((string) ($item['source'] ?? ''));
                     $html .= '<div class="object-stat"><strong>' . esc((string) ($item['value'] ?? '')) .
-                        '</strong><span>' . esc((string) ($item['label'] ?? '')) . '</span></div>';
+                        ($unit !== '' ? ' ' . esc($unit) : '') .
+                        '</strong><span>' . esc((string) ($item['label'] ?? '')) . '</span>' .
+                        ($source !== '' ? '<small>' . esc($source) . '</small>' : '') . '</div>';
                 }
                 break;
 
@@ -118,14 +122,31 @@ class PublicObjectRenderer
                 break;
 
             case 'calendar':
+                $timezoneName = trim((string) ($config['timezone'] ?? ''));
+                $dateFormat = trim((string) ($config['date_format'] ?? ''));
+                try {
+                    $calendarTimezone = new \\DateTimeZone($timezoneName !== '' ? $timezoneName : 'UTC');
+                } catch (\\Throwable) {
+                    $calendarTimezone = new \\DateTimeZone('UTC');
+                }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
                     $date = trim((string) ($item['date'] ?? $item['start'] ?? ''));
+                    $end = trim((string) ($item['end'] ?? ''));
                     $label = trim((string) ($item['title'] ?? $item['label'] ?? ''));
                     $body = trim((string) ($item['description'] ?? ''));
-                    if ($date === '' && $label === '' && $body === '') continue;
+                    if ($date === '' && $end === '' && $label === '' && $body === '') continue;
+                    $displayDate = $date;
+                    if ($date !== '' && $dateFormat !== '') {
+                        try {
+                            $displayDate = (new \\DateTimeImmutable($date, $calendarTimezone))->setTimezone($calendarTimezone)->format($dateFormat);
+                        } catch (\\Throwable) {
+                            $displayDate = $date;
+                        }
+                    }
                     $html .= '<article class="object-event">';
-                    if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($date) . '</time>';
+                    if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($displayDate) . '</time>';
+                    if ($end !== '') $html .= '<time class="object-event-end" datetime="' . esc($end) . '">' . esc($end) . '</time>';
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
                     $html .= '</article>';
