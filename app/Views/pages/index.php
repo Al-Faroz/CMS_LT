@@ -9,7 +9,7 @@
 <table><thead><tr><th>Judul</th><th>Slug</th><th>Status</th><th><?= $trash ? 'Dihapus' : 'Diperbarui' ?></th><th>Aksi</th></tr></thead><tbody>
 <?php foreach ($pages as $page): ?><tr><td><strong><?= esc($page['title']) ?></strong></td><td><code><?= esc($page['slug']) ?></code></td><td class="status <?= esc($page['status']) ?>"><?= $page['status'] === 'published' ? 'Terbit' : 'Draft' ?></td><td class="small"><?= esc($trash ? $page['deleted_at'] : $page['updated_at']) ?></td><td><div class="row-actions">
 <?php if ($trash): ?><form class="inline" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/restore') ?>"><?= csrf_field() ?><button type="submit">Pulihkan</button></form>
-<?php else: ?><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah</a>
+<?php else: ?><a href="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">Editor</a><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah</a>
 <form class="inline" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/publish') ?>"><?= csrf_field() ?><button type="submit"><?= $page['status'] === 'published' ? 'Tarik' : 'Terbitkan' ?></button></form>
 <?php if ($page['status'] === 'draft'): ?><form class="inline" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/delete') ?>"><?= csrf_field() ?><button type="submit">Trash</button></form><?php endif; ?><?php endif; ?>
 </div></td></tr><?php endforeach; ?>
