@@ -303,3 +303,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — validasi ISO Kalender
 - Validasi Kalender memeriksa komponen waktu dan offset ISO, bukan hanya tanggal.
 - Regression test ditambahkan; CI menunggu.
+
+
+### Object Authoring — sumber metrik Statistik
+- Aktivasi Statistik kini mensyaratkan sumber/definisi setiap metrik; Draft tetap parsial. Regression test ditambahkan; CI menunggu.
