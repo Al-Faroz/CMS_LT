@@ -315,3 +315,9 @@ Satu unit dokumentasi selesai bila:
 - GitHub Actions run #79 pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55`: **success**.
 - PHP 8.2.37 dan PHP 8.4.29 masing-masing: **9 tests / 20 assertions lulus**; Composer validation dan install lockfile berhasil.
 - Hasil ini memverifikasi regresi route terlindungi tanpa autentikasi dan suite yang tersedia; belum menggantikan uji alur CRUD/permission dengan database lokal.
+
+
+### Verifikasi lokal pembuatan akun Pengelola Konten — 25 Desember 2026
+- Pengguna mengonfirmasi berhasil membuat akun baru melalui halaman Manajemen Pengguna.
+- Bukti tampilan memperlihatkan notifikasi **Akun berhasil dibuat** dan akun **Operator-1** tercatat dengan role **Pengelola Konten**, status **Aktif**, serta email terisi.
+- Ini memverifikasi alur pembuatan akun dan penyimpanan assignment role pada lingkungan lokal. Belum membuktikan login menggunakan akun baru, seluruh operasi edit/nonaktif, atau matriks permission secara menyeluruh.
