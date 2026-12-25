@@ -128,7 +128,7 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Penyimpanan Page Blocks harus memakai SQL langsung berurutan `004_page_blocks_schema.sql`; dilarang memakai Migration/Seeder.
 - HTML Teks Kaya wajib disanitasi di server sebelum disimpan. Jangan menganggap validasi browser/CKEditor cukup.
 - Konten lama harus tetap utuh jika penyimpanan gagal; perubahan susunan blok dilakukan dalam transaksi.
-- CKEditor Cloud CDN memerlukan license key. Simpan key hanya di `.env`/environment deployment, jangan commit atau kirim melalui chat. Jangan memakai GPL key pada Cloud CDN atau beralih ke GPL/self-hosted tanpa keputusan lisensi eksplisit.
+- CKEditor Cloud CDN memerlukan license key yang dikelola melalui Admin → Pengaturan Sistem (`system_settings`), bukan `.env`. Jangan commit atau kirim key melalui chat. Jangan memakai GPL key pada Cloud CDN atau beralih ke GPL/self-hosted tanpa keputusan lisensi eksplisit.
 - Jangan menyatakan Page Editor selesai sebelum SQL 004, license gate, save/reload, sanitasi, urutan blok, dan akses role diuji lokal.
 
 
@@ -150,3 +150,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 2. Pengaturan baru ditambahkan sebagai kelompok/section yang jelas pada halaman tersebut; jangan menyebarkan pengaturan global ke halaman modul yang tidak terkait.
 3. Nilai khusus deployment/runtime (misalnya kredensial database dan konfigurasi server) tetap berada di environment/configuration dan tidak dipindahkan ke UI CMS.
 4. Setiap penambahan kelompok pengaturan harus mengikuti permission, validasi, audit, SQL langsung, dan dokumentasi wajib.
+
+
+## 2026-12-25 — Management Shell dan Dashboard V1
+- Semua layar pengelolaan yang sudah tersedia menggunakan shared shell; Page Editor tetap memakai workspace khusus sesuai layout specification.
+- Sidebar dibangun dari permission aktif di server; menyembunyikan tautan bukan pengganti filter server-side. Jangan menambahkan tautan modul sebelum route dan permission-nya tersedia.
+- Dashboard hanya menampilkan statistik dari tabel nyata dan permission yang dimiliki pengguna. Tabel kosong/tidak tersedia ditangani dengan empty/setup state; dilarang membuat data simulasi.
+- Setiap perubahan shell/dashboard wajib menjaga desktop sidebar collapse, mobile drawer, logout POST+CSRF, focus-visible, reduced motion, dan pembatasan akses server-side.
