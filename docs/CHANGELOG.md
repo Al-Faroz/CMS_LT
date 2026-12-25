@@ -128,3 +128,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Mengganti collation MySQL-only `utf8mb4_0900_ai_ci` dengan `utf8mb4_unicode_ci` pada seluruh tabel Identity setelah import phpMyAdmin pengguna gagal dengan error `#1273`.
 - Memperbarui panduan SQL agar menyebut dukungan collation untuk MySQL 8.4 dan MariaDB.
 - Eksekusi ulang pada database lokal masih menunggu; tidak mengklaim schema aktif atau login terverifikasi.
+
+
+## 2026-12-25 — Penegasan lingkungan pengembangan lokal
+- Master Dokumen Utama kini menyebut XAMPP Control Panel v3.3.0 dan PHP 8.2.12 secara terpisah sebagai baseline lokal CMS LT.
+- Memperbaiki ringkasan status implementasi Identity agar sesuai kondisi repository terkini.
+- Versi MySQL/MariaDB lokal tetap ditandai belum diverifikasi; tidak disimpulkan dari versi XAMPP.
