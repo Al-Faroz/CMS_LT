@@ -1,0 +1,231 @@
+<?php
+
+namespace App\Controllers;
+
+use CodeIgniter\HTTP\RedirectResponse;
+
+class Users extends BaseController
+{
+    public function index(): string
+    {
+        $users = db_connect()->table('users u')
+            ->select('u.id, u.username, u.email, u.display_name, u.is_active, u.last_login_at, r.code AS role_code, r.name AS role_name')
+            ->join('user_roles ur', 'ur.user_id = u.id', 'left')
+            ->join('roles r', 'r.id = ur.role_id', 'left')
+            ->orderBy('u.display_name', 'ASC')
+            ->get()->getResultArray();
+
+        return view('users/index', ['users' => $users]);
+    }
+
+    public function new(): string
+    {
+        return view('users/form', ['user' => null, 'roles' => $this->availableRoles()]);
+    }
+
+    public function create(): RedirectResponse
+    {
+        $data = $this->validatedInput(true);
+        if (isset($data['error'])) {
+            return redirect()->back()->withInput()->with('error', $data['error']);
+        }
+
+        $db = db_connect();
+        $db->transStart();
+        $db->table('users')->insert([
+            'username' => $data['username'],
+            'email' => $data['email'] !== '' ? $data['email'] : null,
+            'display_name' => $data['display_name'],
+            'password_hash' => password_hash($data['password'], PASSWORD_DEFAULT),
+            'is_active' => $data['is_active'],
+        ]);
+        $userId = (int) $db->insertID();
+        $role = $db->table('roles')->select('id')->where('code', $data['role_code'])->get()->getRowArray();
+        if (! $role) {
+            $db->transRollback();
+            return redirect()->back()->withInput()->with('error', 'Role tidak valid.');
+        }
+        $db->table('user_roles')->insert([
+            'user_id' => $userId,
+            'role_id' => (int) $role['id'],
+            'assigned_by' => (int) session()->get('auth_user_id'),
+        ]);
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            return redirect()->back()->withInput()->with('error', 'Akun gagal disimpan. Periksa username/email agar tidak duplikat.');
+        }
+
+        return redirect()->to(site_url('admin/users'))->with('success', 'Akun berhasil dibuat.');
+    }
+
+    public function edit(int $id): RedirectResponse|string
+    {
+        $user = db_connect()->table('users u')
+            ->select('u.id, u.username, u.email, u.display_name, u.is_active, r.code AS role_code')
+            ->join('user_roles ur', 'ur.user_id = u.id')
+            ->join('roles r', 'r.id = ur.role_id')
+            ->where('u.id', $id)->get()->getRowArray();
+
+        if (! $user) {
+            return redirect()->to(site_url('admin/users'))->with('error', 'Akun tidak ditemukan.');
+        }
+
+        return view('users/form', ['user' => $user, 'roles' => $this->availableRoles()]);
+    }
+
+    public function update(int $id): RedirectResponse
+    {
+        $data = $this->validatedInput(false);
+        if (isset($data['error'])) {
+            return redirect()->back()->withInput()->with('error', $data['error']);
+        }
+
+        $db = db_connect();
+        $current = $db->table('users u')
+            ->select('u.id, u.is_active, r.code AS role_code')
+            ->join('user_roles ur', 'ur.user_id = u.id')
+            ->join('roles r', 'r.id = ur.role_id')
+            ->where('u.id', $id)->get()->getRowArray();
+
+        if (! $current) {
+            return redirect()->to(site_url('admin/users'))->with('error', 'Akun tidak ditemukan.');
+        }
+
+        $self = $id === (int) session()->get('auth_user_id');
+        if ($self && ($data['role_code'] !== $current['role_code'] || $data['is_active'] !== 1)) {
+            return redirect()->back()->withInput()->with('error', 'Role dan status akun yang sedang digunakan tidak dapat diubah dari halaman ini.');
+        }
+
+        if ($current['role_code'] === 'administrator_sistem' && ($data['role_code'] !== 'administrator_sistem' || $data['is_active'] !== 1)) {
+            $admins = $db->table('users u')
+                ->join('user_roles ur', 'ur.user_id = u.id')
+                ->join('roles r', 'r.id = ur.role_id')
+                ->where('r.code', 'administrator_sistem')->where('u.is_active', 1)->countAllResults();
+            if ($admins <= 1) {
+                return redirect()->back()->withInput()->with('error', 'Administrator Sistem aktif terakhir tidak boleh dinonaktifkan atau diturunkan rolenya.');
+            }
+        }
+
+        $db->transStart();
+        $update = [
+            'username' => $data['username'],
+            'email' => $data['email'] !== '' ? $data['email'] : null,
+            'display_name' => $data['display_name'],
+            'is_active' => $data['is_active'],
+        ];
+        if ($data['password'] !== '') {
+            $update['password_hash'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        }
+        $db->table('users')->where('id', $id)->update($update);
+
+        $role = $db->table('roles')->select('id')->where('code', $data['role_code'])->get()->getRowArray();
+        if (! $role) {
+            $db->transRollback();
+            return redirect()->back()->withInput()->with('error', 'Role tidak valid.');
+        }
+        $db->table('user_roles')->where('user_id', $id)->delete();
+        $db->table('user_roles')->insert([
+            'user_id' => $id,
+            'role_id' => (int) $role['id'],
+            'assigned_by' => (int) session()->get('auth_user_id'),
+        ]);
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            return redirect()->back()->withInput()->with('error', 'Perubahan akun gagal disimpan. Periksa username/email agar tidak duplikat.');
+        }
+
+        return redirect()->to(site_url('admin/users'))->with('success', 'Akun berhasil diperbarui.');
+    }
+
+    public function roles(): string
+    {
+        $db = db_connect();
+        $roles = $db->table('roles')->orderBy('id')->get()->getResultArray();
+        $permissions = $db->table('permissions')->orderBy('resource')->orderBy('action')->get()->getResultArray();
+        $assigned = $db->table('role_permissions')->get()->getResultArray();
+        $matrix = [];
+        foreach ($assigned as $item) {
+            $matrix[(int) $item['role_id']][(int) $item['permission_id']] = true;
+        }
+
+        return view('users/roles', [
+            'roles' => $roles,
+            'permissions' => $permissions,
+            'matrix' => $matrix,
+        ]);
+    }
+
+    public function saveRolePermissions(int $roleId): RedirectResponse
+    {
+        $db = db_connect();
+        $role = $db->table('roles')->where('id', $roleId)->get()->getRowArray();
+        if (! $role) {
+            return redirect()->to(site_url('admin/roles'))->with('error', 'Role tidak ditemukan.');
+        }
+        if ($role['code'] === 'administrator_sistem') {
+            return redirect()->to(site_url('admin/roles'))->with('error', 'Hak Administrator Sistem dikunci agar akses administratif tidak terkunci.');
+        }
+
+        $submitted = $this->request->getPost('permissions');
+        $submitted = is_array($submitted) ? array_values(array_unique(array_map('intval', $submitted))) : [];
+        $valid = $db->table('permissions')->select('id')->get()->getResultArray();
+        $validIds = array_map(static fn ($row) => (int) $row['id'], $valid);
+        foreach ($submitted as $permissionId) {
+            if (! in_array($permissionId, $validIds, true)) {
+                return redirect()->back()->with('error', 'Daftar permission tidak valid.');
+            }
+        }
+
+        $db->transStart();
+        $db->table('role_permissions')->where('role_id', $roleId)->delete();
+        foreach ($submitted as $permissionId) {
+            $db->table('role_permissions')->insert(['role_id' => $roleId, 'permission_id' => $permissionId]);
+        }
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            return redirect()->back()->with('error', 'Hak akses gagal disimpan.');
+        }
+
+        return redirect()->to(site_url('admin/roles'))->with('success', 'Hak akses role berhasil diperbarui.');
+    }
+
+    private function availableRoles(): array
+    {
+        return db_connect()->table('roles')->select('code, name')->orderBy('id')->get()->getResultArray();
+    }
+
+    private function validatedInput(bool $passwordRequired): array
+    {
+        $username = trim((string) $this->request->getPost('username'));
+        $email = trim((string) $this->request->getPost('email'));
+        $displayName = trim((string) $this->request->getPost('display_name'));
+        $password = (string) $this->request->getPost('password');
+        $roleCode = (string) $this->request->getPost('role_code');
+        $isActive = $this->request->getPost('is_active') === '1' ? 1 : 0;
+
+        if (! preg_match('/^[A-Za-z0-9._-]{3,80}$/', $username)) {
+            return ['error' => 'Username harus 3–80 karakter: huruf, angka, titik, garis bawah, atau tanda hubung.'];
+        }
+        if ($displayName === '' || mb_strlen($displayName) > 160) {
+            return ['error' => 'Nama tampilan wajib diisi dan maksimal 160 karakter.'];
+        }
+        if ($email !== '' && (! filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 190)) {
+            return ['error' => 'Format email tidak valid.'];
+        }
+        if (($passwordRequired && mb_strlen($password) < 12) || (! $passwordRequired && $password !== '' && mb_strlen($password) < 12)) {
+            return ['error' => 'Kata sandi minimal 12 karakter.'];
+        }
+        if (! in_array($roleCode, ['administrator_sistem', 'pengelola_konten'], true)) {
+            return ['error' => 'Role tidak valid.'];
+        }
+
+        return compact('username', 'email', 'displayName', 'password', 'roleCode', 'isActive') + [
+            'display_name' => $displayName,
+            'role_code' => $roleCode,
+            'is_active' => $isActive,
+        ];
+    }
+}
