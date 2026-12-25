@@ -30,6 +30,7 @@
     </div>
     <p>Selamat datang, <?= esc($displayName) ?>.</p>
     <p>Autentikasi dan pembatasan akses dasar aktif.</p>
+    <p><a href="<?= site_url('admin/pages') ?>">Manajemen Halaman</a></p>
     <?php if ((string) session()->get('auth_role_code') === 'administrator_sistem'): ?>
         <p><a href="<?= site_url('admin/users') ?>">Manajemen Pengguna</a> · <a href="<?= site_url('admin/roles') ?>">Hak Akses</a> · <a href="<?= site_url('admin/audit') ?>">Audit Log</a></p>
     <?php endif; ?>
