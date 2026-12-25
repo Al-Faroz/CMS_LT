@@ -1,6 +1,6 @@
 # MASTER DOKUMEN UTAMA — CMS LT (LematTeles)
 
-> **Versi:** 1.2.6-draft (OA-07 preview, renderer hardening, and regression coverage, 25 Desember 2026)  
+> **Versi:** 1.2.7-draft (OA-04 validation hardening and CI evidence, 25 Desember 2026)  
 > **Tanggal:** 25 Desember 2026  
 > **Status:** Baseline dokumentasi terpadu; siap menjadi pedoman implementasi setelah pemilik meninjau keputusan teknis yang masih berstatus rekomendasi.  
 > **Ruang lingkup:** CMS LT/LematTeles. Bukan CMS PPID.
@@ -782,3 +782,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI #704: validasi komponen ISO date-time Kalender (jam, menit, detik, pecahan detik, offset); PHP 8.2/8.4 Pass.
 - CI #711: Statistik mewajibkan definisi/sumber metrik saat aktivasi; seluruh suite PHP 8.2/8.4 Pass, masing-masing 80 tests / 451 assertions.
 - TC-OBJ-040–051 tetap Not Run untuk acceptance browser aktual. Contract suite lulus bukan bukti interaksi browser, MariaDB, provider, responsive, atau keyboard acceptance.
+
+
+### CI #721 — verifikasi dokumentasi dan source terkini
+- Push terakhir pada branch `main` menjalankan CMS LT CI #721. PHP 8.2 dan PHP 8.4 keduanya Pass; PHPUnit berhasil pada kedua runtime.
+- Bukti ini memverifikasi source yang berada pada commit tersebut. Browser/provider/MariaDB acceptance tetap mengikuti status masing-masing test case.
