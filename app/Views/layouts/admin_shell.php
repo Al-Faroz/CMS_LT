@@ -30,7 +30,7 @@
 .admin-module .warning{background:#fff8e8;border-color:#ead7a8;color:#73551e}
 .admin-module .field{margin:18px 0}
 .admin-module label{display:block;margin:15px 0 7px;font-weight:650;color:#30453a}
-.admin-module input:not([type=checkbox]):not([type=radio]),.admin-module select,.admin-module textarea{width:100%;max-width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:9px;background:#fff;color:#172033;font:inherit}
+.admin-module input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.admin-module select,.admin-module textarea{width:100%;max-width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:9px;background:#fff;color:#172033;font:inherit}
 .admin-module .field input,.admin-module .field textarea,.admin-module .grid input,.admin-module .grid select,.admin-module>form input:not([type=checkbox]),.admin-module>form select,.admin-module>form textarea{width:100%}
 .admin-module textarea{min-height:100px;resize:vertical}
 .admin-module input:focus,.admin-module select:focus,.admin-module textarea:focus{outline:3px solid #d5ecdf;border-color:#5e9d79}
