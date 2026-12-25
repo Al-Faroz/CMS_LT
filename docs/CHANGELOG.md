@@ -391,3 +391,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Navigation CI verification
 - CI run #374 passed on PHP 8.2 and PHP 8.4: 15 tests / 96 assertions each.
 - A test-harness mismatch (GET to POST route, then CSRF rejection) was corrected by removing the invalid POST feature test; no application CSRF policy was weakened.
+
+
+## 2026-12-25 — Navigation drag-and-drop dan Public Renderer V1
+- Wired SortableJS 1.15.6 to the protected navigation tree-save endpoint for menu ordering and cross-parent submenu moves; retained up/down controls as an alternative.
+- Added published page routes and a responsive public page/navigation renderer with server-side Rich Text sanitization.
+- No database changes or dummy content.
