@@ -775,3 +775,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Validasi Statistik — sumber metrik wajib saat aktivasi
 - Validator kini mewajibkan `source` pada setiap item Statistik ketika Object diaktifkan. Penyimpanan Draft tetap mengizinkan item parsial.
 - Regression test memeriksa perbedaan validasi Draft dan aktivasi. CI menunggu.
+
+
+### Object Authoring — verifikasi CI lanjutan 25 Desember 2026
+- CI #689: Kalender menolak waktu selesai sebelum mulai dan renderer memformat tanggal mulai/selesai; PHP 8.2/8.4 Pass.
+- CI #704: validasi komponen ISO date-time Kalender (jam, menit, detik, pecahan detik, offset); PHP 8.2/8.4 Pass.
+- CI #711: Statistik mewajibkan definisi/sumber metrik saat aktivasi; seluruh suite PHP 8.2/8.4 Pass, masing-masing 80 tests / 451 assertions.
+- TC-OBJ-040–051 tetap Not Run untuk acceptance browser aktual. Contract suite lulus bukan bukti interaksi browser, MariaDB, provider, responsive, atau keyboard acceptance.
