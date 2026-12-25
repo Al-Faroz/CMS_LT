@@ -397,3 +397,5 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Wired SortableJS 1.15.6 to the protected navigation tree-save endpoint for menu ordering and cross-parent submenu moves; retained up/down controls as an alternative.
 - Added published page routes and a responsive public page/navigation renderer with server-side Rich Text sanitization.
 - No database changes or dummy content.
+
+- Added a static controller-file assertion for public renderer wiring; the test no longer forces controller autoload in the isolated feature-test bootstrap.
