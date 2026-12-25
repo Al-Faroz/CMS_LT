@@ -35,6 +35,13 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertStringContainsString('csrf', strtolower($response->getBody()));
     }
 
+    public function testManagementShellAndDashboardControllerArePresent(): void
+    {
+        $this->assertTrue(class_exists(\\App\\Controllers\\Admin::class));
+        $this->assertFileExists(ROOTPATH . 'app/Views/layouts/admin_shell.php');
+        $this->assertFileExists(ROOTPATH . 'app/Views/admin/dashboard_content.php');
+    }
+
     public function testAdminEntryRedirectsUnauthenticatedVisitorToLogin(): void
     {
         $result = $this->get('/admin');
