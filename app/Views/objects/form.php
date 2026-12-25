@@ -122,7 +122,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
    const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
    const rows=Array.isArray(config[rep.key])?config[rep.key]:[];
    const add=(data={})=>{
-    const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
+    const item=document.createElement('div');item.className='repeat-item';const head=document.createElement('div');head.className='repeat-head';const strong=document.createElement('strong');strong.textContent=rep.title+' '+(list.children.length+1);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.addEventListener('click',()=>{dirty=true;item.remove();renumber(list,rep.title);});head.append(strong,remove);item.append(head);
     if(rep.key==='rows'){
       const cols=Array.isArray(config.columns)?config.columns:[];const label=document.createElement('label');label.textContent='Nilai kolom: '+cols.map(c=>c.label||c.key).join(' · ');const ta=document.createElement('textarea');ta.dataset.key='__row';ta.rows=2;ta.placeholder='Contoh: nilai 1[TAB]nilai 2';ta.value=Array.isArray(data)?data.join('\t'):(data&&typeof data==='object'?cols.map(c=>data[c.key]??'').join('\t'):'');item.append(label,ta);
     }else{
@@ -131,7 +131,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
     list.append(item);
    };
    rows.forEach(add);
-   const button=document.createElement('button');button.type='button';button.className='add-item';button.textContent='+ Tambah';button.addEventListener('click',()=>add());s.append(button);
+   const button=document.createElement('button');button.type='button';button.className='add-item';button.textContent='+ Tambah';button.addEventListener('click',()=>{dirty=true;add();});s.append(button);
   });
   if(type==='datatable'){const note=document.createElement('p');note.className='config-note';note.textContent='Buat kolom terlebih dahulu. Setiap baris data mengikuti urutan kolom dan dipisahkan tombol TAB.';host.append(note);}
  }
