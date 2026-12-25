@@ -603,3 +603,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Object Authoring: tanggal Pengumuman
 - Menambahkan field tanggal opsional pada item Pengumuman, validasi tanggal server-side, dan render semantik `<time>`.
 - Regression test validator dan renderer ditambahkan; hasil CI untuk commit ini menunggu.
+
+
+## 2026-12-25 — Object Authoring: no synthetic chart values
+- Editor Grafik tidak lagi membuat angka nol otomatis pada baris data baru; field dibiarkan kosong sampai diisi dengan nilai aktual.
+- Regression contract ditambahkan. CI menunggu hasil.
