@@ -139,3 +139,20 @@ Keputusan yang telah disetujui pemilik tidak diubah diam-diam. Rekomendasi basel
 - Page Terbit default `index,follow`; Draft/Trash/preview selalu `noindex` dan preview memakai `no-store`.
 - Open Graph Title/Description mengikuti SEO Title/Description; Open Graph Image dipilih manual dari Media Library.
 - Twitter/X Card menggunakan metadata Open Graph. Sitemap bukan bagian dari scope keputusan SEO V1 ini.
+
+## ADR-022 — Object authoring dipisah menurut karakteristik data
+
+**Status:** Accepted — keputusan UX/functional owner, 25 Desember 2026.  
+**Konteks:** Form Object V1 saat ini menampilkan konfigurasi umum, field spesifik, repeater, kolom, dan seluruh baris pada satu halaman. Untuk koleksi yang sering diperbarui, pola tersebut membebani pengelola dan membuat edit satu item bergantung pada submit seluruh konfigurasi.
+
+**Keputusan:**
+- 1 Step: CTA Button, Embed Internal, Embed HTML.
+- 2 Step: Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, Card Collection.
+- Two-step adalah dua area kerja untuk satu Object Instance: Pengaturan dan Kelola Data; bukan dua entity atau lifecycle baru.
+- `config_json` tetap storage contract implementasi saat ini. Pemisahan UI tidak mengizinkan perubahan schema/tabel otomatis.
+- Mutasi item menggunakan type validation, transaction, config_version concurrency check, audit, dan impact confirmation sesuai aturan reusable Object.
+- Datatable menggunakan stable column key; rename/remove key yang telah dipakai membutuhkan pemetaan eksplisit.
+
+**Konsekuensi:** Object Authoring Specification menjadi acuan field, pola UI, dan acceptance. Perubahan schema/normalisasi data memerlukan ADR terpisah dan SQL langsung. Integrasi provider tidak dianggap selesai hanya karena UI authoring tersedia.
+
+**Alternatif ditolak:** memaksa 14 jenis ke satu form panjang dengan repeater generik; membuat dua Object Instance terpisah untuk konfigurasi dan data.
