@@ -153,6 +153,24 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('2026-12-25T10:00:00+07:00', $html);
     }
 
+    public function testAnnouncementRendersDateAndRelatedLinkSafely(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'announcement',
+            'config_json' => json_encode(['items' => [[
+                'title' => 'Pemberitahuan',
+                'date' => '2026-12-25',
+                'description' => 'Informasi resmi',
+                'url' => '/informasi',
+            ]]]),
+        ]);
+
+        $this->assertStringContainsString('<time datetime="2026-12-25">2026-12-25</time>', $html);
+        $this->assertStringContainsString('<h3>Pemberitahuan</h3>', $html);
+        $this->assertStringContainsString('href="/informasi"', $html);
+        $this->assertStringContainsString('rel="noopener noreferrer"', $html);
+    }
+
     public function testSafeUrlRejectsCredentialsUnsafeSchemesAndMalformedHosts(): void
     {
         $cases = [
