@@ -22,9 +22,8 @@
 <main>
     <p class="eyebrow">LematTeles · Content Management System</p>
     <h1>CMS LT</h1>
-    <p class="lead">Fondasi aplikasi telah tersedia. Konten website akan ditampilkan setelah halaman dan konten nyata dibuat serta diterbitkan melalui sistem pengelolaan.</p>
+    <p class="lead">Belum ada halaman yang diterbitkan.</p>
     <div class="status"><span class="dot" aria-hidden="true"></span> Aplikasi aktif</div>
-    <footer>CMS LT · Sistem Pengelolaan Konten</footer>
 </main>
 </body>
 </html>
