@@ -18,7 +18,7 @@
 <form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
 <?= csrf_field() ?><input type="hidden" id="document_json" name="document_json">
 <div class="toolbar"><button class="primary" id="save-editor" type="submit" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>Simpan Konten</button><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah Metadata</a><span class="save-state" id="save-state">Belum ada perubahan.</span></div>
-<div class="editor-actions"><button type="button" id="add-rich-text" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>+ Tambah Rich Text</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
+<div class="editor-actions"><button type="button" id="add-rich-text" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>+ Tambah Rich Text</button><button type="button" id="add-object" <?= $ckeditorLicenseKey === '' || $objectInstances === [] ? 'disabled' : '' ?>>+ Pasang Object</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
 </form>
 <?php endif; ?>
 </main>
@@ -35,6 +35,8 @@
     const hidden = document.getElementById('document_json');
     const saveButton = document.getElementById('save-editor');
     const addButton = document.getElementById('add-rich-text');
+    const addObjectButton = document.getElementById('add-object');
+    const objectInstances = <?= json_encode($objectInstances ?? [], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
 
     let dirty = false;
     let editorInstance = null;
@@ -46,6 +48,7 @@
         runtimeStatus.classList.add('error');
         saveButton.disabled = true;
         addButton.disabled = true;
+        addObjectButton.disabled = true;
     }
     function markDirty() {
         dirty = true;
@@ -125,11 +128,25 @@
         }
     }
 
+    class ObjectReferenceTool {
+        static get toolbox() { return { title: 'Reusable Object', icon: '<svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>' }; }
+        constructor({ data }) { this.data = data || { objectInstanceId: 0 }; this.wrapper = document.createElement('div'); }
+        render() {
+            const label = document.createElement('label'); label.textContent = 'Reusable Object Instance';
+            const select = document.createElement('select'); select.style.width = '100%'; select.style.padding = '10px';
+            const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Pilih Object Aktif'; select.appendChild(empty);
+            objectInstances.forEach((item) => { const option = document.createElement('option'); option.value = String(item.id); option.textContent = item.name + ' · ' + item.type_name; select.appendChild(option); });
+            select.value = String(this.data.objectInstanceId || ''); select.addEventListener('change', markDirty);
+            this.select = select; this.wrapper.append(label, select); return this.wrapper;
+        }
+        save() { return { objectInstanceId: Number(this.select.value || 0) }; }
+    }
+
     try {
         editorInstance = new EditorJS({
             holder: 'editorjs',
             data: initialData,
-            tools: { richText: RichTextTool },
+            tools: { richText: RichTextTool, objectReference: ObjectReferenceTool },
             minHeight: 180,
             autofocus: false,
             onChange: markDirty
@@ -156,6 +173,12 @@
         } catch (error) {
             showRuntimeError('Blok Rich Text gagal ditambahkan.', error);
         }
+    });
+
+    addObjectButton.addEventListener('click', async () => {
+        if (!editorReady || objectInstances.length === 0) return;
+        try { await editorInstance.blocks.insert('objectReference', { objectInstanceId: 0 }); markDirty(); }
+        catch (error) { showRuntimeError('Placement Object gagal ditambahkan.', error); }
     });
 
     form.addEventListener('submit', async (event) => {
