@@ -28,6 +28,14 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('rows.splice(index,1)', $view);
     }
 
+    public function testDeletingDatatableRowsRequiresExplicitConfirmation(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString("if(!window.confirm('Hapus baris ini?", $view);
+        $this->assertStringContainsString("rows.splice(index,1)", $view);
+    }
+
     public function testChangingOrRemovingUsedColumnKeyRequiresConfirmationAndMovesOrRemovesValues(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
