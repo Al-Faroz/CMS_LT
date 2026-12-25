@@ -1063,3 +1063,18 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 4. Empty state tidak memuat konten contoh.
 5. Contract test ditambahkan pada `tests/unit/DataCollectionsWorkspaceContractTest.php`. CI masih menunggu; status test case OA-04 belum Pass.
 6. Browser/MariaDB acceptance belum dilakukan dan tidak diklaim.
+
+
+## 2026-12-25 — Verifikasi lokal OA-04 dan implementasi OA-05
+
+### Bukti lokal OA-04 dari pemilik
+- Pull dari `origin/main` berhasil fast-forward ke commit `71688e9`.
+- PHP 8.2.12 / PHPUnit 10.5.67: **54 tests, 330 assertions — OK**.
+
+### Implementasi OA-05
+1. Album Foto Google Drive: pengaturan menyimpan URL folder sebagai referensi; Kelola Data mengelola foto manual (`image_url`, `caption`). Tidak ada pembacaan/sinkronisasi isi folder.
+2. Document Library: CRUD item dengan `title`, `description`, dan `url`; tidak mengunggah file atau mengklaim integrasi Media Library.
+3. Video Gallery: CRUD item dengan `title`, `description`, dan `video_url`; URL disimpan sebagai tautan, belum ada validasi provider atau embed player otomatis.
+4. Ketiganya menggunakan editor item terstruktur, konfirmasi hapus, reorder Naik/Turun, dan key `items` pada `config_json`.
+5. Contract test ditambahkan pada `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; CI masih pending, TC-OBJ-044–047 belum Pass.
+6. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Browser/MariaDB acceptance belum dilakukan.
