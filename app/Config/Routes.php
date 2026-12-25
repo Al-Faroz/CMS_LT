@@ -55,6 +55,7 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('pages', 'Pages::create', ['filter' => 'permission:pages.create']);
     $routes->get('pages/trash', 'Pages::trash', ['filter' => 'permission:pages.view']);
     $routes->get('pages/(:num)/edit', 'Pages::edit/$1', ['filter' => 'permission:pages.update']);
+    $routes->get('pages/object-preview/(:num)', 'PageEditor::objectPreview/$1', ['filter' => 'permission:page_blocks.view']);
     $routes->get('pages/(:num)/editor', 'PageEditor::index/$1', ['filter' => 'permission:page_blocks.view']);
     $routes->post('pages/(:num)/editor', 'PageEditor::save/$1', ['filter' => 'permission:page_blocks.update']);
     $routes->post('pages/(:num)', 'Pages::update/$1', ['filter' => 'permission:pages.update']);
