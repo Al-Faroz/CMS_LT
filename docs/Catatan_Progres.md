@@ -1212,3 +1212,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Spesifikasi §6.4 mewajibkan nilai Statistik memiliki sumber/definisi yang dapat dijelaskan. Validasi sebelumnya membiarkan field `source` kosong saat aktivasi.
 - Kini `source` wajib pada aktivasi untuk setiap item; Draft parsial tetap dapat disimpan. Regression test ditambahkan.
 - Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data. CI menunggu.
+
+
+## 2026-12-25 — Object Authoring: verifikasi CI #689–#711
+- CI #689 Pass (PHP 8.2/8.4): rentang waktu Kalender dan format tanggal selesai.
+- CI #704 Pass (PHP 8.2/8.4): validasi jam, menit, detik, pecahan detik, dan offset ISO Kalender.
+- CI #711 Pass (PHP 8.2/8.4): 80 tests / 451 assertions per runtime. Perubahan juga mewajibkan sumber/definisi tiap metrik Statistik saat aktivasi; Draft parsial tetap diperbolehkan.
+- `docs/testing/TEST-CASE-REGISTER.md` diperbarui: OA-04/OA-05/OA-06 automated contract suite tercatat Pass, sedangkan TC-OBJ-040–051 tetap Not Run untuk acceptance browser aktual. Tidak ada klaim provider, MariaDB, responsive, keyboard, atau visual acceptance.
