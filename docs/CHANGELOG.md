@@ -642,3 +642,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ## 2026-12-25 — Object Authoring regression traceability
 - Menambahkan TC-OBJ-060–063; total Test Case Register kini 107 skenario.
+
+
+## 2026-12-25 — CI #727
+- Test suite setelah penambahan empat regression case Object Authoring: 80 tests / 451 assertions, PHP 8.2 dan 8.4 Pass.
