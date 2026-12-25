@@ -503,3 +503,9 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 ## 2026-12-25 — CI terbaru Dashboard V1
 - CI run #263 untuk commit `2826d98b9031784584c8f779f7ccd76205bb7413` **success** pada PHP 8.2 dan PHP 8.4, masing-masing 14 tests / 45 assertions.
 - Pemeriksaan ulang menemukan quick link Buat Halaman perlu memasukkan permission `pages.create` ke konteks view. Koreksi dilakukan pada commit `e5c11a7`; CI run #268 masih queued.
+
+
+## 2026-12-25 — Hasil CI final Management Shell dan Dashboard V1
+- CI run #268 pada commit `e5c11a7` **success**: PHP 8.2 dan PHP 8.4 masing-masing **14 tests / 45 assertions**.
+- Perubahan Dashboard V1 yang sudah tervalidasi CI meliputi shared shell, permission-aware sidebar/quick links, shortcut Buat Halaman, data ringkasan aktual, dan responsive sidebar desktop/mobile.
+- Dashboard V1 siap untuk verifikasi browser lokal. Belum ada klaim visual acceptance sampai pemilik menguji desktop dan mobile.
