@@ -1099,3 +1099,11 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 5. Tidak ditemukan cache layer khusus public page/Object pada jalur yang diperiksa. Tidak ada cache invalidation yang diklaim/ditambahkan; bila cache layer kelak hadir, invalidasinya memerlukan kontrak terpisah.
 6. Semantic markup yang sudah ada dipertahankan; browser keyboard, screen reader, responsive, dan visual acceptance masih pending.
 7. CI pending. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+
+
+## 2026-12-25 — Koreksi regression test OA-07
+
+1. Pemilik menjalankan PHPUnit lokal pada PHP 8.2.12: 66 tests / 395 assertions; ditemukan satu error pada `ObjectPreviewContractTest` karena string assertion `"'html' => $html"` menginterpolasi `$html` saat test dieksekusi.
+2. Akar masalah berada pada test contract, bukan pada endpoint preview: variabel `$html` dimaksudkan sebagai teks literal untuk dicari di source controller.
+3. Diperbaiki dengan escaping `$html` pada string assertion. Commit: `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
+4. Hasil PHPUnit setelah koreksi dan CI untuk commit koreksi belum tersedia; status OA-07 tidak dinaikkan menjadi Pass sebelum ada bukti baru.
