@@ -177,3 +177,5 @@ Detail normatif per jenis berada di [Object Authoring Specification](13-OBJECT-A
 | FR-070 | Sistem memvalidasi dan menormalisasi konfigurasi 14 jenis Object di server; Draft boleh disimpan bertahap, aktivasi mensyaratkan konfigurasi lengkap, dan normalisasi konfigurasi lama tidak boleh membuang data. | P0 |
 
 | FR-071 | Workspace two-step Object memisahkan Pengaturan Object dan Kelola Data, menjaga konfigurasi tahap lain saat penyimpanan parsial, menolak stale config_version, dan memperingatkan perubahan belum tersimpan. Route setiap tahap tetap dilindungi permission Object yang sesuai. | P0 |
+
+| FR-072 | Datatable authoring menyediakan CRUD baris dalam grid berdasarkan stable column key; reorder kolom tidak mengubah pasangan nilai; rename/remove key yang digunakan wajib meminta konfirmasi dan memindahkan/menghapus nilai terkait secara eksplisit; validasi dilakukan client dan server. | P0 |
