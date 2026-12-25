@@ -5,7 +5,7 @@
 </style>
 <section class="dashboard-intro">
 <div><h1>Dashboard</h1><p>Ringkasan aktivitas dan akses cepat pengelolaan website.</p></div>
-<div class="dashboard-date">Selamat datang, <?= esc($displayName) ?>.</div>
+<div class="dashboard-date">Selamat datang, <?= esc($dashboardDisplayName ?? '') ?>.</div>
 </section>
 <?php if ($canViewPages && ! $pagesTableReady): ?>
 <div class="setup-note">Tabel halaman belum tersedia. Jalankan <code>database/sql/003_pages_schema.sql</code> pada database CMS LT untuk mengaktifkan ringkasan halaman.</div>
@@ -24,7 +24,7 @@
 <div class="quick-links">
 <?php if ($canViewPages): ?><a class="quick-link" href="<?= site_url('admin/pages') ?>"><span class="quick-icon" aria-hidden="true">▤</span><span><strong>Manajemen Halaman</strong><small>Buat dan kelola halaman</small></span></a><?php endif; ?>
 <?php if ($canViewUsers): ?><a class="quick-link" href="<?= site_url('admin/users') ?>"><span class="quick-icon" aria-hidden="true">♙</span><span><strong>Manajemen Pengguna</strong><small>Kelola akun internal</small></span></a><?php endif; ?>
-<?php if (in_array('roles.manage', $availablePermissions ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong><small>Atur permission role</small></span></a><?php endif; ?>
+<?php if (in_array('roles.manage', $permissionCodes ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/roles') ?>"><span class="quick-icon" aria-hidden="true">⚿</span><span><strong>Hak Akses</strong><small>Atur permission role</small></span></a><?php endif; ?>
 <?php if ($canViewAudit): ?><a class="quick-link" href="<?= site_url('admin/audit') ?>"><span class="quick-icon" aria-hidden="true">◷</span><span><strong>Audit Log</strong><small>Lihat riwayat aktivitas</small></span></a><?php endif; ?>
 <?php if (in_array('settings.manage', $availablePermissions ?? [], true)): ?><a class="quick-link" href="<?= site_url('admin/settings') ?>"><span class="quick-icon" aria-hidden="true">⚙</span><span><strong>Pengaturan Sistem</strong><small>Konfigurasi CMS</small></span></a><?php endif; ?>
 </div>
