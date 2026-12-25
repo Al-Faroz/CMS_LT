@@ -177,4 +177,6 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 **Status: Implementasi awal di main; menunggu SQL dan pengujian lokal.**
 - SQL 006 membuat tabel Menu dan Submenu tanpa data contoh.
 - UI awal mendukung tree, target Page/internal/external HTTPS, CRUD, status, Trash/restore, pindah Submenu melalui pemilihan parent, dan urutan naik/turun.
-- Belum termasuk drag-and-drop, preview tree sebelum simpan, permanent purge, dan renderer navigasi publik.
+- Kontrol drag-and-drop dan preview tree belum dipasang ke UI; endpoint tree-save server-side kini tersedia dan tervalidasi struktur secara atomik.
+- Permanent purge dan renderer navigasi publik belum dibangun.
+- SQL 006 telah dikonfirmasi berhasil dijalankan lokal; kedua tabel tersedia dan kosong.
