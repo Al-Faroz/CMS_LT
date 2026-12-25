@@ -20,7 +20,7 @@ After executing 001, generate a password hash locally. Do not send the password 
 From the project root in PowerShell:
 
 ```powershell
-php -r 'fwrite(STDOUT, "Password baru: "); $p = trim(fgets(STDIN)); echo password_hash($p, PASSWORD_DEFAULT), PHP_EOL;'
+php -r "fwrite(STDOUT, 'Password baru: '); `$p = trim(fgets(STDIN)); echo password_hash(`$p, PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
 Copy the resulting hash for the SQL statement below, replacing the two placeholders. Use a unique username and the real administrator display name. Email is optional.
