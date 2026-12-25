@@ -239,3 +239,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 5. Remove key yang telah dipakai harus meminta konfirmasi eksplisit sebelum menghapus nilai terkait dari seluruh baris.
 6. Baris wajib divalidasi terhadap definisi kolom pada server; client-side validation hanya untuk usability.
 7. Grid menyediakan aksi tombol/keyboard untuk tambah, edit, hapus, dan reorder baris; jangan menjadikan drag-only sebagai satu-satunya cara.
+
+
+## Aturan khusus OA-04 — Koleksi data
+1. Grafik menyimpan label kategori dan nilai numerik seri secara sejajar; jumlah nilai setiap seri harus sama dengan jumlah label. Menghapus label harus menghapus nilai pada posisi yang sama dari seluruh seri.
+2. Reorder label atau seri harus mempertahankan asosiasi data; kontrol tombol Naik/Turun wajib tersedia.
+3. Statistik, Kalender, FAQ, Pengumuman, Testimoni, dan Card Collection menggunakan key konfigurasi yang sudah ditetapkan (`items`); jangan membuat schema baru untuk kebutuhan UI.
+4. Penghapusan item meminta konfirmasi. Empty state tidak boleh memuat item contoh.
+5. Validasi server-side `ObjectConfigValidator` tetap menjadi otoritas. Jangan menyatakan chart interaktif, sumber data otomatis, atau provider integration tersedia tanpa implementasi terpisah.
