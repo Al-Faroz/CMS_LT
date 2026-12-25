@@ -416,3 +416,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Server-side save validates active/non-deleted instances and enabled object types, then replaces page blocks and placement references in one transaction. Public rendering resolves only active, non-deleted, enabled instances and escapes displayed values.
 - Generic rendering baseline is present; dedicated per-type authoring schemas and advanced Google Drive/embed/chart/calendar integrations remain future work.
 - SQL 008 and local browser acceptance are pending.
+
+## 2026-12-25 — Page Editor Object Placement V1
+- Menegaskan alur penempatan reusable Object melalui blok `objectReference` di Editor.js.
+- Memperjelas pesan prasyarat SQL dan empty state ketika belum ada Object Aktif.
+- Menambahkan skrip SQL 008 untuk constraint jenis Page Block; skrip tidak membuat instance atau konten.
+- Status verifikasi runtime/browser masih menunggu pengujian lokal dan CI.
