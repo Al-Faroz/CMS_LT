@@ -31,4 +31,14 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertSame(302, $response->getStatusCode());
         $this->assertStringContainsString('/login', $response->getHeaderLine('Location'));
     }
+
+    public function testUserManagementRedirectsUnauthenticatedVisitorToLogin(): void
+    {
+        foreach (['/admin/users', '/admin/users/new', '/admin/roles'] as $uri) {
+            $response = $this->get($uri)->response();
+
+            $this->assertSame(302, $response->getStatusCode(), $uri);
+            $this->assertStringContainsString('/login', $response->getHeaderLine('Location'), $uri);
+        }
+    }
 }
