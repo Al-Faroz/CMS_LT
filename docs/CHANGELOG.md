@@ -278,3 +278,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pemilik mengonfirmasi aksi Trash dan Pulihkan pada halaman berstatus Draft sudah berfungsi di lingkungan lokal.
 - Ini melengkapi verifikasi alur Page Manager yang telah dikonfirmasi: create Draft, update metadata, publish, unpublish, Trash, dan restore.
 - Hal yang belum dikonfirmasi terpisah: validasi slug duplikat/reserved pada UI, event Page Manager di Audit Log, dan public rendering/preview (belum diimplementasikan).
+
+
+## 2026-12-25 — Page Editor V1 foundation
+- Added SQL 004 for page_blocks and Editor.js Page Editor route/view.
+- Added CKEditor 5 rich-text custom block, transactional block persistence, audit event, and server-side HTML sanitizer.
+- Added sanitizer regression tests. Editor libraries are pinned to Editor.js 2.31.0 and CKEditor 5 49.3.2 via official CDNs.
+- CKEditor Cloud license key remains an environment prerequisite; SQL 004 and local end-to-end verification remain pending.
