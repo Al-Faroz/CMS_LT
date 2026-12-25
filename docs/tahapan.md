@@ -200,7 +200,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 
 ## Tahap 7A — Object Authoring V1 (perubahan plan 25 Desember 2026)
-**Status: OA-01 source dan unit/contract test telah diimplementasikan; CI dan verifikasi lokal menunggu. OA-02–OA-07 belum dimulai.**
+**Status: OA-01 source diimplementasikan; CI #521 Pass pada PHP 8.2/8.4 (42 tests / 272 assertions per runtime); verifikasi lokal/browser menunggu. OA-02–OA-07 belum dimulai.**
 1. OA-01 **Implemented / Verification Pending** — validator server-side 14 jenis, normalisasi Datatable legacy, validasi draft/aktivasi, URL/date/collection rules, sanitasi HTML, dan pemulihan input. No schema/SQL changes.
 2. OA-02 Workspace 1 Step/2 Step, navigasi Pengaturan/Kelola Data, state simpan, permission, dan unsaved handling.
 3. OA-03 Datatable: stable column key, grid CRUD baris, perubahan kolom dengan pemetaan aman, concurrency.
