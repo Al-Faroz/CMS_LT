@@ -31,8 +31,8 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
     {
         $controller = file_get_contents(APPPATH . 'Controllers/Objects.php');
 
-        $this->assertStringContainsString("['status'=>'draft','created_by'=>$uid,'config_version'=>1]", $controller);
-        $this->assertStringContainsString("site_url('admin/objects/'.$id.'/edit?step=data')", $controller);
+        $this->assertStringContainsString('['status'=>\'draft\',\'created_by\'=>$uid,\'config_version\'=>1]', $controller);
+        $this->assertStringContainsString('site_url(\'admin/objects/\'.$id.\'/edit?step=data\')', $controller);
         $this->assertStringContainsString('Lanjutkan ke Kelola Data', $controller);
     }
 
@@ -41,7 +41,7 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
         $controller = file_get_contents(APPPATH . 'Controllers/Objects.php');
 
         $this->assertStringContainsString('$config=array_replace($stored,$config);', $controller);
-        $this->assertStringContainsString("where('config_version',(int)$old['config_version'])", $controller);
+        $this->assertStringContainsString('where(\'config_version\',(int)$old[\'config_version\'])', $controller);
         $this->assertStringContainsString('Konfigurasi Object berubah bersamaan', $controller);
     }
 
