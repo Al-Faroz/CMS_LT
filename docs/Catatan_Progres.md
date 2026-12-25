@@ -1146,3 +1146,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 5. CI #638 berhasil pada PHP 8.2 dan PHP 8.4; keduanya **69 tests / 407 assertions — OK**: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792855550.
 6. Cakupan pemeriksaan source lintas 14 tipe: CTA Button, Datatable, Chart, Statistic, Calendar, Google Drive Album, Internal Embed, HTML Embed, FAQ, Document Library, Video Gallery, Announcement, Testimonial, Card Collection. Kontrak validator, schema form, pemisahan workspace, pengumpulan payload, dan renderer diperiksa; keterbatasan integrasi provider tetap sesuai spesifikasi. Browser acceptance per tipe masih perlu dilakukan; CI tidak menggantikan pengujian UI lokal.
 7. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+
+
+## 2026-12-25 — Audit kesenjangan Object Authoring 14 jenis
+- Membandingkan spesifikasi OA §2–10 dengan source form, validator, controller, renderer, dan contract tests.
+- Hasil rinci: `docs/audits/OBJECT_AUTHORING_GAP_AUDIT_2026-12-25.md`.
+- Audit menemukan kesenjangan pada field opsi tampilan dan field spesifik beberapa Object. Integrasi provider dan kebijakan yang belum diputuskan tetap dipisahkan; tidak dibuat asumsi implementasi.
+- Commit: `327c904205bcd0b644675cf00c636ea8bfe843b9`. Audit statis saja; belum ada perubahan aplikasi atau acceptance browser.
