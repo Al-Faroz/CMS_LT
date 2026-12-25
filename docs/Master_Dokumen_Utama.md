@@ -755,3 +755,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Koreksi integritas data Object — 25 Desember 2026
 - Editor Grafik tidak lagi mengisi nilai `0` otomatis saat kategori/seri baru ditambahkan. Nilai baru dibiarkan kosong sampai pengelola mengisi data aktual; validasi aktivasi tetap menjadi otoritas.
 - Regression contract memastikan perilaku tersebut. CI untuk rangkaian perubahan Pengumuman/Grafik masih perlu diperiksa.
+
+
+### Koreksi validasi Kalender — 25 Desember 2026
+- Validasi server-side sekarang memastikan waktu selesai agenda tidak mendahului waktu mulai, dengan mempertimbangkan offset waktu pada ISO datetime dan zona waktu konfigurasi.
+- Regression tests mencakup rentang terbalik, waktu sama, dan waktu selesai setelah mulai. Hasil CI pascaperubahan menunggu.
