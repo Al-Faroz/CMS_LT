@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\Identity\PermissionService;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class Users extends BaseController
@@ -101,7 +102,7 @@ class Users extends BaseController
 
         $self = $id === (int) session()->get('auth_user_id');
         if ($data['is_active'] !== (int) $current['is_active']
-            && ! (new \\App\\Libraries\\Identity\\PermissionService())->allows((int) session()->get('auth_user_id'), 'accounts.disable')) {
+            && ! (new PermissionService())->allows((int) session()->get('auth_user_id'), 'accounts.disable')) {
             return redirect()->back()->withInput()->with('error', 'Anda tidak memiliki permission untuk mengubah status akun.');
         }
         if ($self && ($data['role_code'] !== $current['role_code'] || $data['is_active'] !== 1)) {
