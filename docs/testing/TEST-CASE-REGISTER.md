@@ -222,3 +222,11 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Local owner verification: PHP 8.2.12 / PHPUnit 10.5.67 — **66 tests / 398 assertions — OK**.
 - CI run #610: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629 — PHP 8.2 and PHP 8.4 jobs **success**.
 - TC-OBJ-052–056: Pass. TC-OBJ-057: Not Run (browser acceptance outstanding).
+
+
+| TC-OBJ-058 | FR-066, FR-072 | Object workspace script integrity | Terminator object literal schema koleksi tidak menutup cabang render lebih awal; regression contract memeriksa bentuk terminator yang benar | Contract | P0 | Pass |
+
+### Evidence runtime Object Workspace — pending
+- Inline JavaScript app/Views/objects/form.php lolos parse check setelah koreksi schema defs.
+- Regression contract testExternalCollectionSchemaClosesOnlyItsDefinitionArray ditambahkan; PHPUnit/CI pasca-koreksi belum dijalankan.
+- Browser acceptance untuk Pengaturan Object dan Kelola Data semua jenis masih Not Run.
