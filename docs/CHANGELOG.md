@@ -428,3 +428,5 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menampilkan preview reusable Object pada blok Editor.js dengan renderer yang sama seperti halaman publik.
 - Menolak penyimpanan placement tanpa pilihan instance; menjaga operasi preview bersifat read-only.
 - Belum menjalankan PHPUnit, CI, atau browser acceptance test.
+
+- Koreksi namespace PHP pada pemanggilan PublicObjectRenderer di endpoint preview (commit `8ca6b5ef00fa8157793976899196691659b4e83f`).
