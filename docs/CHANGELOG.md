@@ -188,3 +188,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan halaman Audit Log yang dilindungi permission `audit.view`, dengan filter event/pelaku dan batas 200 catatan terbaru.
 - Metadata tidak menyimpan password/hash; tidak ada Migration/Seeder atau penghapusan data lama.
 - SQL dan CI masih menunggu verifikasi.
+
+
+## 2026-12-25 — CI Audit Log V1 lulus
+- GitHub Actions run #105 pada commit `efc15cbc` berhasil pada PHP 8.2.37 dan PHP 8.4.29.
+- Kedua runtime: 9 tests / 22 assertions lulus.
+- SQL 002 dan verifikasi pencatatan event di database lokal masih menunggu.
