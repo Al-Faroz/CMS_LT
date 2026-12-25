@@ -255,3 +255,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 3. Video Gallery menyimpan metadata dan URL video; jangan mengklaim provider validation atau embed player otomatis tanpa implementasi terpisah.
 4. Semua koleksi memakai key `items`, mendukung CRUD, konfirmasi hapus, dan reorder dengan kontrol tombol/keyboard.
 5. Validasi server-side `ObjectConfigValidator` tetap menjadi otoritas; input URL client tidak menggantikan pemeriksaan server.
+
+
+## Aturan khusus OA-06 — Single-step Objects
+1. CTA Button, Embed Internal, dan Embed HTML tetap satu layar; jangan menambahkan navigasi Pengaturan/Kelola Data untuk ketiganya.
+2. CTA Button wajib memiliki label dan URL tujuan; URL server-side harus mengikuti kebijakan HTTPS atau path relatif satu-origin.
+3. Embed Internal menerima path relatif satu-origin atau URL HTTPS sesuai validator server; jangan menerima protocol-relative URL atau skema berbahaya.
+4. Embed HTML wajib melewati `RichTextSanitizer` server-side sebelum persistensi; pemeriksaan browser hanya untuk usability dan tidak menggantikan sanitasi.
+5. Perubahan tampilan/form tidak boleh mengubah kontrak `config_json`, lifecycle, audit, transaksi, atau validasi server.
