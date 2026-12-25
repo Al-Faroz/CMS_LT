@@ -309,3 +309,9 @@ Satu unit dokumentasi selesai bila:
 - CI run #74 pada commit `2162292` gagal pada kedua matrix PHP karena ParseError pada pemanggilan PermissionService di `Users.php`; Composer validation dan dependency installation berhasil.
 - Sintaks namespace diperbaiki pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55` dengan import class eksplisit.
 - CI run #79 untuk commit perbaikan sudah terpicu dan masih berjalan pada saat pencatatan. Status lulus belum diklaim.
+
+
+### Hasil CI Manajemen Pengguna dan Hak Akses — 25 Desember 2026
+- GitHub Actions run #79 pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55`: **success**.
+- PHP 8.2.37 dan PHP 8.4.29 masing-masing: **9 tests / 20 assertions lulus**; Composer validation dan install lockfile berhasil.
+- Hasil ini memverifikasi regresi route terlindungi tanpa autentikasi dan suite yang tersedia; belum menggantikan uji alur CRUD/permission dengan database lokal.
