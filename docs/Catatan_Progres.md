@@ -489,3 +489,20 @@ Pengguna mengonfirmasi hasil pengujian lokal:
 3. Administrator Sistem berhasil mengaktifkan dan menonaktifkan akun melalui Manajemen Pengguna.
 
 Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini belum mencakup semua endpoint/permission modul konten dan belum menyelesaikan audit log persisten.
+
+
+## 2026-12-25 — Implementasi Audit Log V1
+
+### Perubahan
+- Menambahkan `database/sql/002_audit_log.sql` untuk tabel `audit_logs` (jalankan setelah 001 Identity). Tidak ada Migration/Seeder dan tidak ada perubahan destruktif terhadap data lama.
+- Menambahkan `AuditLogger` serta event: login sukses/gagal, logout, akun dibuat/diubah, akun diaktifkan/dinonaktifkan, role akun diubah, dan permission role diperbarui.
+- Metadata audit tidak memuat password atau password hash.
+- Menambahkan halaman `/admin/audit` dengan filter event dan username, menampilkan maksimal 200 catatan terbaru. Route dilindungi permission `audit.view`.
+- Menambahkan link Audit Log pada dashboard Administrator Sistem; tidak ditampilkan pada Pengelola Konten.
+- Menambahkan feature test untuk memastikan route Audit Log juga terlindungi dari pengunjung tanpa autentikasi.
+
+### Status dan batas
+- SQL 002 belum dilaporkan dijalankan pada MariaDB lokal.
+- CI untuk perubahan ini belum selesai pada saat pencatatan.
+- Tidak mengklaim audit aktif sebelum SQL 002 berhasil dieksekusi dan alur pencatatan diuji.
+- Audit Log tidak menyediakan edit/hapus melalui UI. Pembatasan perubahan langsung oleh DBA/database administrator berada di luar kontrol aplikasi.
