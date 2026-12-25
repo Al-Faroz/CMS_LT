@@ -581,3 +581,8 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Public Renderer V1 menampilkan halaman berstatus Terbit berdasarkan slug, konten Rich Text yang disanitasi ulang pada sisi server, serta navigasi aktif sesuai urutan database. Target Page hanya ditampilkan bila halaman target sudah Terbit; target internal dan HTTPS eksternal didukung.
 - Root website menampilkan halaman dengan slug beranda jika sudah Terbit; jika belum, tampil empty state yang jujur. Tidak ada konten contoh.
 - Permanent purge, preview Draft, SEO lanjutan, dan Object renderer tetap di luar unit ini.
+
+
+## Navigation Manager — Koreksi tombol Simpan Susunan
+- Tombol Simpan Susunan selalu aktif ketika daftar navigasi memiliki Menu. Submit selalu menyusun payload dari DOM terbaru dan mengirimkannya ke endpoint tree-save; tidak lagi bergantung pada event SortableJS untuk mengaktifkan tombol.
+- Jika CDN SortableJS gagal dimuat, tombol simpan tetap tersedia dan status UI menjelaskan fallback. Perubahan melalui tombol naik/turun, Ubah parent, serta tambah/edit item tetap disimpan langsung oleh aksi masing-masing.
