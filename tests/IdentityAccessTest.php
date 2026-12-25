@@ -42,6 +42,32 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertFileExists(ROOTPATH . 'app/Views/admin/dashboard_content.php');
     }
 
+
+    public function testManagementModuleViewsFollowSharedShellFragmentContract(): void
+    {
+        $views = [
+            'admin/dashboard_content.php',
+            'pages/index.php',
+            'pages/form.php',
+            'users/index.php',
+            'users/form.php',
+            'users/roles.php',
+            'audit/index.php',
+            'settings/index.php',
+        ];
+
+        foreach ($views as $view) {
+            $path = ROOTPATH . 'app/Views/' . $view;
+            $this->assertFileExists($path, $view);
+            $content = file_get_contents($path);
+            $this->assertIsString($content, $view);
+            $this->assertStringContainsString('class="admin-module', $content, $view);
+            $this->assertDoesNotMatchRegularExpression('/<!doctype|<html(?:\\s|>)|<head(?:\\s|>)|<body(?:\\s|>)/i', $content, $view);
+        }
+
+        $this->assertFileDoesNotExist(ROOTPATH . 'app/Views/admin/index.php');
+    }
+
     public function testAdminEntryRedirectsUnauthenticatedVisitorToLogin(): void
     {
         $result = $this->get('/admin');
