@@ -920,3 +920,53 @@ Memisahkan konfigurasi Object dari pengelolaan item/data pada jenis yang membutu
 
 ### Langkah berikutnya
 Mulai OA-01: inspeksi source dan kontrak konfigurasi yang sudah ada, lalu bangun validator per jenis dan kompatibilitas data lama sebelum mengubah UI. Jalankan OA-02 dan seterusnya sesuai dependency; jangan lompat ke UI sebelum kontrak data tervalidasi.
+
+
+
+## 2026-12-25 — Tahap 7A / OA-01: Kontrak konfigurasi dan validator Object
+
+### Pemeriksaan awal
+- Membaca ulang Master, ATURAN_KERJA, Catatan Progres, Object Authoring Specification, form Object, controller Object, PublicObjectRenderer, SQL schema 007, dan Test Strategy.
+- Kontrak penyimpanan aktual adalah `object_instances.config_json`; renderer menggunakan key yang sudah dipakai form V1. Tidak ada tabel per tipe Object.
+
+### Implementasi
+1. Membuat `app/Libraries/Objects/ObjectConfigValidator.php` sebagai validator server-side kanonis untuk 14 jenis Object.
+2. Draft dapat disimpan bertahap; aktivasi memerlukan field dan item minimum yang lengkap.
+3. Memvalidasi bentuk koleksi, batas jumlah item, teks, URL HTTPS/path lokal, host Google Drive, Datatable stable key/row mapping, Chart series numeric dan jumlah nilai, serta tanggal kalender.
+4. Menormalisasi konfigurasi Datatable lama: kolom berbentuk `name` atau scalar diubah menjadi definisi `key/label`; baris positional diubah menjadi object keyed tanpa membuang nilai yang dapat dipetakan.
+5. Mempertahankan URL folder Google Drive legacy yang disimpan pada key `url` melalui alias `folder_url`.
+6. Mengintegrasikan validator pada create/edit dan transisi ke Aktif. Object Aktif yang diedit wajib lolos validasi lengkap.
+7. HTML Embed melewati `RichTextSanitizer` sebelum penyimpanan dan divalidasi ulang setelah sanitasi sebelum aktivasi.
+8. Memulihkan konfigurasi dari old input pada form jika validasi gagal.
+9. Menambahkan `ObjectConfigValidatorTest` dan `ObjectConfigControllerContractTest`; menambahkan TC-OBJ-025–030.
+10. Memperbaiki parse error catch namespace pada controller dan assertion lama `ObjectsAffectedPagesQueryTest` yang sebelumnya menginterpolasi variabel $id.
+
+### File aplikasi/test
+- `app/Libraries/Objects/ObjectConfigValidator.php` (baru)
+- `app/Controllers/Objects.php`
+- `app/Views/objects/form.php`
+- `tests/unit/ObjectConfigValidatorTest.php` (baru)
+- `tests/unit/ObjectConfigControllerContractTest.php` (baru)
+- `tests/unit/ObjectsAffectedPagesQueryTest.php`
+
+### Commit kode/test
+- Validator: `2c626bf2d1fad8d698ea2528a1aca541f47b6548`
+- Legacy normalization: `c847d3a35741b5c11181a2c0e62b8b3ef673540b`
+- Controller integration: `9979031c91d48229905f6ce8d14d9f0835328f25`
+- Controller imports: `1fb8bb9f418dda1aeeff1aa3b3b4331f93a0fdb7`
+- Strict date validation: `e9a3b963bcd247e278a6b5224580ccf8a1f73c7b`
+- Preserve form input: `6bcffd31d4d078befc19c50d49259039934c75df`
+- Sanitize HTML before activation: `0c4962d3785c15e584e08b20cac2991ff768e5c8`
+- Validator tests: `cfe9d60564a482284dac9f5942123a39c7181d2b`, `d2b6b2f0b59f770a773a34b06481a3b82dd09784`
+- Controller contract tests: `05b2935823667d71d4b5e686f47db2eb9d591dc3`, `484eec36f9a23af081d3496643da920b079089cc`
+- CI-discovered corrections: `01326ecce84e487a50fbc2a601edcf59529db94b`, `08f692f1fd68f07fb5e6474cce9c3bb3d62993a0`, `ad8402fd2652c62a8fedcee45cb039ae03bb1aff`
+
+### Validasi dan batas
+- Composer manifest/dependency installation pada CI berhasil pada PHP 8.2 dan 8.4 untuk run awal.
+- PHPUnit run awal gagal pada dua error: parse error catch namespace di Objects.php dan assertion lama yang menginterpolasi $id. Keduanya telah diperbaiki pada commit berikutnya; CI commit terakhir masih menunggu.
+- PHPUnit lokal, browser, dan uji database belum dijalankan.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- OA-01 source implemented; acceptance belum ditetapkan sampai CI dan uji lokal lulus.
+
+### Berikutnya
+Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA-02 workspace Pengaturan/Kelola Data.
