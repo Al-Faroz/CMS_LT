@@ -12,6 +12,14 @@ final class IdentityAccessTest extends CIUnitTestCase
 {
     use FeatureTestTrait;
 
+    public function testAuditStorageFailureDoesNotThrowIntoAuthenticationFlow(): void
+    {
+        // The isolated CI test database has no audit_logs table by default.
+        $this->assertDoesNotThrow(static function (): void {
+            (new AuditLogger())->record('auth.logout', 'user', 1, 'Logout test.');
+        });
+    }
+
     public function testLoginPageIsPublicAndRendersForm(): void
     {
         $result = $this->get('/login');
