@@ -124,6 +124,7 @@ class ObjectConfigValidator
                 break;
 
             case 'statistic':
+                $this->text($config, 'number_format', 'Format angka', 40, $errors);
                 $items = $this->list($config, 'items', 'Metrik statistik', $errors, 100);
                 foreach ($items as $i => $item) {
                     if (! is_array($item)) {
@@ -132,11 +133,19 @@ class ObjectConfigValidator
                     }
                     $this->itemText($item, 'label', "items.$i.label", 'Label metrik', 120, $errors, $requireComplete);
                     $this->itemScalar($item, 'value', "items.$i.value", 'Nilai metrik', 120, $errors, $requireComplete);
+                    $this->itemText($item, 'unit', "items.$i.unit", 'Satuan metrik', 40, $errors);
+                    $this->itemText($item, 'source', "items.$i.source", 'Definisi / sumber metrik', 500, $errors);
                 }
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu metrik statistik.', $requireComplete, $errors);
                 break;
 
             case 'calendar':
+                $this->text($config, 'timezone', 'Zona waktu', 80, $errors);
+                $timezone = trim((string) ($config['timezone'] ?? ''));
+                if ($timezone !== '' && ! in_array($timezone, \DateTimeZone::listIdentifiers(), true) && $timezone !== 'UTC') {
+                    $errors['timezone'] = 'Zona waktu harus menggunakan identifier IANA yang valid.';
+                }
+                $this->text($config, 'date_format', 'Format tanggal', 40, $errors);
                 $items = $this->list($config, 'items', 'Agenda kalender', $errors, self::MAX_ITEMS);
                 foreach ($items as $i => $item) {
                     if (! is_array($item)) {
@@ -149,6 +158,10 @@ class ObjectConfigValidator
                         $errors["items.$i.date"] = 'Tanggal agenda tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
                     } elseif ($requireComplete && $date === '') {
                         $errors["items.$i.date"] = 'Tanggal agenda wajib diisi.';
+                    }
+                    $end = trim((string) ($item['end'] ?? ''));
+                    if ($end !== '' && ! $this->validDate($end)) {
+                        $errors["items.$i.end"] = 'Tanggal/waktu selesai tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Nama kegiatan', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Deskripsi agenda', 2000, $errors);
