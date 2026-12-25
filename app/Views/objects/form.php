@@ -12,23 +12,42 @@ $selectedType = $typeCode !== '' ? $typeCode : (string) old('object_type_id', ''
 $typesById = [];
 foreach ($types as $type) $typesById[(string) $type['id']] = $type['code'];
 $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
+$workspaceStep = (string) ($workspaceStep ?? old('workspace_step', 'settings'));
+if (! in_array($workspaceStep, ['settings', 'data'], true)) $workspaceStep = 'settings';
+$isTwoStep = $object && ! in_array($typeCode, ['cta_button', 'internal_embed', 'html_embed'], true);
+if (! $isTwoStep) $workspaceStep = 'settings';
 ?>
-<section class="admin-module object-form">
-<div class="head"><div><h1><?= $object ? 'Ubah Object Instance' : 'Buat Object Instance' ?></h1></div><a href="<?= site_url('admin/objects') ?>">Kembali</a></div>
+<section class="admin-module object-form" data-workspace-step="<?= esc($workspaceStep) ?>">
+<div class="head"><div><h1><?= $object ? 'Workspace Object' : 'Buat Object Instance' ?></h1><p class="muted"><?= $object ? esc($object['name']) . ' · ' . esc($object['status']) : 'Simpan pengaturan awal untuk membuat Object Draft.' ?></p></div><a href="<?= site_url('admin/objects') ?>">Kembali ke Object Library</a></div>
+<?php if ($isTwoStep): ?>
+<nav class="object-workspace-nav" aria-label="Tahap authoring Object">
+<a href="<?= site_url('admin/objects/' . $object['id'] . '/edit?step=settings') ?>" class="<?= $workspaceStep === 'settings' ? 'active' : '' ?>" <?= $workspaceStep === 'settings' ? 'aria-current="step"' : '' ?>><span>01</span> Pengaturan Object</a>
+<a href="<?= site_url('admin/objects/' . $object['id'] . '/edit?step=data') ?>" class="<?= $workspaceStep === 'data' ? 'active' : '' ?>" <?= $workspaceStep === 'data' ? 'aria-current="step"' : '' ?>><span>02</span> Kelola Data</a>
+</nav>
+<?php endif; ?>
 <?php if ($m = session()->getFlashdata('error')): ?><p class="error"><?= esc($m) ?></p><?php endif; ?>
 <?php if ($object && $affectedPages): ?><div class="warning"><strong>Halaman terdampak:</strong><ul><?php foreach ($affectedPages as $p): ?><li><?= esc($p['title']) ?> — /<?= esc($p['slug']) ?> (<?= esc($p['status']) ?>)</li><?php endforeach; ?></ul>Perubahan instance reusable memengaruhi seluruh placement.</div><?php endif; ?>
 <form id="object-config-form" method="post" action="<?= $object ? site_url('admin/objects/' . $object['id']) : site_url('admin/objects') ?>">
 <?= csrf_field() ?>
+<div id="object-settings-identity" class="<?= $workspaceStep === 'data' ? 'workspace-hidden' : '' ?>">
 <div class="field"><label for="name">Nama Object</label><input id="name" name="name" maxlength="180" required value="<?= esc(old('name', $object['name'] ?? '')) ?>"></div>
 <div class="field"><label for="object_type_id">Jenis Object</label><select id="object_type_id" name="object_type_id" required <?= $object ? 'disabled' : '' ?>><option value="">Pilih jenis</option><?php foreach ($types as $t): ?><option value="<?= $t['id'] ?>" data-code="<?= esc($t['code']) ?>" <?= (string) old('object_type_id', $object['object_type_id'] ?? '') === (string) $t['id'] ? 'selected' : '' ?>><?= esc($t['name']) ?></option><?php endforeach; ?></select><?php if ($object): ?><input type="hidden" name="object_type_id" value="<?= $object['object_type_id'] ?>"><p class="hint">Jenis tidak dapat diubah setelah instance dibuat.</p><?php endif; ?></div>
+</div>
+<input type="hidden" name="workspace_step" id="workspace_step" value="<?= esc($workspaceStep) ?>">
+<?php if ($object): ?><input type="hidden" name="config_version" value="<?= (int) ($configVersion ?? $object['config_version']) ?>"><?php endif; ?>
 <div id="object-config-fields" class="object-config-fields" aria-live="polite"></div>
 <input type="hidden" id="config_json" name="config_json" value="">
 <?php if ($object && $affectedPages): ?><label class="check"><input type="checkbox" name="confirm_impact" value="1"> Saya telah meninjau halaman terdampak.</label><?php endif; ?>
-<div class="actions"><button class="primary" type="submit">Simpan</button><a href="<?= site_url('admin/objects') ?>">Batal</a></div>
+<div class="actions"><button class="primary" type="submit"><?= $workspaceStep === 'data' ? 'Simpan Data' : ($isTwoStep ? 'Simpan Pengaturan' : 'Simpan Object') ?></button><a href="<?= site_url('admin/objects') ?>">Tutup Workspace</a></div>
 </form>
 </section>
 <style>
 .object-form .object-config-fields{border-top:1px solid #e4ebe6;margin-top:20px;padding-top:4px}
+.object-form .workspace-hidden{display:none!important}
+.object-form .object-workspace-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid #dfe8e2;padding-bottom:12px}
+.object-form .object-workspace-nav a{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d9e4dc;border-radius:10px;text-decoration:none;color:#355344;background:#fff}
+.object-form .object-workspace-nav a.active{border-color:#4c9472;background:#edf7f0;color:#14583f;font-weight:700}
+.object-form .object-workspace-nav a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e4eee7;font-size:.75rem}
 .object-form .config-section{background:#fff;border:1px solid #e1e9e4;border-radius:12px;padding:16px;margin:16px 0}
 .object-form .config-section h2{font-size:1rem;margin:0 0 12px}
 .object-form .config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -53,6 +72,9 @@ $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
  if(!form||!host||!typeSelect||!hidden)return;
  const initialType=<?= json_encode($initialType, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
  const initialConfig=<?= json_encode($configData, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
+ const workspaceStep=<?= json_encode($workspaceStep, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
+ const twoStepTypes=['datatable','chart','statistic','calendar','google_drive_album','faq','document_library','video_gallery','announcement','testimonial','card_collection'];
+ let dirty=false,submitting=false;
  const schemas={
   cta_button:{fields:[['label','Label tombol'],['url','URL tujuan','url']]},
   datatable:{fields:[],repeaters:[{key:'columns',title:'Kolom tabel',fields:[['key','Kunci data'],['label','Judul kolom']]},{key:'rows',title:'Baris data',fields:[['__row','Data baris (pisahkan nilai dengan TAB)']]}]},
@@ -89,11 +111,13 @@ $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
  function render(type,config){
   host.replaceChildren();
   if(!schemas[type]){const p=document.createElement('p');p.className='hint';p.textContent='Pilih jenis Object untuk menampilkan konfigurasi.';host.append(p);return;}
-  const base=section('Konten umum');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
-  common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
-  const schema=schemas[type];
-  if(schema.fields?.length){const s=section('Pengaturan');const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
-  (schema.repeaters||[]).forEach(rep=>{
+  const schema=schemas[type],twoStep=twoStepTypes.includes(type);
+  if(!twoStep||workspaceStep==='settings'){
+   const base=section('Identitas dan tampilan');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
+   common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
+   if(schema.fields?.length){const s=section('Pengaturan Object');const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
+  }
+  if(!twoStep||workspaceStep==='data')(schema.repeaters||[]).forEach(rep=>{
    const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);
    const rows=Array.isArray(config[rep.key])?config[rep.key]:[];
    const add=(data={})=>{
@@ -114,7 +138,7 @@ $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
  function currentType(){const opt=typeSelect.options[typeSelect.selectedIndex];return opt?.dataset.code||initialType;}
  function collect(){
   const type=currentType(),schema=schemas[type];if(!schema)return {};
-  const out={};host.querySelectorAll('.config-section').forEach(sec=>{
+  const out=JSON.parse(JSON.stringify(initialConfig||{}));host.querySelectorAll('.config-section').forEach(sec=>{
    const repeater=sec.querySelector('[data-repeater]');
    if(repeater){
     const key=repeater.dataset.repeater;out[key]=[...repeater.children].map(item=>{
@@ -126,10 +150,17 @@ $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
   return out;
  }
  typeSelect.addEventListener('change',()=>render(currentType(),{}));
+ form.addEventListener('input',()=>{dirty=true;});
+ form.addEventListener('change',()=>{dirty=true;});
+ window.addEventListener('beforeunload',event=>{if(dirty&&!submitting){event.preventDefault();event.returnValue='';}});
+ document.querySelectorAll('.object-workspace-nav a').forEach(link=>link.addEventListener('click',event=>{
+  if(dirty&&!window.confirm('Perubahan pada tahap ini belum disimpan. Tinggalkan tahap dan buang perubahan tersebut?'))event.preventDefault();
+ }));
  form.addEventListener('submit',event=>{
   const type=currentType(),config=collect();
   if(type==='datatable'&&Array.isArray(config.columns)&&config.columns.length&&Array.isArray(config.rows)&&config.rows.some(row=>Object.keys(row).length!==config.columns.length)){event.preventDefault();alert('Jumlah nilai pada setiap baris harus sama dengan jumlah kolom.');return;}
   hidden.value=JSON.stringify(config);
+  submitting=true;
  });
  render(initialType,initialConfig);
 })();
