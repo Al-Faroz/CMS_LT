@@ -260,3 +260,8 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 ### Evidence terbaru — CI #727
 - PHP 8.2 dan PHP 8.4: masing-masing 80 tests / 451 assertions — Pass.
 - TC-OBJ-060–063 termasuk dalam suite. Browser acceptance untuk TC-OBJ-040–051 dan TC-OBJ-057 tetap Not Run.
+
+
+### Evidence terbaru — CI #736
+- Setelah update register 107 skenario, CI #736 sukses pada PHP 8.2 dan PHP 8.4.
+- Browser acceptance masih terpisah dan belum dinyatakan lulus.
