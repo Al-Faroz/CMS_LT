@@ -60,6 +60,6 @@ class Objects extends BaseController
  }
  private function affectedPages(int $id): array {
   $db=db_connect();if(!$db->tableExists('page_block_object_refs')||!$db->tableExists('page_blocks'))return [];
-  return $db->table('page_block_object_refs r')->select('DISTINCT p.id,p.title,p.slug,p.status')->join('page_blocks b','b.id=r.page_block_id')->join('pages p','p.id=b.page_id')->where('r.object_instance_id',$id)->where('p.deleted_at',null)->orderBy('p.title')->get()->getResultArray();
+  return $db->table('page_block_object_refs r')->distinct()->select('p.id, p.title, p.slug, p.status')->join('page_blocks b','b.id=r.page_block_id')->join('pages p','p.id=b.page_id')->where('r.object_instance_id',$id)->where('p.deleted_at',null)->orderBy('p.title','ASC')->get()->getResultArray();
  }
 }
