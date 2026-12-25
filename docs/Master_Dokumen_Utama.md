@@ -344,3 +344,9 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - GitHub Actions run #105 pada commit `efc15cbc2bef306e8c0554b6e643280da808e3e5`: **success**.
 - PHP 8.2.37 dan PHP 8.4.29 masing-masing: **9 tests / 22 assertions lulus**; Composer validation dan install lockfile berhasil.
 - Ini membuktikan suite CI dan route protection yang tersedia lulus. Eksekusi SQL 002 dan verifikasi event pada database lokal masih menunggu.
+
+
+### Penyesuaian akhir Audit Log — 25 Desember 2026
+- Waktu pencatatan event ditulis eksplisit oleh aplikasi dalam UTC agar konsisten dengan timestamp login Identity.
+- Normalisasi nilai email kosong diperbaiki agar metadata perubahan akun tidak menandai email sebagai berubah ketika tetap kosong.
+- Perubahan lanjutan dikirim pada commit `6b7bf94` dan `6b5bae1`; CI untuk commit terakhir masih menunggu.
