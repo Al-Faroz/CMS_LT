@@ -23,6 +23,7 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->post('navigation/menu/(:num)', 'Navigation::saveMenu/$1', ['filter' => 'permission:navigation.update']);
     $routes->post('navigation/submenu', 'Navigation::saveSubmenu', ['filter' => 'permission:navigation.create']);
     $routes->post('navigation/submenu/(:num)', 'Navigation::saveSubmenu/$1', ['filter' => 'permission:navigation.update']);
+    $routes->post('navigation/tree', 'Navigation::saveTree', ['filter' => 'permission:navigation.reorder']);
     $routes->post('navigation/(:segment)/(:num)/status', 'Navigation::changeStatus/$1/$2', ['filter' => 'permission:navigation.update']);
     $routes->post('navigation/(:segment)/(:num)/delete', 'Navigation::delete/$1/$2', ['filter' => 'permission:navigation.delete']);
     $routes->post('navigation/(:segment)/(:num)/restore', 'Navigation::restore/$1/$2', ['filter' => 'permission:navigation.restore']);
