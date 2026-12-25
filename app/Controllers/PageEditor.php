@@ -65,6 +65,45 @@ class PageEditor extends BaseController
         ]);
     }
 
+    /**
+     * Return a safe server-rendered preview for one active reusable Object.
+     * This endpoint is read-only and uses the same renderer as the public page.
+     */
+    public function objectPreview(int $objectId)
+    {
+        $db = db_connect();
+        if (! $db->tableExists('object_instances') || ! $db->tableExists('object_types')) {
+            return $this->response->setStatusCode(503)->setJSON([
+                'status' => 'error',
+                'message' => 'Schema Object Library belum tersedia.',
+            ]);
+        }
+
+        $instance = $db->table('object_instances oi')
+            ->select('oi.id, oi.name, oi.config_json, ot.code AS type_code')
+            ->join('object_types ot', 'ot.id = oi.object_type_id')
+            ->where('oi.id', $objectId)
+            ->where('oi.status', 'active')
+            ->where('oi.deleted_at', null)
+            ->where('ot.is_enabled', 1)
+            ->get()->getRowArray();
+
+        if (! $instance) {
+            return $this->response->setStatusCode(404)->setJSON([
+                'status' => 'error',
+                'message' => 'Object tidak tersedia, tidak Aktif, atau telah dihapus.',
+            ]);
+        }
+
+        $html = (new \\App\\Libraries\\Pages\\PublicObjectRenderer())->render($instance);
+
+        return $this->response->setJSON([
+            'status' => 'ok',
+            'html' => $html,
+            'empty' => $html === '',
+        ]);
+    }
+
     public function save(int $pageId): RedirectResponse
     {
         $db = db_connect();
