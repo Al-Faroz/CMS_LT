@@ -522,3 +522,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Explicitly documented provider boundaries: no Drive folder sync, Media Library upload, provider validation, or automatic video embed.
 - Added `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; CI verification pending.
 - No schema, SQL, Migration, Seeder, dependency, or production data changes.
+
+
+## 2026-12-25 — OA-06 single-step object authoring
+- Added dedicated one-screen authoring guidance and fields for CTA Button, Internal Embed, and HTML Embed.
+- Added basic client-side required-content checks; server-side `ObjectConfigValidator` remains authoritative.
+- Internal Embed guidance documents same-origin relative paths or HTTPS; HTML Embed continues through existing `RichTextSanitizer` before persistence.
+- Confirmed the three types remain one-step and do not display the two-step workspace navigation.
+- Added `tests/unit/SingleStepObjectWorkspaceContractTest.php`; CI verification pending.
+- No schema, SQL, Migration, Seeder, dependency, or production data changes.
