@@ -623,3 +623,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Object Authoring: strict calendar datetime validation
 - Kalender kini memvalidasi komponen jam dan offset ISO selain tanggal; regression test ditambahkan untuk nilai tidak valid dan valid.
 - CI menunggu.
+
+
+## 2026-12-25 — Object Authoring: statistic source requirement
+- Sumber/definisi metrik Statistik diwajibkan saat aktivasi, tanpa menghalangi penyimpanan Draft parsial. Regression test ditambahkan.
+- CI menunggu.
