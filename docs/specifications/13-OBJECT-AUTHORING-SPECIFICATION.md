@@ -158,5 +158,19 @@ Urutan teknis dapat disesuaikan bila dependency aktual mengharuskan; perubahan u
 
 Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library interaktif, recurring calendar, penjadwalan pengumuman, moderasi/consent testimoni, file upload khusus, dan pagination server-side untuk dataset besar bukan otomatis bagian pemisahan step. Perubahan dari JSON ke tabel relasional tidak boleh dilakukan tanpa ADR dan SQL langsung terpisah. Field rinci/provider allowlist/limit item dapat berkembang melalui versi spesifikasi dan test terkait.
 
-## 11. Riwayat
-- 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik; implementasi masih perlu dikerjakan dan diuji.
+## 11. Status implementasi OA-01
+
+**Implemented in repository; automated CI and local verification pending.**
+
+- Validator server-side: `app/Libraries/Objects/ObjectConfigValidator.php`.
+- Integrasi penyimpanan Draft/edit dan aktivasi: `app/Controllers/Objects.php`.
+- HTML Embed melewati `RichTextSanitizer` sebelum disimpan; hasil sanitasi divalidasi ulang ketika aktivasi.
+- Konfigurasi Datatable lama dengan kolom `name`/scalar dan baris positional dinormalisasi ke stable key. Key tak dikenal pada baris ditolak; nilai dan key legacy lain dipertahankan.
+- Validasi mencakup 14 type, struktur koleksi, batas item, teks, URL HTTPS/path lokal, host Google Drive, pasangan data, tanggal kalender, serta persyaratan aktivasi.
+- Form memulihkan `config_json` dari old input ketika validasi gagal.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- Unit/contract test ditambahkan pada `tests/unit/ObjectConfigValidatorTest.php` dan `tests/unit/ObjectConfigControllerContractTest.php`; status test mengikuti hasil CI dan verifikasi lokal.
+
+## 12. Riwayat
+- 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik.
+- 25-12-2026: OA-01 validator dan kompatibilitas konfigurasi lama diimplementasikan; menunggu CI dan uji lokal.
