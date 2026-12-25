@@ -132,17 +132,17 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $result = $this->validator->validate('datatable', [
             'columns' => [
                 ['key' => 'NAMA', 'label' => 'Nama'],
-                ['key' => 'NAMA', 'label' => 'Nama Kedua'],
+                ['key' => 'Nama ', 'label' => 'Nama Kedua'],
             ],
             'rows' => [
-                ['NAMA' => 'Nilai lama'],
+                ['NAMA' => 'Nilai pertama', 'Nama ' => 'Nilai kedua'],
             ],
         ]);
 
         $this->assertTrue($result['valid'], json_encode($result['errors']));
         $this->assertSame('nama', $result['config']['columns'][0]['key']);
         $this->assertSame('nama_kedua', $result['config']['columns'][1]['key']);
-        $this->assertSame('Nilai lama', $result['config']['rows'][0]['nama']);
+        $this->assertSame(['nama' => 'Nilai pertama', 'nama_kedua' => 'Nilai kedua'], $result['config']['rows'][0]);
     }
 
     public function testChartRequiresNumericSeriesMatchingCategoryCount(): void
