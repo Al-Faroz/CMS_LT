@@ -15,6 +15,8 @@ Catat perubahan status keputusan. Dokumen ini tidak menggantikan isi ADR/TDR. Ba
 | 22-12-2026 | TDR-004 / DEP-024 | Runtime support review | PHP 8.2 adalah compatibility floor lokal, tetapi security support upstream berakhir 31-12-2026. PHPUnit 11.5.x kompatibel PHP 8.2 namun hanya Life Support; target upgrade PHP 8.4.1+/PHPUnit 13.5.x. | Rekomendasi teknis; bukan perubahan batas lokal yang ditetapkan pemilik |
 | 22-12-2026 | TDR-012–TDR-014 | Accepted | SEO V1 otomatis, Trash/restore/purge, dan Navigation target model | Disetujui pemilik proyek |
 
+| 25-12-2026 | ADR-022 | Accepted | Pola authoring 1 Step untuk 3 Object dan 2 Step untuk 11 Object; pemisahan Pengaturan/Kelola Data dalam satu instance; config_json tetap kontrak saat ini | Pemilik proyek |
+
 ## Catatan status
 
 - Rekomendasi teknis tetap berstatus rekomendasi sampai pemilik menyetujuinya secara eksplisit.
@@ -23,4 +25,3 @@ Catat perubahan status keputusan. Dokumen ini tidak menggantikan isi ADR/TDR. Ba
 - Tidak ada baris changelog ini yang menyatakan package sudah terpasang atau implementasi telah diuji.
 
 
-| 25-12-2026 | ADR-022 | Accepted | Pola authoring 1 Step untuk 3 Object dan 2 Step untuk 11 Object; pemisahan Pengaturan/Kelola Data dalam satu instance; config_json tetap kontrak saat ini | Pemilik proyek |
