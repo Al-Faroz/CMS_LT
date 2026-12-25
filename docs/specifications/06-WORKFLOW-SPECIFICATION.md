@@ -155,3 +155,22 @@ Setiap WF memiliki test untuk jalur sukses, permission denied, validasi gagal, k
 - Slug otomatis saat Page dibuat, editable, tidak berubah otomatis saat title berubah.
 - Canonical otomatis dari base URL + slug; robots otomatis berdasarkan status.
 - Open Graph Title/Description mengikuti SEO metadata; OG Image dipilih manual; X Card mengikuti Open Graph.
+
+## 16. WF-016 — Object authoring satu tahap
+
+1. Pengelola memilih CTA Button, Embed Internal, atau Embed HTML.
+2. Sistem menampilkan satu form dengan field umum dan field jenis.
+3. Browser memberi validasi awal; server memvalidasi ulang.
+4. Simpan membuat/memperbarui satu Object Instance dan menulis Audit Event sesuai aturan transaksi.
+5. Preview memakai data tersimpan; instance tetap mengikuti lifecycle Draft/Aktif/Nonaktif.
+
+## 17. WF-017 — Object authoring dua tahap
+
+1. Pengelola memilih satu dari 11 jenis two-step dan mengisi Pengaturan Object.
+2. Saat create, sistem menyimpan instance Draft setelah konfigurasi minimum valid; tidak membuat placement.
+3. Sistem membuka Kelola Data pada instance yang sama.
+4. Pengelola menambah/mengubah/menghapus item individual; setiap operasi memvalidasi payload, versi, permission, audit, dan transaksi.
+5. Pengelola dapat kembali ke Pengaturan tanpa kehilangan item yang sudah tersimpan.
+6. Aktivasi hanya berhasil setelah validator konfigurasi dan data jenis tersebut lulus.
+7. Untuk instance Aktif yang sudah dipakai, sistem menampilkan halaman terdampak dan meminta konfirmasi sebelum perubahan disimpan.
+8. Konflik versi ditolak dengan pesan pemulihan; jangan menimpa data bersamaan secara diam-diam.
