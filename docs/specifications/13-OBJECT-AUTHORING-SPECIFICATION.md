@@ -263,3 +263,8 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Item Pengumuman kini mendukung field tanggal opsional `date` dengan format `YYYY-MM-DD` atau ISO datetime.
 - Tanggal divalidasi server-side; tanggal kalender yang tidak mungkin ditolak. Renderer menampilkan tanggal melalui elemen `<time datetime>` dan mempertahankan tautan terkait yang aman.
 - Tanggal bersifat metadata publikasi; tidak mengubah status item, tidak menambahkan penjadwalan, dan tidak mengubah lifecycle Object.
+
+
+### Revisi OA-04 — pencegahan nilai sintetis Grafik
+- Aksi tambah kategori dan tambah seri tidak lagi mengisi angka `0` secara otomatis. Sel baru dikosongkan agar pengelola memasukkan nilai aktual.
+- Validasi numerik server-side tetap menolak nilai kosong saat konfigurasi diaktifkan; tidak ada angka contoh yang tersimpan sebagai data.
