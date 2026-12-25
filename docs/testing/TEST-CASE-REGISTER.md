@@ -185,3 +185,14 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
 - CI workflow belum selesai/terverifikasi. TC-OBJ-044–047 tetap Not Run sampai workflow memberi bukti.
 - Browser/MariaDB acceptance belum dilakukan.
+
+
+| TC-OBJ-048 | FR-066, FR-072 | CTA Button | Form satu layar menyimpan label dan URL tujuan; field wajib diperiksa di browser dan server | Contract/UI | P0 | Not Run |
+| TC-OBJ-049 | FR-066, FR-072 | Embed Internal | Form satu layar menerima path relatif satu-origin atau HTTPS; URL tidak aman ditolak server | Contract/UI | P0 | Not Run |
+| TC-OBJ-050 | FR-066, FR-072 | Embed HTML | Form satu layar mengirim konten untuk sanitasi server; markup berbahaya tidak lolos sanitizer | Contract/Unit | P0 | Not Run |
+| TC-OBJ-051 | FR-066, FR-072 | Single-step Objects | Ketiga jenis tidak menampilkan navigasi dua tahap dan tetap memakai satu form/workspace | Contract/UI | P0 | Not Run |
+
+### Evidence OA-06 — Pending
+- Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`.
+- CI workflow belum selesai/terverifikasi. TC-OBJ-048–051 tetap Not Run sampai workflow memberi bukti.
+- Browser acceptance belum dilakukan.
