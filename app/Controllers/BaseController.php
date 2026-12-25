@@ -59,6 +59,7 @@ abstract class BaseController extends Controller
             ['label' => 'Dashboard', 'url' => 'admin', 'permission' => 'dashboard.view', 'key' => 'dashboard'],
             ['label' => 'Halaman', 'url' => 'admin/pages', 'permission' => 'pages.view', 'key' => 'pages'],
             ['label' => 'Navigasi', 'url' => 'admin/navigation', 'permission' => 'navigation.view', 'key' => 'navigation'],
+            ['label' => 'Object Library', 'url' => 'admin/objects', 'permission' => 'objects.view', 'key' => 'objects'],
             ['label' => 'Pengguna', 'url' => 'admin/users', 'permission' => 'accounts.view', 'key' => 'users'],
             ['label' => 'Hak Akses', 'url' => 'admin/roles', 'permission' => 'roles.manage', 'key' => 'roles'],
             ['label' => 'Audit Log', 'url' => 'admin/audit', 'permission' => 'audit.view', 'key' => 'audit'],
@@ -71,7 +72,7 @@ abstract class BaseController extends Controller
             }
         }
 
-        $permissionCodes = array_values(array_filter(array_unique(array_merge(array_column($candidates, 'permission'), ['pages.create', 'navigation.create', 'navigation.update', 'navigation.delete', 'navigation.restore', 'navigation.reorder'])), static fn (string $code): bool => $permission->allows($userId, $code)));
+        $permissionCodes = array_values(array_filter(array_unique(array_merge(array_column($candidates, 'permission'), ['pages.create', 'navigation.create', 'navigation.update', 'navigation.delete', 'navigation.restore', 'navigation.reorder', 'objects.create', 'objects.update', 'objects.delete', 'objects.restore', 'objects.purge'])), static fn (string $code): bool => $permission->allows($userId, $code)));
         $contentData = array_merge($data, [
             'permissionCodes' => $permissionCodes,
         ]);
