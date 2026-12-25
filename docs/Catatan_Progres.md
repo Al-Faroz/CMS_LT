@@ -506,3 +506,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - CI untuk perubahan ini belum selesai pada saat pencatatan.
 - Tidak mengklaim audit aktif sebelum SQL 002 berhasil dieksekusi dan alur pencatatan diuji.
 - Audit Log tidak menyediakan edit/hapus melalui UI. Pembatasan perubahan langsung oleh DBA/database administrator berada di luar kontrol aplikasi.
+
+
+### Hasil CI Audit Log V1
+- Run #105, commit `efc15cbc2bef306e8c0554b6e643280da808e3e5`: **success**.
+- PHP 8.2.37: **9 tests / 22 assertions lulus**.
+- PHP 8.4.29: **9 tests / 22 assertions lulus**.
+- Composer validation dan install lockfile berhasil pada kedua runtime.
+- SQL 002 belum dilaporkan dijalankan pada MariaDB lokal; pencatatan event aktual masih perlu verifikasi manual.
