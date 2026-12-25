@@ -514,3 +514,9 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - PHP 8.4.29: **9 tests / 22 assertions lulus**.
 - Composer validation dan install lockfile berhasil pada kedua runtime.
 - SQL 002 belum dilaporkan dijalankan pada MariaDB lokal; pencatatan event aktual masih perlu verifikasi manual.
+
+
+### Penyesuaian akhir Audit Log
+- Timestamp event diisi eksplisit dengan UTC dari aplikasi.
+- Perbandingan perubahan email menormalkan NULL menjadi string kosong untuk menghindari false positive.
+- Commit: `6b7bf94`, `6b5bae1`. CI untuk commit terakhir masih queued saat pencatatan.
