@@ -699,3 +699,7 @@ Regression test `ObjectPreviewContractTest` sebelumnya memicu `Undefined variabl
 
 ### OA-07 — status verifikasi otomatis, 25 Desember 2026
 Pemilik mengonfirmasi PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67 **66 tests / 398 assertions — OK**. GitHub Actions run #610 pada PHP 8.2 dan PHP 8.4 berhasil: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629. TC-OBJ-052–056 berstatus Pass; TC-OBJ-057 tetap Not Run sampai acceptance browser untuk keyboard, screen reader, responsive, dan visual selesai. Dengan demikian automated verification OA-07 Pass, tetapi acceptance OA-07 belum ditutup.
+
+
+### Koreksi runtime Object Workspace — 25 Desember 2026
+Pemeriksaan terhadap screenshot Kelola Data menemukan kegagalan JavaScript bersama: fungsi `render()` pada `app/Views/objects/form.php` tidak memiliki penutup sebelum deklarasi `renumber()`. Parser gagal sehingga editor tidak diinisialisasi dan area konfigurasi kosong. Penutup fungsi ditambahkan pada commit `747e6653fd7dfac6b119a26b11b945220eb95259`. Perbaikan source belum dianggap terverifikasi sampai CI, PHPUnit, dan browser acceptance lokal berhasil. Jangan menandai OA-07 selesai berdasarkan test kontrak lama saja.
