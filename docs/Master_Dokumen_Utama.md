@@ -287,3 +287,10 @@ Satu unit dokumentasi selesai bila:
 - Baseline lingkungan lokal lengkap: **XAMPP Control Panel v3.3.0 / PHP 8.2.12 / MariaDB 10.4.32**.
 - SQL Identity V1 telah menghindari collation `utf8mb4_0900_ai_ci` dan memakai `utf8mb4_unicode_ci`. Ini mengatasi incompatibility collation yang dilaporkan, tetapi belum membuktikan seluruh script berhasil pada MariaDB 10.4.32. Tunggu hasil import ulang sebelum menyatakan schema siap.
 - MariaDB lokal 10.4.32 adalah fakta lingkungan development, bukan perubahan otomatis terhadap baseline target production MySQL 8.4 LTS.
+
+
+### Verifikasi lokal Identity V1 — 25 Desember 2026
+- Pengguna melaporkan berhasil membuka `http://localhost/cms_lt/index.php/admin` dan melihat halaman **Area Pengelola** dengan sapaan akun **FajriAR** serta kontrol Keluar.
+- Tampilan tersebut membuktikan bahwa pada lingkungan lokal, akun berhasil diautentikasi, sesi dikenali, dan akses ke route admin dengan permission dashboard berhasil diberikan.
+- Ini merupakan verifikasi alur login dan akses dasar secara manual. Belum membuktikan seluruh permission, throttling, logout, pengelolaan akun/role, audit log, atau keamanan produksi.
+- Eksekusi SQL Identity V1 dan provisioning akun administrator dianggap telah berhasil pada database lokal berdasarkan keberhasilan akses admin; detail seluruh tabel/record belum diaudit secara terpisah.
