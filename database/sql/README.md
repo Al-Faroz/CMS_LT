@@ -111,3 +111,10 @@ SELECT COUNT(*) AS total_placements FROM page_block_object_refs;
 ```
 
 Hasil awal yang diharapkan: 14 jenis, 0 instance, 0 placement.
+
+
+## 008 — Page Editor Object Placement
+- Jalankan setelah `007_object_library_schema.sql` pada database `cms_lt`.
+- Memperluas constraint `page_blocks.block_type` agar menerima `objectReference` selain `richText`.
+- Tidak menambah tabel atau data; relasi placement memakai `page_block_object_refs` dari SQL 007.
+- Verifikasi: jumlah block `objectReference` dan jumlah relasi placement.
