@@ -473,3 +473,10 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - PHP 8.4.29: **9 tests / 20 assertions lulus**.
 - Composer validation dan install lockfile berhasil pada kedua matrix.
 - Cakupan CI belum menguji operasi CRUD dan penyimpanan permission terhadap database lokal; verifikasi manual pengguna tetap diperlukan.
+
+
+## 2026-12-25 — Verifikasi lokal pembuatan akun Pengelola Konten
+- Pengguna melaporkan pembuatan akun baru berhasil melalui Manajemen Pengguna.
+- Screenshot memperlihatkan notifikasi sukses dan akun Operator-1 tersimpan dengan role Pengelola Konten, status Aktif, dan email tercatat.
+- Status: **pembuatan akun + assignment role berhasil diverifikasi secara manual** pada lingkungan lokal.
+- Belum diverifikasi: login menggunakan akun baru, pembatasan permission pada setiap modul, perubahan data akun, dan aktivasi/nonaktivasi.
