@@ -122,3 +122,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Tidak memasukkan halaman dummy. Setelah schema dibuat, daftar halaman kosong adalah keadaan yang benar sampai pengelola membuat konten nyata.
 - Page Manager dan Navigation Manager tetap modul terpisah. Jangan menambahkan target navigasi sebelum integrasi Page/Navigation dikerjakan.
 - Jangan menyatakan Page Manager accepted hanya dari CI; wajib menunggu eksekusi SQL lokal dan uji CRUD/status/Trash oleh pemilik.
+
+
+## Catatan pelaksanaan Page Editor V1
+- Penyimpanan Page Blocks harus memakai SQL langsung berurutan `004_page_blocks_schema.sql`; dilarang memakai Migration/Seeder.
+- HTML Teks Kaya wajib disanitasi di server sebelum disimpan. Jangan menganggap validasi browser/CKEditor cukup.
+- Konten lama harus tetap utuh jika penyimpanan gagal; perubahan susunan blok dilakukan dalam transaksi.
+- CKEditor Cloud CDN memerlukan license key. Simpan key hanya di `.env`/environment deployment, jangan commit atau kirim melalui chat. Jangan memakai GPL key pada Cloud CDN atau beralih ke GPL/self-hosted tanpa keputusan lisensi eksplisit.
+- Jangan menyatakan Page Editor selesai sebelum SQL 004, license gate, save/reload, sanitasi, urutan blok, dan akses role diuji lokal.
