@@ -547,3 +547,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Fixed `ObjectPreviewContractTest` assertion to search for the literal `$html` token instead of interpolating an undefined PHP variable.
 - Root cause was a double-quoted test expectation; production preview controller was not implicated by this error.
 - Local PHPUnit and CI rerun evidence is pending; OA-07 acceptance remains open.
+
+
+## 2026-12-25 — OA-07 automated verification passed
+- Owner confirmed local PHP 8.2.12 / PHPUnit 10.5.67: 66 tests / 398 assertions — OK.
+- GitHub Actions run #610 passed on PHP 8.2 and PHP 8.4: https://github.com/Al-Faroz/CMS_LT/actions/runs/51790764629.
+- TC-OBJ-052–056 marked Pass; TC-OBJ-057 remains Not Run pending browser accessibility/responsive/visual acceptance.
