@@ -750,3 +750,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI run #665 lulus pada PHP 8.2 dan PHP 8.4 setelah koreksi sintaks renderer.
 - Penyempurnaan Pengumuman menambahkan tanggal item opsional (`date`), validasi tanggal, tampilan semantik `<time>`, dan regression test. Fitur ini tidak menetapkan status moderasi atau penjadwalan.
 - CI untuk perubahan tanggal Pengumuman masih menunggu hasil run terbaru. Browser acceptance dan verifikasi lokal pemilik tetap belum diklaim.
+
+
+### Koreksi integritas data Object — 25 Desember 2026
+- Editor Grafik tidak lagi mengisi nilai `0` otomatis saat kategori/seri baru ditambahkan. Nilai baru dibiarkan kosong sampai pengelola mengisi data aktual; validasi aktivasi tetap menjadi otoritas.
+- Regression contract memastikan perilaku tersebut. CI untuk rangkaian perubahan Pengumuman/Grafik masih perlu diperiksa.
