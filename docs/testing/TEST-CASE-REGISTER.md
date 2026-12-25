@@ -152,3 +152,14 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - PHP 8.2.37 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
 - PHP 8.4.29 / PHPUnit 10.5.67: **47 tests, 289 assertions — Pass**.
 - Evidence covers automated unit/contract suite; browser verification remains pending.
+
+| TC-OBJ-036 | FR-067, FR-072 | Datatable | Definisi kolom memakai stable key unik; tambah dan reorder kolom mempertahankan nilai baris berdasarkan key | Contract/UI | P0 | Pass |
+| TC-OBJ-037 | FR-066, FR-072 | Datatable | Grid Kelola Data mendukung tambah, edit sel, hapus, dan reorder baris; empty state jujur | Contract/UI | P0 | Pass |
+| TC-OBJ-038 | FR-067, FR-072 | Datatable | Rename key yang digunakan meminta konfirmasi dan memindahkan nilai semua baris ke key baru | Contract/UI | P0 | Pass |
+| TC-OBJ-039 | FR-067, FR-072 | Datatable | Remove key yang digunakan meminta konfirmasi dan menghapus nilai terkait; validasi menolak key duplikat atau baris tidak lengkap saat submit | Contract/Unit | P0 | Pass |
+
+### Evidence OA-03 — CI run 555
+- Workflow: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788956615
+- PHP 8.2.37 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
+- PHP 8.4.29 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
+- Evidence covers automated unit/contract suite; local browser/MariaDB acceptance remains pending.
