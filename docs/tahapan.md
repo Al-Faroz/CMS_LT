@@ -200,8 +200,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 
 ## Tahap 7A — Object Authoring V1 (perubahan plan 25 Desember 2026)
-**Status: Spesifikasi disetujui; implementasi belum dimulai/accepted.**
-1. OA-01 Kontrak schema per jenis, validator server-side, normalisasi, dan kompatibilitas konfigurasi lama.
+**Status: OA-01 source dan unit/contract test telah diimplementasikan; CI dan verifikasi lokal menunggu. OA-02–OA-07 belum dimulai.**
+1. OA-01 **Implemented / Verification Pending** — validator server-side 14 jenis, normalisasi Datatable legacy, validasi draft/aktivasi, URL/date/collection rules, sanitasi HTML, dan pemulihan input. No schema/SQL changes.
 2. OA-02 Workspace 1 Step/2 Step, navigasi Pengaturan/Kelola Data, state simpan, permission, dan unsaved handling.
 3. OA-03 Datatable: stable column key, grid CRUD baris, perubahan kolom dengan pemetaan aman, concurrency.
 4. OA-04 Koleksi data: Grafik, Statistik, Kalender, FAQ, Pengumuman, Testimoni, Card Collection.
