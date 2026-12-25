@@ -134,7 +134,8 @@ class Users extends BaseController
             return redirect()->back()->withInput()->with('error', 'Username atau email sudah digunakan akun lain.');
         }
 
-        $passwordChanged = $data['password'] !== '';\n        $db->transStart();
+        $passwordChanged = $data['password'] !== '';
+        $db->transStart();
         $update = [
             'username' => $data['username'],
             'email' => $data['email'] !== '' ? $data['email'] : null,
