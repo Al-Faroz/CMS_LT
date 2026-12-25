@@ -45,7 +45,7 @@ class PublicObjectRenderer
             case 'cta_button':
                 $url = $this->safeUrl((string) ($config['url'] ?? ''));
                 if ($url !== '') {
-                    $html .= '<p><a class="object-cta" href="' . esc($url) . '">' .
+                    $html .= '<p><a class="object-cta" href="' . esc($url) . '" rel="noopener noreferrer">' .
                         esc((string) ($config['label'] ?? 'Selengkapnya')) . '</a></p>';
                 }
                 break;
@@ -151,7 +151,7 @@ class PublicObjectRenderer
             case 'internal_embed':
                 $url = $this->safeUrl((string) ($config['url'] ?? ''));
                 if ($url !== '') {
-                    $html .= '<p><a href="' . esc($url) . '">Buka konten terkait</a></p>';
+                    $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">Buka konten terkait</a></p>';
                 }
                 break;
 
