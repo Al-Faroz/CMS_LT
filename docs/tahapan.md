@@ -171,3 +171,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - CI run #268 pada commit `e5c11a7` **success**: PHP 8.2 dan PHP 8.4 masing-masing **14 tests / 45 assertions**.
 - Perubahan Dashboard V1 yang sudah tervalidasi CI meliputi shared shell, permission-aware sidebar/quick links, shortcut Buat Halaman, data ringkasan aktual, dan responsive sidebar desktop/mobile.
 - Dashboard V1 siap untuk verifikasi browser lokal. Belum ada klaim visual acceptance sampai pemilik menguji desktop dan mobile.
+
+
+## Tahap 8 — Navigation Manager V1
+**Status: Implementasi awal di main; menunggu SQL dan pengujian lokal.**
+- SQL 006 membuat tabel Menu dan Submenu tanpa data contoh.
+- UI awal mendukung tree, target Page/internal/external HTTPS, CRUD, status, Trash/restore, pindah Submenu melalui pemilihan parent, dan urutan naik/turun.
+- Belum termasuk drag-and-drop, preview tree sebelum simpan, permanent purge, dan renderer navigasi publik.
