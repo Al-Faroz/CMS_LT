@@ -1,5 +1,5 @@
 <section class="admin-module">
-<p class="muted">LematTeles · CMS LT / Area Pengelola</p><h1><?= $page ? 'Ubah Metadata Halaman' : 'Tambah Halaman' ?></h1><p class="muted">Halaman baru dibuat sebagai Draft. Page Editor dan blok konten akan menjadi tahap implementasi berikutnya.</p>
+<h1><?= $page ? 'Ubah Metadata Halaman' : 'Tambah Halaman' ?></h1><p class="muted">Halaman baru dibuat sebagai Draft. Page Editor dan blok konten akan menjadi tahap implementasi berikutnya.</p>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="error"><?= esc($message) ?></p><?php endif; ?>
 <form method="post" action="<?= $page ? site_url('admin/pages/' . $page['id']) : site_url('admin/pages') ?>"><?= csrf_field() ?>
 <div class="field"><label for="title">Judul halaman</label><input id="title" name="title" maxlength="180" required value="<?= esc(old('title', $page['title'] ?? '')) ?>"></div>
