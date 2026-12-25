@@ -15,7 +15,7 @@ final class ObjectPreviewContractTest extends CIUnitTestCase
         $this->assertStringContainsString('public function objectPreview(int $objectId)', $controller);
         $this->assertStringContainsString("->where('oi.status', 'active')", $controller);
         $this->assertStringContainsString("new \\App\\Libraries\\Pages\\PublicObjectRenderer()", $controller);
-        $this->assertStringContainsString("'html' => $html", $controller);
+        $this->assertStringContainsString("'html' => \$html", $controller);
         $this->assertStringContainsString('object-preview/(:num)', $routes);
         $this->assertStringContainsString('permission:page_blocks.view', $routes);
     }
