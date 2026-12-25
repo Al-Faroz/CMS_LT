@@ -16,6 +16,8 @@ final class DataCollectionsWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Tambah Seri', $view);
         $this->assertStringContainsString('Satu angka per label kategori', $view);
         $this->assertStringContainsString('series.forEach(x=>x.data.splice(i,1))', $view);
+        $this->assertStringContainsString("series.forEach(x=>x.data.push(''))", $view);
+        $this->assertStringContainsString("data:labels.map(()=> '')", $view);
     }
 
     public function testCollectionTypesHaveDedicatedItemEditorsAndReordering(): void
