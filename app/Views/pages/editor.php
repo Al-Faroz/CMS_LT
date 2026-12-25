@@ -18,7 +18,7 @@
 <form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
 <?= csrf_field() ?><input type="hidden" id="document_json" name="document_json">
 <div class="toolbar"><button class="primary" id="save-editor" type="submit" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>Simpan Konten</button><a href="<?= site_url('admin/pages/' . $page['id'] . '/edit') ?>">Ubah Metadata</a><span class="save-state" id="save-state">Belum ada perubahan.</span></div>
-<div class="editor-actions"><button type="button" id="add-rich-text" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>+ Tambah Rich Text</button><button type="button" id="add-object" <?= $ckeditorLicenseKey === '' || $objectInstances === [] ? 'disabled' : '' ?>>+ Pasang Object</button><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
+<div class="editor-actions"><button type="button" id="add-rich-text" <?= $ckeditorLicenseKey === '' ? 'disabled' : '' ?>>+ Tambah Rich Text</button><button type="button" id="add-object" <?= $ckeditorLicenseKey === '' || $objectInstances === [] ? 'disabled' : '' ?>>+ Pasang Object</button><?php if ($objectInstances === []): ?><span class="muted">Belum ada Object Aktif yang dapat dipasang. Buat Object di Object Library dan ubah statusnya menjadi Aktif.</span><?php endif; ?><span class="editor-status" id="editor-runtime-status">Memuat editor…</span></div><div class="editor-shell"><div id="editorjs"></div></div>
 </form>
 <?php endif; ?>
 </main>
@@ -134,7 +134,7 @@
         render() {
             const label = document.createElement('label'); label.textContent = 'Reusable Object Instance';
             const select = document.createElement('select'); select.style.width = '100%'; select.style.padding = '10px';
-            const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Pilih Object Aktif'; select.appendChild(empty);
+            const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Pilih Object Aktif'; select.appendChild(empty); select.required = true; select.setAttribute('aria-label', 'Pilih reusable Object Instance aktif');
             objectInstances.forEach((item) => { const option = document.createElement('option'); option.value = String(item.id); option.textContent = item.name + ' · ' + item.type_name; select.appendChild(option); });
             select.value = String(this.data.objectInstanceId || ''); select.addEventListener('change', markDirty);
             this.select = select; this.wrapper.append(label, select); return this.wrapper;
