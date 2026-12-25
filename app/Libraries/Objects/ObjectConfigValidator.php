@@ -134,7 +134,7 @@ class ObjectConfigValidator
                     $this->itemText($item, 'label', "items.$i.label", 'Label metrik', 120, $errors, $requireComplete);
                     $this->itemScalar($item, 'value', "items.$i.value", 'Nilai metrik', 120, $errors, $requireComplete);
                     $this->itemText($item, 'unit', "items.$i.unit", 'Satuan metrik', 40, $errors);
-                    $this->itemText($item, 'source', "items.$i.source", 'Definisi / sumber metrik', 500, $errors);
+                    $this->itemText($item, 'source', "items.$i.source", 'Definisi / sumber metrik', 500, $errors, $requireComplete);
                 }
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu metrik statistik.', $requireComplete, $errors);
                 break;
