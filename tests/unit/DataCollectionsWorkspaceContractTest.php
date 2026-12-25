@@ -25,11 +25,11 @@ final class DataCollectionsWorkspaceContractTest extends CIUnitTestCase
         foreach (['statistic','calendar','faq','announcement','testimonial','card_collection'] as $type) {
             $this->assertStringContainsString($type, $view);
         }
-        $this->assertStringContainsString("type==='calendar'", $view);
-        $this->assertStringContainsString("type==='faq'", $view);
-        $this->assertStringContainsString("type==='announcement'", $view);
-        $this->assertStringContainsString("type==='testimonial'", $view);
-        $this->assertStringContainsString("type==='card_collection'", $view);
+        $this->assertStringContainsString("calendar:{title:'Agenda kalender'", $view);
+        $this->assertStringContainsString("faq:{title:'Pertanyaan dan jawaban'", $view);
+        $this->assertStringContainsString("announcement:{title:'Pengumuman'", $view);
+        $this->assertStringContainsString("testimonial:{title:'Testimoni'", $view);
+        $this->assertStringContainsString("card_collection:{title:'Kartu konten'", $view);
         $this->assertStringContainsString("['Naik',i>0", $view);
         $this->assertStringContainsString("['Turun',i<items.length-1", $view);
         $this->assertStringContainsString("if(!confirm('Hapus item ini?'))return", $view);
