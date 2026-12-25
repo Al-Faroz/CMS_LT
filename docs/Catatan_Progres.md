@@ -1232,3 +1232,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 ## 2026-12-25 — CI #727
 - Setelah penambahan TC-OBJ-060–063 dan pembaruan jumlah register menjadi 107, CI #727 Pass pada PHP 8.2/8.4: 80 tests / 451 assertions per runtime.
+
+
+## 2026-12-25 — CI #736
+- Verifikasi ulang setelah update Master dan Test Case Register: PHP 8.2 dan PHP 8.4 Pass.
