@@ -479,3 +479,13 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Pemilik menetapkan halaman `Admin → Pengaturan Sistem` (`/admin/settings`) sebagai pusat pengaturan CMS untuk konfigurasi sistem yang akan ditambahkan ke depannya, termasuk identitas website/madrasah seperti nama sekolah.
 - Pengaturan baru harus ditambahkan sebagai bagian/kelompok yang terstruktur pada halaman ini, bukan disebar ke halaman modul yang tidak terkait. Nilai yang memang khusus lingkungan/deployment tetap berada di konfigurasi environment; pengaturan operasional CMS dikelola dari database melalui UI.
 - Implementasi saat ini baru menyediakan pengaturan CKEditor license key. Field identitas sekolah dan kategori pengaturan lain belum dibuat; akan ditambahkan sesuai tahap implementasi masing-masing.
+
+
+## 2026-12-25 — Management Shell dan Dashboard V1
+- Mengimplementasikan shared management shell: sidebar permission-aware, topbar dengan identitas akun dan logout POST+CSRF, breadcrumb konteks, area konten, sidebar collapse desktop, dan drawer navigasi pada viewport <=900px. Reduced-motion dan focus-visible disediakan.
+- Shell dipakai oleh Dashboard, Page Manager (termasuk form dan Trash), Manajemen Pengguna (termasuk form), Hak Akses, Audit Log, dan Pengaturan Sistem. Page Editor tetap memakai workspace khusus sesuai LYT-05.
+- Sidebar hanya menampilkan modul yang route/permission-nya sudah tersedia dan diizinkan bagi akun aktif; modul Navigation, Objects, dan Media belum ditampilkan sebagai tautan mati karena belum diimplementasikan.
+- Dashboard V1 membaca jumlah Page total/Draft/Terbit, akun aktif (hanya bila permission accounts.view), lima halaman terakhir diperbarui, dan enam aktivitas audit terakhir (hanya bila audit.view). Jika tabel belum ada atau belum ada data, tampilkan status/empty state jujur; tidak ada statistik dummy.
+- Quick access dibatasi permission yang sama. Tidak ada perubahan schema atau Migration/Seeder.
+- Regression test menambahkan pemeriksaan keberadaan controller Dashboard dan aset shell. CI run #254 gagal karena referensi class test ditulis dengan separator namespace ganda; diperbaiki pada commit `e5d5e436`. CI run #256 masih queued ketika catatan ini dibuat. CI run #253 (sebelum test tambahan) success; menunggu run terkini untuk validasi final.
+- Status implementasi GitHub: kode shell dan dashboard sudah berada di `main`. Status browser lokal belum diverifikasi; pengguna perlu pull dan menguji Dashboard serta setiap modul yang sudah dibungkus shell.
