@@ -278,3 +278,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Koreksi renderer Kalender — 25 Desember 2026
 - CI #660 gagal karena ParseError namespace PHP di renderer Kalender. Source dikoreksi pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
 - CI #665 masih queued saat catatan diperbarui; verifikasi tetap terbuka.
+
+
+### Object Authoring — tindak lanjut OA-04
+- Pengumuman: field tanggal opsional `date` telah ditambahkan pada form, validator, dan renderer; regression tests ditambahkan.
+- Batasan tetap: tidak ada penjadwalan atau status moderasi. CI perubahan terbaru dan browser acceptance masih menunggu bukti.
