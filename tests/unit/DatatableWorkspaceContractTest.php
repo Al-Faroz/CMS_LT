@@ -1,0 +1,52 @@
+<?php
+
+use CodeIgniter\Test\CIUnitTestCase;
+
+/**
+ * @internal
+ */
+final class DatatableWorkspaceContractTest extends CIUnitTestCase
+{
+    public function testDatatableSettingsUseStableKeyColumnDefinitions(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString('Definisi kolom Datatable', $view);
+        $this->assertStringContainsString('Stable key', $view);
+        $this->assertStringContainsString('Tambah Kolom', $view);
+        $this->assertStringContainsString('key:label', $view);
+    }
+
+    public function testDatatableDataWorkspaceUsesInlineGridAndRowCrud(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString('datatable-edit-grid', $view);
+        $this->assertStringContainsString('Tambah Baris', $view);
+        $this->assertStringContainsString('aria-label','', $view);
+        $this->assertStringContainsString('Pindahkan baris', $view);
+        $this->assertStringContainsString('rows.splice(index,1)', $view);
+    }
+
+    public function testChangingOrRemovingUsedColumnKeyRequiresConfirmationAndMovesOrRemovesValues(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString('Ubah key', $view);
+        $this->assertStringContainsString('Ubah key dan pindahkan seluruh nilainya', $view);
+        $this->assertStringContainsString('delete copy[col.key]', $view);
+        $this->assertStringContainsString('Hapus kolom dan seluruh nilai terkait', $view);
+    }
+
+    public function testDatatableRowsAreCollectedByStableKeyAndValidatedBeforeSubmit(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $validator = file_get_contents(APPPATH . 'Libraries/Objects/ObjectConfigValidator.php');
+
+        $this->assertStringContainsString('out.columns=state.columns;out.rows=state.rows', $view);
+        $this->assertStringContainsString('Object.prototype.hasOwnProperty.call(row,key)', $view);
+        $this->assertStringContainsString('Setiap baris harus memiliki nilai', $view);
+        $this->assertStringContainsString('isset($keys[(string) $key])', $validator);
+        $this->assertStringContainsString('count(array_intersect_key($row, $keys)) !== count($keys)', $validator);
+    }
+}
