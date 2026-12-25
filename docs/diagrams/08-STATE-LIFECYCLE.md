@@ -141,3 +141,21 @@ Mekanisme lockout, reset password, invitation, dan MFA belum ditetapkan. Jangan 
 ## 9. Isu yang tidak dimasukkan ke lifecycle V1
 
 Scheduled publishing, revision history, rollback konten, soft-delete retention duration, approval workflow, collaborative editing, dan automatic recurring event rules tetap di luar baseline. Trash/restore/purge dasar termasuk V1.
+
+## 10. Object authoring/edit state (UI and persisted version)
+
+```mermaid
+stateDiagram-v2
+    [*] --> SettingsEditing
+    SettingsEditing --> DraftSaved: settings valid and saved
+    SettingsEditing --> SettingsEditing: validation failure / preserve input
+    DraftSaved --> DataManaging: open Manage Data
+    DataManaging --> DataManaging: item CRUD committed
+    DataManaging --> SettingsEditing: return to settings
+    DataManaging --> Conflict: stale config_version
+    Conflict --> DataManaging: reload/reconcile
+    DraftSaved --> Active: full type validation passes
+    Active --> DataManaging: inspect/update with impact confirmation
+```
+
+Authoring step adalah state UI, bukan lifecycle bisnis baru. Object tetap Draft/Aktif/Nonaktif/Trash. Item mutation memperbarui versi konfigurasi secara atomik. Konflik tidak boleh diselesaikan dengan overwrite diam-diam.
