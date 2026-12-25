@@ -490,3 +490,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added workspace contract tests and TC-OBJ-031–035.
 - No schema, SQL, Migration, Seeder, dependency, or production data changes.
 - CI and local browser verification pending.
+
+## 2026-12-25 — OA-02 CI verification
+- GitHub Actions run #545 passed on PHP 8.2.37 and PHP 8.4.29; each runtime reports 47 tests and 289 assertions.
+- TC-OBJ-031–035 marked Pass based on the automated unit/contract suite.
+- Browser verification of workspace navigation, partial saves, and unsaved-change prompts remains pending.
+- CI evidence: https://github.com/Al-Faroz/CMS_LT/actions/runs/51788607002
