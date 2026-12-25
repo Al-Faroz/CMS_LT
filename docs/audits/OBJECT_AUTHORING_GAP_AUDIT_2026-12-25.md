@@ -1,0 +1,54 @@
+# Audit Kesenjangan Object Authoring — 25 Desember 2026
+
+**Basis pemeriksaan:** `main` pada saat pemeriksaan.  
+**Sumber normatif:** `docs/Master_Dokumen_Utama.md` §4, §6, §9–10; `docs/specifications/13-OBJECT-AUTHORING-SPECIFICATION.md` §2–10.  
+**Source diperiksa:** `app/Views/objects/form.php`, `app/Libraries/Objects/ObjectConfigValidator.php`, `app/Controllers/Objects.php`, `app/Libraries/Pages/PublicObjectRenderer.php`, dan contract tests Object Authoring.
+
+## 1. Hasil matriks 14 Object
+
+| Object | Pola disetujui | Yang tersedia pada source | Kesenjangan terhadap spesifikasi |
+|---|---|---|---|
+| CTA Button | 1 Step | Field label/URL; validator; renderer link | §6.1 menyebut opsi tampilan, tetapi kontrak field/opsinya belum dirinci. |
+| Datatable | 2 Step | Definisi kolom stable key, rename/remap, grid CRUD baris, renderer semantic table | §6.2 sebagian besar tersedia. Validasi tipe nilai per kolom belum terlihat sebagai kontrak tipe kolom; spesifikasi juga belum menetapkan katalog tipe kolom. |
+| Grafik | 2 Step | Editor label dan seri numerik; validasi panjang seri; renderer tabel aksesibel | §6.3 Tahap 1 meminta tipe/opsi visualisasi; form belum menyediakan field tersebut. Visualisasi interaktif secara eksplisit memerlukan keputusan/dependency terpisah. |
+| Statistik | 2 Step | CRUD label dan nilai; renderer item statistik | §6.4 Tahap 1 meminta format angka, satuan, definisi/sumber metrik; form belum menyediakan. |
+| Kalender | 2 Step | CRUD tanggal, judul, deskripsi; validasi tanggal; renderer agenda | §6.5 meminta preferensi tampilan, zona waktu, format tanggal, waktu mulai-selesai, serta lokasi/tautan bila disepakati. Sebagian belum ada; detail lokasi/tautan masih bersyarat keputusan. |
+| Album Foto Google Drive | 2 Step | URL folder sebagai referensi; input URL gambar/caption manual; renderer menampilkan link folder dan gambar dari URL item | §6.6 meminta referensi folder/sumber dan opsi tampilan serta kelola foto/metadata/caption/urutan. Opsi tampilan belum ada. Sinkronisasi/API secara eksplisit belum boleh diklaim. |
+| Embed Internal | 1 Step | Field URL/path; validator same-origin/HTTPS; renderer menghasilkan tautan | §6.7 meminta opsi penyajian. Implementasi saat ini hanya tautan “Buka konten terkait”; perilaku embed belum didefinisikan rinci dalam spesifikasi. |
+| Embed HTML | 1 Step | Field HTML; sanitasi server-side; renderer melalui sanitizer | §6.8 meminta opsi penyajian; field opsi belum tersedia. Sanitasi dasar tersedia. |
+| FAQ/Tanya Jawab | 2 Step | CRUD pertanyaan/jawaban dan renderer details/summary | §6.9 opsi tampilan belum tersedia pada form. |
+| Document Library | 2 Step | CRUD judul/deskripsi/URL dan renderer link | §6.10 menyebut tipe, file/URL, ukuran/metadata, urutan. Form hanya memiliki judul/deskripsi/URL. Upload harus mengikuti kontrak Media Library; Media Library belum diimplementasikan menurut Master. |
+| Video/Video Gallery | 2 Step | CRUD judul/deskripsi/video_url; renderer link | §6.11 menyebut provider, URL/video ID, thumbnail/metadata yang didukung, urutan. Form baru menyimpan URL; provider allowlist dan pemutar belum ada. Integrasi provider bukan bagian implisit OA-05. |
+| Pengumuman | 2 Step | CRUD judul/isi/URL; renderer item | §6.12 menyebut tanggal dan status item sesuai lifecycle yang kelak disepakati. Field tanggal/status belum ada; kebijakan status item belum diputuskan. |
+| Testimoni/Ulasan | 2 Step | CRUD atribusi dan isi; renderer item | §6.13 menyebut urutan dan status moderasi hanya setelah kebijakan identitas/izin ditetapkan. Moderasi/consent belum diputuskan. |
+| Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; renderer card sederhana | §6.14 meminta opsi layout/tampilan koleksi dan urutan. Field layout belum tersedia; referensi Media Library belum terintegrasi. |
+
+## 2. Kontrak lintas Object
+
+- Matriks 3 jenis 1 Step dan 11 jenis 2 Step sesuai dengan Master dan source.
+- Satu Object Instance tetap memiliki lifecycle Draft/Aktif/Nonaktif; tahap workspace bukan entitas/status baru.
+- Konfigurasi saat ini disimpan di `object_instances.config_json`; tidak ditemukan kebutuhan untuk membuat tabel per jenis hanya demi UI.
+- Draft parsial, validasi aktivasi, optimistic version check, permission route, sanitizer HTML, dan URL validation tersedia pada source.
+- Reusable placement dan preview aktif/read-only merupakan bagian terpisah dari authoring; status acceptance browser tetap perlu bukti.
+- Renderer memiliki cabang untuk 14 jenis. Grafik masih fallback tabel aksesibel. Album Google Drive belum melakukan pembacaan folder/provider. Video belum membuat player otomatis. Jangan menyatakan integrasi tersebut tersedia.
+- Contract test yang diperiksa membuktikan struktur source melalui assertion, bukan acceptance visual/browser.
+
+## 3. Keputusan yang sudah jelas vs belum ditetapkan
+
+**Dapat dikerjakan tanpa keputusan produk baru:** melengkapi field authoring yang sudah secara eksplisit diwajibkan spesifikasi dan tidak membutuhkan perilaku provider baru, setelah nama/key/validasi kontraknya ditetapkan konsisten pada form, validator, renderer, dan tests. Kandidat paling jelas: konfigurasi tampilan dasar Grafik, Statistik, Kalender, FAQ, Pengumuman, Testimoni, dan Card Collection.
+
+**Tidak boleh diasumsikan atau dibangun dengan desain rekaan:** pemilihan/otorisasi Google Drive dan cara membaca foto folder; provider Video dan format video ID; upload file Document Library sebelum Media Library; perilaku Embed Internal (tautan vs iframe/embedded content); kebijakan status/moderasi Testimoni dan Pengumuman; recurrence Kalender; tipe kolom Datatable; serta detail opsi visual yang belum memiliki nilai/enum/aturan pada spesifikasi.
+
+## 4. Batas pemeriksaan dan status
+
+Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptance, uji aksesibilitas, uji responsive, uji provider, atau acceptance pemilik. Tidak ada perubahan kode, schema, SQL, dependency, atau data pada audit ini.
+
+## 5. Referensi source
+
+- `docs/Master_Dokumen_Utama.md` — katalog 14 Object, arsitektur, lifecycle, status OA.
+- `docs/specifications/13-OBJECT-AUTHORING-SPECIFICATION.md` — §2–10, kontrak pola dan field setiap Object.
+- `app/Views/objects/form.php` — workspace dan field aktual.
+- `app/Libraries/Objects/ObjectConfigValidator.php` — normalisasi dan validasi server-side.
+- `app/Controllers/Objects.php` — save, version guard, activation, affected pages.
+- `app/Libraries/Pages/PublicObjectRenderer.php` — presentasi publik aktual.
+- `tests/unit/*Object*Test.php` — contract/regression coverage.
