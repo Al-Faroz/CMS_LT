@@ -110,6 +110,71 @@ class Navigation extends BaseController
         return redirect()->to(site_url('admin/navigation'))->with('success', 'Submenu berhasil disimpan.');
     }
 
+    public function saveTree(): RedirectResponse
+    {
+        $raw = (string) $this->request->getPost('tree_payload');
+        $tree = json_decode($raw, true);
+        if (! is_array($tree) || $tree === []) {
+            return redirect()->to(site_url('admin/navigation'))->with('error', 'Susunan navigasi tidak valid atau kosong.');
+        }
+
+        $db = db_connect();
+        $menus = $db->table('navigation_menus')->select('id')->where('deleted_at', null)->get()->getResultArray();
+        $submenus = $db->table('navigation_submenus')->select('id,menu_id')->where('deleted_at', null)->get()->getResultArray();
+        $expectedMenus = array_map('intval', array_column($menus, 'id'));
+        $expectedSubmenus = [];
+        foreach ($submenus as $row) $expectedSubmenus[(int) $row['id']] = (int) $row['menu_id'];
+
+        $seenMenus = [];
+        $seenSubmenus = [];
+        foreach ($tree as $menuIndex => $node) {
+            if (! is_array($node) || ! isset($node['id']) || ! is_array($node['submenus'] ?? null)) {
+                return redirect()->to(site_url('admin/navigation'))->with('error', 'Struktur tree tidak lengkap.');
+            }
+            $menuId = filter_var($node['id'], FILTER_VALIDATE_INT);
+            if (! $menuId || ! in_array((int) $menuId, $expectedMenus, true) || isset($seenMenus[(int) $menuId])) {
+                return redirect()->to(site_url('admin/navigation'))->with('error', 'Menu duplikat atau tidak dikenal pada susunan baru.');
+            }
+            $seenMenus[(int) $menuId] = true;
+            foreach ($node['submenus'] as $submenuIndex => $submenuId) {
+                $validId = filter_var($submenuId, FILTER_VALIDATE_INT);
+                if (! $validId || ! isset($expectedSubmenus[(int) $validId]) || $expectedSubmenus[(int) $validId] !== (int) $menuId || isset($seenSubmenus[(int) $validId])) {
+                    return redirect()->to(site_url('admin/navigation'))->with('error', 'Submenu tidak valid atau ditempatkan pada induk yang salah.');
+                }
+                $seenSubmenus[(int) $validId] = true;
+            }
+        }
+
+        if (count($seenMenus) !== count($expectedMenus) || count($seenSubmenus) !== count($expectedSubmenus)) {
+            return redirect()->to(site_url('admin/navigation'))->with('error', 'Semua Menu dan Submenu aktif harus tetap ada dalam susunan baru.');
+        }
+
+        $db->transStart();
+        foreach ($tree as $menuIndex => $node) {
+            $menuId = (int) $node['id'];
+            $db->table('navigation_menus')->where('id', $menuId)->update([
+                'sort_order' => $menuIndex,
+                'updated_by' => (int) session()->get('auth_user_id'),
+            ]);
+            foreach ($node['submenus'] as $submenuIndex => $submenuId) {
+                $db->table('navigation_submenus')->where('id', (int) $submenuId)->update([
+                    'menu_id' => $menuId,
+                    'sort_order' => $submenuIndex,
+                    'updated_by' => (int) session()->get('auth_user_id'),
+                ]);
+            }
+        }
+        $db->transComplete();
+        if ($db->transStatus() === false) {
+            return redirect()->to(site_url('admin/navigation'))->with('error', 'Susunan navigasi gagal disimpan. Data sebelumnya dipertahankan.');
+        }
+
+        (new AuditLogger())->record('navigation.tree_reordered', 'navigation_tree', null, 'Susunan Menu dan Submenu diperbarui.', [
+            'menu_count' => count($seenMenus), 'submenu_count' => count($seenSubmenus),
+        ]);
+        return redirect()->to(site_url('admin/navigation'))->with('success', 'Susunan Menu dan Submenu berhasil disimpan.');
+    }
+
     public function changeStatus(string $type, int $id): RedirectResponse
     {
         if (! in_array($type, ['menu', 'submenu'], true)) {
