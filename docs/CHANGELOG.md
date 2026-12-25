@@ -587,3 +587,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-25 — Object Workspace: konfirmasi penghapusan
 - Hapus baris Datatable dan hapus item pada repeater pengaturan generik kini meminta konfirmasi sesuai kontrak UX OA.
 - Regression contract untuk hapus baris Datatable ditambahkan. CI/browser acceptance pascaperubahan menunggu.
+
+
+## 2026-12-25 — Statistik dan Kalender
+- Menambahkan pengaturan dan metadata Statistik (format angka, satuan, sumber metrik) serta preferensi Kalender (zona waktu, format tanggal, waktu selesai).
+- Renderer Statistik menampilkan satuan/sumber; renderer Kalender memakai format tanggal yang disimpan dan menampilkan waktu selesai.
+- Validasi dan regression tests diperluas. CI #660 menunggu hasil.
