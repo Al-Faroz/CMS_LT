@@ -638,3 +638,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ## 2026-12-25 — CI #721
 - Verifikasi ulang branch `main` setelah pembaruan dokumentasi: PHP 8.2 dan PHP 8.4 Pass.
+
+
+## 2026-12-25 — Object Authoring regression traceability
+- Menambahkan TC-OBJ-060–063; total Test Case Register kini 107 skenario.
