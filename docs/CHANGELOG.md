@@ -140,3 +140,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Mencatat hasil `SELECT VERSION()` pengguna: MariaDB 10.4.32 pada XAMPP Control Panel v3.3.0 / PHP 8.2.12.
 - Memisahkan versi database lokal dari baseline rancangan/target production MySQL 8.4 LTS.
 - Status import ulang SQL Identity tetap menunggu bukti hasil eksekusi.
+
+
+## 2026-12-25 — Verifikasi manual Identity V1 pada lingkungan lokal
+- Pengguna berhasil login dan membuka halaman `/index.php/admin`; halaman menampilkan Area Pengelola dan nama akun FajriAR.
+- Login, pembentukan/pemulihan sesi, dan pemeriksaan permission untuk akses dashboard dasar terverifikasi secara manual pada lingkungan lokal.
+- Tidak memperluas klaim ke fitur Identity lain yang belum diuji.
