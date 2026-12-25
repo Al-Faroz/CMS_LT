@@ -374,3 +374,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Daftar aktivitas disusun tiga kolom pada desktop, dua kolom pada tablet, dan satu kolom pada mobile. Panel Halaman Terakhir Diperbarui tidak lagi dipaksa setinggi panel Akses Cepat.
 - Format waktu pembaruan halaman diringkas menjadi tanggal dan jam lokal aplikasi, tanpa pecahan detik yang tidak diperlukan.
 - Perubahan kode: commit `558d62352498015a43539bcf0186166697f652cf`. CI run #340 pada commit `558d62352498015a43539bcf0186166697f652cf` **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**. Browser lokal belum diverifikasi.
+
+
+## 2026-12-25 — Navigation Manager V1 foundation
+- Added SQL 006 for navigation menu/submenu tables and initial protected management UI, routes, status, Trash/restore, parent selection, and order controls.
+- Added Navigation Manager to the permission-aware shell and Dashboard quick access. No production navigation content was seeded.
+- Drag-and-drop, public rendering, and permanent purge remain out of scope for this foundation.
