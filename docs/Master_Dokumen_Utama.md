@@ -797,3 +797,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### CI #727 — regression traceability update
 - CI #727 sukses pada PHP 8.2 dan PHP 8.4. Kedua runtime menjalankan 80 tests / 451 assertions.
 - TC-OBJ-060–063 tercakup dalam suite tersebut. Browser acceptance tetap belum dilakukan.
+
+
+### CI #736 — verifikasi terakhir
+- CI #736 setelah pembaruan test register: PHP 8.2 dan PHP 8.4 keduanya Pass. Suite PHPUnit selesai pada kedua runtime.
