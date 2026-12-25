@@ -238,3 +238,7 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - `ObjectConfigValidatorTest::testDatatableNormalizesMissingOrMalformedKeysAndRemapsExistingRowValues`.
 - `ObjectConfigValidatorTest::testDatatableNormalizationMakesDuplicateLegacyKeysUniqueWithoutDroppingValues`.
 - CI #638 PHP 8.2 dan PHP 8.4: masing-masing 69 tests / 407 assertions — Pass.
+
+
+### Verifikasi ulang CI — 25 Desember 2026
+- CI #721 pada branch `main` setelah pembaruan Master/roadmap/test register: PHP 8.2 dan PHP 8.4 Pass. Ini tidak mengubah status browser acceptance yang masih Not Run.
