@@ -1131,3 +1131,7 @@ Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA
 4. Commit source: c1f06c538b0d8c9184fdfb18c6a71b6228d7e141; commit regression test: 4745e3b57814c3c0e7cbbcd912822160d2286eae.
 5. Status: JavaScript parse check Pass. PHPUnit dan CI pasca-koreksi menunggu; browser acceptance lokal tetap menunggu konfirmasi pemilik. Jangan menutup OA-07 sebelum pengujian browser.
 6. Tidak ada perubahan database, SQL, migration, seeder, dependency, atau data produksi.
+
+
+### Bukti CI koreksi Object Workspace — 25 Desember 2026
+GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd912822160d2286eae` berhasil: job PHPUnit PHP 8.2 dan PHP 8.4 keduanya success. Rincian: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492. JavaScript parse check juga Pass. Browser acceptance lokal untuk dua tab Object Datatable masih menunggu pemilik; belum ada klaim visual/UI selesai.
