@@ -285,3 +285,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added CKEditor 5 rich-text custom block, transactional block persistence, audit event, and server-side HTML sanitizer.
 - Added sanitizer regression tests. Editor libraries are pinned to Editor.js 2.31.0 and CKEditor 5 49.3.2 via official CDNs.
 - CKEditor Cloud license key remains an environment prerequisite; SQL 004 and local end-to-end verification remain pending.
+
+
+### Validasi CI Page Editor — 25 Desember 2026
+- GitHub Actions run #191 pada commit `8e8613163e6b0c75042c99c12dd05737bbbacdb9`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **12 tests / 40 assertions**.
+- Setelah itu ditambahkan test pemuatan class controller PageEditor pada commit `fe18d94`; CI run #198 masih queued saat catatan ini dibuat.
+- Hasil CI tersebut belum menggantikan verifikasi SQL 004 dan pengujian browser lokal.
