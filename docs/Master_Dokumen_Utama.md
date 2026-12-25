@@ -408,3 +408,10 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Pemilik mengonfirmasi berhasil membuat halaman melalui Page Manager V1 dan mengirim screenshot daftar halaman.
 - Bukti UI memperlihatkan notifikasi “Halaman Draft berhasil dibuat.” serta satu record **Beranda**, slug `beranda`, status **Draft**, dengan aksi Ubah, Terbitkan, dan Trash.
 - Ini memverifikasi alur create dan pembacaan daftar halaman terhadap database lokal. Belum memverifikasi update, publish/unpublish, Trash/restore, validasi slug duplikat, maupun event Page Manager di Audit Log.
+
+
+## 2026-12-25 — Verifikasi update metadata halaman
+- Pemilik mengonfirmasi perubahan metadata halaman berhasil disimpan melalui Page Manager V1.
+- Screenshot daftar halaman memperlihatkan notifikasi “Metadata halaman berhasil diperbarui.”; judul berubah dari **Beranda** menjadi **Home**, slug tetap `beranda`, status tetap **Draft**, dan waktu pembaruan berubah.
+- Ini memverifikasi alur update metadata serta bahwa perubahan judul tidak otomatis mengubah slug yang sudah tersimpan, sesuai keputusan desain.
+- Belum memverifikasi publish/unpublish, Trash/restore, validasi slug duplikat, dan event halaman di Audit Log.
