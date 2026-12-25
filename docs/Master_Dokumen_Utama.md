@@ -26,7 +26,7 @@ Jika konflik menyangkut kebutuhan atau preferensi pemilik, hentikan hanya bagian
 - **Produk:** CMS untuk mengelola satu website melalui area pengelola, Page Editor berbasis blok, Navigation Manager terpisah, Object Library reusable, dan public renderer.
 - **Repository resmi dokumentasi dan aplikasi:** `Al-Faroz/CMS_LT`; dokumentasi normatif berada di folder `docs/`.
 - **Batas repository:** CMS LT adalah produk terpisah; repository PPID hanya sumber historis/referensi terbatas. CMS LT tidak mewarisi schema, role, requirement, source, seed, atau implementasi PPID otomatis.
-- **Aplikasi CMS LT:** Tahap 7 berjalan. Fondasi CI4, Identity, Manajemen Pengguna/Hak Akses, Audit Log, Page Manager V1, dan Page Editor V1 telah diverifikasi manual oleh pemilik di lingkungan lokal. Pemilik mengonfirmasi Page Editor Rich Text berhasil disimpan dan dimuat ulang; CKEditor license key dikelola melalui `/admin/settings`. Management Shell dan Dashboard V1 telah diimplementasikan di `main`, mencakup Dashboard berbasis data aktual dan shell bersama untuk layar admin yang telah tersedia. CI run #263 lulus pada PHP 8.2/8.4 (14 tests / 45 assertions); perbaikan permission quick link terbaru pada commit `e5c11a7` menunggu CI #268. Verifikasi visual/browser Dashboard oleh pemilik masih menunggu. Navigation Manager, Object Manager, Media Library, Public Renderer, dan deployment belum diimplementasikan.
+- **Aplikasi CMS LT:** Tahap 7 berjalan. Fondasi CI4, Identity, Manajemen Pengguna/Hak Akses, Audit Log, Page Manager V1, dan Page Editor V1 telah diverifikasi manual oleh pemilik di lingkungan lokal. Pemilik mengonfirmasi Page Editor Rich Text berhasil disimpan dan dimuat ulang; CKEditor license key dikelola melalui `/admin/settings`. Management Shell dan Dashboard V1 telah diimplementasikan di `main`, mencakup Dashboard berbasis data aktual dan shell bersama untuk layar admin yang telah tersedia. CI run #263 lulus pada PHP 8.2/8.4 (14 tests / 45 assertions); perbaikan permission quick link terbaru pada commit `e5c11a7` menunggu CI #268. Verifikasi visual/browser Dashboard oleh pemilik masih menunggu. Navigation Manager V1 telah memiliki schema SQL dan UI awal di main; SQL 006 telah dikonfirmasi berhasil dijalankan lokal. Drag-and-drop tree dan public navigation renderer belum selesai. Object Manager, Media Library, Public Renderer halaman, dan deployment masih belum diimplementasikan.
 - **Lokasi dokumentasi:** repository CMS LT ini adalah sumber dokumentasi kanonis. Tidak ada lagi status pemindahan dokumentasi dari PPID.
 
 ## 3. Otoritas sumber dan kategori informasi
@@ -564,3 +564,12 @@ Status: ketiga skenario tersebut **terverifikasi manual oleh pengguna**. Cakupan
 - Permission `navigation.*` yang sudah terdaftar pada SQL Identity digunakan untuk route server-side. Navigation Manager ditambahkan ke sidebar dan akses cepat Dashboard sesuai permission.
 - Batas implementasi saat ini: drag-and-drop tree, permanent purge, preview struktur sebelum simpan, dan public navigation renderer belum termasuk unit ini. Pengurutan naik/turun dan pemilihan parent tersedia sebagai kontrol non-drag.
 - SQL 006 harus dijalankan lokal sebelum membuka menu. CI dan verifikasi runtime lokal masih harus dilakukan; belum menyatakan tahap Navigation Manager accepted.
+
+
+## 2026-12-25 — SQL Navigation Manager terverifikasi lokal
+- Pemilik menjalankan `database/sql/006_navigation_schema.sql` pada database lokal `cms_lt`.
+- Hasil phpMyAdmin: ketiga kueri verifikasi berhasil; tabel `navigation_menus` dan `navigation_submenus` ditemukan; jumlah awal masing-masing 0.
+- Ini mengonfirmasi schema Navigation Manager tersedia dan tidak ada konten navigasi dummy yang dibuat.
+- Implementasi berikutnya menambahkan endpoint penyimpanan susunan tree secara atomik: server memeriksa seluruh ID Menu/Submenu, menolak duplikasi/item hilang, mengizinkan perubahan parent Submenu, lalu menyimpan urutan dan relasi dalam satu transaksi. Route dilindungi permission `navigation.reorder`.
+- UI drag-and-drop belum dipasang; endpoint tree-save belum digunakan oleh antarmuka. Kontrol naik/turun dan form ubah parent yang sudah ada tetap menjadi jalur UI aktif saat ini.
+- CI untuk endpoint dan seluruh suite setelah commit terakhir masih menunggu hasil. Belum ada acceptance browser Navigation Manager.
