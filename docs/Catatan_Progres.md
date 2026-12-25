@@ -704,5 +704,5 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Menyeragamkan lebar field form, komponen warning Audit Log, palet Login, dan header Page Editor. Halaman root kini menyatakan secara singkat bahwa belum ada halaman yang diterbitkan; tidak menampilkan konten contoh.
 - Menghapus view admin landing lama yang tidak lagi dipakai. Route /admin tetap memakai Dashboard melalui shared shell.
 - Menambahkan regression test kontrak view: seluruh fragment modul wajib memakai root .admin-module dan tidak boleh menghasilkan dokumen HTML lengkap; view legacy admin landing harus tidak ada.
-- CI run #324 pada commit b67f680fc2cdb15818210b611d42d1b76acff84b **success** untuk PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**. Perubahan halaman status root setelah commit test berada di run #325 dan perlu menunggu hasilnya.
+- CI run #324 pada commit b67f680fc2cdb15818210b611d42d1b76acff84b **success** untuk PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**. CI run #325 pada commit 77c2f8f0ce54fbfa67e298a59c862c9b89c111ff juga **success** pada PHP 8.2 dan 8.4, masing-masing **15 tests / 78 assertions**; perubahan halaman status root tervalidasi.
 - Browser visual acceptance untuk seluruh route tetap dilakukan setelah pull lokal; CI tidak membuktikan hasil visual runtime.
