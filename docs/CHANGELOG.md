@@ -569,3 +569,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ### 2026-12-25 — Object Workspace CI verification
 - GitHub Actions run #623 passed on PHP 8.2 and PHP 8.4 for the schema-closure regression test: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492.
 - JavaScript parse check passed. Browser acceptance remains pending.
+
+
+### 2026-12-25 — Datatable legacy configuration compatibility
+- Normalize missing, malformed, or non-canonical Datatable column keys into unique stable keys before workspace rendering and server validation.
+- Remap existing associative and positional row values to the normalized keys to preserve existing content.
+- Added regression tests for legacy label-only columns, malformed keys, unique-key generation, and row-value remapping.
+- CI #638 passed on PHP 8.2 and PHP 8.4: 69 tests / 407 assertions each. Browser acceptance remains pending.
