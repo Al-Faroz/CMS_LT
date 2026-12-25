@@ -782,5 +782,11 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 
 ### Batas verifikasi
 - SQL 007 belum dijalankan pada database lokal pengguna.
-- CI/PHPUnit dan browser belum diverifikasi untuk commit unit ini.
+- GitHub Actions run #412 lulus pada PHP 8.2 dan PHP 8.4 (kedua job sukses; PHPUnit dijalankan). Verifikasi SQL lokal dan browser/E2E tetap belum dilakukan.
 - UI Page Editor untuk memasang Object dan public renderer 14 jenis belum termasuk unit ini.
+
+
+### Hasil CI Object Manager V1
+- GitHub Actions run #412: sukses pada PHP 8.2 dan PHP 8.4. Kedua job menyelesaikan validasi Composer, instalasi dependency lockfile, dan PHPUnit.
+- Bukti: https://github.com/Al-Faroz/CMS_LT/actions/runs/51769498928
+- Keberhasilan CI tidak membuktikan SQL 007 telah dijalankan pada MariaDB lokal atau UI telah diuji di browser.
