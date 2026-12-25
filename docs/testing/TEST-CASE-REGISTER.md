@@ -163,3 +163,14 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - PHP 8.2.37 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
 - PHP 8.4.29 / PHPUnit 10.5.67: **51 tests, 307 assertions — Pass**.
 - Evidence covers automated unit/contract suite; local browser/MariaDB acceptance remains pending.
+
+
+| TC-OBJ-040 | FR-067, FR-072 | Grafik | Kelola label kategori dan seri numerik; tambah/hapus/reorder mempertahankan keselarasan label dan nilai | Contract/UI | P0 | Not Run |
+| TC-OBJ-041 | FR-066, FR-072 | Statistik/Kalender | CRUD item metrik dan agenda dengan field terstruktur; validasi server tetap berlaku | Contract/UI | P0 | Not Run |
+| TC-OBJ-042 | FR-066, FR-072 | FAQ/Pengumuman/Testimoni | CRUD item, konfirmasi hapus, reorder, dan empty state jujur | Contract/UI | P0 | Not Run |
+| TC-OBJ-043 | FR-066, FR-072 | Card Collection | CRUD kartu terstruktur, URL opsional, konfirmasi hapus, dan reorder | Contract/UI | P1 | Not Run |
+
+### Evidence OA-04 — Pending
+- Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`.
+- CI workflow belum selesai/terverifikasi. TC-OBJ-040–043 tetap Not Run sampai workflow memberi bukti.
+- Browser/MariaDB acceptance belum dilakukan.
