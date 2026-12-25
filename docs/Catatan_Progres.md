@@ -459,3 +459,9 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Belum ada hasil test lokal dari pengguna untuk modul baru.
 - Belum ada audit event persisten; pencatatan perubahan akun/permission masih menjadi pekerjaan lanjutan.
 - Belum mengklaim modul telah lulus acceptance/runtime sampai CI dan verifikasi lokal selesai.
+
+
+### Koreksi hasil CI implementasi Manajemen Pengguna/Hak Akses
+- GitHub Actions run #74 pada commit `2162292` gagal pada PHP 8.2 dan 8.4 karena ParseError di `app/Controllers/Users.php` (namespace class PermissionService ditulis dengan escape ganda).
+- Memperbaiki import class menggunakan `use App\\Libraries\\Identity\\PermissionService;` dan pemanggilan `new PermissionService()` pada commit `82e751d0e9f3b8bc4afeb4664e891682f1687b55`.
+- GitHub Actions run #79 untuk commit perbaikan terdeteksi **in progress** saat catatan diperbarui. Hasil test masih menunggu; jangan anggap lulus sebelum run selesai.
