@@ -474,3 +474,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Added unit and controller contract tests; registered TC-OBJ-025–030.
 - No database schema, SQL, Migration, Seeder, dependency, or production data changes.
 - CI initially exposed an exception namespace parse error and a pre-existing interpolated-variable assertion; both fixes were committed. Latest CI and local verification are pending.
+
+
+## 2026-12-25 — OA-01 CI verification
+- GitHub Actions run #521 passed on PHP 8.2.37 and PHP 8.4.29; each runtime reports 42 tests and 272 assertions.
+- TC-OBJ-025–030 marked Pass based on the automated unit/contract evidence.
+- Local XAMPP/PHP 8.2.12, MariaDB, browser, and manual activation checks remain pending.
+- Test correction commit: d99f7c1825d5ce373e9163bbc8f64367c611f2df.
