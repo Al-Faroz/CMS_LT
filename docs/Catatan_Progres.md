@@ -480,3 +480,12 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Screenshot memperlihatkan notifikasi sukses dan akun Operator-1 tersimpan dengan role Pengelola Konten, status Aktif, dan email tercatat.
 - Status: **pembuatan akun + assignment role berhasil diverifikasi secara manual** pada lingkungan lokal.
 - Belum diverifikasi: login menggunakan akun baru, pembatasan permission pada setiap modul, perubahan data akun, dan aktivasi/nonaktivasi.
+
+
+## 2026-12-25 — Verifikasi lokal role Pengelola Konten dan status akun
+Pengguna mengonfirmasi hasil pengujian lokal:
+1. Login akun Operator-1 (Pengelola Konten) berhasil dan Area Pengelola menampilkan identitas Operator-1.
+2. Menu Manajemen Pengguna/Hak Akses tidak tersedia pada tampilan Pengelola Konten.
+3. Administrator Sistem berhasil mengaktifkan dan menonaktifkan akun melalui Manajemen Pengguna.
+
+Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini belum mencakup semua endpoint/permission modul konten dan belum menyelesaikan audit log persisten.
