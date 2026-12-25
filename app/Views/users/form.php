@@ -1,5 +1,5 @@
 <section class="admin-module">
-<p>LematTeles · CMS LT / <a href="<?= site_url('admin/users') ?>">Manajemen Pengguna</a></p><h1><?= $user ? 'Ubah Pengguna' : 'Tambah Pengguna' ?></h1><p><?= $user ? 'Kosongkan kata sandi jika tidak ingin menggantinya.' : 'Buat akun pengelola baru. Kata sandi awal wajib diisi.' ?></p>
+<h1><?= $user ? 'Ubah Pengguna' : 'Tambah Pengguna' ?></h1><p><?= $user ? 'Kosongkan kata sandi jika tidak ingin menggantinya.' : 'Buat akun pengelola baru. Kata sandi awal wajib diisi.' ?></p>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="error"><?= esc($message) ?></p><?php endif; ?>
 <form method="post" action="<?= $user ? site_url('admin/users/' . $user['id']) : site_url('admin/users') ?>"><?= csrf_field() ?>
 <div class="grid"><div><label for="display_name">Nama tampilan</label><input id="display_name" name="display_name" maxlength="160" required value="<?= esc(old('display_name', $user['display_name'] ?? '')) ?>"></div><div><label for="username">Username</label><input id="username" name="username" maxlength="80" required pattern="[A-Za-z0-9._-]{3,80}" value="<?= esc(old('username', $user['username'] ?? '')) ?>"></div></div>
