@@ -48,7 +48,7 @@
             this.editorPromise = CKEDITOR.ClassicEditor.create({
                 attachTo: this.wrapper,
                 licenseKey,
-                plugins: [CKEDITOR.Essentials, CKEDITOR.Paragraph, CKEDITOR.Heading, CKEDITOR.Bold, CKEDITOR.Italic, CKEDITOR.Link, CKEDITOR.List, CKEDITOR.BlockQuote, CKEDITOR.Undo],
+                plugins: [CKEDITOR.Essentials, CKEDITOR.Paragraph, CKEDITOR.Heading, CKEDITOR.Bold, CKEDITOR.Italic, CKEDITOR.Link, CKEDITOR.List, CKEDITOR.BlockQuote],
                 toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
                 heading: { options: [
                     { model: 'paragraph', title: 'Paragraf', class: 'ck-heading_paragraph' },
