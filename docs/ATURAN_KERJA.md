@@ -115,3 +115,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Screenshot halaman Hak Akses memperlihatkan matriks permission role Administrator Sistem dan Pengelola Konten; permission administratif seperti accounts/roles/audit dibatasi dari Pengelola Konten, sedangkan permission konten diberikan sesuai konfigurasi yang terlihat.
 - Pemilik juga menunjukkan hasil SQL `SHOW TABLES LIKE 'audit_logs'` yang mengonfirmasi tabel tersedia. Hasil `COUNT(*)` pada tangkapan SQL tersebut tercatat 0; tangkapan layar Audit Log yang ditunjukkan kemudian sudah menampilkan dua event autentikasi. Angka hitung nol diperlakukan sebagai hasil pada waktu eksekusi query, bukan disamakan dengan tangkapan layar yang lebih baru.
 - Status: Audit Log berhasil diaktifkan dan halaman pembacanya terverifikasi manual. Pemeriksaan konsistensi seluruh jenis event dan permission endpoint tetap dapat dilanjutkan saat modul terkait diimplementasikan.
+
+
+## Catatan pelaksanaan Page Manager V1
+- Perubahan schema Page Manager disediakan sebagai SQL langsung berurutan `003_pages_schema.sql`; tidak membuat Migration/Seeder.
+- Tidak memasukkan halaman dummy. Setelah schema dibuat, daftar halaman kosong adalah keadaan yang benar sampai pengelola membuat konten nyata.
+- Page Manager dan Navigation Manager tetap modul terpisah. Jangan menambahkan target navigasi sebelum integrasi Page/Navigation dikerjakan.
+- Jangan menyatakan Page Manager accepted hanya dari CI; wajib menunggu eksekusi SQL lokal dan uji CRUD/status/Trash oleh pemilik.
