@@ -167,3 +167,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Setelah memperbaiki ParseError yang ditemukan run #74, GitHub Actions run #79 pada commit `82e751d` berhasil pada PHP 8.2.37 dan PHP 8.4.29.
 - Masing-masing runtime: 9 tests / 20 assertions lulus; Composer validation dan install lockfile berhasil.
 - Pengujian ini belum membuktikan alur CRUD dan perubahan permission terhadap database lokal.
+
+
+## 2026-12-25 — Verifikasi pembuatan akun Pengelola Konten
+- Pengguna berhasil membuat akun Operator-1 melalui Manajemen Pengguna.
+- Daftar pengguna menampilkan akun dengan role Pengelola Konten dan status Aktif serta notifikasi sukses.
+- Pembuatan akun dan assignment role terverifikasi secara manual; pengujian login akun baru dan permission masih menyusul.
