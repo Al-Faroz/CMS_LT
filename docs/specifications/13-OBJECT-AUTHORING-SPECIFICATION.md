@@ -276,3 +276,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ### OA-04 — konsistensi format waktu Kalender
 - Format tanggal yang dikonfigurasi diterapkan pada tanggal mulai dan selesai. Nilai atribut `datetime` tetap menggunakan nilai ISO asli agar metadata mesin tetap akurat.
+
+
+### OA-04 — validasi ISO date-time Kalender
+- Parser tanggal/waktu memvalidasi tanggal kalender, jam, menit, detik, pecahan detik, dan offset UTC. Format yang diterima adalah `YYYY-MM-DD` atau ISO date-time `YYYY-MM-DDTHH:MM[:SS[.fraction]][Z|±HH:MM]` (spasi sebagai pemisah juga diterima).
