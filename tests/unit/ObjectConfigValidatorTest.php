@@ -196,6 +196,28 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('timezone', $invalid['errors']);
     }
 
+    public function testCalendarRejectsInvalidClockAndTimezoneOffsetValues(): void
+    {
+        foreach ([
+            '2026-12-25T25:00:00+07:00',
+            '2026-12-25T10:60:00+07:00',
+            '2026-12-25T10:00:61+07:00',
+            '2026-12-25T10:00:00+15:00',
+            '2026-12-25T10:00:00+14:30',
+        ] as $date) {
+            $result = $this->validator->validate('calendar', [
+                'items' => [['date' => $date, 'title' => 'Agenda']],
+            ]);
+            $this->assertFalse($result['valid'], $date);
+            $this->assertArrayHasKey('items.0.date', $result['errors'], $date);
+        }
+
+        $valid = $this->validator->validate('calendar', [
+            'items' => [['date' => '2026-12-25T10:30:45.123+07:00', 'title' => 'Agenda']],
+        ]);
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+    }
+
     public function testCalendarRejectsEndBeforeStartAndAcceptsEqualOrLaterEnd(): void
     {
         $base = ['items' => [['date' => '2026-12-25T10:00:00+07:00', 'title' => 'Agenda']]];
