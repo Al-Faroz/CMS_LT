@@ -970,3 +970,12 @@ Mulai OA-01: inspeksi source dan kontrak konfigurasi yang sudah ada, lalu bangun
 
 ### Berikutnya
 Menunggu CI commit terbaru dan uji lokal pemilik. Setelah OA-01 lulus, lanjut OA-02 workspace Pengaturan/Kelola Data.
+
+
+### Tambahan hasil verifikasi OA-01 — 25 Desember 2026
+- CI run #521: https://github.com/Al-Faroz/CMS_LT/actions/runs/51787924660 — success.
+- PHP 8.2.37 / PHPUnit 10.5.67: 42 tests, 272 assertions — Pass.
+- PHP 8.4.29 / PHPUnit 10.5.67: 42 tests, 272 assertions — Pass.
+- CI menemukan assertion test ObjectsAffectedPagesQueryTest masih menginterpolasi variabel $id; koreksi final dilakukan pada commit d99f7c1825d5ce373e9163bbc8f64367c611f2df. Pada commit yang sama, kedua runtime lulus.
+- TC-OBJ-025–030 ditandai Pass berdasarkan unit/contract suite. Ini bukan bukti uji browser, database lokal MariaDB, atau acceptance manual.
+- OA-01: source implemented dan CI Pass; menunggu pengguna menjalankan pull serta verifikasi lokal XAMPP/PHP 8.2.12 dan alur Object. Tidak ada SQL yang perlu dijalankan.
