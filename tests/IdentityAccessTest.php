@@ -120,7 +120,7 @@ final class IdentityAccessTest extends CIUnitTestCase
         $this->assertStringContainsString('id="add-object"', $editor);
         $this->assertStringContainsString('ObjectReferenceTool', $editor);
         $this->assertStringContainsString('PublicObjectRenderer', $renderer);
-        $this->assertStringContainsString("oi.status = 'active'", $renderer);
+        $this->assertStringContainsString("->where('oi.status', 'active')", $controller);
         $this->assertStringContainsString('html_embed', $objectRenderer);
         $this->assertStringContainsString('objectReference', $sql);
     }
