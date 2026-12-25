@@ -10,7 +10,9 @@
 <?php if (! $schemaReady): ?>
 <p class="notice warn"><strong>Schema Page Blocks belum tersedia.</strong> Jalankan <code>database/sql/004_page_blocks_schema.sql</code> pada database <code>cms_lt</code>, lalu muat ulang halaman.</p>
 <?php else: ?>
-<?php if ($ckeditorLicenseKey === ''): ?>
+<?php if (! $settingsReady): ?>
+<p class="notice warn">Tabel pengaturan belum tersedia. Jalankan <code>database/sql/005_system_settings_schema.sql</code>, lalu atur license key melalui <a href="<?= site_url('admin/settings') ?>">Pengaturan Sistem</a>.</p>
+<?php elseif ($ckeditorLicenseKey === ''): ?>
 <p class="notice warn"><strong>CKEditor 5 belum diaktifkan.</strong> Konfigurasikan license key melalui <a href="<?= site_url('admin/settings') ?>">Pengaturan Sistem</a> terlebih dahulu.</p>
 <?php endif; ?>
 <form id="page-editor-form" method="post" action="<?= site_url('admin/pages/' . $page['id'] . '/editor') ?>">
