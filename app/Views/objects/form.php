@@ -12,6 +12,7 @@ $selectedType = $typeCode !== '' ? $typeCode : (string) old('object_type_id', ''
 $typesById = [];
 foreach ($types as $type) $typesById[(string) $type['id']] = $type['code'];
 $initialType = $typeCode !== '' ? $typeCode : ($typesById[$selectedType] ?? '');
+$configData = (new \\App\\Libraries\\Objects\\ObjectConfigValidator())->normalize($initialType, $configData);
 $workspaceStep = (string) ($workspaceStep ?? old('workspace_step', 'settings'));
 if (! in_array($workspaceStep, ['settings', 'data'], true)) $workspaceStep = 'settings';
 $isTwoStep = $object && ! in_array($typeCode, ['cta_button', 'internal_embed', 'html_embed'], true);
