@@ -48,6 +48,8 @@ final class IdentityAccessTest extends CIUnitTestCase
         $views = [
             'admin/dashboard_content.php',
             'navigation/index.php',
+            'objects/index.php',
+            'objects/form.php',
             'navigation/form.php',
             'navigation/trash.php',
             'pages/index.php',
@@ -83,7 +85,7 @@ final class IdentityAccessTest extends CIUnitTestCase
 
     public function testUserManagementRedirectsUnauthenticatedVisitorToLogin(): void
     {
-        foreach (['/admin/users', '/admin/users/new', '/admin/roles', '/admin/audit', '/admin/pages', '/admin/pages/new', '/admin/pages/trash', '/admin/pages/1/editor', '/admin/navigation', '/admin/navigation/trash', '/admin/navigation/new/menu'] as $uri) {
+        foreach (['/admin/users', '/admin/users/new', '/admin/roles', '/admin/audit', '/admin/pages', '/admin/pages/new', '/admin/pages/trash', '/admin/pages/1/editor', '/admin/navigation', '/admin/navigation/trash', '/admin/navigation/new/menu', '/admin/objects', '/admin/objects/trash', '/admin/objects/new'] as $uri) {
             $response = $this->get($uri)->response();
 
             $this->assertSame(302, $response->getStatusCode(), $uri);
