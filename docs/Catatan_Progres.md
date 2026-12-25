@@ -823,3 +823,29 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Belum menjalankan PHPUnit, CI, atau browser test pada komputer pemilik.
 - Belum ada Object Instance atau placement nyata yang dibuat; belum mengklaim acceptance placement selesai.
 - Public renderer per jenis Object, preview visual Object di canvas, dan pembuatan Object dari konteks Page tetap di luar unit placement dasar ini.
+
+
+## 2026-12-25 — Page Editor Object Placement: preview instance dan validasi pemilihan
+
+### Implementasi
+- Menambahkan endpoint baca-saja `GET /admin/pages/object-preview/{id}`, dilindungi permission `page_blocks.view`.
+- Endpoint hanya mengembalikan preview untuk Object Instance Aktif, tidak dihapus, dan Object Type enabled; instance lain ditolak dengan HTTP 404.
+- Preview menggunakan `PublicObjectRenderer` yang juga dipakai renderer halaman publik, sehingga editor dan public page memakai jalur rendering yang sama.
+- Blok Object Reference kini menampilkan preview setelah instance dipilih atau ketika placement tersimpan dimuat.
+- Pemilih Object memiliki label aksesibel dan status preview; request preview sebelumnya dibatalkan saat pilihan berubah.
+- Editor.js tool memvalidasi bahwa setiap placement memiliki Object Instance ID valid; submit juga memfokuskan pemilih yang belum diisi agar pengguna dapat memperbaikinya sebelum request simpan.
+- Pengurutan dan pelepasan blok tetap dikelola oleh kontrol bawaan Editor.js; penghapusan placement tidak menghapus instance Library.
+
+### File
+- `app/Config/Routes.php`
+- `app/Controllers/PageEditor.php`
+- `app/Views/pages/editor.php`
+- `docs/Master_Dokumen_Utama.md`
+- `docs/Catatan_Progres.md`
+- `docs/CHANGELOG.md`
+
+### Verifikasi dan batas
+- Source diperiksa terhadap implementasi PublicObjectRenderer yang sudah ada; endpoint menggunakan renderer yang sama.
+- Belum menjalankan PHPUnit, CI, atau browser test. Belum mengklaim AC-030, AC-032, AC-044, atau AC-046 Passed.
+- Tidak ada perubahan SQL, Migration, Seeder, dependency, atau data lokal.
+- Kualitas presentasi khusus 14 jenis Object tetap perlu ditingkatkan pada pekerjaan renderer berikutnya.
