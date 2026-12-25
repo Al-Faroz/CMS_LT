@@ -143,3 +143,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - License key CKEditor yang perlu diganti berkala harus dikelola melalui Admin → Pengaturan Sistem dan tabel `system_settings`, bukan instruksi edit `.env` setiap kali key berganti.
 - Nilai key tidak boleh dimasukkan ke chat, repository, audit metadata, atau dokumentasi. UI hanya menerima key baru dan tidak menampilkan nilai tersimpan. Karena CKEditor Cloud memvalidasi di browser, key akan dikirim ke halaman Page Editor dan bukan rahasia server-only.
 - Setiap penggantian/penghapusan dicatat ke Audit Log tanpa menyimpan nilai key.
+
+
+## 8. Pengaturan CMS terpusat
+1. Halaman Admin → Pengaturan Sistem (`/admin/settings`) adalah lokasi kanonis untuk pengaturan operasional CMS yang dapat dikelola pemilik melalui UI, termasuk identitas website/madrasah seperti nama sekolah.
+2. Pengaturan baru ditambahkan sebagai kelompok/section yang jelas pada halaman tersebut; jangan menyebarkan pengaturan global ke halaman modul yang tidak terkait.
+3. Nilai khusus deployment/runtime (misalnya kredensial database dan konfigurasi server) tetap berada di environment/configuration dan tidak dipindahkan ke UI CMS.
+4. Setiap penambahan kelompok pengaturan harus mengikuti permission, validasi, audit, SQL langsung, dan dokumentasi wajib.
