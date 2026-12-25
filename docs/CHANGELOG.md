@@ -634,3 +634,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI #689, #704, dan #711 sukses pada PHP 8.2 dan PHP 8.4.
 - Run #711: 80 tests / 451 assertions per runtime.
 - Test Case Register membedakan hasil automated contract dari browser acceptance; TC-OBJ-040–051 tetap Not Run untuk browser.
+
+
+## 2026-12-25 — CI #721
+- Verifikasi ulang branch `main` setelah pembaruan dokumentasi: PHP 8.2 dan PHP 8.4 Pass.
