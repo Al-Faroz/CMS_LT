@@ -1160,3 +1160,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambahkan regression contract untuk konfirmasi penghapusan baris Datatable.
 - Source commit `0f83425ac39c2ad0421026493311ad52f5c4f489`; test commit `93a4d0ea42c179ad017ea5d2a061b5a2201ca076`.
 - CI dan browser acceptance pascaperubahan belum diverifikasi. Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data.
+
+
+## 2026-12-25 — Pengayaan field Statistik dan Kalender
+- Statistik: menambahkan field format angka (saat ini tersimpan sebagai teks, perilaku formatting belum ditetapkan), serta satuan dan definisi/sumber per metrik. Renderer menampilkan satuan dan sumber.
+- Kalender: menambahkan zona waktu IANA, format tanggal, dan waktu selesai opsional. Validator memeriksa zona waktu/tanggal; renderer menerapkan format tanggal dan menampilkan waktu selesai. Konfigurasi lama tetap memakai fallback yang ada.
+- Regression coverage ditambahkan untuk form, validator, dan renderer.
+- CI #660 queued pada saat update; hasil menunggu. Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data.
