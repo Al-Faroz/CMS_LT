@@ -1,5 +1,5 @@
 <section class="admin-module">
-<div class="head"><div><p class="muted">LematTeles · CMS LT / Pengaturan Sistem</p><h1>Pengaturan Sistem</h1><p class="muted">Konfigurasi integrasi dan license key.</p></div><a href="<?= site_url('admin') ?>">Dashboard</a></div>
+<div class="head"><div><p class="muted">LematTeles · CMS LT / Pengaturan Sistem</p><h1>Pengaturan Sistem</h1><p class="muted">Konfigurasi integrasi dan license key.</p></div></div>
 <?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="notice error"><?= esc($message) ?></p><?php endif; ?>
 <section class="panel">
