@@ -130,3 +130,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - GitHub Actions run #191 pada commit `8e8613163e6b0c75042c99c12dd05737bbbacdb9`: **success** pada PHP 8.2 dan PHP 8.4, masing-masing **12 tests / 40 assertions**.
 - Setelah itu ditambahkan test pemuatan class controller PageEditor pada commit `fe18d94`; CI run #198 masih queued saat catatan ini dibuat.
 - Hasil CI tersebut belum menggantikan verifikasi SQL 004 dan pengujian browser lokal.
+
+
+## 2026-12-25 — Diagnosis dan koreksi inisialisasi CKEditor
+- Screenshot pengguna memperlihatkan Editor.js dan tombol Tambah Teks Kaya telah tampil, tetapi custom tool gagal saat membuat instance CKEditor.
+- Pemeriksaan source menemukan pemanggilan `CKEDITOR.ClassicEditor.create(...)` dan referensi plugin sebagai properti `CKEDITOR.*`. Pola ini tidak sesuai contoh resmi CDN CKEditor 5 v49.3.2 yang mengekspor `ClassicEditor` dan plugin melalui destructuring dari global `CKEDITOR`, lalu memanggil `ClassicEditor.create({ attachTo, licenseKey, plugins, toolbar })`.
+- Memperbaiki inisialisasi sesuai API resmi tersebut pada `app/Views/pages/editor.php`; pesan error kini juga menampilkan pesan runtime dari exception agar diagnosis berikutnya tidak menebak.
+- Commit koreksi: `768d57e9f50caa13bdbcb6b7f09823da38b99506`. CI run #205 queued saat catatan dibuat. Belum ada bukti browser lokal setelah koreksi; menunggu pengguna pull dan reload.
+- Rujukan API resmi: https://ckeditor.com/docs/ckeditor5/latest/getting-started/installation/cloud/quick-start.html
