@@ -288,3 +288,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 ### Object Authoring — integritas data Grafik
 - Nilai pada kategori/seri baru Grafik kini kosong, bukan `0` sintetis. Validasi aktivasi menuntut nilai numerik aktual.
 - Regression contract ditambahkan; CI perubahan terbaru belum diverifikasi.
+
+
+### Object Authoring — validasi rentang Kalender
+- Waktu selesai Kalender divalidasi agar tidak mendahului waktu mulai, dengan regression test untuk rentang terbalik, sama, dan lebih akhir.
+- CI pascaperubahan menunggu.
