@@ -24,7 +24,6 @@
 <main>
     <p class="eyebrow">LematTeles · CMS LT</p>
     <h1>Masuk ke Pengelola</h1>
-    <p class="muted">Gunakan akun CMS yang telah dibuat oleh Administrator Sistem.</p>
     <?php if (! empty($error)): ?>
         <p class="error" role="alert"><?= esc($error) ?></p>
     <?php endif; ?>
