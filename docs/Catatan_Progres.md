@@ -1181,3 +1181,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Regression test validator dan renderer ditambahkan.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi. Tidak ada status moderasi maupun penjadwalan yang ditambahkan.
 - CI run #665 (koreksi sintaks Statistik/Kalender) lulus pada PHP 8.2 dan 8.4. CI untuk perubahan Pengumuman masih menunggu.
+
+
+## 2026-12-25 — Object Authoring: mencegah nilai sintetis Grafik
+- Aksi tambah label kategori dan seri Grafik sebelumnya menginisialisasi nilai dengan angka `0`. Perilaku ini berisiko menyimpan angka yang tidak berasal dari pengelola.
+- Nilai baru sekarang kosong; pengelola harus memasukkan angka aktual. Validasi server-side tetap menolak nilai nonnumerik/kosong saat aktivasi.
+- Contract test diperbarui. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+- CI untuk perubahan ini belum diverifikasi.
