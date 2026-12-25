@@ -6,7 +6,7 @@
 <div class="field"><label for="slug">Slug</label><input id="slug" name="slug" maxlength="190" required value="<?= esc(old('slug', $page['slug'] ?? '')) ?>"><p class="hint">Slug otomatis dari judul saat halaman dibuat; perubahan judul berikutnya tidak mengubah slug.</p></div>
 <div class="field"><label for="summary">Ringkasan</label><textarea id="summary" name="summary"><?= esc(old('summary', $page['summary'] ?? '')) ?></textarea></div>
 <div class="field"><label for="seo_title">SEO Title (opsional)</label><input id="seo_title" name="seo_title" maxlength="70" value="<?= esc(old('seo_title', $page['seo_title'] ?? '')) ?>"><p class="hint">Kosong = mengikuti judul halaman.</p></div>
-<div class="field"><label for="meta_description">Meta Description (opsional)</label><textarea id="meta_description" name="meta_description" maxlength="320"><?= esc(old('meta_description', $page['meta_description'] ?? '')) ?></textarea><p class="hint">Kosong = memakai ringkasan halaman.</p></div>
+<div class="field"><label for="meta_description">Meta Description (opsional)</label><textarea id="meta_description" name="meta_description" maxlength="320"><?= esc(old('meta_description', $page['meta_description'] ?? '')) ?></textarea><p class="hint">Kosong = ringkasan; jika kosong, cuplikan konten.</p></div>
 <div class="actions"><button class="primary" type="submit">Simpan Draft</button><a href="<?= site_url('admin/pages') ?>">Batal</a></div>
 </form>
 <script>
