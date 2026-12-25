@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $trash ? 'Trash Halaman' : 'Manajemen Halaman' ?> · CMS LT</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:26px}main{max-width:1180px;margin:28px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:28px;box-shadow:0 18px 50px #163b2b0d}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{margin:0}.muted{color:#64748b}.actions{display:flex;gap:8px;flex-wrap:wrap}a,button{font:inherit;text-decoration:none;border:1px solid #cbd5d1;border-radius:8px;padding:9px 12px;background:#fff;color:#183b2d;cursor:pointer}.primary{background:#176b4a;color:#fff;border-color:#176b4a}.notice{padding:12px 14px;border-radius:9px;background:#edf8f1}.error{background:#fff0f0;color:#9b2525}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #e7ece9;vertical-align:top}th{font-size:.8rem;color:#64748b}.status{font-weight:650}.draft{color:#64748b}.published{color:#176b4a}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.inline{display:inline}.small{font-size:.86rem}@media(max-width:760px){body{padding:10px}main{padding:16px;overflow-x:auto}table{min-width:850px}}
-</style></head><body><main>
+<section class="admin-module">
 <div class="head"><div><p class="muted">LematTeles · CMS LT / Area Pengelola</p><h1><?= $trash ? 'Trash Halaman' : 'Manajemen Halaman' ?></h1><p class="muted">Kelola metadata halaman secara terpisah dari Navigation Manager.</p></div><div class="actions"><a href="<?= site_url('admin') ?>">Dashboard</a><?php if (! $trash): ?><a href="<?= site_url('admin/pages/trash') ?>">Trash</a><a class="primary" href="<?= site_url('admin/pages/new') ?>">Tambah Halaman</a><?php else: ?><a href="<?= site_url('admin/pages') ?>">Kembali ke Halaman</a><?php endif; ?></div></div>
 <?php if ($message = session()->getFlashdata('success')): ?><p class="notice"><?= esc($message) ?></p><?php endif; ?>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="notice error"><?= esc($message) ?></p><?php endif; ?>
@@ -15,4 +11,4 @@
 </div></td></tr><?php endforeach; ?>
 <?php if ($pages === []): ?><tr><td colspan="5" class="muted" style="text-align:center;padding:32px"><?= $trash ? 'Trash kosong.' : 'Belum ada halaman. Buat halaman pertama untuk memulai.' ?></td></tr><?php endif; ?>
 </tbody></table>
-</main></body></html>
+</section>
