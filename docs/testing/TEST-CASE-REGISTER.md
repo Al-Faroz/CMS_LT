@@ -209,3 +209,9 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Tests: `tests/unit/PublicObjectRendererTest.php` and `tests/unit/ObjectPreviewContractTest.php`.
 - CI workflow belum selesai/terverifikasi; TC-OBJ-052–057 tetap Not Run.
 - Browser keyboard/screen-reader/responsive/visual acceptance belum dilakukan.
+
+
+### OA-07 — koreksi test contract
+- `ObjectPreviewContractTest` awal gagal pada assertion source karena `$html` terinterpolasi di expected string, bukan karena endpoint preview gagal.
+- Assertion telah diperbaiki pada commit `d30bafdaeabfeae0b35c15bcdb515db01fb89403`.
+- TC-OBJ-052 tetap Not Run sampai PHPUnit ulang/CI berhasil; TC-OBJ-053–057 mengikuti bukti test dan browser masing-masing.
