@@ -325,3 +325,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 ### CI #727 — traceability
 - 80 tests / 451 assertions per runtime pada PHP 8.2/8.4 Pass setelah register bertambah menjadi 107 skenario.
+
+
+### CI #736
+- CI terbaru setelah pembaruan register 107 skenario: PHP 8.2 dan PHP 8.4 Pass.
