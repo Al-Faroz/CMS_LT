@@ -744,3 +744,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI #660 gagal karena penulisan namespace PHP pada `PublicObjectRenderer.php` menghasilkan backslash ganda (`\\DateTimeZone`, `\\Throwable`, `\\DateTimeImmutable`). Ini kesalahan sintaks, bukan kegagalan assertion/logic.
 - Namespace diperbaiki menjadi satu backslash pada commit `83eed7bc6d3b760a81fda2a09adae21b89527203`.
 - CI #665 dipicu untuk verifikasi ulang; status masih queued saat catatan dibuat. Jangan menganggap fitur ini lulus sebelum run tersebut selesai.
+
+
+### Status Object Authoring — pembaruan 25 Desember 2026
+- CI run #665 lulus pada PHP 8.2 dan PHP 8.4 setelah koreksi sintaks renderer.
+- Penyempurnaan Pengumuman menambahkan tanggal item opsional (`date`), validasi tanggal, tampilan semantik `<time>`, dan regression test. Fitur ini tidak menetapkan status moderasi atau penjadwalan.
+- CI untuk perubahan tanggal Pengumuman masih menunggu hasil run terbaru. Browser acceptance dan verifikasi lokal pemilik tetap belum diklaim.
