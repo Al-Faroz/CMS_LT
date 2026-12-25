@@ -89,3 +89,12 @@ ORDER BY r.id;
 ``
 
 Expected: the new administrator has exactly one role, `administrator_sistem`. Do not share the password or password hash in chat or commit either value.
+
+
+## 006 — Navigation Manager
+
+File: `006_navigation_schema.sql`
+
+Run after SQL 001, 002, and 003. Creates `navigation_menus` and `navigation_submenus` only. The script inserts no menu, submenu, URL, or sample content. Menu parents may have no target; submenus must target a Page, internal path, or HTTPS URL. Page references are protected by foreign keys. Both tables support Active/Inactive state, ordering, and Trash timestamps.
+
+After execution, verify that both tables exist and both counts are initially zero. The Navigation Manager UI is available to users with the relevant `navigation.*` permissions. The current implementation provides create/update, activate/deactivate, Trash/restore, ordering controls, and submenu parent selection. Drag-and-drop tree interaction and public navigation rendering are subsequent work.
