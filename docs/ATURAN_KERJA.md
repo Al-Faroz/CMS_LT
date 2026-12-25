@@ -177,3 +177,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 8. **Permission dan navigasi.** Item sidebar hanya ditambahkan setelah route dan permission server-side tersedia. Set active navigation key yang benar; jangan menyembunyikan akses hanya dengan CSS.
 9. **Pengecualian terbatas.** Workspace Page Editor boleh berdiri sendiri sesuai LYT-05 karena kebutuhan ruang kerja editor. Pengecualian ini tidak berlaku untuk menu manajemen biasa.
 10. **Checklist sebelum commit.** Periksa tampilan dan fungsi Dashboard, Page Manager (list/form/Trash), User Manager (list/form), Hak Akses, Audit Log, Settings, Page Editor, dan Login yang relevan; uji breakpoint desktop/mobile, navigasi, form, empty/setup/error state, serta permission. Catat hasil nyata pada Catatan Progres.
+
+
+## Aturan tambahan Object Library
+- Registry 14 Object Type adalah data sistem yang boleh diinisialisasi melalui SQL; jangan membuat Object Instance atau konten contoh pada database produksi.
+- Object Instance baru berstatus Draft. Perubahan pada instance reusable aktif wajib menampilkan halaman terdampak dan meminta konfirmasi eksplisit.
+- Status Aktif yang masih dipakai halaman Terbit tidak boleh dinonaktifkan. Instance yang masih memiliki placement tidak boleh dipindah ke Trash atau di-purge.
+- Permanent purge harus dibatasi permission `objects.purge`, dilakukan dari Trash, dan dicatat dalam audit.
+- Jangan menyatakan renderer atau integrasi Page Editor selesai sebelum alur placement dan render diuji.
