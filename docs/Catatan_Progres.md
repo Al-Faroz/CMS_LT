@@ -659,3 +659,9 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - Quick access dibatasi permission yang sama. Tidak ada perubahan schema atau Migration/Seeder.
 - Regression test menambahkan pemeriksaan keberadaan controller Dashboard dan aset shell. CI run #254 gagal karena referensi class test ditulis dengan separator namespace ganda; diperbaiki pada commit `e5d5e436`. CI run #256 masih queued ketika catatan ini dibuat. CI run #253 (sebelum test tambahan) success; menunggu run terkini untuk validasi final.
 - Status implementasi GitHub: kode shell dan dashboard sudah berada di `main`. Status browser lokal belum diverifikasi; pengguna perlu pull dan menguji Dashboard serta setiap modul yang sudah dibungkus shell.
+
+
+## 2026-12-25 — Management Shell dan Dashboard V1 (CI dan status akhir)
+- Shared shell dan dashboard sudah di-commit. Perubahan terakhir setelah baseline test menambahkan quick link **Buat Halaman** yang hanya tampil dengan permission `pages.create`.
+- CI run #256 pada commit `e5d5e4362c816a16901b6279122e200ce290e679` lulus pada PHP 8.2 dan PHP 8.4, masing-masing 14 tests / 45 assertions. CI run #263 untuk perubahan quick link terbaru masih queued saat pembaruan ini dibuat.
+- Pemilik perlu pull setelah CI #263 success dan memverifikasi dashboard serta shell pada desktop/mobile. Belum mengklaim visual acceptance.
