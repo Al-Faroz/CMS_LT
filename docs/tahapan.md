@@ -61,14 +61,14 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 **Batas:** validasi ini adalah pemeriksaan dokumentasi dan konsistensi statis; bukan test runtime, license audit final, atau bukti hosting aktual.
 
 ## Tahap 7 — Implementasi aplikasi, pengujian, dan acceptance
-**Status: Berjalan — fondasi runtime/CI lulus; login dan akses admin Identity V1 telah dikonfirmasi pengguna secara lokal; Manajemen Pengguna dan Hak Akses V1 sudah dikirim ke `main`, CI terbaru dan verifikasi lokal modul baru masih menunggu.**
-1. Konfirmasi baseline teknologi yang masih berstatus rekomendasi dan penyelesaian jalur lisensi CKEditor 5.\n2. Identity V1: login, sesi, dan akses dashboard dasar telah terverifikasi lokal. Manajemen Pengguna/Hak Akses V1 telah diimplementasikan; tunggu CI dan verifikasi lokal sebelum acceptance.
-2. Scaffold CI4 awal: identitas Composer/lockfile, konfigurasi Bahasa Indonesia dan Asia/Jakarta, CSRF/Secure Headers, halaman status tanpa dummy content, endpoint health, feature test, dan GitHub Actions PHP 8.2/8.4. Verifikasi lokal: Composer valid dan PHPUnit 6 tests / 9 assertions lulus pada PHP 8.2.12; GitHub Actions commit `0fa59ad` success. NPM/Vite dan env template masih belum dikerjakan.
-3. Fondasi Identity V1: SQL schema dan baseline roles/permissions, login/logout, session authentication, permission checks, protected route, login throttling, dan provisioning admin pertama. Menunggu eksekusi SQL dan verifikasi lokal/CI. Database tetap dikelola dengan SQL langsung, bukan CodeIgniter Migration/Seeder.
-4. PoC Editor.js + CKEditor 5; uji save/reload, license compliance, sanitasi, dan aksesibilitas.
-5. Implementasikan Storage Adapter, Object Registry, Page Renderer, provider adapters, dan audit/transaction contracts.
-6. Implementasikan modul sesuai dependency order: Identity → Pages/PageBuilder → Navigation → Objects → Media/Integrations → PublicSite → Settings/Audit.
-7. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test berdasarkan workload.
+**Status: Berjalan.** Runtime/CI fondasi lulus; Identity V1, Manajemen Pengguna/Hak Akses, dan Audit Log sudah diverifikasi manual pada lingkungan lokal. Page Manager V1 metadata foundation telah dikirim ke `main`; SQL 003 dan uji lokal masih menunggu.
+1. Scaffold CI4 awal: konfigurasi Bahasa Indonesia/Asia Jakarta, CSRF/Secure Headers, endpoint health, halaman status, PHPUnit, dan GitHub Actions PHP 8.2/8.4.
+2. Identity V1: login/logout, session, role/permission, throttle, Manajemen Pengguna dan Hak Akses. Pengguna mengonfirmasi login Operator-1, pembatasan menu, dan aktivasi/nonaktivasi akun.
+3. Audit Log V1: SQL 002, event autentikasi dan manajemen akun/role/permission, halaman Audit Log. Pengguna mengonfirmasi tabel tersedia dan event login/logout tampil.
+4. Page Manager V1 metadata foundation: SQL 003, daftar/tambah/ubah halaman, slug, SEO override, Draft/Terbit, Trash/restore, audit event, dan route permission. Menunggu eksekusi SQL dan verifikasi lokal.
+5. PoC Editor.js + CKEditor 5; uji save/reload, license compliance, sanitasi, dan aksesibilitas. License gate CKEditor 5 tetap harus diselesaikan sebelum pemilihan build/distribusi.
+6. Implementasikan Page Editor/Page Blocks, Storage Adapter, Object Registry, Page Renderer, provider adapters, Navigation Manager, Object Manager, Media, Integrations, PublicSite, dan Settings sesuai dependency order.
+7. Jalankan automated test, security checks, verifikasi SQL/schema, browser/E2E, responsive/accessibility, dan performance test.
 8. Lakukan release rehearsal, backup/restore verification, deployment cPanel, smoke test, dan acceptance pemilik.
 
 ## Aturan status
