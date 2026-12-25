@@ -713,3 +713,10 @@ Status ketiga skenario: **PASS — verifikasi manual pengguna**. Pengujian ini b
 - CI run #336 pada commit e6e84bd113b512a83d6a488e409471d2590b422c **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**.
 - CI #324/#325 juga success (15 tests / 78 assertions masing-masing). Pemeriksaan otomatis menjaga kontrak shared shell untuk seluruh view menu manajemen.
 - Kode dan dokumentasi sudah berada di main. Langkah tersisa hanya sinkronisasi dan pemeriksaan visual browser lokal setelah pull; tidak ada klaim browser lokal telah diuji oleh assistant.
+
+
+### Dashboard layout refinement — 25 Desember 2026
+- Menata ulang panel Dashboard agar Aktivitas Terbaru menggunakan lebar penuh di bawah dua panel utama, bukan menyisakan setengah area kerja kosong.
+- Daftar aktivitas disusun tiga kolom pada desktop, dua kolom pada tablet, dan satu kolom pada mobile. Panel Halaman Terakhir Diperbarui tidak lagi dipaksa setinggi panel Akses Cepat.
+- Format waktu pembaruan halaman diringkas menjadi tanggal dan jam lokal aplikasi, tanpa pecahan detik yang tidak diperlukan.
+- Perubahan kode: commit `558d62352498015a43539bcf0186166697f652cf`. Menunggu CI run #340; browser lokal belum diverifikasi.
