@@ -464,3 +464,13 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan Object Authoring Specification sebagai acuan tunggal field, workflow, validasi, penyimpanan, dan acceptance per jenis.
 - Memperbarui Master, roadmap, FR, Data Rules, UI/UX, Layout, Workflow, IA, diagram activity/sequence/lifecycle, ADR-022, dan 13 test case Object Authoring.
 - Tidak mengubah source aplikasi, schema, SQL, dependency, atau data. Implementasi dan acceptance authoring masih menunggu.
+
+## 2026-12-25 — OA-01 Object Configuration Contract and Validator
+- Added `ObjectConfigValidator` for all 14 registered Object types, with partial Draft validation and complete activation validation.
+- Added server-side validation to Object save/activation; HTML Embed is sanitized before persistence and revalidated after sanitization.
+- Added backward normalization for legacy Datatable column names/scalar columns and positional rows; retained legacy Google Drive folder URL key.
+- Added validation for collection shape/limits, Datatable keys and rows, Chart numeric series, calendar dates, required activation content, and safe URL rules.
+- Restored submitted configuration in the form after validation errors.
+- Added unit and controller contract tests; registered TC-OBJ-025–030.
+- No database schema, SQL, Migration, Seeder, dependency, or production data changes.
+- CI initially exposed an exception namespace parse error and a pre-existing interpolated-variable assertion; both fixes were committed. Latest CI and local verification are pending.
