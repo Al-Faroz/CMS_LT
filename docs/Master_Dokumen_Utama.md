@@ -711,3 +711,7 @@ Koreksi pertama hanya menambahkan penutup fungsi render(), tetapi belum mengatas
 
 ### Verifikasi koreksi Object Workspace — 25 Desember 2026
 JavaScript parse check Pass setelah koreksi object literal `defs`. Regression contract pada `ObjectWorkspaceContractTest` dan CI run #623 (PHP 8.2 dan PHP 8.4) Pass: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492. Browser acceptance lokal tetap wajib sebelum OA-07 ditutup; khususnya `/admin/objects/3/edit?step=settings` dan `?step=data` harus menampilkan editor sesuai jenis Object dan menyimpan konfigurasi.
+
+
+### Koreksi kompatibilitas konfigurasi Datatable — 25 Desember 2026
+Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client karena konfigurasi kolom lama tidak memiliki stable key kanonis. Normalisasi sebelumnya hanya menangani key kosong bila field `name` tersedia; kolom dengan `label` saja atau key non-kanonis tidak dinormalisasi sebelum dirender. Kini `ObjectConfigValidator::normalize()` membentuk stable key valid dan unik dari label/name/key lama, memetakan ulang nilai baris associative/positional, dan view menormalisasi config sebelum membangun workspace. Regression test mencakup kasus tersebut. CI #638 Pass pada PHP 8.2 dan PHP 8.4 (69 tests / 407 assertions masing-masing). Pemeriksaan source meliputi seluruh 14 tipe Object, tetapi browser acceptance per tipe tetap wajib dan belum diklaim selesai.
