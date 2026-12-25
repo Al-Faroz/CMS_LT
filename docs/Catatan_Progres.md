@@ -400,3 +400,20 @@ Fondasi awal memiliki verifikasi lokal dan CI yang lulus. Unit berikutnya adalah
 - Composer validation dan install lockfile juga berhasil pada kedua matrix.
 - Run #41 sempat gagal karena konfigurasi route filter `auth,permission` dibaca sebagai satu alias; diperbaiki dengan mendaftarkan filter sebagai array `['auth', 'permission:dashboard.view']`. Run #43 membuktikan perbaikan tersebut lulus CI.
 - Verifikasi lokal pengguna masih menunggu. SQL belum dieksekusi dan akun administrator belum dibuat.
+
+
+## 2026-12-25 — Perbaikan kompatibilitas collation SQL Identity V1
+
+### Masalah yang dilaporkan pengguna
+- Import `database/sql/001_identity_schema.sql` melalui phpMyAdmin berhenti dengan MySQL error `#1273 - Unknown collation: 'utf8mb4_0900_ai_ci'`.
+- Error terjadi karena collation tersebut khusus MySQL 8 dan tidak dikenali oleh server MariaDB yang digunakan pengguna.
+
+### Perbaikan yang dikirim ke GitHub
+- Mengganti seluruh deklarasi `COLLATE=utf8mb4_0900_ai_ci` menjadi `COLLATE=utf8mb4_unicode_ci` pada lima tabel Identity.
+- Memperbarui `database/sql/README.md` untuk menjelaskan kompatibilitas MySQL 8.4 dan MariaDB serta alasan pemilihan collation.
+- Tidak mengubah struktur tabel, foreign key, role, permission, atau aturan autentikasi.
+
+### Status verifikasi
+- Perbaikan SQL dan README sudah di-commit ke branch `main`.
+- SQL versi perbaikan **belum dijalankan ulang** pada database lokal. Belum ada klaim bahwa tabel telah berhasil dibuat atau login telah berfungsi.
+- Sebelum mengulang import, pengguna perlu memastikan database yang dipilih adalah `cms_lt`. Karena import sebelumnya gagal pada collation, periksa daftar tabel Identity terlebih dahulu; script menggunakan `CREATE TABLE IF NOT EXISTS` dan dapat dijalankan ulang setelah memastikan tidak ada kondisi parsial yang perlu ditangani.
