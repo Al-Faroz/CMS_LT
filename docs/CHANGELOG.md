@@ -360,3 +360,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ### UI consistency audit — 2026-12-25
 - Audited all existing management and entry views; removed redundant helper copy and aligned shared form, alert, login, editor header, and empty-state presentation.
 - Added a regression test for the shared-shell fragment contract. CI #324 and #325 passed on PHP 8.2 and 8.4 (15 tests, 78 assertions each).
+
+
+### Hasil akhir pemeriksaan UI — 25 Desember 2026
+- Perbaikan lanjutan: CSS Dashboard di-scope ke root .dashboard-module; ukuran input bersama mengecualikan hidden field; instruksi SEO fallback dan CKEditor license key dikoreksi agar sesuai perilaku sistem; Login dan Page Editor tidak lagi mengulang branding shell.
+- CI run #336 pada commit e6e84bd113b512a83d6a488e409471d2590b422c **success** pada PHP 8.2 dan PHP 8.4, masing-masing **15 tests / 78 assertions**.
+- CI #324/#325 juga success (15 tests / 78 assertions masing-masing). Pemeriksaan otomatis menjaga kontrak shared shell untuk seluruh view menu manajemen.
+- Kode dan dokumentasi sudah berada di main. Langkah tersisa hanya sinkronisasi dan pemeriksaan visual browser lokal setelah pull; tidak ada klaim browser lokal telah diuji oleh assistant.
