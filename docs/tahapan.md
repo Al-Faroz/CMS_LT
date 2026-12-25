@@ -160,3 +160,8 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - SQL 004 Page Blocks dan SQL 005 System Settings telah digunakan secara operasional; CKEditor license key dikelola melalui `/admin/settings`.
 - Management Shell dan Dashboard V1 tersedia di main; automated CI pada commit `e5d5e436` lulus 14 tests / 45 assertions di PHP 8.2 dan PHP 8.4. Perubahan quick link terbaru menunggu CI #263.
 - Dashboard belum accepted secara visual sampai pemilik pull, membuka dashboard dan modul-modul yang sudah memakai shell, serta mengirim hasil uji desktop/mobile.
+
+
+### CI dan koreksi terakhir Dashboard V1
+- CI run #263 untuk dashboard dan quick links awal lulus: PHP 8.2/8.4 masing-masing 14 tests / 45 assertions.
+- Koreksi terakhir menambahkan permission `pages.create` ke permission context untuk quick link Buat Halaman (commit `e5c11a7`); CI #268 menunggu hasil.
