@@ -80,7 +80,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 |---|---|---|
 | Backend | CodeIgniter 4.7.7 | Rekomendasi TDR; belum persetujuan eksplisit pemilik |
 | Runtime | **Lingkungan lokal: XAMPP Control Panel v3.3.0, PHP 8.2.12**; aplikasi wajib kompatibel PHP 8.2. Production: PHP 8.4.1+ direkomendasikan (PHP 8.5 preferred bila tersedia) | Versi XAMPP/PHP lokal dikonfirmasi pemilik; production mengikuti siklus security support |
-| Database | MySQL 8.4 LTS, InnoDB, utf8mb4 | Rekomendasi TDR; versi hosting perlu verifikasi |
+| Database | **Lokal: MariaDB 10.4.32** pada XAMPP; schema Identity memakai InnoDB/utf8mb4 dan collation `utf8mb4_unicode_ci`. Baseline rancangan/target production tetap MySQL 8.4 LTS sampai ada keputusan kompatibilitas/deployment baru. | Versi lokal dikonfirmasi pengguna melalui `SELECT VERSION()`; keberhasilan eksekusi SQL Identity pada versi ini masih menunggu verifikasi |
 | Frontend build | Vite 8.x; JS modules, TypeScript untuk modul kompleks | Rekomendasi TDR |
 | Rendering | Server-side rendering CI4 | Rekomendasi arsitektur |
 | UI | Bootstrap 5 | Mapping dependency arah produk |
@@ -93,7 +93,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 ### 5.1 Aturan penggunaan baseline
 - Lingkungan pengembangan lokal yang menjadi acuan adalah **XAMPP Control Panel v3.3.0 dengan PHP 8.2.12**. Versi Control Panel bukan versi PHP; keduanya dicatat terpisah agar tidak tertukar. Kode aplikasi wajib kompatibel PHP 8.2 untuk lingkungan tersebut. PHP 8.2 upstream security support berakhir 31 Desember 2026; production disarankan PHP 8.4.1+ setelah verifikasi provider.
 - PHPUnit 11.5.x adalah tool sementara yang kompatibel PHP 8.2 tetapi hanya Life Support sejak 6 Februari 2026. Target toolchain bug-fix supported: PHP 8.4.1+ dan PHPUnit 13.5.x.
-- MySQL 8.4 LTS adalah baseline desain. SQL Identity V1 menggunakan collation `utf8mb4_unicode_ci` agar tidak bergantung pada collation khusus MySQL 8 (`utf8mb4_0900_ai_ci`) dan dapat diproses oleh MariaDB. Kompatibilitas keseluruhan terhadap versi MariaDB lokal tetap perlu dibuktikan melalui eksekusi SQL dan login lokal; jangan menganggapnya lulus sebelum verifikasi.
+- Server database lokal telah dikonfirmasi pengguna melalui `SELECT VERSION()` sebagai **10.4.32-MariaDB**. Ini adalah versi MariaDB, bukan versi MySQL. SQL Identity V1 menggunakan collation `utf8mb4_unicode_ci` (bukan collation khusus MySQL 8 `utf8mb4_0900_ai_ci`) dan sintaks schema ditujukan agar kompatibel dengan MariaDB 10.4.32. Namun, kompatibilitas baru boleh dinyatakan terverifikasi setelah import SQL berhasil dan tabel/relasi/role diperiksa. Baseline rancangan/target production tetap MySQL 8.4 LTS; jangan menyamakan baseline production dengan server lokal.
 - Vite dan Node hanya untuk build. Hosting PHP tidak memerlukan Node runtime.
 - Tidak mensyaratkan VPS, Nginx, root access, PHP-FPM khusus, SSH, cron, atau symlink untuk fungsi inti.
 - Source, `.env`, `vendor`, `writable`, dan media privat tidak boleh terekspos web. Document root mengekspos hanya `public/`.
@@ -280,3 +280,10 @@ Satu unit dokumentasi selesai bila:
 - Lingkungan lokal proyek CMS LT adalah **XAMPP Control Panel v3.3.0** dengan **PHP 8.2.12**. Angka v3.3.0 adalah versi Control Panel XAMPP, bukan versi PHP, MySQL, atau MariaDB.
 - Versi server database yang terpasang (MySQL/MariaDB) belum dicatat sebagai fakta terverifikasi pada Master. Jangan menyimpulkan versinya dari versi Control Panel. Untuk memastikan kompatibilitas SQL, pengguna dapat memeriksa halaman utama phpMyAdmin atau menjalankan `SELECT VERSION();` setelah memilih database.
 - SQL Identity V1 kini menggunakan `utf8mb4_unicode_ci` agar tidak memakai collation khusus MySQL 8 yang menyebabkan error pada server lokal. Kecocokan seluruh sintaks terhadap server lokal baru dapat dinyatakan setelah SQL berhasil dijalankan.
+
+
+### Konfirmasi versi database lokal — 25 Desember 2026
+- Pengguna menjalankan `SELECT VERSION()` pada database `cms_lt`; hasil aktual: **10.4.32-MariaDB**.
+- Baseline lingkungan lokal lengkap: **XAMPP Control Panel v3.3.0 / PHP 8.2.12 / MariaDB 10.4.32**.
+- SQL Identity V1 telah menghindari collation `utf8mb4_0900_ai_ci` dan memakai `utf8mb4_unicode_ci`. Ini mengatasi incompatibility collation yang dilaporkan, tetapi belum membuktikan seluruh script berhasil pada MariaDB 10.4.32. Tunggu hasil import ulang sebelum menyatakan schema siap.
+- MariaDB lokal 10.4.32 adalah fakta lingkungan development, bukan perubahan otomatis terhadap baseline target production MySQL 8.4 LTS.
