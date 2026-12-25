@@ -160,7 +160,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ## 11. Status implementasi OA-01
 
-**Implemented in repository; automated CI and local verification pending.**
+**Implemented in repository; automated CI Pass; local/browser verification pending.**
 
 - Validator server-side: `app/Libraries/Objects/ObjectConfigValidator.php`.
 - Integrasi penyimpanan Draft/edit dan aktivasi: `app/Controllers/Objects.php`.
@@ -169,7 +169,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Validasi mencakup 14 type, struktur koleksi, batas item, teks, URL HTTPS/path lokal, host Google Drive, pasangan data, tanggal kalender, serta persyaratan aktivasi.
 - Form memulihkan `config_json` dari old input ketika validasi gagal.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
-- Unit/contract test ditambahkan pada `tests/unit/ObjectConfigValidatorTest.php` dan `tests/unit/ObjectConfigControllerContractTest.php`; status test mengikuti hasil CI dan verifikasi lokal.
+- Unit/contract test ditambahkan pada `tests/unit/ObjectConfigValidatorTest.php` dan `tests/unit/ObjectConfigControllerContractTest.php`; TC-OBJ-025–030 lulus pada CI #521 (PHP 8.2.37 dan 8.4.29; masing-masing 42 tests/272 assertions); uji lokal/browser tetap menunggu.
 
 ## 12. Riwayat
 - 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik.
