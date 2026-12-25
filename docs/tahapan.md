@@ -244,3 +244,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - JavaScript parse check Pass; regression contract ditambahkan.
 - CI #623 sukses pada PHP 8.2 dan PHP 8.4: https://github.com/Al-Faroz/CMS_LT/actions/runs/51792198492.
 - Browser acceptance lokal dua workspace masih pending; OA-07 belum ditutup.
+
+
+### Koreksi kompatibilitas Datatable dan audit lintas tipe — 25 Desember 2026
+- Menangani konfigurasi kolom legacy yang key-nya kosong, malformed, atau hanya memiliki label; stable key kini dibentuk secara deterministik dan unik.
+- Nilai baris lama dipetakan ulang ke stable key tanpa menghilangkan data.
+- Regression tests: missing/malformed key, duplicate normalized key, dan preservasi nilai baris.
+- CI #638 Pass: PHP 8.2 dan PHP 8.4, masing-masing 69 tests / 407 assertions.
+- Source review mencakup seluruh 14 Object Type. Browser acceptance per tipe masih terbuka; jangan menutup OA-07 hanya berdasarkan CI.
