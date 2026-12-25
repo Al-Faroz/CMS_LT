@@ -146,3 +146,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pengguna berhasil login dan membuka halaman `/index.php/admin`; halaman menampilkan Area Pengelola dan nama akun FajriAR.
 - Login, pembentukan/pemulihan sesi, dan pemeriksaan permission untuk akses dashboard dasar terverifikasi secara manual pada lingkungan lokal.
 - Tidak memperluas klaim ke fitur Identity lain yang belum diuji.
+
+
+## 2026-12-25 — Manajemen Pengguna dan Hak Akses V1
+- Menambahkan UI dan backend daftar/tambah/ubah akun, password reset oleh administrator, aktivasi/nonaktivasi, dan assignment satu role.
+- Menambahkan matriks permission Pengelola Konten; permission administratif tetap dibatasi untuk Administrator Sistem, yang seluruh permission-nya dikunci aktif.
+- Menambahkan proteksi server-side untuk setiap route dan aksi, guard akun sendiri, serta perlindungan Administrator Sistem aktif terakhir.
+- Menambahkan test route terlindungi tanpa autentikasi.
+- Tidak ada perubahan schema/database atau dependency.
+- CI run #74 untuk commit implementasi terakhir masih queued saat pencatatan; verifikasi lokal menunggu pengguna.
