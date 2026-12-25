@@ -38,11 +38,21 @@ class PageEditor extends BaseController
         $blocks = [];
         foreach ($rows as $row) {
             $payload = json_decode($row['payload_json'], true);
-            $blocks[] = [
-                'id' => $row['block_key'],
-                'type' => $row['block_type'],
-                'data' => is_array($payload) ? $payload : ['html' => ''],
-            ];
+            $data = is_array($payload) ? $payload : [];
+            if ($row['block_type'] === 'objectReference' && $db->tableExists('page_block_object_refs')) {
+                $reference = $db->table('page_block_object_refs')->where('page_block_id', $row['id'])->get()->getRowArray();
+                $data['objectInstanceId'] = (int) ($reference['object_instance_id'] ?? 0);
+            }
+            $blocks[] = ['id' => $row['block_key'], 'type' => $row['block_type'], 'data' => $data];
+        }
+        $objectInstances = [];
+        if ($db->tableExists('object_instances') && $db->tableExists('object_types')) {
+            $objectInstances = $db->table('object_instances oi')
+                ->select('oi.id, oi.name, ot.name AS type_name')
+                ->join('object_types ot', 'ot.id = oi.object_type_id')
+                ->where('oi.status', 'active')->where('oi.deleted_at', null)
+                ->where('ot.is_enabled', 1)->orderBy('ot.name')->orderBy('oi.name')
+                ->get()->getResultArray();
         }
 
         return view('pages/editor', [
@@ -51,6 +61,7 @@ class PageEditor extends BaseController
             'schemaReady' => true,
             'ckeditorLicenseKey' => $ckeditorLicenseKey,
             'settingsReady' => $settingsReady,
+            'objectInstances' => $objectInstances,
         ]);
     }
 
@@ -75,36 +86,42 @@ class PageEditor extends BaseController
             return redirect()->back()->with('error', 'Format dokumen Editor.js tidak valid atau melebihi 100 blok.');
         }
 
+        if (! $db->tableExists('page_block_object_refs') || ! $db->tableExists('object_instances')) {
+            return redirect()->back()->with('error', 'Schema Object Placement belum tersedia. Jalankan SQL 008.');
+        }
         $sanitizer = new RichTextSanitizer();
         $prepared = [];
         $totalLength = 0;
         $seenBlockKeys = [];
-        foreach ($document['blocks'] as $index => $block) {
-            if (! is_array($block) || ($block['type'] ?? '') !== 'richText' || ! is_array($block['data'] ?? null)) {
-                return redirect()->back()->with('error', 'Jenis blok tidak dikenali. V1 hanya menerima blok Teks Kaya.');
+        foreach ($document['blocks'] as $block) {
+            if (! is_array($block) || ! in_array(($block['type'] ?? ''), ['richText', 'objectReference'], true) || ! is_array($block['data'] ?? null)) {
+                return redirect()->back()->with('error', 'Jenis blok tidak dikenali.');
             }
-            $html = (string) ($block['data']['html'] ?? '');
-            if (strlen($html) > 200_000) {
-                return redirect()->back()->with('error', 'Satu blok Teks Kaya melebihi batas 200 KB.');
+            $type = $block['type'];
+            if ($type === 'richText') {
+                $html = (string) ($block['data']['html'] ?? '');
+                if (strlen($html) > 200_000) return redirect()->back()->with('error', 'Satu blok Rich Text melebihi batas 200 KB.');
+                $cleanHtml = $sanitizer->sanitize($html);
+                $totalLength += strlen($cleanHtml);
+                if ($totalLength > 1_000_000) return redirect()->back()->with('error', 'Total konten melebihi batas 1 MB.');
+                $payload = ['html' => $cleanHtml];
+            } else {
+                $instanceId = (int) ($block['data']['objectInstanceId'] ?? 0);
+                $instance = $db->table('object_instances oi')->select('oi.id')
+                    ->join('object_types ot', 'ot.id = oi.object_type_id')
+                    ->where('oi.id', $instanceId)->where('oi.status', 'active')
+                    ->where('oi.deleted_at', null)->where('ot.is_enabled', 1)->get()->getRowArray();
+                if (! $instance) return redirect()->back()->with('error', 'Object harus merupakan instance Aktif yang belum dihapus.');
+                $payload = [];
             }
-            $cleanHtml = $sanitizer->sanitize($html);
-            $totalLength += strlen($cleanHtml);
-            if ($totalLength > 1_000_000) {
-                return redirect()->back()->with('error', 'Total konten melebihi batas 1 MB.');
-            }
-
             $blockKey = preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($block['id'] ?? ''));
-            if ($blockKey === '' || strlen($blockKey) > 64 || isset($seenBlockKeys[$blockKey])) {
-                $blockKey = bin2hex(random_bytes(16));
-            }
+            if ($blockKey === '' || strlen($blockKey) > 64 || isset($seenBlockKeys[$blockKey])) $blockKey = bin2hex(random_bytes(16));
             $seenBlockKeys[$blockKey] = true;
-
             $prepared[] = [
-                'page_id' => $pageId,
-                'block_key' => $blockKey,
-                'block_type' => 'richText',
+                'page_id' => $pageId, 'block_key' => $blockKey, 'block_type' => $type,
                 'position' => count($prepared) + 1,
-                'payload_json' => json_encode(['html' => $cleanHtml], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'payload_json' => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'object_instance_id' => $type === 'objectReference' ? $instanceId : null,
                 'created_by' => (int) session()->get('auth_user_id'),
                 'updated_by' => (int) session()->get('auth_user_id'),
             ];
@@ -113,8 +130,16 @@ class PageEditor extends BaseController
         $db->transBegin();
         try {
             $db->table('page_blocks')->where('page_id', $pageId)->delete();
-            if ($prepared !== []) {
-                $db->table('page_blocks')->insertBatch($prepared);
+            foreach ($prepared as $blockData) {
+                $instanceId = $blockData['object_instance_id'];
+                unset($blockData['object_instance_id']);
+                $db->table('page_blocks')->insert($blockData);
+                if ($instanceId !== null) {
+                    $db->table('page_block_object_refs')->insert([
+                        'page_block_id' => (int) $db->insertID(),
+                        'object_instance_id' => $instanceId,
+                    ]);
+                }
             }
             $db->table('pages')->where('id', $pageId)->update([
                 'updated_by' => (int) session()->get('auth_user_id'),
@@ -131,6 +156,7 @@ class PageEditor extends BaseController
 
         (new AuditLogger())->record('page.content_saved', 'page', $pageId, 'Konten halaman disimpan.', [
             'block_count' => count($prepared),
+            'object_placement_count' => count(array_filter($prepared, static fn ($block): bool => $block['block_type'] === 'objectReference')),
             'content_bytes' => $totalLength,
         ]);
 
