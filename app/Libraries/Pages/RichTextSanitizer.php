@@ -33,7 +33,7 @@ class RichTextSanitizer
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        $root = $document->getElementById('cms-lt-rich-text-root');
+        $root = $document->getElementsByTagName('div')->item(0);
         if (! $root) {
             return '';
         }
