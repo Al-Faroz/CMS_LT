@@ -576,3 +576,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Remap existing associative and positional row values to the normalized keys to preserve existing content.
 - Added regression tests for legacy label-only columns, malformed keys, unique-key generation, and row-value remapping.
 - CI #638 passed on PHP 8.2 and PHP 8.4: 69 tests / 407 assertions each. Browser acceptance remains pending.
+
+
+## 2026-12-25 — Audit kesenjangan Object Authoring
+- Menambahkan matriks audit statis 14 Object yang membandingkan kontrak spesifikasi dengan source form, validator, controller, renderer, dan tests.
+- Mencatat kesenjangan field per jenis serta batas fitur provider/keputusan yang belum ditetapkan.
+- Tidak mengubah aplikasi, schema, SQL, dependency, atau data.
