@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $user ? 'Ubah' : 'Tambah' ?> Pengguna · CMS LT</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f3f6f8}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:680px;margin:35px auto;background:#fff;border:1px solid #dce6e2;border-radius:18px;padding:28px;box-shadow:0 18px 50px #163b2b0d}h1{margin:0 0 8px}p{color:#64748b;line-height:1.6}label{display:block;margin:17px 0 7px;font-weight:650}input,select{width:100%;padding:11px 12px;border:1px solid #cbd5d1;border-radius:9px;font:inherit}small{color:#64748b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.check{display:flex;align-items:center;gap:9px}.check input{width:auto}.buttons{display:flex;gap:10px;margin-top:24px}button,a{padding:10px 14px;border:1px solid #cbd5d1;border-radius:9px;background:white;color:#183b2d;text-decoration:none;font:inherit}.primary{background:#176b4a;color:white;border-color:#176b4a}.error{padding:12px;background:#fff0f0;color:#9b2525;border-radius:8px}@media(max-width:600px){.grid{grid-template-columns:1fr}body{padding:10px}main{padding:18px;margin:10px auto}}
-</style></head><body><main>
+<section class="admin-module">
 <p>LematTeles · CMS LT / <a href="<?= site_url('admin/users') ?>">Manajemen Pengguna</a></p><h1><?= $user ? 'Ubah Pengguna' : 'Tambah Pengguna' ?></h1><p><?= $user ? 'Kosongkan kata sandi jika tidak ingin menggantinya.' : 'Buat akun pengelola baru. Kata sandi awal wajib diisi.' ?></p>
 <?php if ($message = session()->getFlashdata('error')): ?><p class="error"><?= esc($message) ?></p><?php endif; ?>
 <form method="post" action="<?= $user ? site_url('admin/users/' . $user['id']) : site_url('admin/users') ?>"><?= csrf_field() ?>
@@ -12,4 +8,4 @@
 <label for="role_code">Role</label><select id="role_code" name="role_code" required><?php foreach ($roles as $role): ?><option value="<?= esc($role['code']) ?>" <?= old('role_code', $user['role_code'] ?? 'pengelola_konten') === $role['code'] ? 'selected' : '' ?>><?= esc($role['name']) ?></option><?php endforeach; ?></select>
 <label class="check"><input type="checkbox" name="is_active" value="1" <?= (int) old('is_active', $user['is_active'] ?? 1) === 1 ? 'checked' : '' ?>> Akun aktif</label>
 <div class="buttons"><button class="primary" type="submit">Simpan</button><a href="<?= site_url('admin/users') ?>">Batal</a></div></form>
-</main></body></html>
+</section>
