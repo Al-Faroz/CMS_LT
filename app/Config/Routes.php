@@ -21,5 +21,6 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes): void {
     $routes->get('users/(:num)/edit', 'Users::edit/$1', ['filter' => 'permission:accounts.update']);
     $routes->post('users/(:num)', 'Users::update/$1', ['filter' => 'permission:accounts.update']);
     $routes->get('roles', 'Users::roles', ['filter' => 'permission:roles.manage']);
+    $routes->get('audit', 'Audit::index', ['filter' => 'permission:audit.view']);
     $routes->post('roles/(:num)/permissions', 'Users::saveRolePermissions/$1', ['filter' => 'permission:roles.manage']);
 });
