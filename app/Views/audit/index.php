@@ -1,9 +1,9 @@
 <section class="admin-module">
-<div class="head"><div><h1>Audit Log</h1><p>Riwayat aktivitas administratif dan perubahan hak akses. Data ditampilkan terbaru, maksimal 200 catatan.</p></div></div>
+<div class="head"><div><h1>Audit Log</h1></div></div>
 <?php if (! $tableReady): ?>
 <div style="padding:16px;border:1px solid #e7c98a;background:#fff8e8;border-radius:10px;margin:20px 0">
 <strong>Tabel Audit Log belum tersedia.</strong>
-<p>Jalankan file <code>database/sql/002_audit_log.sql</code> melalui phpMyAdmin pada database <code>cms_lt</code>. Setelah tabel berhasil dibuat, muat ulang halaman ini.</p>
+<p>Jalankan <code>database/sql/002_audit_log.sql</code> pada database <code>cms_lt</code>.</p>
 </div>
 <?php else: ?>
 <form class="filters" method="get" action="<?= site_url('admin/audit') ?>"><input name="event" value="<?= esc($event) ?>" placeholder="Kode aktivitas"><input name="actor" value="<?= esc($actor) ?>" placeholder="Username pelaku"><button class="primary" type="submit">Filter</button><a href="<?= site_url('admin/audit') ?>">Reset</a></form>
