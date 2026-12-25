@@ -21,10 +21,10 @@ class Settings extends BaseController
             $configured = is_array($row) && trim((string) ($row['setting_value'] ?? '')) !== '';
         }
 
-        return view('settings/index', [
+        return $this->renderAdmin('settings/index', [
             'schemaReady' => $schemaReady,
             'configured' => $configured,
-        ]);
+        ], 'Pengaturan Sistem', 'settings');
     }
 
     public function save(): RedirectResponse
