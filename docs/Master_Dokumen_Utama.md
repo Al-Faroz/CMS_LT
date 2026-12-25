@@ -703,3 +703,7 @@ Pemilik mengonfirmasi PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67 **66 tests / 39
 
 ### Koreksi runtime Object Workspace — 25 Desember 2026
 Pemeriksaan terhadap screenshot Kelola Data menemukan kegagalan JavaScript bersama: fungsi `render()` pada `app/Views/objects/form.php` tidak memiliki penutup sebelum deklarasi `renumber()`. Parser gagal sehingga editor tidak diinisialisasi dan area konfigurasi kosong. Penutup fungsi ditambahkan pada commit `747e6653fd7dfac6b119a26b11b945220eb95259`. Perbaikan source belum dianggap terverifikasi sampai CI, PHPUnit, dan browser acceptance lokal berhasil. Jangan menandai OA-07 selesai berdasarkan test kontrak lama saja.
+
+
+### Koreksi kedua Object Workspace — 25 Desember 2026
+Koreksi pertama hanya menambahkan penutup fungsi render(), tetapi belum mengatasi syntax error utama. Pemeriksaan ulang menemukan satu kurung kurawal berlebih pada akhir object literal defs untuk koleksi (video_gallery) yang menutup cabang render terlalu awal. Terminator dikoreksi menjadi }}; pada commit c1f06c538b0d8c9184fdfb18c6a71b6228d7e141. Script inline kemudian lolos JavaScript parse check. Regression contract ditambahkan pada commit 4745e3b57814c3c0e7cbbcd912822160d2286eae. PHPUnit/CI pasca-koreksi dan browser acceptance masih menunggu; OA-07 tetap terbuka.
