@@ -11,7 +11,7 @@ Creates:
 - The approved roles Administrator Sistem and Pengelola Konten.
 - Baseline action/resource permissions and role mappings.
 
-The script does not create an account, set a default password, or modify unrelated application data. Back up the database before execution. It uses the portable `utf8mb4_unicode_ci` collation and is designed for MySQL 8.4 or compatible MariaDB / InnoDB. This avoids the MySQL-only `utf8mb4_0900_ai_ci` collation, which MariaDB does not recognize.
+The script does not create an account, set a default password, or modify unrelated application data. Back up the database before execution. It uses the portable `utf8mb4_unicode_ci` collation and is intended for MySQL 8.4 / InnoDB and the confirmed local MariaDB 10.4.32 / InnoDB environment. This avoids the MySQL-only `utf8mb4_0900_ai_ci` collation, which MariaDB does not recognize. The full SQL script must still be executed and verified on the local server before compatibility is marked as proven.
 
 ## Provision the first Administrator Sistem
 
