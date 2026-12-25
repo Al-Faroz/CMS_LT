@@ -33,6 +33,7 @@ class AuditLogger
             'metadata_json' => $json === false ? null : $json,
             'ip_address' => service('request')->getIPAddress(),
             'user_agent' => $userAgent,
+            'created_at' => gmdate('Y-m-d H:i:s.v'),
         ]);
     }
 }
