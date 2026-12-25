@@ -142,3 +142,17 @@ Payload Editor.js dan mapping CKEditor 5; konfigurasi per jenis Objek; batas fil
 
 ## 14. Sumber
 Catatan_siANJING_ke-2.md §§2–5, 10–15; Master_Dokumen_Utama.md §§8, 10–13; Product Overview 01 dan Functional Requirements 02. Kode CMS lama hanya referensi historis.
+
+## 15. Object authoring: konfigurasi dan data terpisah
+
+Rujukan normatif: [Object Authoring Specification](13-OBJECT-AUTHORING-SPECIFICATION.md).
+
+- One-step: CTA Button, Embed Internal, Embed HTML.
+- Two-step: Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, FAQ, Document Library, Video Gallery, Pengumuman, Testimoni, Card Collection.
+- Pemisahan tahap adalah pemisahan alur kerja UI, bukan pemisahan Object Instance atau otomatis pemisahan tabel database.
+- `config_json` tetap kontrak penyimpanan implementasi saat ini. Key konfigurasi harus kompatibel dengan renderer; perubahan kontrak memerlukan ADR, strategi migrasi SQL langsung, dan penanganan data lama.
+- Data item diubah secara individual dengan read-validate-update atomik, version check pada `config_version`, dan Audit Event. Jangan menggunakan last-write-wins tanpa deteksi konflik.
+- Datatable menyimpan nilai baris berdasarkan stable column key. Reorder kolom tidak mengubah mapping; label bukan identifier. Rename/remove key yang telah dipakai membutuhkan explicit mapping/impact confirmation.
+- Aktivasi memvalidasi struktur konfigurasi dan semua item. Object Draft boleh disimpan bertahap; tidak boleh dirender publik.
+- Batas ukuran/jumlah item dan kebutuhan normalisasi relational ditentukan dari pengukuran nyata. Jangan mengklaim server pagination jika koleksi masih satu JSON blob.
+- Integrasi provider dan media mengikuti status aktual; URL folder Google Drive tidak berarti API/sinkronisasi aktif.
