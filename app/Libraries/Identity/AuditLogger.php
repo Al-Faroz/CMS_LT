@@ -34,7 +34,7 @@ class AuditLogger
                 'metadata_json' => $json === false ? null : $json,
                 'ip_address' => service('request')->getIPAddress(),
                 'user_agent' => $userAgent,
-                'created_at' => gmdate('Y-m-d H:i:s.v'),
+                'created_at' => (new \\DateTimeImmutable('now', new \\DateTimeZone('UTC')))->format('Y-m-d H:i:s.v'),
             ]);
         } catch (\Throwable $exception) {
             // Audit storage must never block authentication or account operations.
