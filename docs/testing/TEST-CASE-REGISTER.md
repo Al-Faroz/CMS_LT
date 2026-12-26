@@ -276,7 +276,15 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance transaksi/concurrency aktual di MariaDB dan browser tetap perlu diuji terpisah.
 
 
-| TC-OBJ-071 | FR-069, TH-10 | Object Create | INSERT Object Instance Draft dan event `object.created` berada dalam satu transaksi; kegagalan audit me-rollback create | Contract | P0 | Not Run |
-| TC-OBJ-072 | FR-069, TH-10 | Audit Logger | Mode fail-closed memeriksa hasil INSERT dan melempar exception saat audit gagal | Contract | P0 | Not Run |
-| TC-OBJ-073 | FR-069, TH-10 | Object Audit | Semua enam event mutasi Object memakai mode audit ketat | Contract | P0 | Not Run |
-| TC-OBJ-074 | FR-090–FR-094, TH-10 | Object Purge | Delete harus mengenai satu record; kegagalan delete/audit me-rollback purge | Contract | P0 | Not Run |
+| TC-OBJ-071 | FR-069, TH-10 | Object Create | INSERT Object Instance Draft dan event `object.created` berada dalam satu transaksi; kegagalan audit me-rollback create | Contract | P0 | Pass |
+| TC-OBJ-072 | FR-069, TH-10 | Audit Logger | Mode fail-closed memeriksa hasil INSERT dan melempar exception saat audit gagal | Contract | P0 | Pass |
+| TC-OBJ-073 | FR-069, TH-10 | Object Audit | Semua enam event mutasi Object memakai mode audit ketat | Contract | P0 | Pass |
+| TC-OBJ-074 | FR-090–FR-094, TH-10 | Object Purge | Delete harus mengenai satu record; kegagalan delete/audit me-rollback purge | Contract | P0 | Pass |
+
+
+### Evidence TC-OBJ-071–074 — CI #771
+
+- Commit: `ebaa71995c2198970ea74b04bfb8b4a0321a3f8a`.
+- PHP 8.2 dan PHP 8.4: masing-masing **89 tests / 513 assertions — Pass**.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51887360904.
+- Status Pass hanya untuk unit/source contract. Uji transaksi nyata, rollback karena audit insert gagal, dan browser acceptance MariaDB tetap perlu dilakukan.
