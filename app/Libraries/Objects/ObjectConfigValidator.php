@@ -302,7 +302,13 @@ class ObjectConfigValidator
                 break;
 
             case 'html_embed':
-                $html = (string) ($config['html'] ?? '');
+                $htmlValue = $config['html'] ?? '';
+                if (! is_scalar($htmlValue)) {
+                    $errors['html'] = 'Konten HTML harus berupa teks.';
+                    $html = '';
+                } else {
+                    $html = (string) $htmlValue;
+                }
                 if (mb_strlen($html) > 100000) {
                     $errors['html'] = 'Konten HTML maksimal 100.000 karakter.';
                 } elseif ($requireComplete && trim(strip_tags($html)) === '') {

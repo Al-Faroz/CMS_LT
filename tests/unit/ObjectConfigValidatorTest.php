@@ -432,6 +432,16 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.visibility', $invalid['errors']);
     }
 
+    public function testHtmlEmbedRejectsMalformedNonScalarContentWithoutStringConversionWarning(): void
+    {
+        $result = $this->validator->validate('html_embed', [
+            'html' => ['<p>Konten</p>'],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('html', $result['errors']);
+    }
+
     public function testInternalEmbedRejectsMalformedNonScalarUrlWithoutStringConversionWarning(): void
     {
         $result = $this->validator->validate('internal_embed', [
