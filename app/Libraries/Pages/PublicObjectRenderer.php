@@ -81,6 +81,7 @@ class PublicObjectRenderer
             case 'datatable':
                 $columns = is_array($config['columns'] ?? null) ? $config['columns'] : [];
                 $rows = is_array($config['rows'] ?? null) ? $config['rows'] : $items;
+                $rows = array_values(array_filter($rows, 'is_array'));
                 if ($columns !== [] && $rows === []) {
                     $html .= '<p class="object-empty">Belum ada data untuk ditampilkan.</p>';
                 } elseif ($columns !== [] && $rows !== []) {
