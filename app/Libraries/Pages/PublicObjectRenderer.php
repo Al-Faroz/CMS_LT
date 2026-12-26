@@ -123,7 +123,7 @@ class PublicObjectRenderer
             case 'chart':
                 // Accessible data fallback; an interactive chart library is not bundled here.
                 $labels = is_array($config['labels'] ?? null) ? $config['labels'] : [];
-                $series = is_array($config['series'] ?? null) ? $config['series'] : [];
+                $series = is_array($config['series'] ?? null) ? array_values(array_filter($config['series'], 'is_array')) : [];
                 if ($labels !== [] && $series !== []) {
                     $chartType = strtolower($this->scalarString($config['chart_type'] ?? 'bar'));
                     if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) $chartType = 'bar';

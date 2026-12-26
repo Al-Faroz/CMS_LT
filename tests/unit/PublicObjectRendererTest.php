@@ -59,6 +59,21 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>125</td>', $chart);
     }
 
+    public function testChartShowsEmptyStateWhenLegacySeriesAreAllMalformed(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'chart',
+            'config_json' => json_encode([
+                'title' => 'Grafik legacy',
+                'labels' => ['Januari'],
+                'series' => ['invalid series', null, 42],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Belum ada data grafik untuk ditampilkan.', $html);
+        $this->assertStringNotContainsString('<table>', $html);
+    }
+
     public function testDatatableShowsEmptyStateWhenLegacyRowsAreAllMalformed(): void
     {
         $html = $this->renderer->render([
