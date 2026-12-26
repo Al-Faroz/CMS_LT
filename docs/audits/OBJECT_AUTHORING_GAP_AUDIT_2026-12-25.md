@@ -8,20 +8,20 @@
 
 | Object | Pola disetujui | Yang tersedia pada source | Kesenjangan terhadap spesifikasi |
 |---|---|---|---|
-| CTA Button | 1 Step | Field label/URL; validator; renderer link | §6.1 menyebut opsi tampilan, tetapi kontrak field/opsinya belum dirinci. |
-| Datatable | 2 Step | Definisi kolom stable key, rename/remap, grid CRUD baris, renderer semantic table | §6.2 sebagian besar tersedia. Validasi tipe nilai per kolom belum terlihat sebagai kontrak tipe kolom; spesifikasi juga belum menetapkan katalog tipe kolom. |
-| Grafik | 2 Step | Editor label dan seri numerik; validasi panjang seri; renderer tabel aksesibel | §6.3 Tahap 1 meminta tipe/opsi visualisasi; form belum menyediakan field tersebut. Visualisasi interaktif secara eksplisit memerlukan keputusan/dependency terpisah. |
-| Statistik | 2 Step | CRUD label dan nilai; renderer item statistik | §6.4 Tahap 1 meminta format angka, satuan, definisi/sumber metrik; form belum menyediakan. |
-| Kalender | 2 Step | CRUD tanggal, judul, deskripsi; validasi tanggal; renderer agenda | §6.5 meminta preferensi tampilan, zona waktu, format tanggal, waktu mulai-selesai, serta lokasi/tautan bila disepakati. Sebagian belum ada; detail lokasi/tautan masih bersyarat keputusan. |
-| Album Foto Google Drive | 2 Step | URL folder sebagai referensi; input URL gambar/caption manual; renderer menampilkan link folder dan gambar dari URL item | §6.6 meminta referensi folder/sumber dan opsi tampilan serta kelola foto/metadata/caption/urutan. Opsi tampilan belum ada. Sinkronisasi/API secara eksplisit belum boleh diklaim. |
-| Embed Internal | 1 Step | Field URL/path; validator same-origin/HTTPS; renderer menghasilkan tautan | §6.7 meminta opsi penyajian. Implementasi saat ini hanya tautan “Buka konten terkait”; perilaku embed belum didefinisikan rinci dalam spesifikasi. |
-| Embed HTML | 1 Step | Field HTML; sanitasi server-side; renderer melalui sanitizer | §6.8 meminta opsi penyajian; field opsi belum tersedia. Sanitasi dasar tersedia. |
-| FAQ/Tanya Jawab | 2 Step | CRUD pertanyaan/jawaban dan renderer details/summary | §6.9 opsi tampilan belum tersedia pada form. |
-| Document Library | 2 Step | CRUD judul/deskripsi/URL dan renderer link | §6.10 menyebut tipe, file/URL, ukuran/metadata, urutan. Form hanya memiliki judul/deskripsi/URL. Upload harus mengikuti kontrak Media Library; Media Library belum diimplementasikan menurut Master. |
-| Video/Video Gallery | 2 Step | CRUD judul/deskripsi/video_url; renderer link | §6.11 menyebut provider, URL/video ID, thumbnail/metadata yang didukung, urutan. Form baru menyimpan URL; provider allowlist dan pemutar belum ada. Integrasi provider bukan bagian implisit OA-05. |
-| Pengumuman | 2 Step | CRUD judul/isi/URL; renderer item | §6.12 menyebut tanggal dan status item sesuai lifecycle yang kelak disepakati. Field tanggal/status belum ada; kebijakan status item belum diputuskan. |
-| Testimoni/Ulasan | 2 Step | CRUD atribusi dan isi; renderer item | §6.13 menyebut urutan dan status moderasi hanya setelah kebijakan identitas/izin ditetapkan. Moderasi/consent belum diputuskan. |
-| Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; renderer card sederhana | §6.14 meminta opsi layout/tampilan koleksi dan urutan. Field layout belum tersedia; referensi Media Library belum terintegrasi. |
+| CTA Button | 1 Step | Field label/URL; server-side safe URL validator; renderer link | Opsi tampilan tambahan belum didefinisikan rinci; jangan menambah enum tanpa keputusan. |
+| Datatable | 2 Step | Definisi kolom stable key, rename/remap, 11 tipe kolom tervalidasi, CRUD baris, renderer semantic table | Kontrak tipe kolom dan nilai telah diimplementasikan; reorder/rename/remove yang membutuhkan mapping masih memerlukan acceptance browser/integration. |
+| Grafik | 2 Step | Enum Bar/Column, Line, Pie, Doughnut; seri numerik tervalidasi; renderer tabel aksesibel | Visualisasi interaktif belum tersedia; Chart.js masih dependency terencana dan perlu pin/license/advisory/build contract. |
+| Statistik | 2 Step | CRUD label/nilai/satuan/sumber; renderer item statistik | `number_format` tersimpan tetapi belum diterapkan; format/locale/rounding rules belum disetujui dan CountUp.js masih dependency terencana. |
+| Kalender | 2 Step | CRUD tanggal mulai/selesai, judul/deskripsi; IANA timezone/date format/range validation; renderer agenda | Browser timezone, responsive, dan visual acceptance masih diperlukan; recurrence/lokasi tetap di luar kontrak baseline. |
+| Album Foto Google Drive | 2 Step | URL folder, foto manual, caption, URL Google Drive Viewer per item; renderer host allowlist | Tidak ada folder sync/API; URL Viewer nyata belum diuji dan opsi tampilan tambahan belum ditetapkan. |
+| Embed Internal | 1 Step | URL/path same-origin atau HTTPS; renderer link aman dengan accessible label | HTML upload masih menunggu Media Library/storage contract; tidak diasumsikan iframe atau arbitrary embed. |
+| Embed HTML | 1 Step | Field HTML; server-side RichTextSanitizer dan regression untuk event/script/iframe/unsafe URL | Sanitizer masih render inline di app origin; isolated asset/origin, Embed HTML Bridge, sandbox/CSP wajib dari Technical Standards belum tersedia. |
+| FAQ/Tanya Jawab | 2 Step | CRUD pertanyaan/jawaban/reorder; semantic details/summary; empty state | Opsi tampilan tambahan belum ditetapkan; keyboard/screen-reader/browser acceptance tetap diperlukan. |
+| Document Library | 2 Step | CRUD judul/deskripsi/URL; safe URL renderer dan accessible link label | Tipe/ukuran/file metadata dan upload menunggu Media Library contract; tidak ada upload paralel. |
+| Video/Video Gallery | 2 Step | CRUD judul/deskripsi/provider/URL; provider enum YouTube/Google Drive/external; validator dan renderer host allowlist; accessible link labels | Renderer masih link-only tanpa player; thumbnail/metadata contract belum ditentukan; provider playback/browser acceptance belum dilakukan. |
+| Pengumuman | 2 Step | CRUD judul/isi/tanggal opsional/URL; renderer `<time>` dan accessible link label | Status/publishing lifecycle per item belum disepakati; automatic scheduling tidak termasuk. |
+| Testimoni/Ulasan | 2 Step | CRUD atribusi/isi; status Ditampilkan/Disembunyikan; renderer mengecualikan hidden | Kebijakan consent/identitas dan audit moderasi tetap perlu dipastikan sebelum acceptance publik. |
+| Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; image/text link; accessible label berbasis judul | Layout/tampilan koleksi belum memiliki enum/aturan; referensi Media Library belum terintegrasi. |
 
 ## 2. Kontrak lintas Object
 
