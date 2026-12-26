@@ -144,3 +144,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - CI #877: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344).
 - PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **106 tests / 600 assertions — Pass**.
 - TC-OBJ-082 Pass untuk automated unit/contract coverage; browser/security acceptance tetap diperlukan.
+
+### Unit 1.11 — Dukungan host HTTPS IPv6
+
+- Perbaiki ketidaksesuaian Unit 1.10: URL HTTPS dengan IPv6 valid dalam bracket (`[2001:db8::1]`) harus diterima sebagai IP valid.
+- Terapkan aturan yang sama pada ObjectConfigValidator dan PublicObjectRenderer; IPv6 malformed atau host dengan colon tanpa bracket tetap ditolak.
+- Regression tests untuk CTA Button, Embed Internal, Document Library, Video Gallery, dan renderer.
+- CI #901 sedang berjalan; PHPUnit lokal pemilik menunggu. Browser/security acceptance tetap terpisah.
