@@ -82,7 +82,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
         $this->assertStringContainsString("['visible','Ditampilkan']", $view);
         $this->assertStringContainsString("['hidden','Disembunyikan']", $view);
-        $this->assertStringContainsString('Pastikan izin publikasi identitas dan isi', $view);
+        $this->assertStringContainsString('Pastikan izin publikasi identitas, foto, dan isi', $view);
     }
 
     public function testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsEmbedBehavior(): void
