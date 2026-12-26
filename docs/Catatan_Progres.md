@@ -1318,3 +1318,14 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Empat test baru mencakup kontrak optimistic concurrency dan atomic audit untuk status, Trash, Restore, serta penolakan stale save setelah soft delete.
 - Bukti ini automated source/contract tests. Belum membuktikan transaksi MariaDB, dua request konkuren aktual, maupun browser acceptance.
 - Catatan koreksi: CI #755/#756 gagal saat test lifecycle awal belum valid secara sintaks; test final menggunakan nowdoc dan CI #758 berhasil. CI #753/#754 gagal karena dua assertion lama yang sudah diselaraskan.
+
+
+## 2026-12-26 — Tahap 1.2: Create dan Audit Object atomik
+
+- Create Object Instance Draft kini membungkus INSERT Object dan event `object.created` dalam satu transaksi; insert/audit gagal menyebabkan rollback.
+- AuditLogger ditambah mode `throwOnFailure`; mode ini memeriksa hasil INSERT dan meneruskan exception ketika pencatatan gagal.
+- Keenam event mutasi Object menggunakan mode ketat: created, updated, status_changed, trashed, restored, dan purged.
+- Purge kini memeriksa keberhasilan delete serta affectedRows sebelum mencatat audit dan commit.
+- Regression contract ditambahkan pada `ObjectAuditAtomicityContractTest`.
+- Perubahan tidak menyentuh schema, SQL, Migration, Seeder, dependency, maupun data.
+- Verifikasi PHPUnit lokal pemilik dan CI pascaperubahan masih menunggu.
