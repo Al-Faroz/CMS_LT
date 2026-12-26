@@ -668,3 +668,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md` dengan matriks source, bug, gap, keputusan, dan TBD per Object.
 - CI #751 lulus pada PHP 8.2 dan PHP 8.4 (81 tests / 454 assertions per runtime).
 - Browser/provider acceptance belum diklaim.
+
+
+## 2026-12-26 — Tahap 1.1: konsistensi lifecycle Object
+- Status transition, Trash, dan Restore memakai optimistic concurrency (status + deleted state + config_version), menaikkan config_version, dan mengikat mutasi serta Audit Event dalam satu transaksi.
+- Save konfigurasi menolak Object yang sudah berada di Trash.
+- Menambahkan regression contract `ObjectLifecycleConcurrencyContractTest`.
+- Tidak ada perubahan schema/database/SQL/Migration/Seeder/dependency/data.

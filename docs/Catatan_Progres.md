@@ -1276,3 +1276,14 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 
 - Commit matriks baseline 14 Object: `a2cb350a7be4a496edbc25a3aaa76df66329db00`. CI pascaperubahan matriks perlu diverifikasi.
+
+
+## 2026-12-26 — Tahap 1.1: lifecycle Object atomik dan tahan stale write
+
+- Memperbaiki transisi Draft/Aktif/Nonaktif, Trash, dan Restore pada `app/Controllers/Objects.php`.
+- Sebelumnya perubahan status dan Restore tidak menggunakan conditional update berbasis `config_version`; Nonaktif/Trash/Restore juga tidak menaikkan versi. Form lama berpotensi tidak mendeteksi perubahan lifecycle.
+- Sekarang transisi memakai syarat ID + status + deleted state + config_version, menaikkan config_version, memeriksa affectedRows, serta menulis Audit Event dalam transaksi yang sama.
+- Save konfigurasi menolak update terhadap Object yang sudah masuk Trash.
+- Regression contract: `tests/unit/ObjectLifecycleConcurrencyContractTest.php`.
+- Tidak ada perubahan schema/database/SQL/Migration/Seeder/dependency/data.
+- PHPUnit/CI setelah commit ini menunggu; browser/MariaDB acceptance belum dilakukan.

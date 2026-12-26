@@ -265,3 +265,12 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 ### Evidence terbaru — CI #736
 - Setelah update register 107 skenario, CI #736 sukses pada PHP 8.2 dan PHP 8.4.
 - Browser acceptance masih terpisah dan belum dinyatakan lulus.
+
+
+### Tahap 1 — lifecycle concurrency dan atomic audit
+
+| TC-OBJ-068 | FR-041, FR-069, TH-10 | Object Lifecycle | Status transition memakai status dan config_version terkini; setiap transisi menaikkan config_version; stale transition ditolak | Contract/Integration | P0 | Not Run |
+| TC-OBJ-069 | FR-090–FR-094, TH-10 | Object Trash | Trash dan Restore memakai conditional update dan version bump; mutasi serta Audit Event berada dalam satu transaksi | Contract/Integration | P0 | Not Run |
+| TC-OBJ-070 | FR-069, TH-10 | Object Workspace | Form edit yang dibuka sebelum Object masuk Trash tidak dapat menyimpan konfigurasi setelah soft delete | Contract/Integration | P0 | Not Run |
+
+Catatan: regression contract memeriksa source wiring. Status Pass memerlukan CI; acceptance transaksi/concurrency di MariaDB tetap perlu diuji terpisah.

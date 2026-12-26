@@ -79,7 +79,7 @@ class Objects extends BaseController
   if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1')return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
   $db->transBegin();
   try{
-   $db->table('object_instances')->where('id',$id)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
+   $db->table('object_instances')->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
    if($db->affectedRows()!==1){$db->transRollback();return redirect()->back()->withInput()->with('error','Konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');}
    (new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'step'=>$step,'affected_pages'=>count($impact)]);
    $db->transCommit();
@@ -88,10 +88,15 @@ class Objects extends BaseController
   return redirect()->to(site_url('admin/objects'))->with('success','Object berhasil diperbarui.');
  }
  public function changeStatus(int $id): RedirectResponse {
-  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+  $db=db_connect();
+  $o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
+  if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
+
   $next=$o['status']==='draft'?'active':($o['status']==='active'?'inactive':'active');
+  $config=null;
   if($next==='active'){
    $type=$db->table('object_types')->where('id',$o['object_type_id'])->get()->getRowArray();
+   if(!$type)return redirect()->to(site_url('admin/objects'))->with('error','Jenis Object tidak ditemukan.');
    $config=json_decode((string)$o['config_json'],true);
    if(!is_array($config)||($config!==[]&&array_is_list($config)))return redirect()->to(site_url('admin/objects'))->with('error','Konfigurasi tersimpan bukan JSON object yang valid.');
    $checked=(new ObjectConfigValidator())->validate((string)$type['code'],$config,true);
@@ -102,22 +107,90 @@ class Objects extends BaseController
     $checked=(new ObjectConfigValidator())->validate($type['code'],$config,true);
     if(!$checked['valid'])return redirect()->to(site_url('admin/objects'))->with('error','Konten HTML tidak valid setelah sanitasi: '.implode(' ',array_values($checked['errors'])));
    }
-   $db->transBegin();
-   try{$db->table('object_instances')->where('id',$id)->update(['status'=>'active','config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'config_version'=>(int)$o['config_version']+1,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'active']);$db->transCommit();}
-   catch(\Throwable $e){$db->transRollback();log_message('error','Object activation failed: {message}',['message'=>$e->getMessage()]);return redirect()->to(site_url('admin/objects'))->with('error','Object gagal diaktifkan.');}
-   return redirect()->to(site_url('admin/objects'))->with('success','Object menjadi Aktif.');
+  }else{
+   $published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');
+   if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));
   }
-  $published=array_filter($this->affectedPages($id),static fn($p)=>$p['status']==='published');if($published!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih digunakan halaman Terbit: '.implode(', ',array_column($published,'title')));
-  $db->table('object_instances')->where('id',$id)->update(['status'=>'inactive','updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>'inactive']);return redirect()->to(site_url('admin/objects'))->with('success','Object menjadi Nonaktif.');
+
+  $uid=(int)session()->get('auth_user_id');
+  $update=['status'=>$next,'config_version'=>(int)$o['config_version']+1,'updated_by'=>$uid];
+  if($next==='active')$update['config_json']=json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+
+  $db->transBegin();
+  try{
+   $db->table('object_instances')
+    ->where('id',$id)
+    ->where('deleted_at',null)
+    ->where('status',$o['status'])
+    ->where('config_version',(int)$o['config_version'])
+    ->update($update);
+   if($db->affectedRows()!==1){
+    $db->transRollback();
+    return redirect()->to(site_url('admin/objects'))->with('error','Status atau konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
+   }
+   (new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next]);
+   $db->transCommit();
+  }catch(\Throwable $e){
+   $db->transRollback();
+   log_message('error','Object status transition failed: {message}',['message'=>$e->getMessage()]);
+   return redirect()->to(site_url('admin/objects'))->with('error','Status Object gagal diubah.');
+  }
+  return redirect()->to(site_url('admin/objects'))->with('success',$next==='active'?'Object menjadi Aktif.':'Object menjadi Nonaktif.');
  }
  public function delete(int $id): RedirectResponse {
+  $db=db_connect();
+  $o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();
+  if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih dipasang pada halaman. Lepas placement terlebih dahulu.');
-  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at',null)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects'))->with('error','Object tidak ditemukan.');
-  $db->table('object_instances')->where('id',$id)->update(['deleted_at'=>gmdate('Y-m-d H:i:s.v'),'deleted_by'=>(int)session()->get('auth_user_id'),'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.');return redirect()->to(site_url('admin/objects'))->with('success','Object dipindahkan ke Trash.');
+
+  $uid=(int)session()->get('auth_user_id');
+  $db->transBegin();
+  try{
+   $db->table('object_instances')
+    ->where('id',$id)
+    ->where('deleted_at',null)
+    ->where('status',$o['status'])
+    ->where('config_version',(int)$o['config_version'])
+    ->update(['deleted_at'=>gmdate('Y-m-d H:i:s.v'),'deleted_by'=>$uid,'updated_by'=>$uid,'config_version'=>(int)$o['config_version']+1]);
+   if($db->affectedRows()!==1){
+    $db->transRollback();
+    return redirect()->to(site_url('admin/objects'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
+   }
+   (new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.');
+   $db->transCommit();
+  }catch(\Throwable $e){
+   $db->transRollback();
+   log_message('error','Object trash failed: {message}',['message'=>$e->getMessage()]);
+   return redirect()->to(site_url('admin/objects'))->with('error','Object gagal dipindahkan ke Trash.');
+  }
+  return redirect()->to(site_url('admin/objects'))->with('success','Object dipindahkan ke Trash.');
  }
  public function restore(int $id): RedirectResponse {
-  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
-  $db->table('object_instances')->where('id',$id)->update(['deleted_at'=>null,'deleted_by'=>null,'updated_by'=>(int)session()->get('auth_user_id')]);(new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.');return redirect()->to(site_url('admin/objects/trash'))->with('success','Object berhasil dipulihkan.');
+  $db=db_connect();
+  $o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();
+  if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
+
+  $uid=(int)session()->get('auth_user_id');
+  $db->transBegin();
+  try{
+   $db->table('object_instances')
+    ->where('id',$id)
+    ->where('deleted_at IS NOT NULL',null,false)
+    ->where('status',$o['status'])
+    ->where('config_version',(int)$o['config_version'])
+    ->update(['deleted_at'=>null,'deleted_by'=>null,'updated_by'=>$uid,'config_version'=>(int)$o['config_version']+1]);
+   if($db->affectedRows()!==1){
+    $db->transRollback();
+    return redirect()->to(site_url('admin/objects/trash'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
+   }
+   (new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.');
+   $db->transCommit();
+  }catch(\Throwable $e){
+   $db->transRollback();
+   log_message('error','Object restore failed: {message}',['message'=>$e->getMessage()]);
+   return redirect()->to(site_url('admin/objects/trash'))->with('error','Object gagal dipulihkan.');
+  }
+  return redirect()->to(site_url('admin/objects/trash'))->with('success','Object berhasil dipulihkan.');
  }
  public function purge(int $id): RedirectResponse {
   $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');

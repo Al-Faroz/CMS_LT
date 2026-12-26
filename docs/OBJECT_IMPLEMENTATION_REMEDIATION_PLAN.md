@@ -1,0 +1,55 @@
+# Rencana Perbaikan Bug & Gap Implementasi Object — CMS LT
+
+**Versi:** 1.1 | **Tanggal:** 26 Desember 2026  
+**Status:** Aktif; acuan kerja Tahap 1–5.
+
+## Aturan kerja
+- Master, spesifikasi, dan persetujuan eksplisit pemilik adalah acuan. Jangan membuat keputusan produk dari asumsi.
+- Selesaikan satu unit, jalankan PHPUnit dan CI PHP 8.2/8.4, perbarui dokumentasi, laporkan bukti, lalu tunggu persetujuan sebelum unit berikutnya.
+- Bedakan Implemented, Automated Test Pass, Browser Verified, dan Owner Accepted.
+- Jangan menghapus/merusak data lama; jangan menambah konten dummy produksi.
+- Perubahan database hanya melalui SQL script dan persetujuan tersendiri; tanpa Migration/Seeder.
+- Browser/provider/MariaDB acceptance tidak boleh diklaim dari audit source atau contract tests.
+
+## Tahap 0 — Baseline
+Matriks source, bug, gap, keputusan, TBD, test, CI, browser, acceptance tersimpan pada `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md`.
+
+## Tahap 1 — Fondasi lintas Object
+1. Konfigurasi JSON konsisten sebagai object; Draft parsial dan aktivasi tervalidasi.
+2. Simpan Pengaturan/Kelola Data tanpa menghilangkan key tahap lain.
+3. Optimistic concurrency/version check menolak stale writes pada save dan lifecycle.
+4. Create/update/status/Trash/Restore dan Audit Event atomik dalam transaksi.
+5. Permission server-side, input preservation, empty state jujur, sanitasi/URL safety, dan renderer aman.
+6. Regression test mencakup seluruh kontrak bersama sebelum browser acceptance.
+
+Unit 1.1 yang sedang dikerjakan: status transition, Trash, dan Restore menggunakan ID + status + deleted state + config_version sebagai kondisi update; setiap transisi menaikkan config_version; audit dicatat dalam transaksi; save konfigurasi menolak Object yang sudah di-Trash.
+
+## Tahap 2 — 13 Object non-Pengumuman
+Selesaikan satu per satu sesuai urutan; acceptance setiap Object harus lulus sebelum berpindah:
+1. CTA Button — satu langkah; label/tujuan wajib saat aktivasi; URL aman.
+2. Datatable — tipe kolom Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, Select; stable key dan CRUD; search/pagination opsional client-side saja.
+3. Grafik — Bar/Column, Line, Pie, Doughnut; opsi visual relevan per tipe; nilai numerik; fallback tabel aksesibel.
+4. Statistik — format angka yang benar-benar berfungsi, satuan, definisi/sumber.
+5. Kalender — timezone, format tanggal, validasi rentang dan renderer.
+6. Album Foto Google Drive — folder Drive ditampilkan sebagai galeri; klik foto membuka Google Drive Viewer pada tab/window baru. Verifikasi mekanisme teknis; jangan mengklaim API/sinkronisasi.
+7. Embed Internal — keputusan pemilik: unggah satu file HTML; validasi, penyimpanan, dan penyajian mengikuti kontrak keamanan.
+8. Embed HTML — sanitasi server-side; tolak markup berbahaya.
+9. FAQ — CRUD, reorder, empty state, accessibility.
+10. Document Library — metadata dan URL/file mengikuti kontrak Media Library; jangan membuat upload paralel.
+11. Video Gallery — YouTube prioritas, external video URL, Google Drive; verifikasi provider/playback, jangan menjanjikan yang belum terbukti.
+12. Testimoni — dikelola Pengelola Konten, tanpa form publik/workflow berjenjang; Ditampilkan/Disembunyikan; nama/foto opsional; pengelola memastikan consent jika identitas dipublikasikan.
+13. Card Collection — layout dan CRUD kartu; gambar/tautan opsional mengikuti Media Library.
+
+## Tahap 3 — Integrasi dan acceptance 13 Object
+Uji create/edit/activate, dua workspace, persist/reload, placement reusable pada beberapa Page, halaman terdampak, preview/public renderer, permission, audit/transaksi, version conflict, data lama, responsive, keyboard, accessibility, dan browser console. Tahap ini wajib selesai sebelum Pengumuman.
+
+## Tahap 4 — Pengumuman Popup/Modal (PALING AKHIR)
+Pengumuman adalah popup/modal yang muncul saat website dibuka, bukan Post, daftar berita, atau kumpulan artikel. Konten dapat berisi gambar, teks/informasi, tombol/CTA; pengunjung dapat menutup manual; popup dapat menutup otomatis setelah durasi tertentu.
+
+Baru dikerjakan setelah Tahap 2 dan 3 selesai. Sebelum coding, tetapkan rincian yang masih TBD: komposisi komponen, timer dan kapan mulai, kemunculan ulang setelah ditutup, aturan banyak popup Aktif, desktop/mobile dan accessibility. Jangan mengasumsikan. Implementasi daftar-item lama dan datanya tidak boleh dihapus/dikonversi tanpa strategi kompatibilitas yang disetujui.
+
+## Tahap 5 — Final acceptance 14 Object
+Regression seluruh Object, placement, preview/public renderer, permission/audit/concurrency, kompatibilitas data lama, responsive, keyboard, accessibility, dan browser console.
+
+## Kriteria selesai per unit
+Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer konsisten; Draft/aktivasi benar; regression lulus; CI PHP 8.2 dan 8.4 lulus; browser verified; data lama aman; tanpa dummy; dokumentasi dan Test Case Register lengkap; pemilik menerima hasil.

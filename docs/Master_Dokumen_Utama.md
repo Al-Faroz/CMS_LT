@@ -825,3 +825,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Pengujian lokal pemilik membuktikan patch sebelumnya belum mengubah ekspresi PHP `json_encode($configData)`; regression test gagal.
 - Perbaikan final dilakukan pada batas PHP-to-JavaScript: `json_encode((object) $configData, ...)` memastikan konfigurasi kosong dikirim sebagai JSON `{}`, bukan `[]`.
 - Regression test diselaraskan untuk memverifikasi cast object PHP. Payload collector tetap menggunakan object spread.
+
+
+### Tahap 1 — stabilisasi fondasi lintas Object (26 Desember 2026)
+
+- Rencana kerja aktif: `docs/OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md`; matriks baseline: `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md`.
+- Unit 1.1 memperkuat lifecycle seluruh jenis Object: perubahan status, Trash, dan Restore memakai optimistic concurrency berdasarkan `config_version` serta status/deleted state.
+- Setiap transisi menaikkan `config_version` dan mencatat Audit Event dalam transaksi yang sama. Stale request ditolak.
+- Save konfigurasi mensyaratkan Object belum berada di Trash.
+- Tidak ada perubahan schema/database, SQL, Migration, Seeder, dependency, atau data. Status CI/browser dicatat terpisah.

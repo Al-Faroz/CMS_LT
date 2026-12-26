@@ -329,3 +329,15 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 ### CI #736
 - CI terbaru setelah pembaruan register 107 skenario: PHP 8.2 dan PHP 8.4 Pass.
+
+
+### Tahap 7B.1 — Fondasi lifecycle lintas Object
+
+**Status:** Source dan regression contract disiapkan; menunggu CI.
+
+- [x] Status transition memakai optimistic concurrency dan version bump.
+- [x] Trash/Restore memakai optimistic concurrency dan version bump.
+- [x] Audit Event berada dalam transaksi mutasi lifecycle.
+- [x] Save konfigurasi mensyaratkan Object belum dihapus lunak.
+- [ ] PHPUnit dan CI PHP 8.2/8.4.
+- [ ] Browser/MariaDB acceptance Draft → Aktif → Nonaktif → Trash → Restore dan stale request.
