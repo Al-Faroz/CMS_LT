@@ -783,3 +783,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Perubahan hanya pada test dan dokumentasi; tidak mengubah runtime, schema, SQL, Migration, Seeder, dependency, atau data.
 - PHPUnit lokal pemilik PHP 8.2.12: 105 tests / 596 assertions — Pass; CI #868 PHP 8.2 dan PHP 8.4 jobs success.
 - TC-OBJ-081 Pass untuk automated source/contract; security review dan browser acceptance tetap diperlukan.
+
+## 2026-12-26 — Unit 1.10: validasi host HTTPS Object URL
+
+- Regression test menolak host HTTPS malformed pada CTA Button, Embed Internal, Document Library, dan Video Gallery.
+- ObjectConfigValidator kini memeriksa sintaks domain/IP host HTTPS pada jalur URL umum dan Embed Internal.
+- Path lokal satu-origin tetap diterima; URL dengan userinfo ditolak.
+- PHPUnit lokal dan CI pascaperubahan menunggu.
