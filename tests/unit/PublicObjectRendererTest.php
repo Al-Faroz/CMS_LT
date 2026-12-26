@@ -59,6 +59,21 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>125</td>', $chart);
     }
 
+    public function testDatatableHasDescriptiveAccessibleCaption(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'datatable',
+            'config_json' => json_encode([
+                'title' => 'Daftar Peserta',
+                'columns' => [['key' => 'name', 'label' => 'Nama']],
+                'rows' => [['name' => 'Peserta A']],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<caption>Data tabel: Daftar Peserta</caption>', $html);
+        $this->assertStringContainsString('<th scope="col">Nama</th>', $html);
+    }
+
     public function testChartFallbackTableHasDescriptiveAccessibleCaption(): void
     {
         $html = $this->renderer->render([

@@ -84,7 +84,7 @@ class PublicObjectRenderer
                 if ($columns !== [] && $rows === []) {
                     $html .= '<p class="object-empty">Belum ada data untuk ditampilkan.</p>';
                 } elseif ($columns !== [] && $rows !== []) {
-                    $html .= '<div class="object-table-wrap"><table><thead><tr>';
+                    $html .= '<div class="object-table-wrap"><table><caption>' . esc($title !== '' ? 'Data tabel: ' . $title : 'Data tabel') . '</caption><thead><tr>';
                     foreach ($columns as $column) {
                         $label = is_array($column) ? ($column['label'] ?? $column['name'] ?? '') : $column;
                         $html .= '<th scope="col">' . esc($this->scalarString($label)) . '</th>';
