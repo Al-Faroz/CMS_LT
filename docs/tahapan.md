@@ -433,3 +433,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Regression contract memeriksa pemulihan config JSON, identitas Object, dan workspace step.
 - [x] CI #830: PHP 8.2/8.4 masing-masing 98 tests / 550 assertions — Pass.
 - [ ] Browser validation/recovery acceptance.
+
+
+### Tahap 7B.8 — Kontrak empty state Object
+
+- [x] Regression contract memeriksa empty state Object Library dan Trash.
+- [x] Regression contract memeriksa empty state koleksi dan Grafik.
+- [x] Regression contract membedakan Datatable tanpa kolom dan tanpa baris.
+- [ ] PHPUnit lokal pemilik.
+- [ ] CI PHP 8.2/8.4.
+- [ ] Browser acceptance pada kondisi kosong.
