@@ -851,3 +851,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Semua mutasi Object yang mencatat audit wajib menggunakan mode ketat, termasuk create, update, perubahan status, Trash, Restore, dan purge.
 - Perilaku fail-safe default AuditLogger untuk event non-transaksional yang sudah ada tetap dipertahankan; perubahan tidak boleh diam-diam mengubah alur autentikasi/account yang bergantung pada kebijakan tersebut.
 - Tidak ada perubahan schema; transaksi hanya menjamin atomicity pada tabel yang berada dalam transaksi dan storage engine transaksional.
+
+
+### Status verifikasi atomic Create/Audit — 26 Desember 2026
+
+- CI #771 pada commit `ebaa71995c2198970ea74b04bfb8b4a0321a3f8a`: PHP 8.2 dan PHP 8.4 Pass, masing-masing 89 tests / 513 assertions.
+- Cakupan: source/contract untuk atomic create, fail-closed audit, seluruh enam event mutasi Object, dan purge.
+- Belum membuktikan transaksi/rollback aktual pada MariaDB atau acceptance browser; verifikasi lokal pemilik setelah pull masih diperlukan.
