@@ -77,7 +77,7 @@ class Objects extends BaseController
     if($id<1)throw new \RuntimeException('Object Instance ID was not generated.');
     (new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']],throwOnFailure:true);
     if(!$db->transStatus())throw new \RuntimeException('Object create transaction failed.');
-    $db->transCommit();
+    if(!$db->transCommit())throw new \\RuntimeException('Object create commit failed.');
    }catch(\Throwable $e){
     $db->transRollback();
     log_message('error','Object create failed: {message}',['message'=>$e->getMessage()]);
@@ -93,7 +93,8 @@ class Objects extends BaseController
    $db->table('object_instances')->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
    if($db->affectedRows()!==1){$db->transRollback();return redirect()->back()->withInput()->with('error','Konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');}
    (new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'step'=>$step,'affected_pages'=>count($impact)],throwOnFailure:true);
-   $db->transCommit();
+   if(!$db->transStatus())throw new \\RuntimeException('Object update transaction failed.');
+   if(!$db->transCommit())throw new \\RuntimeException('Object update commit failed.');
   }catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
   if($twoStep)return redirect()->to(site_url('admin/objects/'.$id.'/edit?step=data'))->with('success',$step==='settings'?'Pengaturan tersimpan. Kelola Data siap dibuka.':'Data Object berhasil disimpan.');
   return redirect()->to(site_url('admin/objects'))->with('success','Object berhasil diperbarui.');
@@ -140,7 +141,8 @@ class Objects extends BaseController
     return redirect()->to(site_url('admin/objects'))->with('error','Status atau konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
    (new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next],throwOnFailure:true);
-   $db->transCommit();
+   if(!$db->transStatus())throw new \\RuntimeException('Object status transaction failed.');
+   if(!$db->transCommit())throw new \\RuntimeException('Object status commit failed.');
   }catch(\Throwable $e){
    $db->transRollback();
    log_message('error','Object status transition failed: {message}',['message'=>$e->getMessage()]);
@@ -168,7 +170,8 @@ class Objects extends BaseController
     return redirect()->to(site_url('admin/objects'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
    (new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.',throwOnFailure:true);
-   $db->transCommit();
+   if(!$db->transStatus())throw new \\RuntimeException('Object trash transaction failed.');
+   if(!$db->transCommit())throw new \\RuntimeException('Object trash commit failed.');
   }catch(\Throwable $e){
    $db->transRollback();
    log_message('error','Object trash failed: {message}',['message'=>$e->getMessage()]);
@@ -195,7 +198,8 @@ class Objects extends BaseController
     return redirect()->to(site_url('admin/objects/trash'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
    (new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.',throwOnFailure:true);
-   $db->transCommit();
+   if(!$db->transStatus())throw new \\RuntimeException('Object restore transaction failed.');
+   if(!$db->transCommit())throw new \\RuntimeException('Object restore commit failed.');
   }catch(\Throwable $e){
    $db->transRollback();
    log_message('error','Object restore failed: {message}',['message'=>$e->getMessage()]);
@@ -213,7 +217,7 @@ class Objects extends BaseController
    if(!$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->delete()||$db->affectedRows()!==1)throw new \RuntimeException('Object purge target changed or delete failed.');
    (new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']],throwOnFailure:true);
    if(!$db->transStatus())throw new \RuntimeException('Object purge transaction failed.');
-   $db->transCommit();
+   if(!$db->transCommit())throw new \\RuntimeException('Object purge commit failed.');
   }catch(\Throwable $e){
    $db->transRollback();
    log_message('error','Object purge failed: {message}',['message'=>$e->getMessage()]);
