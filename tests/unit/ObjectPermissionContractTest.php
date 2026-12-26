@@ -34,8 +34,8 @@ final class ObjectPermissionContractTest extends CIUnitTestCase
         $source = file_get_contents(APPPATH . 'Filters/RequirePermission.php');
 
         $this->assertStringContainsString("(new AuthService())->currentUser()", $source);
-        $this->assertStringContainsString("$permission === ''", $source);
-        $this->assertStringContainsString("(new PermissionService())->allows($user['id'], $permission)", $source);
+        $this->assertStringContainsString("\$permission === ''", $source);
+        $this->assertStringContainsString("(new PermissionService())->allows(\$user['id'], \$permission)", $source);
         $this->assertStringContainsString("->setStatusCode(403)", $source);
     }
 
@@ -46,7 +46,7 @@ final class ObjectPermissionContractTest extends CIUnitTestCase
         $this->assertStringContainsString("->join('role_permissions rp'", $source);
         $this->assertStringContainsString("->join('permissions p'", $source);
         $this->assertStringContainsString("->where('u.is_active', 1)", $source);
-        $this->assertStringContainsString("->where('p.code', $permissionCode)", $source);
+        $this->assertStringContainsString("->where('p.code', \$permissionCode)", $source);
         $this->assertStringContainsString('->countAllResults() > 0', $source);
     }
 }
