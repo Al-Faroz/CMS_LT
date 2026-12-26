@@ -2,6 +2,8 @@
 
 namespace App\Libraries\Identity;
 
+use CodeIgniter\Database\ConnectionInterface;
+
 class AuditLogger
 {
     public function record(
@@ -12,8 +14,10 @@ class AuditLogger
         array $metadata = [],
         ?int $actorId = null,
         ?string $actorUsername = null,
-        bool $throwOnFailure = false
+        bool $throwOnFailure = false,
+        ?ConnectionInterface $connection = null
     ): void {
+        $connection ??= db_connect();
         $session = session();
         $actorId ??= $session->get('auth_user_id');
         if ($actorUsername === null) {
@@ -25,7 +29,7 @@ class AuditLogger
         $json = $metadata === [] ? null : json_encode($metadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         try {
-            $inserted = db_connect()->table('audit_logs')->insert([
+            $inserted = $connection->table('audit_logs')->insert([
                 'actor_user_id' => $actorId ? (int) $actorId : null,
                 'actor_username' => substr($actorUsername, 0, 80),
                 'event_code' => substr($eventCode, 0, 100),
