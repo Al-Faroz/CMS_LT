@@ -215,6 +215,7 @@ class PublicObjectRenderer
                 if ($folderUrl !== '') {
                     $html .= '<p><a href="' . esc($folderUrl) . '" rel="noopener noreferrer">Lihat album foto di Google Drive</a></p>';
                 }
+                $html .= '<div class="object-photo-grid">';
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
                     $image = $this->safeUrl($this->scalarString($item['image_url'] ?? ''));
@@ -226,6 +227,7 @@ class PublicObjectRenderer
                     if ($caption !== '') $html .= '<figcaption>' . esc($caption) . '</figcaption>';
                     $html .= '</figure>';
                 }
+                $html .= '</div>';
                 break;
 
             case 'internal_embed':
@@ -339,6 +341,7 @@ class PublicObjectRenderer
             strlen($html) === $contentStart
             || ($type === 'card_collection' && substr($html, $contentStart) === '<div class="object-card-grid"></div>')
             || ($type === 'testimonial' && substr($html, $contentStart) === '<div class="object-testimonial-track" role="region" aria-label="Daftar testimoni" tabindex="0"></div>')
+            || ($type === 'google_drive_album' && substr($html, $contentStart) === '<div class="object-photo-grid"></div>')
         ) {
             $emptyMessages = [
                 'cta_button' => 'Tombol belum dikonfigurasi.',

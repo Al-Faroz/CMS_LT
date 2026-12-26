@@ -610,6 +610,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('.object-card-grid>.object-item img{width:100%;aspect-ratio:16/9;object-fit:cover}', $view);
     }
 
+    public function testGoogleDriveAlbumUsesResponsivePhotoGridAndKeepsCaptions(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'google_drive_album',
+            'config_json' => json_encode([
+                'items' => [[
+                    'image_url' => 'https://cdn.example.test/foto.jpg',
+                    'caption' => 'Dokumentasi kegiatan',
+                    'viewer_url' => 'https://drive.google.com/file/d/abc123/view',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<div class="object-photo-grid">', $html);
+        $this->assertStringContainsString('<figcaption>Dokumentasi kegiatan</figcaption>', $html);
+        $this->assertStringContainsString('href="https://drive.google.com/file/d/abc123/view"', $html);
+        $this->assertStringContainsString('src="https://cdn.example.test/foto.jpg"', $html);
+    }
+
     public function testPublicPageStylesGoogleDriveAlbumFiguresResponsively(): void
     {
         $view = file_get_contents(APPPATH . 'Views/public/page.php');
