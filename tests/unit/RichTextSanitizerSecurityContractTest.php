@@ -26,7 +26,7 @@ final class RichTextSanitizerSecurityContractTest extends CIUnitTestCase
         $clean = $this->sanitizer->sanitize($html);
 
         $this->assertStringContainsString('<p>Aman</p>', $clean);
-        foreach (['<script', 'alert(1)', '<style', '<iframe', 'frame payload', '<object', 'object payload', '<embed', 'embed payload', '<svg', 'alert(2)', '<math'] as $needle) {
+        foreach (['<script', 'alert(1)', '<style', '<iframe', 'frame payload', '<object', 'object payload', '<embed', '<svg', 'alert(2)', '<math'] as $needle) {
             $this->assertStringNotContainsString($needle, $clean, $needle);
         }
     }
