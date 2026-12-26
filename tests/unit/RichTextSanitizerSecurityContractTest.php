@@ -20,7 +20,7 @@ final class RichTextSanitizerSecurityContractTest extends CIUnitTestCase
     {
         $html = '<p>Aman</p><script>alert(1)</script><style>body{display:none}</style>'
             . '<iframe src="https://evil.test">frame payload</iframe>'
-            . '<object>object payload</object><embed>embed payload</embed>'
+            . '<object>object payload</object><embed src="https://evil.test/embed">'
             . '<svg><script>alert(2)</script></svg><math><mi>x</mi></math>';
 
         $clean = $this->sanitizer->sanitize($html);
