@@ -70,8 +70,19 @@ class Objects extends BaseController
   $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
   if($id===null){
    $data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];
-   $db->table('object_instances')->insert($data);$id=(int)$db->insertID();
-   (new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']]);
+   $db->transBegin();
+   try{
+    if(!$db->table('object_instances')->insert($data))throw new \\RuntimeException('Object Instance insert failed.');
+    $id=(int)$db->insertID();
+    if($id<1)throw new \\RuntimeException('Object Instance ID was not generated.');
+    (new AuditLogger())->record('object.created','object_instance',$id,'Object Instance Draft dibuat.',['type'=>$type['code']],throwOnFailure:true);
+    if(!$db->transStatus())throw new \\RuntimeException('Object create transaction failed.');
+    $db->transCommit();
+   }catch(\\Throwable $e){
+    $db->transRollback();
+    log_message('error','Object create failed: {message}',['message'=>$e->getMessage()]);
+    return redirect()->back()->withInput()->with('error','Object gagal dibuat. Tidak ada perubahan yang disimpan.');
+   }
    if($twoStep)return redirect()->to(site_url('admin/objects/'.$id.'/edit?step=data'))->with('success','Pengaturan Object tersimpan sebagai Draft. Lanjutkan ke Kelola Data.');
    return redirect()->to(site_url('admin/objects'))->with('success','Object Instance Draft berhasil dibuat.');
   }
@@ -81,7 +92,7 @@ class Objects extends BaseController
   try{
    $db->table('object_instances')->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
    if($db->affectedRows()!==1){$db->transRollback();return redirect()->back()->withInput()->with('error','Konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');}
-   (new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'step'=>$step,'affected_pages'=>count($impact)]);
+   (new AuditLogger())->record('object.updated','object_instance',$id,'Konfigurasi Object diperbarui.',['type'=>$type['code'],'step'=>$step,'affected_pages'=>count($impact)],throwOnFailure:true);
    $db->transCommit();
   }catch(\Throwable $e){$db->transRollback();log_message('error','Object update failed: {message}',['message'=>$e->getMessage()]);return redirect()->back()->withInput()->with('error','Object gagal disimpan.');}
   if($twoStep)return redirect()->to(site_url('admin/objects/'.$id.'/edit?step=data'))->with('success',$step==='settings'?'Pengaturan tersimpan. Kelola Data siap dibuka.':'Data Object berhasil disimpan.');
@@ -128,7 +139,7 @@ class Objects extends BaseController
     $db->transRollback();
     return redirect()->to(site_url('admin/objects'))->with('error','Status atau konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
-   (new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next]);
+   (new AuditLogger())->record('object.status_changed','object_instance',$id,'Status Object diubah.',['from'=>$o['status'],'to'=>$next],throwOnFailure:true);
    $db->transCommit();
   }catch(\Throwable $e){
    $db->transRollback();
@@ -156,7 +167,7 @@ class Objects extends BaseController
     $db->transRollback();
     return redirect()->to(site_url('admin/objects'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
-   (new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.');
+   (new AuditLogger())->record('object.trashed','object_instance',$id,'Object dipindahkan ke Trash.',throwOnFailure:true);
    $db->transCommit();
   }catch(\Throwable $e){
    $db->transRollback();
@@ -183,7 +194,7 @@ class Objects extends BaseController
     $db->transRollback();
     return redirect()->to(site_url('admin/objects/trash'))->with('error','Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');
    }
-   (new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.');
+   (new AuditLogger())->record('object.restored','object_instance',$id,'Object dipulihkan dari Trash.',throwOnFailure:true);
    $db->transCommit();
   }catch(\Throwable $e){
    $db->transRollback();
@@ -193,9 +204,21 @@ class Objects extends BaseController
   return redirect()->to(site_url('admin/objects/trash'))->with('success','Object berhasil dipulihkan.');
  }
  public function purge(int $id): RedirectResponse {
-  $db=db_connect();$o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
+  $db=db_connect();
+  $o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();
+  if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects/trash'))->with('error','Object masih memiliki placement.');
-  $db->transBegin();try{$db->table('object_instances')->where('id',$id)->delete();(new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']]);$db->transCommit();}catch(\Throwable $e){$db->transRollback();return redirect()->to(site_url('admin/objects/trash'))->with('error','Purge gagal.');}
+  $db->transBegin();
+  try{
+   if(!$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->delete()||$db->affectedRows()!==1)throw new \\RuntimeException('Object purge target changed or delete failed.');
+   (new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']],throwOnFailure:true);
+   if(!$db->transStatus())throw new \\RuntimeException('Object purge transaction failed.');
+   $db->transCommit();
+  }catch(\\Throwable $e){
+   $db->transRollback();
+   log_message('error','Object purge failed: {message}',['message'=>$e->getMessage()]);
+   return redirect()->to(site_url('admin/objects/trash'))->with('error','Purge gagal. Tidak ada perubahan yang disimpan.');
+  }
   return redirect()->to(site_url('admin/objects/trash'))->with('success','Object dihapus permanen.');
  }
  private function affectedPages(int $id): array {
