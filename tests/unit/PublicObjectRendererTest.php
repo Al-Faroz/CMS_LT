@@ -547,6 +547,45 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testVideoGalleryEmbedsAllowlistedYoutubeAndGoogleDriveVideos(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Video YouTube', 'provider' => 'youtube', 'video_url' => 'https://youtu.be/dQw4w9WgXcQ'],
+                    ['title' => 'Video Drive', 'provider' => 'google_drive', 'video_url' => 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view'],
+                    ['title' => 'Tautan eksternal', 'provider' => 'external', 'video_url' => 'https://media.example.test/video.mp4'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"', $html);
+        $this->assertStringContainsString('src="https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/preview"', $html);
+        $this->assertStringContainsString('title="Pemutar video: Video YouTube"', $html);
+        $this->assertStringContainsString('referrerpolicy="strict-origin-when-cross-origin"', $html);
+        $this->assertStringContainsString('href="https://media.example.test/video.mp4"', $html);
+        $this->assertSame(2, substr_count($html, '<iframe '));
+    }
+
+    public function testVideoGalleryDoesNotCreatePlayerForMalformedOrUnrecognizedVideoUrls(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'ID YouTube malformed', 'provider' => 'youtube', 'video_url' => 'https://youtu.be/short'],
+                    ['title' => 'URL Drive tanpa file ID', 'provider' => 'google_drive', 'video_url' => 'https://drive.google.com/drive/my-drive'],
+                    ['title' => 'Host palsu', 'provider' => 'youtube', 'video_url' => 'https://attacker.example/dQw4w9WgXcQ'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringNotContainsString('<iframe ', $html);
+        $this->assertStringNotContainsString('youtube-nocookie.com/embed', $html);
+        $this->assertStringNotContainsString('/preview"', $html);
+    }
+
     public function testVideoGalleryLinksHaveDescriptiveAccessibleLabels(): void
     {
         $html = $this->renderer->render([

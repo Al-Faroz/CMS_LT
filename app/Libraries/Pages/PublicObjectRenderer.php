@@ -294,6 +294,15 @@ class PublicObjectRenderer
                     }
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
+                    if ($type === 'video_gallery') {
+                        $embedUrl = $this->videoGalleryEmbedUrl($rawUrl, $provider);
+                        if ($embedUrl !== '') {
+                            $frameTitle = $label !== '' ? 'Pemutar video: ' . $label : 'Pemutar video';
+                            $html .= '<div class="object-video-embed"><iframe src="' . esc($embedUrl) . '" title="' .
+                                esc($frameTitle) . '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' .
+                                'allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+                        }
+                    }
                     if ($url !== '') {
                         $linkLabel = $type === 'video_gallery'
                             ? match ($provider) {
@@ -348,6 +357,57 @@ class PublicObjectRenderer
     private function scalarString(mixed $value): string
     {
         return is_scalar($value) ? (string) $value : '';
+    }
+
+    private function videoGalleryEmbedUrl(string $url, string $provider): string
+    {
+        $safeUrl = $provider === 'google_drive'
+            ? $this->googleDriveUrl($url)
+            : $this->videoGalleryUrl($url, $provider);
+        if ($safeUrl === '' || str_starts_with($safeUrl, '/')) return '';
+
+        $parts = parse_url($safeUrl);
+        if (! is_array($parts)) return '';
+        $host = strtolower((string) ($parts['host'] ?? ''));
+        $path = (string) ($parts['path'] ?? '');
+
+        if ($provider === 'youtube') {
+            $videoId = '';
+            if ($host === 'youtu.be') {
+                $videoId = trim($path, '/');
+            } elseif (in_array($host, [
+                'youtube.com', 'www.youtube.com', 'm.youtube.com',
+                'youtube-nocookie.com', 'www.youtube-nocookie.com',
+            ], true)) {
+                parse_str((string) ($parts['query'] ?? ''), $query);
+                if (is_string($query['v'] ?? null)) {
+                    $videoId = $query['v'];
+                } elseif (preg_match('~^/(?:embed|shorts|live)/([A-Za-z0-9_-]{11})/?$~', $path, $matches)) {
+                    $videoId = $matches[1];
+                }
+            }
+
+            return preg_match('/^[A-Za-z0-9_-]{11}$/', $videoId)
+                ? 'https://www.youtube-nocookie.com/embed/' . $videoId
+                : '';
+        }
+
+        if ($provider === 'google_drive') {
+            $fileId = '';
+            if (preg_match('~^/file/d/([A-Za-z0-9_-]{6,200})(?:/(?:view|edit|preview))?/?$~', $path, $matches)) {
+                $fileId = $matches[1];
+            } else {
+                parse_str((string) ($parts['query'] ?? ''), $query);
+                if (is_string($query['id'] ?? null)
+                    && preg_match('/^[A-Za-z0-9_-]{6,200}$/', $query['id'])) {
+                    $fileId = $query['id'];
+                }
+            }
+
+            return $fileId !== '' ? 'https://drive.google.com/file/d/' . $fileId . '/preview' : '';
+        }
+
+        return '';
     }
 
     private function videoGalleryUrl(string $url, string $provider): string
