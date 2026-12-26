@@ -125,3 +125,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - PHP 8.2 dan PHP 8.4: masing-masing **101 tests / 560 assertions — Pass**.
 - TC-OBJ-080 Pass untuk automated source/contract coverage.
 - PHPUnit lokal pemilik dan browser acceptance masih diperlukan.
+
+
+### Unit 1.9 — Kontrak keamanan Rich Text Sanitizer
+
+- Menambahkan `RichTextSanitizerSecurityContractTest` untuk elemen aktif/embedded, atribut event/style, skema URL berbahaya termasuk entity obfuscation, dan tautan yang diizinkan.
+- Tidak mengubah runtime aplikasi, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal dan CI pascaperubahan masih menunggu; security review/browser acceptance tetap diperlukan.
