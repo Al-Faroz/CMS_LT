@@ -338,3 +338,8 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Host tidak boleh mengandung whitespace atau karakter ilegal; URL dengan userinfo/credential ditolak.
 - Path lokal satu-origin tetap boleh digunakan pada field yang memang menerima path lokal.
 - Validasi server-side wajib konsisten dengan kebijakan URL renderer; test kontrak tidak menggantikan browser/security acceptance.
+
+
+## Bukti penutupan Unit 1.10 — 26 Desember 2026
+- TC-OBJ-082 Pass untuk automated unit/contract coverage berdasarkan PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67 (106 tests / 600 assertions) dan CI #877 (PHP 8.2/8.4 jobs success).
+- Hasil tersebut tidak menggantikan security review maupun browser acceptance; keduanya tetap harus diuji terpisah.
