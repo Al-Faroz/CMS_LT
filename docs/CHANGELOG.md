@@ -925,3 +925,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
 - TC-OBJ-087 Pass pada automated renderer contract.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266.
+
+
+## 2026-12-26 — Video Gallery: provider allowlist
+
+- Workspace Video Gallery kini meminta provider YouTube, Google Drive, atau URL eksternal.
+- Validator server-side menolak provider tak dikenal/non-string dan memeriksa host YouTube/Google Drive sesuai pilihan provider. URL eksternal tetap melewati safe URL contract.
+- Renderer menampilkan label tautan sesuai provider. Tidak ada klaim player otomatis; integrasi playback tetap belum dibangun.
+- Kolom provider legacy tanpa nilai diperlakukan sebagai external agar konfigurasi lama tetap dapat dibaca.
+- TC-OBJ-088 ditambahkan; CI PHP 8.2/8.4 menunggu.

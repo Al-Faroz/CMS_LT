@@ -1549,3 +1549,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266.
 
 - Pemeriksaan silang Technical Standards menemukan gap tambahan: Embed HTML sudah disanitasi tetapi masih dirender inline pada origin aplikasi, belum melalui Embed HTML Bridge dan origin terisolasi sebagaimana standar keamanan. Grafik/Statistik juga belum memakai Chart.js/CountUp.js karena keduanya masih dependency terencana, bukan package terpasang.
+
+
+## 2026-12-26 — OA-05 Video Gallery: provider validation
+
+- Menambahkan provider YouTube, Google Drive, dan URL eksternal pada workspace.
+- Validasi server memeriksa allowlist provider serta host YouTube/Drive; input provider non-string ditolak.
+- Renderer tetap berupa tautan dengan label provider, bukan player. Integrasi playback dan browser acceptance masih terbuka.
+- TC-OBJ-088 ditambahkan; CI menunggu.

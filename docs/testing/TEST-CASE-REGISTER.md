@@ -359,3 +359,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-087 | FR-070, TH-05 | FAQ Renderer | FAQ publik menampilkan empty state jujur saat tidak ada pertanyaan valid; markup details tidak dibuat untuk koleksi kosong | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-087:** `PublicObjectRendererTest::testFaqRendererShowsHonestEmptyStateWhenNoQuestionsExist`; CI #937 PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266).
+
+
+| TC-OBJ-088 | FR-070, TH-05 | Video Gallery | Provider YouTube, Google Drive, dan URL eksternal dipilih eksplisit; URL YouTube/Drive harus cocok dengan host provider; provider dan nilai malformed ditolak; renderer menggunakan label link sesuai provider tanpa mengklaim player | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-088:** `ObjectConfigValidatorTest::testVideoGalleryValidatesProviderAllowlistAndProviderHosts`, `DatatableWorkspaceContractTest::testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsLinkOnlyBehavior`, dan `PublicObjectRendererTest::testVideoGalleryRendererUsesProviderSpecificLinkLabel` ditambahkan. CI PHP 8.2/8.4 menunggu.

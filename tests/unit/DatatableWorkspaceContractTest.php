@@ -62,6 +62,15 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("placeholder.textContent='Pilih...'", $view);
     }
 
+    public function testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsLinkOnlyBehavior(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $this->assertStringContainsString("['youtube','YouTube']", $view);
+        $this->assertStringContainsString("['google_drive','Google Drive']", $view);
+        $this->assertStringContainsString("['external','URL eksternal']", $view);
+        $this->assertStringContainsString('belum membuat embed player otomatis', $view);
+    }
+
     public function testChartSettingsExposeTheFourApprovedVisualizationTypes(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');

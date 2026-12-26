@@ -235,3 +235,12 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Embed HTML sanitizer inline tidak menggantikan persyaratan isolated asset/origin pada Technical Standards. Embed HTML Bridge + sandbox/CSP terpisah tetap wajib sebelum acceptance keamanan.
 - Chart.js 4.x dan CountUp.js 2.x tercatat pada Dependency Register, tetapi belum dipasang/pin dalam aplikasi. Jangan mengklaim grafik interaktif atau animasi angka tersedia.
 - Statistik number_format belum memiliki aturan enum/locale yang disetujui; jangan mengarang format.
+
+
+### Tahap 2 — Video Gallery provider allowlist (source implemented; playback pending)
+
+- Pengelola memilih provider YouTube, Google Drive, atau URL eksternal.
+- Validator menolak provider tak dikenal dan memeriksa host YouTube/Drive; URL eksternal tetap melalui safe URL validation.
+- Renderer menampilkan tautan dengan label provider; tidak mengklaim playback/player otomatis.
+- Konfigurasi lama tanpa provider dinormalisasi sebagai external.
+- TC-OBJ-088 mencakup validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.

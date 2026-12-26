@@ -177,7 +177,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 149 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 150 skenario yang menautkan test ke FR, AC, atau TH.
 - Status setiap test case mengikuti bukti aktual pada register. TC-OBJ-025–030 OA-01 telah Pass pada CI #521 dan PHPUnit lokal; OA-02 sedang menunggu CI serta browser verification.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
@@ -1057,3 +1057,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - HTML Embed telah melewati sanitizer server-side, tetapi hasilnya masih dirender inline pada origin aplikasi. Technical Standards mensyaratkan Embed HTML Bridge, asset terisolasi, dan origin/subdomain terpisah dengan sandbox/CSP; bagian ini belum diimplementasikan dan tidak boleh dianggap security acceptance selesai.
 - Chart.js dan CountUp.js masih dependency yang tercatat sebagai arah produk, belum package yang dipasang/dipin di aplikasi. Grafik interaktif dan animasi angka belum tersedia.
+
+
+### OA-05 — Video Gallery provider validation
+
+- Workspace menyediakan provider YouTube, Google Drive, dan URL eksternal. Validator memeriksa provider serta host yang sesuai.
+- Renderer tetap menampilkan tautan aman; player/embed otomatis belum tersedia.
+- TC-OBJ-088 ditambahkan; CI pascaperubahan menunggu.

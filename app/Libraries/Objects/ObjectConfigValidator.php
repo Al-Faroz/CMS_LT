@@ -324,7 +324,25 @@ class ObjectConfigValidator
                     $this->itemText($item, 'title', "items.$i.title", 'Judul video', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Keterangan video', 2000, $errors);
                     $this->itemUrl($item, 'video_url', "items.$i.video_url", 'URL video', $errors, $requireComplete);
+                    $providerValue = $item['provider'] ?? 'external';
+                    if (! is_string($providerValue)) {
+                        $errors["items.$i.provider"] = 'Provider video harus berupa teks.';
+                        continue;
+                    }
+                    $provider = strtolower(trim($providerValue));
+                    if (! in_array($provider, ['youtube', 'google_drive', 'external'], true)) {
+                        $errors["items.$i.provider"] = 'Provider video tidak dikenal.';
+                        continue;
+                    }
+                    $videoUrl = trim((string) ($item['video_url'] ?? ''));
+                    if ($videoUrl !== '' && $provider === 'youtube' && ! $this->isYoutubeUrl($videoUrl)) {
+                        $errors["items.$i.video_url"] = 'URL untuk provider YouTube harus berasal dari youtube.com atau youtu.be.';
+                    } elseif ($videoUrl !== '' && $provider === 'google_drive' && ! $this->isGoogleDriveUrl($videoUrl)) {
+                        $errors["items.$i.video_url"] = 'URL untuk provider Google Drive harus berasal dari drive.google.com atau docs.google.com.';
+                    }
+                    $items[$i]['provider'] = $provider;
                 }
+                $config['items'] = $items;
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu video.', $requireComplete, $errors);
                 break;
 
@@ -607,6 +625,13 @@ class ObjectConfigValidator
     {
         $host = strtolower((string) parse_url($url, PHP_URL_HOST));
         return in_array($host, ['drive.google.com', 'docs.google.com'], true);
+    }
+
+    private function isYoutubeUrl(string $url): bool
+    {
+        if (! $this->isHttpsUrl($url)) return false;
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        return in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com'], true);
     }
 
     private function validDate(string $date): bool

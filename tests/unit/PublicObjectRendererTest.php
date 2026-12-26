@@ -166,6 +166,24 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testVideoGalleryRendererUsesProviderSpecificLinkLabel(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [[
+                    'title' => 'Profil',
+                    'provider' => 'youtube',
+                    'video_url' => 'https://youtu.be/abc123',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Buka video YouTube', $html);
+        $this->assertStringContainsString('href="https://youtu.be/abc123"', $html);
+        $this->assertStringContainsString('rel="noopener noreferrer"', $html);
+    }
+
     public function testFaqRendererShowsHonestEmptyStateWhenNoQuestionsExist(): void
     {
         $html = $this->renderer->render([

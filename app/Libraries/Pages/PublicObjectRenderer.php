@@ -243,7 +243,15 @@ class PublicObjectRenderer
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
                     if ($url !== '') {
-                        $linkLabel = $type === 'video_gallery' ? 'Tonton video' : ($type === 'document_library' ? 'Buka dokumen' : 'Buka');
+                        $providerValue = $item['provider'] ?? 'external';
+                        $provider = is_string($providerValue) ? strtolower($providerValue) : 'external';
+                        $linkLabel = $type === 'video_gallery'
+                            ? match ($provider) {
+                                'youtube' => 'Buka video YouTube',
+                                'google_drive' => 'Buka video di Google Drive',
+                                default => 'Buka video',
+                            }
+                            : ($type === 'document_library' ? 'Buka dokumen' : 'Buka');
                         $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';
                     }
                     $html .= '</article>';

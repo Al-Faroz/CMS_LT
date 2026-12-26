@@ -360,6 +360,39 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertTrue($this->validator->validate('calendar', $later)['valid']);
     }
 
+    public function testVideoGalleryValidatesProviderAllowlistAndProviderHosts(): void
+    {
+        foreach ([
+            ['youtube', 'https://youtu.be/abc123'],
+            ['google_drive', 'https://drive.google.com/file/d/abc123/view'],
+            ['external', 'https://video.example.test/watch/1'],
+        ] as [$provider, $url]) {
+            $result = $this->validator->validate('video_gallery', [
+                'items' => [['title' => 'Video', 'provider' => $provider, 'video_url' => $url]],
+            ], true);
+            $this->assertTrue($result['valid'], $provider . ': ' . json_encode($result['errors']));
+            $this->assertSame($provider, $result['config']['items'][0]['provider']);
+        }
+
+        $wrongHost = $this->validator->validate('video_gallery', [
+            'items' => [['title' => 'Video', 'provider' => 'youtube', 'video_url' => 'https://video.example.test/watch/1']],
+        ], true);
+        $this->assertFalse($wrongHost['valid']);
+        $this->assertArrayHasKey('items.0.video_url', $wrongHost['errors']);
+
+        $unknown = $this->validator->validate('video_gallery', [
+            'items' => [['title' => 'Video', 'provider' => 'unknown', 'video_url' => 'https://video.example.test/watch/1']],
+        ]);
+        $this->assertFalse($unknown['valid']);
+        $this->assertArrayHasKey('items.0.provider', $unknown['errors']);
+
+        $malformed = $this->validator->validate('video_gallery', [
+            'items' => [['title' => 'Video', 'provider' => ['youtube'], 'video_url' => 'https://youtu.be/abc123']],
+        ]);
+        $this->assertFalse($malformed['valid']);
+        $this->assertArrayHasKey('items.0.provider', $malformed['errors']);
+    }
+
     public function testAnnouncementAcceptsOptionalValidDateAndRejectsImpossibleDate(): void
     {
         $valid = $this->validator->validate('announcement', [

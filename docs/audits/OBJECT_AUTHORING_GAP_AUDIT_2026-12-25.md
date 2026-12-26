@@ -91,3 +91,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Embed HTML isolation:** source saat ini menjalankan hasil RichTextSanitizer inline pada halaman publik. Ini menutup markup aktif yang diketahui oleh sanitizer, tetapi belum memenuhi Technical Standards §5/§9 yang mensyaratkan asset Embed HTML terisolasi dan disajikan dari origin/subdomain terpisah melalui Embed HTML Bridge dengan sandbox/CSP. Jangan menandai Embed HTML security acceptance selesai sebelum bridge dan origin isolation tersedia serta diuji.
 - **Grafik interaktif:** DEP-006 Chart.js 4.x tercatat sebagai arah dependency, tetapi Dependency Register menyatakan belum ada package yang diklaim terpasang. Versi perlu dipin dan license/advisory diperiksa pada tahap integrasi; fallback tabel tetap tersedia.
 - **Statistik:** DEP-007 CountUp.js 2.x juga masih dependency terencana, bukan package terpasang. Perilaku number_format tetap TBD dan belum diterapkan pada renderer.
+
+
+### Video Gallery provider validation — 26 Desember 2026
+
+- Provider YouTube, Google Drive, dan URL eksternal kini dipilih eksplisit dan divalidasi server-side; host YouTube/Drive diperiksa sesuai provider.
+- Renderer tetap link-only, bukan player. TC-OBJ-088 ditambahkan; CI/browser acceptance menunggu.
