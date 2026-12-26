@@ -1222,3 +1222,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-103 Pass; label pada image link dan text link dipastikan identik.
 - CI #1008/#1009 sempat gagal karena satu assertion lama masih mengharapkan label sebelum perubahan; assertion diperbarui dan CI #1010 lulus.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51912677684.
+
+
+## 2026-12-26 — Media Library / Embed HTML Bridge infrastructure gate
+
+- Repository tree tidak memuat Media module, Storage Adapter, Media routes, Embed HTML Bridge, atau frontend build scaffold.
+- Tidak ada migration Media. Upload tidak dibuat sebelum kontrak storage, metadata, permission, serving, retention, dan approval ditetapkan.

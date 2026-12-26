@@ -482,3 +482,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #1010 PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
 - CI #1008/#1009 failure berasal dari assertion lama yang belum disesuaikan; telah diperbaiki.
+
+
+### Infrastructure gate — Media Library and Embed HTML Bridge (26 Desember 2026)
+
+- Source tree main tidak memiliki Media module/controller/model, Storage Adapter, Media Asset route, Embed HTML Bridge, atau frontend build scaffold.
+- Migration folder hanya .gitkeep; tidak ada schema Media yang boleh diasumsikan.
+- Document Library upload dan Embed Internal HTML-file handling tetap blocked sampai kontrak Storage Adapter, DB metadata/ACL, safe delivery, retention/cleanup, serta approval tersedia.
+- Embed HTML isolated-origin Bridge/sandbox/CSP juga memerlukan deployment/origin contract. Sanitizer tests tidak memenuhi syarat isolasi.

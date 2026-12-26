@@ -1297,3 +1297,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-103 Pass pada CI #1010: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions**.
 - CI #1008/#1009 gagal akibat assertion lama; test expectation diperbarui, lalu CI #1010 lulus.
+
+
+### Infrastructure blockers — Media Library dan Embed HTML Bridge
+
+- Source tree terbaru belum memiliki Media module, Storage Adapter, Media routes, Embed HTML Bridge, atau frontend build scaffold.
+- Tidak ada migration Media; tidak ada schema/storage contract untuk upload.
+- Upload Document Library/Embed Internal tidak boleh dibuat paralel atau dengan asumsi sendiri. Embed HTML isolated origin tetap membutuhkan keputusan deployment dan Bridge.

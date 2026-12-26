@@ -272,3 +272,12 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-103 lulus pada CI #1010: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**. CI #1008/#1009 gagal karena assertion lama; diperbaiki sebelum #1010.
+
+
+### Repository infrastructure inventory — Media Library / Embed HTML Bridge — 26 Desember 2026
+
+- Pemeriksaan tracked tree main menemukan **tidak ada** app/Modules/Media, Media controller/model, MediaAsset, Storage Adapter, atau route Media.
+- Tidak ditemukan source Embed HTML Bridge, package/build scaffold (package.json, lockfile, Vite config), resources/js, atau public/assets/build.
+- app/Database/Migrations hanya berisi .gitkeep; tidak ada migration Media yang dapat dijadikan kontrak aktif.
+- Implikasi: Document Library upload dan Embed Internal HTML file belum dapat dibangun secara aman di atas abstraksi Media yang tersedia; jangan membuat upload paralel atau menebak schema/storage policy. Embed HTML isolated-origin Bridge juga belum dapat diselesaikan hanya dengan sanitizer inline.
+- Ini adalah inventory source tree, bukan bukti runtime/deployment; keputusan Storage Adapter, metadata, ACL, serving, cleanup, dan isolated origin tetap memerlukan kontrak arsitektur serta persetujuan yang sesuai.

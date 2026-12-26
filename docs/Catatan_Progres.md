@@ -1815,3 +1815,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
 - TC-OBJ-103 Pass setelah assertion lama diperbarui agar sesuai label yang disepakati.
+
+
+## 2026-12-26 — Repository infrastructure inventory
+
+- Tree main tidak memiliki Media module/Storage Adapter/Media routes, Embed HTML Bridge, maupun Vite/package scaffold.
+- Folder migration hanya .gitkeep. Ini menegaskan blocker kontrak Media dan deployment untuk Document Library upload, Embed Internal, serta Embed HTML isolated origin.
