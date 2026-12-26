@@ -461,6 +461,6 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Regression test memeriksa atribut event handler, style, dan atribut tak diizinkan dihapus.
 - [x] Regression test memeriksa skema URL berbahaya termasuk entity obfuscation.
 - [x] Regression test memeriksa link internal, HTTPS, dan mailto yang diizinkan.
-- [ ] PHPUnit lokal pemilik.
-- [ ] CI PHP 8.2/8.4.
-- [ ] Security/browser acceptance.
+- [x] PHPUnit lokal pemilik PHP 8.2.12: 105 tests / 596 assertions — Pass.
+- [x] CI #868: PHP 8.2/8.4 jobs success.
+- [ ] Security review/browser acceptance.
