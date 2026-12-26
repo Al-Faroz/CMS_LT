@@ -904,3 +904,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-086 Pass untuk pengaturan enum, validasi server-side, dan renderer fallback yang menyatakan tipe.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843.
 - Visualisasi grafik interaktif tetap belum tersedia; fallback tabel aksesibel adalah perilaku yang terverifikasi.
+
+
+## 2026-12-26 — Rekonsiliasi Test Case Register
+
+- Pemeriksaan seluruh baris skenario unik menemukan 148 ID test case.
+- Master dikoreksi dari 112 menjadi 148 skenario dan header register diperbarui agar status aktual mengikuti evidence per skenario.
+- Tidak ada ID yang dihapus atau digabung.

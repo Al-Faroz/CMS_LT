@@ -1,6 +1,6 @@
 # Test Case Register — CMS LT
 
-**Versi:** 0.3.0-draft | **Status:** Register skenario V1; semua test Not Ready sampai implementasi tersedia.  
+**Versi:** 0.3.0-draft | **Status:** Register skenario V1; status setiap skenario mengikuti hasil eksekusi dan evidence yang dicatat pada register.  
 P0 = blocker release; P1 = high; P2 = medium. Hasil aktual dan bukti hanya diisi setelah eksekusi.
 
 ## 1. Register

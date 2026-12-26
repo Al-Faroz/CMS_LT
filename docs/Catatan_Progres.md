@@ -1528,3 +1528,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - TC-OBJ-086: PHP 8.2/8.4 masing-masing **117 tests / 670 assertions — Pass**.
 - Bukti run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905052253 dan https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843.
 - Browser acceptance tetap terbuka. Grafik interaktif belum tersedia.
+
+
+## 2026-12-26 — Rekonsiliasi jumlah Test Case Register
+
+- Audit seluruh register menemukan 148 ID skenario unik. Angka 112 pada Master sebelumnya tidak akurat.
+- Master kini dikoreksi menjadi 148; status test per baris tetap mengikuti evidence masing-masing.

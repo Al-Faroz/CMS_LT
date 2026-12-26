@@ -210,3 +210,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - CI #932: PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass** untuk Boolean renderer.
 - CI #933: PHP 8.2/8.4 masing-masing **117 tests / 670 assertions — Pass** untuk tipe visualisasi Grafik.
 - Grafik interaktif dan browser acceptance belum diverifikasi.
+
+
+### Rekonsiliasi jumlah Test Case Register — 26 Desember 2026
+
+- Pemeriksaan ulang seluruh baris skenario unik pada `docs/testing/TEST-CASE-REGISTER.md` menemukan **148 skenario**, bukan 112 sebagaimana angka ringkas yang sebelumnya tercatat pada Master.
+- Angka Master dikoreksi menjadi 148. Tidak ada test case yang dihapus atau digabung; seluruh ID unik.
+- Header register diperbarui agar tidak menyatakan seluruh test masih Not Ready ketika sebagian sudah memiliki bukti automated Pass.

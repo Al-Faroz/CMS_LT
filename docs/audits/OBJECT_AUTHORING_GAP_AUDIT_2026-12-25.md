@@ -59,3 +59,20 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - Grafik: sel nilai baru tidak lagi diisi `0` otomatis; nilai aktual wajib dimasukkan sebelum aktivasi.
 - Kalender: validasi rentang mulai/selesai ditambahkan; waktu selesai tidak boleh mendahului waktu mulai.
 - Ketiga perubahan tersebut telah masuk `main`. CI #686 Pass untuk perubahan Pengumuman dan pencegahan nilai sintetis Grafik. CI khusus perubahan validasi rentang Kalender masih menunggu.
+
+
+## 7. Verifikasi lanjutan setelah audit — 26 Desember 2026
+
+- **Datatable:** gap 11 tipe kolom telah ditutup pada source. Server memvalidasi tipe dan nilai; renderer memiliki empty state dan mempertahankan nilai Boolean false. TC-OBJ-084/085 Pass pada CI #930/#932 (PHP 8.2/8.4).
+- **Grafik:** pengaturan kini memiliki enum Bar/Column, Line, Pie, Doughnut yang divalidasi; renderer menyatakan pilihan dan mempertahankan tabel aksesibel. TC-OBJ-086 Pass pada CI #933. Visualisasi grafik interaktif masih belum tersedia.
+- **Statistik:** field `number_format` tetap belum berfungsi di renderer. Format angka belum memiliki enum/aturan format yang disetujui; tidak diimplementasikan dengan asumsi locale atau pemisah.
+- **Kalender:** field zona waktu dan format tanggal, validasi IANA/time range, serta renderer tanggal/waktu tersedia pada source; browser acceptance masih menunggu.
+- **Album Google Drive:** item gambar manual tersedia; sinkronisasi folder dan mekanisme Google Drive Viewer belum dibuktikan.
+- **Embed Internal:** saat ini renderer menghasilkan tautan aman. Upload satu file HTML masih memerlukan kontrak storage, validasi file, dan penyajian aman yang konsisten; tidak diganti dengan asumsi iframe.
+- **Embed HTML:** sanitizer server-side tersedia; opsi penyajian belum memiliki enum/aturan yang disetujui.
+- **FAQ:** CRUD/reorder dan markup details/summary tersedia; opsi tampilan tambahan belum ditetapkan.
+- **Document Library:** judul/deskripsi/URL tersedia. Metadata tipe/ukuran dan upload menunggu kontrak Media Library; tidak membuat upload paralel.
+- **Video Gallery:** penyimpanan tautan tersedia; provider allowlist dan player belum dibangun karena format/provider contract perlu ditetapkan.
+- **Testimoni:** CRUD isi/atribusi tersedia; status Ditampilkan/Disembunyikan dan consent policy perlu dipastikan konsisten dengan spesifikasi sebelum implementasi status.
+- **Card Collection:** CRUD kartu/gambar/tautan tersedia; layout options belum ditetapkan.
+- Ini tetap audit source/contract. Browser, MariaDB, provider, responsive/accessibility visual, dan owner acceptance belum dibuktikan oleh CI.
