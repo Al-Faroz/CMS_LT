@@ -166,6 +166,22 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testTestimonialRendererSuppressesHiddenItemsAndKeepsLegacyVisible(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'testimonial',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Legacy', 'description' => 'Testimoni lama'],
+                    ['title' => 'Private', 'description' => 'Jangan tampil', 'visibility' => 'hidden'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Testimoni lama', $html);
+        $this->assertStringNotContainsString('Jangan tampil', $html);
+    }
+
     public function testVideoGalleryRendererUsesProviderSpecificLinkLabel(): void
     {
         $html = $this->renderer->render([

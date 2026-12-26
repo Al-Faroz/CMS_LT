@@ -373,6 +373,17 @@ class ObjectConfigValidator
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Atribusi', 180, $errors);
                     $this->itemText($item, 'description', "items.$i.description", 'Isi testimoni', 3000, $errors, $requireComplete);
+                    $visibilityValue = $item['visibility'] ?? 'visible';
+                    if (! is_string($visibilityValue)) {
+                        $errors["items.$i.visibility"] = 'Status testimoni harus berupa teks.';
+                        continue;
+                    }
+                    $visibility = strtolower(trim($visibilityValue));
+                    if (! in_array($visibility, ['visible', 'hidden'], true)) {
+                        $errors["items.$i.visibility"] = 'Status testimoni harus Ditampilkan atau Disembunyikan.';
+                        continue;
+                    }
+                    $items[$i]['visibility'] = $visibility;
                 }
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu testimoni.', $requireComplete, $errors);
                 break;

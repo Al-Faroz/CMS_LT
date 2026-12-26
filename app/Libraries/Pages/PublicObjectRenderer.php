@@ -234,6 +234,11 @@ class PublicObjectRenderer
             case 'card_collection':
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
+                    if ($type === 'testimonial') {
+                        $visibilityValue = $item['visibility'] ?? 'visible';
+                        $visibility = is_string($visibilityValue) ? strtolower(trim($visibilityValue)) : 'hidden';
+                        if ($visibility !== 'visible') continue;
+                    }
                     $label = trim((string) ($item['title'] ?? $item['label'] ?? $item['name'] ?? ''));
                     $body = trim((string) ($item['description'] ?? $item['text'] ?? $item['content'] ?? ''));
                     $url = $this->safeUrl((string) ($item['url'] ?? $item['video_url'] ?? ''));

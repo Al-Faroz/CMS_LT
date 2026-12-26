@@ -360,6 +360,27 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertTrue($this->validator->validate('calendar', $later)['valid']);
     }
 
+    public function testTestimonialValidatesVisibilityAndDefaultsLegacyItemsToVisible(): void
+    {
+        $legacy = $this->validator->validate('testimonial', [
+            'items' => [['title' => 'Atribusi', 'description' => 'Isi testimoni']],
+        ], true);
+        $this->assertTrue($legacy['valid'], json_encode($legacy['errors']));
+        $this->assertSame('visible', $legacy['config']['items'][0]['visibility']);
+
+        $hidden = $this->validator->validate('testimonial', [
+            'items' => [['title' => 'Atribusi', 'description' => 'Isi testimoni', 'visibility' => 'hidden']],
+        ], true);
+        $this->assertTrue($hidden['valid'], json_encode($hidden['errors']));
+        $this->assertSame('hidden', $hidden['config']['items'][0]['visibility']);
+
+        $invalid = $this->validator->validate('testimonial', [
+            'items' => [['description' => 'Isi testimoni', 'visibility' => 'pending']],
+        ]);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('items.0.visibility', $invalid['errors']);
+    }
+
     public function testVideoGalleryValidatesProviderAllowlistAndProviderHosts(): void
     {
         foreach ([

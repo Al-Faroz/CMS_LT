@@ -62,6 +62,14 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("placeholder.textContent='Pilih...'", $view);
     }
 
+    public function testTestimonialWorkspaceExposesVisibilityControlAndConsentReminder(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $this->assertStringContainsString("['visible','Ditampilkan']", $view);
+        $this->assertStringContainsString("['hidden','Disembunyikan']", $view);
+        $this->assertStringContainsString('Pastikan izin publikasi identitas dan isi', $view);
+    }
+
     public function testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsLinkOnlyBehavior(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
