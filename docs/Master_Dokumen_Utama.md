@@ -1119,17 +1119,17 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-040–051 dan TC-OBJ-080 Pass pada automated contract CI #956: PHP 8.2 dan 8.4 masing-masing **128 tests / 740 assertions**.
 - TC-OBJ-057 tetap Not Run karena memerlukan browser verification keyboard, responsive, dan accessibility.
-- Total register tetap 153 skenario; status automated contract tidak disamakan dengan browser acceptance.
+- Snapshot awal tersebut telah diperbarui; lihat status register terbaru di bawah.
 
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **153** skenario unik.
-- **64 Pass** pada level unit/contract dengan evidence CI.
+- Total: **160** skenario unik.
+- **71 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **88 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
-- Commit evidence terbaru: `d680076d85c7c43676fe83d313945356ff124dca`; CI #957 PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**.
+- Commit evidence terbaru: `ce21ce183fccd35a82d9faae5068262b4a329838`; CI #981 PHP 8.2/8.4 masing-masing **135 tests / 775 assertions — Pass**.
 
 
 ### Card Collection — gambar terhubung ke tujuan kartu

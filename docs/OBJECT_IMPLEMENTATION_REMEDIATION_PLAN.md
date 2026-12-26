@@ -305,7 +305,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 ### Snapshot evidence register — 26 Desember 2026
 
-- 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
+- Snapshot sebelumnya 153 skenario telah diperbarui. Register terbaru berisi 160 skenario: 71 Pass, 1 Not Run, 88 Not Ready. CI #981: PHP 8.2/8.4 masing-masing 135 tests / 775 assertions — Pass.
 - TC-OBJ-057 tetap membutuhkan browser verification; Not Ready lainnya membutuhkan implementasi/integrasi/E2E/operasional.
 - CI #957 PHP 8.2/8.4 masing-masing 128 tests / 740 assertions — Pass.
 
