@@ -162,3 +162,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-094 lulus pada CI #964: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions — Pass**.
+
+
+- TC-OBJ-094 lulus pada CI #966: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions — Pass**.

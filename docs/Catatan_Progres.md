@@ -1657,3 +1657,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
 - TC-OBJ-094 Pass.
+
+
+## 2026-12-26 — CI #966: Google Drive Album host allowlist
+
+- PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
+- TC-OBJ-094 Pass.

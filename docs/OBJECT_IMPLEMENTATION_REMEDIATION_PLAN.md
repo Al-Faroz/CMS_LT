@@ -336,3 +336,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-094 Google Drive Album renderer host allowlist
 
 - CI #964 PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
+
+
+### Evidence — TC-OBJ-094 Google Drive Album host allowlist
+
+- CI #966 PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.

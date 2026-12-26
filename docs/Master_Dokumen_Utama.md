@@ -1158,3 +1158,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — Google Drive Album renderer host validation
 
 - TC-OBJ-094 Pass pada CI #964: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions**.
+
+
+### Evidence — Google Drive Album renderer host allowlist
+
+- TC-OBJ-094 Pass pada CI #966: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions**.

@@ -1047,3 +1047,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
 - TC-OBJ-094 Pass untuk URL folder/viewer legacy di luar allowlist.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908603327.
+
+
+## 2026-12-26 — CI #966: Google Drive Album host allowlist
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
+- TC-OBJ-094 Pass.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908731085.
