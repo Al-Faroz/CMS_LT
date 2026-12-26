@@ -311,3 +311,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - View wajib memulihkan konfigurasi yang dikirim, identitas Object, dan tahap workspace secara aman; JSON yang tidak valid tidak boleh dieksekusi sebagai JavaScript.
 - Konflik `config_version` yang stale harus memuat versi terbaru dan tidak boleh diam-diam menerapkan ulang input lama ke konfigurasi yang telah berubah.
 - Automated source/contract tests tidak menggantikan uji browser untuk memastikan nilai form benar-benar tampil setelah redirect.
+
+
+## Empty state Object
+
+- Empty state harus menggambarkan kondisi data aktual secara jujur: schema belum tersedia, Object Library kosong, Trash kosong, koleksi belum memiliki item, grafik belum memiliki label/seri, atau Datatable belum memiliki kolom/baris.
+- Jangan mengisi empty state dengan contoh, placeholder yang tampak seperti data resmi, atau data simulasi.
+- Automated source/contract coverage tidak menggantikan pemeriksaan browser pada kondisi kosong.
