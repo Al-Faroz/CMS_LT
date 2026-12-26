@@ -1887,3 +1887,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - TC-OBJ-107 Pass pada CI #1016 (142 tests / 821 assertions), TC-OBJ-108 pada CI #1019 (143 / 824), TC-OBJ-109 pada CI #1027 (146 / 833), dan TC-OBJ-110 pada CI #1026 (145 / 828), semua pada PHP 8.2/8.4.
 - TC-OBJ-111 untuk Grafik/Pengumuman menunggu CI #1028.
+
+
+## 2026-12-26 — CI #1028: Chart / Announcement scalar validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **146 tests / 833 assertions — Pass**.
+- TC-OBJ-111 Pass.

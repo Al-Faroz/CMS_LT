@@ -479,6 +479,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-110:** CI #1026 PHP 8.2/8.4 masing-masing **145 tests / 828 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914121151).
 
 
-| TC-OBJ-111 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Not Run |
+| TC-OBJ-111 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-111:** `ObjectConfigValidatorTest::testChartAndAnnouncementRejectMalformedLegacyScalarFields` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-111:** CI #1028 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914251065).

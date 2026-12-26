@@ -1308,3 +1308,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - TC-OBJ-110 Pass pada CI #1026; PHP 8.2/8.4 masing-masing **145 tests / 828 assertions**.
 - Konten HTML non-scalar ditolak sebelum sanitasi.
+
+
+## 2026-12-26 — CI #1028: Chart / Announcement malformed scalar guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **146 tests / 833 assertions — Pass**.
+- TC-OBJ-111 Pass; chart_type, series.name, dan announcement.date non-scalar ditolak.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51914251065.

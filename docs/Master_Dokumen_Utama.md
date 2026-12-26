@@ -1125,7 +1125,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
 - Total: **172** skenario unik.
-- **83 Pass** pada level unit/contract dengan evidence CI.
+- **84 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **88 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1366,3 +1366,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-107 Pass pada CI #1016 (142 tests / 821 assertions), TC-OBJ-108 pada CI #1019 (143 / 824), TC-OBJ-109 pada CI #1027 (146 / 833), dan TC-OBJ-110 pada CI #1026 (145 / 828), PHP 8.2/8.4.
 - TC-OBJ-111 menguji Chart/Announcement malformed scalar; CI #1028 menunggu.
+
+
+### Evidence — TC-OBJ-111 Chart / Announcement malformed scalar guard
+
+- CI #1028 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass**.

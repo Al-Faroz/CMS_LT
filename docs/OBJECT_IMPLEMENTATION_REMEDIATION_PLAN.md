@@ -552,3 +552,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-107–110 memiliki evidence CI pass: #1016, #1019, #1027, dan #1026 pada PHP 8.2/8.4.
 - TC-OBJ-111 (Chart/Announcement) menunggu CI #1028.
+
+
+### Evidence — TC-OBJ-111 Chart / Announcement malformed scalar guard
+
+- CI #1028 PHP 8.2 dan PHP 8.4 masing-masing **146 tests / 833 assertions — Pass**.
