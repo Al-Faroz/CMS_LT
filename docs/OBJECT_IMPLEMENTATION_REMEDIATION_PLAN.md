@@ -460,3 +460,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #999 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
 - Isolated origin/Bridge/sandbox/CSP tetap terbuka.
+
+
+### Evidence — TC-OBJ-104 Embed HTML sanitizer regression coverage
+
+- CI #999 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
+- Isolated origin/Bridge/sandbox/CSP tetap terbuka.

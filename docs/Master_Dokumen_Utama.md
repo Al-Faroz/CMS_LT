@@ -1274,3 +1274,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-104 Pass pada CI #999: PHP 8.2/8.4 masing-masing **140 tests / 798 assertions**.
 - Evidence ini tidak menggantikan isolasi origin dan CSP untuk Embed HTML.
+
+
+### Evidence — Embed HTML sanitizer regression coverage
+
+- TC-OBJ-104 Pass pada CI #999: PHP 8.2/8.4 masing-masing **140 tests / 798 assertions**.
+- Evidence ini tidak menggantikan isolasi origin dan CSP untuk Embed HTML.
