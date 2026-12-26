@@ -635,3 +635,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer memfilter definisi kolom legacy yang tidak memenuhi bentuk minimum untuk key dan label.
 - TC-OBJ-118 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-118 Datatable malformed legacy column definitions
+
+- CI #1061 PHP 8.2 dan PHP 8.4 masing-masing **153 tests / 850 assertions — Pass**.

@@ -528,3 +528,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Definisi kolom malformed difilter sebelum rendering; tanpa kolom valid, renderer menampilkan empty state.
 - TC-OBJ-118 ditambahkan; CI menunggu.
+
+
+### CI #1061 — Datatable malformed legacy column definitions (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 153 tests / 850 assertions — Pass.
+- TC-OBJ-118 Pass; browser acceptance tetap terpisah.

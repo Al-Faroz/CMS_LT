@@ -1989,3 +1989,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Definisi kolom non-scalar atau key/label malformed diabaikan pada renderer.
 - Jika tidak tersisa kolom valid, renderer menampilkan empty state.
 - TC-OBJ-118 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #1061: Datatable malformed legacy columns
+
+- PHP 8.2 dan PHP 8.4 masing-masing **153 tests / 850 assertions — Pass**.
+- TC-OBJ-118 Pass.

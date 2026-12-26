@@ -1412,3 +1412,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer memfilter definisi kolom legacy yang malformed sebelum membuat tabel.
 - Jika tidak ada kolom valid, empty state ditampilkan alih-alih header kosong.
 - TC-OBJ-118 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1061: Datatable malformed legacy columns
+
+- PHP 8.2 dan PHP 8.4 masing-masing **153 tests / 850 assertions — Pass**.
+- TC-OBJ-118 Pass: definisi kolom malformed difilter dan empty state ditampilkan bila tidak ada kolom valid.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51918138506.
