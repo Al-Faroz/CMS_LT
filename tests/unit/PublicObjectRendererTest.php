@@ -214,4 +214,18 @@ final class PublicObjectRendererTest extends CIUnitTestCase
             'config_json' => json_encode(['title' => 'Tidak dirender']),
         ]));
     }
+
+    public function testRendererPreservesValidBracketedIpv6HttpsLinks(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'cta_button',
+            'config_json' => json_encode([
+                'label' => 'Buka',
+                'url' => 'https://[2001:db8::1]/layanan',
+            ]),
+        ]);
+
+        $this->assertStringContainsString('href="https://[2001:db8::1]/layanan"', $html);
+    }
+
 }
