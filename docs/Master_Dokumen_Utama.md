@@ -889,3 +889,15 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Tujuannya memastikan mutasi bisnis dan INSERT Audit Event benar-benar memakai koneksi yang sama, bukan hanya mengandalkan shared connection default.
 - Regression contract memeriksa koneksi eksplisit dan keenam pemanggilan.
 - PHPUnit lokal Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**. Verifikasi pascaperubahan Unit 1.5 menunggu.
+
+### Tahap 7B.5 — Koneksi Audit mengikuti transaksi Object
+
+- PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **92 tests / 520 assertions — Pass**.
+- CI #813 pada commit `2a588bf1dee659ef0e4c1ed839f3cb1a2d299742`: job PHP 8.2 dan PHP 8.4 **success**.
+- TC-OBJ-077 Pass pada level source/contract. Uji rollback nyata MariaDB dan browser acceptance tetap terbuka.
+
+### Tahap 7B.6 — Kontrak permission server-side Object
+
+- Regression contract ditambahkan untuk seluruh 10 endpoint Object dan pemeriksaan RequirePermission/PermissionService.
+- TC-OBJ-078 masih Not Run sampai PHPUnit dan CI pascaperubahan berhasil.
+- Bukti source/contract tidak menggantikan HTTP authorization integration test.
