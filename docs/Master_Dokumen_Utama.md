@@ -1094,3 +1094,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Pengelola dapat memilih Ditampilkan/Disembunyikan; item tersembunyi tidak dirender ke publik.
 - Konfigurasi legacy tanpa status tetap tampil agar data lama tidak menghilang. UI mengingatkan verifikasi izin publikasi identitas/isi.
 - TC-OBJ-090 ditambahkan; CI pascaperubahan menunggu.
+
+
+### Evidence — Testimoni visibility
+
+- TC-OBJ-090 Pass pada CI #951: PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions**.
+- Browser acceptance dan pemeriksaan izin publikasi oleh pemilik tetap diperlukan.

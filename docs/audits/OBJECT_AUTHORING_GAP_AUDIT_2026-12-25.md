@@ -119,3 +119,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - Status Ditampilkan/Disembunyikan tersedia per item; renderer tidak mempublikasikan item hidden.
 - Legacy tanpa status tetap visible untuk menjaga kompatibilitas. UI memberi pengingat izin publikasi.
 - TC-OBJ-090 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-090 lulus pada CI #951: PHP 8.2/8.4 masing-masing **125 tests / 731 assertions — Pass** untuk kontrol visibilitas Testimoni dan kompatibilitas legacy.

@@ -972,3 +972,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer publik tidak merender item Disembunyikan. Konfigurasi lama tanpa status tetap Ditampilkan untuk menjaga perilaku konten yang sebelumnya sudah publik.
 - UI mengingatkan pengelola memastikan izin publikasi identitas dan isi. Tidak ada form publik atau workflow moderasi berjenjang.
 - TC-OBJ-090 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #951: Testimoni visibility
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass**.
+- TC-OBJ-090 Pass untuk validasi status, default legacy, kontrol workspace, dan renderer suppression.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907185273.
+- CI #948–#950 sempat gagal akibat assertion kontrak workspace lama dan normalisasi item visibility belum disalin kembali ke config; kedua penyebab diperbaiki sebelum #951. Tidak ada kegagalan test tersisa pada #951.

@@ -1593,3 +1593,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambahkan status Ditampilkan/Disembunyikan pada item Testimoni.
 - Item tersembunyi tidak dirender; legacy tanpa status tetap tampil. Validasi server menolak enum dan tipe yang tidak valid.
 - UI mengingatkan verifikasi izin publikasi. TC-OBJ-090 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #951: Testimoni visibility
+
+- PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass**.
+- TC-OBJ-090 Pass; item hidden tidak dirender dan konfigurasi lama tetap visible.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907185273.

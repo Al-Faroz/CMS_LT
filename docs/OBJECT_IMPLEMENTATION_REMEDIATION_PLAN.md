@@ -276,3 +276,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Renderer menekan item hidden; legacy tanpa visibility tetap visible agar kompatibel dengan data yang sebelumnya telah dipublikasikan.
 - UI menyertakan pengingat izin publikasi. Tidak ditambahkan form publik atau workflow moderasi berjenjang.
 - TC-OBJ-090 menguji validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-090 Testimoni visibility
+
+- CI #951 PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass**.
+- Automated validator/workspace/renderer contracts Pass; browser dan owner acceptance masih terbuka.
