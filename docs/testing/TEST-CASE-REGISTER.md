@@ -112,7 +112,7 @@ P0 = blocker release; P1 = high; P2 = medium. Hasil aktual dan bukti hanya diisi
 
 Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil Pass yang diklaim.
 
-| TC-OBJ-012 | FR-064 | Objects | Tepat 3 jenis memakai one-step dan 11 jenis memakai two-step sesuai spesifikasi | Contract/UI | P0 | Not Ready |
+| TC-OBJ-012 | FR-064 | Objects | Tepat 3 jenis memakai one-step dan 11 jenis memakai two-step sesuai spesifikasi | Contract/UI | P0 | Pass |
 | TC-OBJ-013 | FR-065, FR-046 | Objects | Create two-step menyimpan Draft lalu membuka Kelola Data; tidak membuat placement | E2E | P0 | Not Ready |
 | TC-OBJ-014 | FR-066 | Objects | Tambah/edit/hapus item tidak memerlukan pengisian ulang konfigurasi | E2E | P0 | Not Ready |
 | TC-OBJ-015 | FR-067 | Datatable | Reorder kolom mempertahankan nilai berdasarkan stable key | Unit/Integration | P0 | Not Ready |
@@ -492,3 +492,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-113 | FR-070, TH-05 | Datatable | Renderer tidak mengubah nilai Boolean legacy yang tidak dikenal/non-scalar menjadi false; hanya true/false/1/0 yang ditampilkan, nilai malformed dikosongkan | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-113:** CI #1044 PHP 8.2/8.4 masing-masing **148 tests / 840 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388).
+
+
+**Evidence TC-OBJ-012:** `ObjectWorkspaceContractTest::testWorkspaceImplementsThreeOneStepAndElevenTwoStepTypes` lulus pada CI #1044 PHP 8.2/8.4 masing-masing **148 tests / 840 assertions** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388). Bukti ini menutup kontrak jumlah dan pemetaan tipe workspace, bukan E2E interaksi browser.

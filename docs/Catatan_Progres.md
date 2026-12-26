@@ -1917,3 +1917,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.
 - TC-OBJ-113 Pass.
+
+
+## 2026-12-26 — TC-OBJ-012
+
+- Kontrak 3 one-step dan 11 two-step diverifikasi oleh ObjectWorkspaceContractTest pada CI #1044 (148 tests / 840 assertions, PHP 8.2/8.4).
+- TC-OBJ-012 Pass pada level contract; browser E2E masih terpisah.

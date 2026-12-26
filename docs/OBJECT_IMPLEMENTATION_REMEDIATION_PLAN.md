@@ -580,3 +580,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-113 Datatable defensive Boolean rendering
 
 - CI #1044 PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.
+
+
+### TC-OBJ-012 — workspace type split
+
+- Kontrak 3 jenis one-step dan 11 jenis two-step lulus pada CI #1044 (PHP 8.2/8.4: 148 tests / 840 assertions).
+- E2E browser tetap belum dinyatakan lulus.

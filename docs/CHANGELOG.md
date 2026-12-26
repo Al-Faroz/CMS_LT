@@ -1344,3 +1344,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.
 - TC-OBJ-113 Pass: nilai Boolean malformed/non-scalar tidak lagi salah ditampilkan sebagai false.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388.
+
+
+## 2026-12-26 — TC-OBJ-012 workspace type split
+
+- TC-OBJ-012 Pass sebagai contract test: tepat 3 jenis one-step dan 11 jenis two-step.
+- CI #1044 PHP 8.2/8.4 masing-masing 148 tests / 840 assertions.
+- Status ini tidak menyatakan E2E browser lulus.
