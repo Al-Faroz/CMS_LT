@@ -828,3 +828,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan `PageEditorSaveAtomicityContractTest` (TC-PAGE-001) untuk urutan transaksi dan audit.
 - Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`. CI dan PHPUnit lokal pascaperubahan belum diverifikasi saat catatan ini dibuat.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+## 2026-12-26 — CI #921: Page Editor Save atomicity
+
+- CI PHP 8.2 dan PHP 8.4 keduanya sukses, masing-masing **108 tests / 618 assertions — Pass**.
+- TC-PAGE-001 Pass untuk automated source/contract coverage.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445.
+- MariaDB failure injection/rollback dan browser acceptance tetap perlu diuji.

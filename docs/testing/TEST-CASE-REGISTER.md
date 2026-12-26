@@ -331,6 +331,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-083:** `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState`; CI #916 PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51901235852). PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**. Selisih satu assertion dari CI dicatat apa adanya. MariaDB concurrency/failure injection dan browser acceptance tetap menunggu.
 
 
-| TC-PAGE-001 | FR-069, TH-10 | Page Editor Save | Penggantian Page Block, Object Placement, pembaruan halaman, dan `page.content_saved` Audit Event harus berada dalam satu transaksi; kegagalan audit/status/commit tidak boleh menghasilkan sukses parsial | Contract | P0 | Not Run |
+| TC-PAGE-001 | FR-069, TH-10 | Page Editor Save | Penggantian Page Block, Object Placement, pembaruan halaman, dan `page.content_saved` Audit Event harus berada dalam satu transaksi; kegagalan audit/status/commit tidak boleh menghasilkan sukses parsial | Contract | P0 | Pass |
 
-**Evidence TC-PAGE-001:** `PageEditorSaveAtomicityContractTest::testPageContentAndAuditShareOneCheckedTransaction` ditambahkan bersama perbaikan transaksi. Menunggu CI dan PHPUnit lokal; rollback aktual pada MariaDB belum diuji.
+**Evidence TC-PAGE-001:** `PageEditorSaveAtomicityContractTest::testPageContentAndAuditShareOneCheckedTransaction` ditambahkan bersama perbaikan transaksi. CI #921 PHP 8.2 dan PHP 8.4 masing-masing 108 tests / 618 assertions — Pass. Rollback aktual pada MariaDB dan browser acceptance belum diuji.

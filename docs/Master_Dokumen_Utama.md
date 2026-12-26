@@ -990,3 +990,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Regression contract `PageEditorSaveAtomicityContractTest` ditambahkan sebagai TC-PAGE-001.
 - Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`.
 - Status saat pencatatan: menunggu CI dan PHPUnit lokal. Uji rollback/failure injection MariaDB serta browser acceptance belum dilakukan. Tidak ada perubahan schema/SQL.
+
+
+### Evidence CI — Page Editor Save atomicity (26 Desember 2026)
+
+- Commit perbaikan syntax dan regression contract: `ee75cff07866d85763aa882b072d81844613eb14`.
+- CI #921: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 618 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445).
+- TC-PAGE-001 Pass untuk automated source/contract coverage. Uji rollback aktual pada MariaDB dan browser acceptance masih terbuka.
