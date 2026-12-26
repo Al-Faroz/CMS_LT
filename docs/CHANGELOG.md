@@ -650,3 +650,8 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ## 2026-12-25 — CI #736
 - CI setelah penambahan dan pembaruan traceability: PHP 8.2/8.4 Pass.
+
+
+## 2026-12-26
+- Fix Object authoring: konfigurasi awal kosong kini diperlakukan sebagai JSON object, bukan Array, agar pembuatan instance baru menyimpan field konfigurasi dengan benar.
+- Menambahkan regression contract untuk mencegah payload konfigurasi baru kembali menjadi JSON list.
