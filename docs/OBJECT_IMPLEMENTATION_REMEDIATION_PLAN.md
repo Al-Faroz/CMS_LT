@@ -118,3 +118,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Kontrak mencegah item contoh atau data simulasi muncul sebagai data aktual.
 - Tidak mengubah runtime aplikasi, schema, SQL, Migration, Seeder, dependency, atau data.
 - PHPUnit lokal dan CI pascaperubahan masih menunggu; browser acceptance tetap diperlukan.
+
+
+### Evidence Unit 1.8 — CI #845
+
+- PHP 8.2 dan PHP 8.4: masing-masing **101 tests / 560 assertions — Pass**.
+- TC-OBJ-080 Pass untuk automated source/contract coverage.
+- PHPUnit lokal pemilik dan browser acceptance masih diperlukan.
