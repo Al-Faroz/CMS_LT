@@ -131,4 +131,6 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Menambahkan `RichTextSanitizerSecurityContractTest` untuk elemen aktif/embedded, atribut event/style, skema URL berbahaya termasuk entity obfuscation, dan tautan yang diizinkan.
 - Tidak mengubah runtime aplikasi, schema, SQL, Migration, Seeder, dependency, atau data.
-- PHPUnit lokal dan CI pascaperubahan masih menunggu; security review/browser acceptance tetap diperlukan.
+- PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67: **105 tests / 596 assertions — Pass**.
+- CI #868: job PHP 8.2 dan PHP 8.4 **success** (run https://github.com/Al-Faroz/CMS_LT/actions/runs/51890924637).
+- Automated source/contract Pass; security review dan browser acceptance tetap diperlukan.
