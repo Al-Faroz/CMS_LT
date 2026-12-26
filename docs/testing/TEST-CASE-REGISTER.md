@@ -394,6 +394,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-093:** `ObjectConfigValidatorTest::testChartRejectsNonFiniteNumericValues` ditambahkan; CI PHP 8.2/8.4 menunggu.
 
 
-| TC-OBJ-094 | FR-069, TH-05 | Album Foto Google Drive | Public renderer menolak URL folder/viewer legacy di luar drive.google.com/docs.google.com; URL viewer tidak valid fallback ke URL gambar aman | Unit/Contract | P0 | Not Run |
+| TC-OBJ-094 | FR-069, TH-05 | Album Foto Google Drive | Public renderer menolak URL folder/viewer legacy di luar drive.google.com/docs.google.com; URL viewer tidak valid fallback ke URL gambar aman | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-094:** `PublicObjectRendererTest::testGoogleDriveAlbumRendererRejectsNonDriveLegacyFolderAndViewerUrls` ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -1040,3 +1040,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Public renderer kini memeriksa ulang host URL folder dan viewer, tidak hanya mengandalkan validasi saat save.
 - Hanya `drive.google.com` dan `docs.google.com` yang diterima. URL viewer legacy/terkontaminasi dari host lain tidak dirender; renderer fallback ke URL gambar yang sudah lolos safe URL check.
 - TC-OBJ-094 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #964: Google Drive Album renderer host validation
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
+- TC-OBJ-094 Pass untuk URL folder/viewer legacy di luar allowlist.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908603327.

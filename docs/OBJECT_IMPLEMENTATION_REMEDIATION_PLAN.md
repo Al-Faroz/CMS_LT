@@ -331,3 +331,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer memvalidasi ulang URL folder dan viewer dengan allowlist host Drive/Docs; URL legacy dari host lain tidak dirender.
 - Viewer invalid fallback ke image URL aman. TC-OBJ-094 mengunci perilaku; CI menunggu.
+
+
+### Evidence — TC-OBJ-094 Google Drive Album renderer host allowlist
+
+- CI #964 PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.

@@ -159,3 +159,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - URL folder/viewer diperiksa ulang di renderer untuk mencegah legacy/corrupted config melewati host allowlist; fallback viewer memakai image URL aman.
 - TC-OBJ-094 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-094 lulus pada CI #964: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions — Pass**.

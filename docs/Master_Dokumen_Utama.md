@@ -1153,3 +1153,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Public renderer menolak URL folder/viewer yang host-nya bukan `drive.google.com` atau `docs.google.com`, termasuk konfigurasi legacy yang melewati validator save.
 - Viewer invalid fallback ke URL gambar aman. TC-OBJ-094 ditambahkan; CI menunggu.
+
+
+### Evidence — Google Drive Album renderer host validation
+
+- TC-OBJ-094 Pass pada CI #964: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions**.
