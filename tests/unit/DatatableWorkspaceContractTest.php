@@ -113,6 +113,18 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("['doughnut','Doughnut']", $view);
     }
 
+    public function testFrontendFeatureLibrariesAreLazyLoadedAndRespectReducedMotion(): void
+    {
+        $app = file_get_contents(ROOTPATH . 'resources/js/app.js');
+
+        $this->assertStringContainsString("await import('chart.js/auto')", $app);
+        $this->assertStringContainsString("await import('countup.js')", $app);
+        $this->assertStringNotContainsString("import Chart from 'chart.js/auto'", $app);
+        $this->assertStringNotContainsString("import { CountUp } from 'countup.js'", $app);
+        $this->assertStringContainsString("prefers-reduced-motion: reduce", $app);
+        $this->assertStringContainsString('data-countup-value', $app);
+    }
+
     public function testDatatableRowsAreCollectedByStableKeyAndValidatedBeforeSubmit(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
