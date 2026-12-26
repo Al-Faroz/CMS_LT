@@ -365,3 +365,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] CI #787: PHP 8.2/8.4 Pass, masing-masing 90 tests / 515 assertions.
 - [ ] Integration test kegagalan transaksi/commit pada MariaDB.
 - [ ] Browser acceptance.
+### Tahap 7B.4 — Pemeriksaan awal transaksi Object
+
+**Status:** Implementasi dan regression contract sudah dikirim; CI menunggu.
+
+- [x] Create, Update, Status, Trash, Restore, dan Purge memeriksa hasil `transBegin()`.
+- [x] Operasi berhenti jika transaksi tidak berhasil dimulai.
+- [x] Regression contract mencakup keenam jalur mutasi.
+- [ ] PHPUnit/CI pascaperubahan Unit 1.4.
+- [ ] Integration test failure injection pada MariaDB.
+- [ ] Browser acceptance.
