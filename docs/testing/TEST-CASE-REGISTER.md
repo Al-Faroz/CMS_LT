@@ -339,3 +339,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-PAGE-014 | FR-069, TH-10 | Page Editor Object Placement | Object yang dirujuk diperiksa ulang dan dikunci dalam transaksi sebelum Page Block diganti; Object yang sudah tidak Aktif, dihapus, atau jenisnya dinonaktifkan tidak dapat disimpan sebagai placement | Contract | P0 | Pass |
 
 **Evidence TC-PAGE-014:** `PageEditorSaveAtomicityContractTest` mengunci pemeriksaan ulang `SELECT ... FOR UPDATE` setelah transaksi dimulai dan sebelum Page Block dihapus. CI #923 PHP 8.2 dan PHP 8.4 masing-masing 108 tests / 622 assertions — Pass. Race aktual MariaDB dan browser acceptance belum diuji.
+
+
+| TC-OBJ-084 | FR-069, FR-070, TH-05 | Datatable | Seluruh 11 tipe kolom tersedia pada workspace; server memvalidasi nilai sesuai tipe, Select dibatasi daftar opsi, Long Text memiliki batas 5.000 karakter, dan Draft tetap dapat disimpan parsial | Unit/Contract | P0 | Not Run |
+
+**Evidence TC-OBJ-084:** Regression test baru mencakup tipe Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, dan Select; termasuk nilai invalid, opsi Select, serta aturan Draft/aktivasi. CI PHP 8.2/8.4 pascaperubahan menunggu. Browser acceptance dan validasi data lama tetap terpisah.

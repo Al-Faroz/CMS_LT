@@ -171,3 +171,13 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #923 pada commit `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 622 assertions — Pass**.
 - Automated source/contract Pass; uji locking/concurrency MariaDB dan browser acceptance belum dilakukan.
+
+
+### Tahap 2 — Datatable: tipe kolom V1 (source implemented; CI pending)
+
+- Pengaturan kolom menyediakan seluruh 11 tipe yang diwajibkan: Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, Select.
+- Grid Kelola Data menggunakan kontrol input sesuai tipe; opsi Select dikonfigurasi per kolom.
+- Server tetap menjadi otoritas: tipe tak dikenal dan nilai invalid ditolak; URL mengikuti safe URL contract; opsi Select harus cocok; Long Text dibatasi 5.000 karakter.
+- Kolom legacy tanpa metadata tipe dinormalisasi menjadi Text tanpa mengubah stable key atau nilai baris.
+- Currency disimpan sebagai nilai numerik; format simbol/kode/locale belum ditambahkan karena spesifikasi belum menetapkan kebijakan mata uang.
+- TC-OBJ-084 mencakup seluruh tipe, nilai invalid, Select options, dan Draft/activation. CI PHP 8.2/8.4 dan browser acceptance masih menunggu.

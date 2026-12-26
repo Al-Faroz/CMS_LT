@@ -148,7 +148,15 @@ if (! $isTwoStep) $workspaceStep = 'settings';
       const input=document.createElement('input');input.value=col.label||'';input.maxLength=120;label.append(input);
       const keyLabel=document.createElement('label');keyLabel.textContent='Stable key';
       const key=document.createElement('input');key.value=col.key||'';key.readOnly=true;keyLabel.append(key);
-      g.append(label,keyLabel);item.append(g);
+      const typeLabel=document.createElement('label');typeLabel.textContent='Tipe kolom';
+      const type=document.createElement('select');
+      [['text','Text'],['long_text','Long Text'],['integer','Integer'],['decimal','Decimal'],['currency','Currency'],['date','Date'],['datetime','DateTime'],['boolean','Boolean'],['email','Email'],['url','URL'],['select','Select']].forEach(([value,text])=>{const option=document.createElement('option');option.value=value;option.textContent=text;type.append(option);});
+      type.value=col.type||'text';
+      const optionsLabel=document.createElement('label');optionsLabel.textContent='Pilihan Select (satu pilihan per baris)';optionsLabel.className='full';
+      const options=document.createElement('textarea');options.rows=3;options.value=Array.isArray(col.options)?col.options.join('\n'):'';optionsLabel.append(options);optionsLabel.hidden=type.value!=='select';
+      type.addEventListener('change',()=>{col.type=type.value;changed=true;optionsLabel.hidden=type.value!=='select';});
+      options.addEventListener('input',()=>{col.options=options.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);changed=true;});
+      g.append(label,keyLabel,typeLabel,optionsLabel);item.append(g);
       const actions=document.createElement('div');actions.className='repeat-head';
       const up=document.createElement('button');up.type='button';up.textContent='Naik';up.disabled=i===0;
       up.addEventListener('click',()=>{[columns[i-1],columns[i]]=[columns[i],columns[i-1]];changed=true;paint();});
@@ -193,7 +201,17 @@ if (! $isTwoStep) $workspaceStep = 'settings';
      body.replaceChildren();
      rows.forEach((row,index)=>{
       const tr=document.createElement('tr');
-      columns.forEach(col=>{const td=document.createElement('td'),input=document.createElement('input');input.type='text';input.maxLength=1000;input.value=row[col.key]??'';input.setAttribute('aria-label',(col.label||col.key)+' baris '+(index+1));input.addEventListener('input',()=>{row[col.key]=input.value;dirty=true;});td.append(input);tr.append(td);});
+      columns.forEach(col=>{
+       const td=document.createElement('td'),columnType=col.type||'text';let input;
+       if(columnType==='long_text'){input=document.createElement('textarea');input.rows=2;input.maxLength=5000;input.value=row[col.key]??'';}
+       else if(columnType==='select'){input=document.createElement('select');(Array.isArray(col.options)?col.options:[]).forEach(value=>{const option=document.createElement('option');option.value=String(value);option.textContent=String(value);input.append(option);});input.value=row[col.key]??'';}
+       else if(columnType==='boolean'){input=document.createElement('input');input.type='checkbox';input.checked=row[col.key]===true||row[col.key]===1||row[col.key]==='1'||row[col.key]==='true';}
+       else{input=document.createElement('input');input.type=({integer:'number',decimal:'number',currency:'number',date:'date',datetime:'datetime-local',email:'email',url:'url'})[columnType]||'text';if(['integer','decimal','currency'].includes(columnType)){input.step=columnType==='integer'?'1':'any';}input.maxLength=1000;input.value=row[col.key]??'';}
+       input.setAttribute('aria-label',(col.label||col.key)+' baris '+(index+1));
+       const update=()=>{row[col.key]=columnType==='boolean'?input.checked:input.value;dirty=true;};
+       input.addEventListener(columnType==='boolean'||columnType==='select'?'change':'input',update);
+       td.append(input);tr.append(td);
+      });
       const td=document.createElement('td');
       const up=document.createElement('button');up.type='button';up.textContent='Naik';up.disabled=index===0;up.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke atas');up.addEventListener('click',()=>{[rows[index-1],rows[index]]=[rows[index],rows[index-1]];dirty=true;draw();});
       const down=document.createElement('button');down.type='button';down.textContent='Turun';down.disabled=index===rows.length-1;down.setAttribute('aria-label','Pindahkan baris '+(index+1)+' ke bawah');down.addEventListener('click',()=>{[rows[index+1],rows[index]]=[rows[index],rows[index+1]];dirty=true;draw();});

@@ -853,3 +853,14 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 sukses; masing-masing **108 tests / 622 assertions — Pass**.
 - TC-PAGE-014 Pass pada level automated source/contract. `FOR UPDATE` aktual pada MariaDB 10.4.32 dan browser acceptance tetap belum diuji.
 - Commit implementasi: `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`; run https://github.com/Al-Faroz/CMS_LT/actions/runs/51903424012.
+
+
+## 2026-12-26 — Datatable: implementasi tipe kolom V1
+
+- Audit Tahap 2 mengonfirmasi gap: UI Datatable sebelumnya hanya mendukung Text, sedangkan Master/Rencana Remediasi mewajibkan 11 tipe kolom.
+- Workspace Pengaturan kini menyediakan Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, dan Select. Select menyediakan daftar opsi satu per baris.
+- Workspace Kelola Data memilih kontrol input sesuai tipe kolom: textarea, number, date, datetime-local, checkbox, email, URL, atau select.
+- Validator server-side memvalidasi format nilai per tipe, opsi Select, batas 5.000 karakter Long Text, dan tipe yang dikenal. Kolom legacy tanpa tipe dinormalisasi sebagai Text agar nilai lama tetap terbaca.
+- Currency saat ini menyimpan nilai numerik; kode mata uang/simbol/locale tidak ditambahkan karena belum ditetapkan dalam spesifikasi. Tidak ada perubahan schema/config_json contract.
+- Regression test TC-OBJ-084 ditambahkan; hasil CI menunggu.
+- Tidak ada perubahan SQL, Migration, Seeder, dependency, atau data produksi.

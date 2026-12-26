@@ -46,6 +46,21 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Hapus kolom dan seluruh nilai terkait', $view);
     }
 
+    public function testDatatableSupportsAllElevenColumnTypesAndSelectOptions(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $this->assertStringContainsString("['long_text','Long Text']", $view);
+        $this->assertStringContainsString("['integer','Integer']", $view);
+        $this->assertStringContainsString("['decimal','Decimal']", $view);
+        $this->assertStringContainsString("['currency','Currency']", $view);
+        $this->assertStringContainsString("['datetime','DateTime']", $view);
+        $this->assertStringContainsString("['boolean','Boolean']", $view);
+        $this->assertStringContainsString("['select','Select']", $view);
+        $this->assertStringContainsString('Pilihan Select (satu pilihan per baris)', $view);
+        $this->assertStringContainsString("datetime:'datetime-local'", $view);
+        $this->assertStringContainsString("input.type='checkbox'", $view);
+    }
+
     public function testDatatableRowsAreCollectedByStableKeyAndValidatedBeforeSubmit(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');

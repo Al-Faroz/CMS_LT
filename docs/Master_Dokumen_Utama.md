@@ -177,7 +177,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 109 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 110 skenario yang menautkan test ke FR, AC, atau TH.
 - Status setiap test case mengikuti bukti aktual pada register. TC-OBJ-025–030 OA-01 telah Pass pada CI #521 dan PHPUnit lokal; OA-02 sedang menunggu CI serta browser verification.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
@@ -987,7 +987,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - `PageEditor::save()` sebelumnya tidak memeriksa hasil `transBegin()` maupun `transCommit()`; Audit Event `page.content_saved` dicatat di luar transaksi konten. Kondisi ini memungkinkan hasil simpan konten dan audit tidak konsisten.
 - Source diperbaiki: transaksi wajib berhasil dimulai; penggantian Page Block dan Object Placement, update metadata Page, serta Audit Event fail-closed menggunakan koneksi yang sama; status transaksi dan hasil commit wajib sukses sebelum redirect sukses.
-- Regression contract `PageEditorSaveAtomicityContractTest` ditambahkan sebagai TC-PAGE-001.
+- Regression contract `PageEditorSaveAtomicityContractTest` ditambahkan sebagai TC-PAGE-013.
 - Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`.
 - Status saat pencatatan: menunggu CI dan PHPUnit lokal. Uji rollback/failure injection MariaDB serta browser acceptance belum dilakukan. Tidak ada perubahan schema/SQL.
 
@@ -996,10 +996,18 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Commit perbaikan syntax dan regression contract: `ee75cff07866d85763aa882b072d81844613eb14`.
 - CI #921: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 618 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445).
-- TC-PAGE-001 Pass untuk automated source/contract coverage. Uji rollback aktual pada MariaDB dan browser acceptance masih terbuka.
+- TC-PAGE-013 Pass untuk automated source/contract coverage. Uji rollback aktual pada MariaDB dan browser acceptance masih terbuka.
 
 
 ### Evidence terbaru — Page Editor Object Placement
 
 - Commit `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`, CI #923: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 622 assertions — Pass**.
 - TC-PAGE-014 Pass untuk automated source/contract. MariaDB locking/concurrency aktual dan browser acceptance masih terbuka.
+
+
+### Tahap 2 — Datatable: tipe kolom V1 (26 Desember 2026)
+
+- Implementasi source menambahkan 11 tipe kolom pada workspace: Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, dan Select.
+- Validasi tipe nilai dilakukan server-side; kolom legacy tanpa tipe dipertahankan sebagai Text.
+- TC-OBJ-084 ditambahkan untuk kontrak tipe, nilai invalid, Select options, dan Draft/activation. CI pascaperubahan dan browser acceptance belum diverifikasi.
+- Currency saat ini menyimpan nilai numerik; simbol/kode mata uang/locale belum diputuskan. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.

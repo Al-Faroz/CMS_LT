@@ -1486,3 +1486,12 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHP 8.2 dan PHP 8.4 keduanya Pass: **108 tests / 622 assertions** per runtime.
 - TC-PAGE-014 Pass untuk automated source/contract coverage.
 - MariaDB locking/concurrency aktual, browser placement/preview, dan PHPUnit lokal pemilik masih belum diverifikasi.
+
+
+## 2026-12-26 — Tahap 2: gap tipe kolom Datatable ditutup pada source
+
+- Mengimplementasikan 11 tipe kolom yang diwajibkan Rencana Remediasi pada Pengaturan dan Kelola Data.
+- Validasi server-side mencakup Integer, Decimal/Currency, Date/DateTime, Boolean, Email, URL aman, Select dengan daftar opsi, serta batas Long Text.
+- Kolom legacy tanpa tipe diperlakukan sebagai Text; stable key dan pemetaan baris tetap dipertahankan.
+- TC-OBJ-084 dan regression contract ditambahkan. CI PHP 8.2/8.4 menunggu.
+- Currency masih berupa nilai numerik; simbol, kode mata uang, dan locale belum ditetapkan spesifikasi. Tidak ada SQL/schema/Migration/Seeder/dependency/data yang diubah.

@@ -145,6 +145,87 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertSame(['nama' => 'Nilai pertama', 'nama_kedua' => 'Nilai kedua'], $result['config']['rows'][0]);
     }
 
+    public function testDatatableValidatesAllElevenColumnTypes(): void
+    {
+        $config = [
+            'columns' => [
+                ['key' => 'short_text', 'label' => 'Text', 'type' => 'text'],
+                ['key' => 'long_text', 'label' => 'Long Text', 'type' => 'long_text'],
+                ['key' => 'whole', 'label' => 'Integer', 'type' => 'integer'],
+                ['key' => 'decimal_value', 'label' => 'Decimal', 'type' => 'decimal'],
+                ['key' => 'currency_value', 'label' => 'Currency', 'type' => 'currency'],
+                ['key' => 'date_value', 'label' => 'Date', 'type' => 'date'],
+                ['key' => 'datetime_value', 'label' => 'DateTime', 'type' => 'datetime'],
+                ['key' => 'enabled', 'label' => 'Boolean', 'type' => 'boolean'],
+                ['key' => 'email_value', 'label' => 'Email', 'type' => 'email'],
+                ['key' => 'url_value', 'label' => 'URL', 'type' => 'url'],
+                ['key' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => ['Aktif', 'Nonaktif']],
+            ],
+            'rows' => [[
+                'short_text' => 'Contoh',
+                'long_text' => str_repeat('A', 1500),
+                'whole' => '-12',
+                'decimal_value' => '12.50',
+                'currency_value' => '150000.00',
+                'date_value' => '2026-12-26',
+                'datetime_value' => '2026-12-26T10:30',
+                'enabled' => 'true',
+                'email_value' => 'admin@example.test',
+                'url_value' => 'https://example.test/file',
+                'status' => 'Aktif',
+            ]],
+        ];
+
+        $result = $this->validator->validate('datatable', $config, true);
+        $this->assertTrue($result['valid'], json_encode($result['errors']));
+        $this->assertSame('text', $result['config']['columns'][0]['type']);
+        $this->assertSame('long_text', $result['config']['columns'][1]['type']);
+    }
+
+    public function testDatatableRejectsInvalidTypedValuesAndSelectOptions(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [
+                ['key' => 'whole', 'label' => 'Integer', 'type' => 'integer'],
+                ['key' => 'day', 'label' => 'Date', 'type' => 'date'],
+                ['key' => 'mail', 'label' => 'Email', 'type' => 'email'],
+                ['key' => 'link', 'label' => 'URL', 'type' => 'url'],
+                ['key' => 'choice', 'label' => 'Choice', 'type' => 'select', 'options' => ['A', 'B']],
+                ['key' => 'flag', 'label' => 'Flag', 'type' => 'boolean'],
+            ],
+            'rows' => [[
+                'whole' => '1.5',
+                'day' => '2026-02-30',
+                'mail' => 'not-an-email',
+                'link' => 'javascript:alert(1)',
+                'choice' => 'C',
+                'flag' => 'perhaps',
+            ]],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('rows.0.whole', $result['errors']);
+        $this->assertArrayHasKey('rows.0.day', $result['errors']);
+        $this->assertArrayHasKey('rows.0.mail', $result['errors']);
+        $this->assertArrayHasKey('rows.0.link', $result['errors']);
+        $this->assertArrayHasKey('rows.0.choice', $result['errors']);
+        $this->assertArrayHasKey('rows.0.flag', $result['errors']);
+    }
+
+    public function testDatatableActivationRequiresSelectOptionsButDraftCanRemainPartial(): void
+    {
+        $draft = $this->validator->validate('datatable', [
+            'columns' => [['key' => 'status', 'label' => 'Status', 'type' => 'select']],
+        ]);
+        $this->assertTrue($draft['valid'], json_encode($draft['errors']));
+
+        $activation = $this->validator->validate('datatable', [
+            'columns' => [['key' => 'status', 'label' => 'Status', 'type' => 'select']],
+        ], true);
+        $this->assertFalse($activation['valid']);
+        $this->assertArrayHasKey('columns.0.options', $activation['errors']);
+    }
+
     public function testChartRequiresNumericSeriesMatchingCategoryCount(): void
     {
         $result = $this->validator->validate('chart', [

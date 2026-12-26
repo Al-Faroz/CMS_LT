@@ -53,6 +53,8 @@ class ObjectConfigValidator
                     }
                     $key = (string) ($column['key'] ?? '');
                     $label = trim((string) ($column['label'] ?? ''));
+                    $columnType = strtolower(trim((string) ($column['type'] ?? 'text')));
+                    $allowedColumnTypes = ['text', 'long_text', 'integer', 'decimal', 'currency', 'date', 'datetime', 'boolean', 'email', 'url', 'select'];
                     if (! preg_match('/^[a-z][a-z0-9_]{0,49}$/', $key)) {
                         $errors["columns.$i.key"] = 'Kunci kolom harus diawali huruf kecil dan hanya berisi huruf kecil, angka, atau garis bawah.';
                     } elseif (isset($keys[$key])) {
@@ -62,6 +64,40 @@ class ObjectConfigValidator
                     if ($label === '' || mb_strlen($label) > 120) {
                         $errors["columns.$i.label"] = 'Judul kolom wajib diisi (maks. 120 karakter).';
                     }
+                    if (! in_array($columnType, $allowedColumnTypes, true)) {
+                        $errors["columns.$i.type"] = 'Tipe kolom Datatable tidak dikenal.';
+                        $columnType = 'text';
+                    }
+                    $columns[$i]['type'] = $columnType;
+                    $config['columns'][$i]['type'] = $columnType;
+                    if ($columnType === 'select') {
+                        $options = $column['options'] ?? [];
+                        if (! is_array($options) || ! array_is_list($options)) {
+                            $errors["columns.$i.options"] = 'Pilihan Select harus berupa daftar.';
+                            $options = [];
+                        }
+                        $seenOptions = [];
+                        foreach ($options as $optionIndex => $option) {
+                            if (! is_scalar($option) || trim((string) $option) === '' || mb_strlen((string) $option) > 120) {
+                                $errors["columns.$i.options.$optionIndex"] = 'Setiap pilihan Select wajib berupa teks 1–120 karakter.';
+                                continue;
+                            }
+                            $optionValue = trim((string) $option);
+                            if (isset($seenOptions[$optionValue])) {
+                                $errors["columns.$i.options.$optionIndex"] = 'Pilihan Select tidak boleh duplikat.';
+                            }
+                            $seenOptions[$optionValue] = true;
+                        }
+                        if ($requireComplete && $options === []) {
+                            $errors["columns.$i.options"] = 'Tambahkan minimal satu pilihan untuk kolom Select.';
+                        }
+                    }
+                }
+                $columnByKey = [];
+                foreach ($columns as $column) {
+                    if (is_array($column) && isset($column['key'])) {
+                        $columnByKey[(string) $column['key']] = $column;
+                    }
                 }
                 $rows = $this->list($config, 'rows', 'Baris tabel', $errors, self::MAX_ITEMS);
                 foreach ($rows as $i => $row) {
@@ -70,13 +106,36 @@ class ObjectConfigValidator
                         continue;
                     }
                     foreach ($row as $key => $value) {
-                        if (! isset($keys[(string) $key])) {
+                        $column = $columnByKey[(string) $key] ?? null;
+                        if ($column === null) {
                             $errors["rows.$i.$key"] = 'Baris menggunakan kunci yang tidak terdaftar pada definisi kolom.';
+                            continue;
                         }
                         if (! is_scalar($value) && $value !== null) {
                             $errors["rows.$i.$key"] = 'Nilai sel harus berupa teks atau angka.';
-                        } elseif (mb_strlen((string) $value) > 1000) {
-                            $errors["rows.$i.$key"] = 'Nilai sel maksimal 1.000 karakter.';
+                            continue;
+                        }
+                        $rawValue = is_bool($value) ? ($value ? 'true' : 'false') : trim((string) ($value ?? ''));
+                        $columnType = (string) ($column['type'] ?? 'text');
+                        $maxLength = $columnType === 'long_text' ? 5000 : 1000;
+                        if (mb_strlen($rawValue) > $maxLength) {
+                            $errors["rows.$i.$key"] = 'Nilai sel maksimal ' . number_format($maxLength, 0, ',', '.') . ' karakter.';
+                            continue;
+                        }
+                        if ($rawValue === '') continue;
+                        $validValue = match ($columnType) {
+                            'integer' => preg_match('/^-?\\d+$/', $rawValue) === 1,
+                            'decimal', 'currency' => is_numeric($rawValue) && is_finite((float) $rawValue),
+                            'date' => preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $rawValue) === 1 && $this->validDate($rawValue),
+                            'datetime' => preg_match('/[T ]/', $rawValue) === 1 && $this->validDate($rawValue),
+                            'boolean' => in_array(strtolower($rawValue), ['0', '1', 'true', 'false'], true),
+                            'email' => filter_var($rawValue, FILTER_VALIDATE_EMAIL) !== false,
+                            'url' => $this->isSafeUrl($rawValue),
+                            'select' => in_array($rawValue, array_map(static fn ($option): string => is_scalar($option) ? trim((string) $option) : '', is_array($column['options'] ?? null) ? $column['options'] : []), true),
+                            default => true,
+                        };
+                        if (! $validValue) {
+                            $errors["rows.$i.$key"] = 'Nilai tidak sesuai dengan tipe kolom ' . $columnType . '.';
                         }
                     }
                     if ($requireComplete && count(array_intersect_key($row, $keys)) !== count($keys)) {
@@ -360,6 +419,7 @@ class ObjectConfigValidator
                 }
 
                 $column['key'] = $candidate;
+                $column['type'] = strtolower(trim((string) ($column['type'] ?? 'text'))) ?: 'text';
                 if ($label !== '') {
                     $column['label'] = $label;
                 }
