@@ -399,3 +399,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Tautan dokumen memiliki aria-label berbasis judul, dengan fallback untuk item tanpa judul.
 - TC-OBJ-099 mengunci perilaku aksesibilitas; CI menunggu.
+
+
+### Evidence — TC-OBJ-099 Document Library accessible link labels
+
+- CI #985 PHP 8.2 dan PHP 8.4 masing-masing **136 tests / 779 assertions — Pass**.

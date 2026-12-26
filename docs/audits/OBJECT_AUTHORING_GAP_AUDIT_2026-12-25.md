@@ -207,3 +207,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Link dokumen memiliki accessible label berdasarkan judul; item tanpa judul menggunakan fallback.
 - TC-OBJ-099 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-099 lulus pada CI #985: PHP 8.2/8.4 masing-masing **136 tests / 779 assertions — Pass**.

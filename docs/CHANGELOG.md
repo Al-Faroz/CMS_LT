@@ -1116,3 +1116,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Tautan dokumen kini memiliki aria-label berbasis judul dokumen agar tautan berulang dapat dibedakan melalui assistive technology.
 - Item tanpa judul menggunakan label fallback "Buka dokumen"; teks tautan visual tetap ringkas.
 - TC-OBJ-099 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #985: Document Library accessible link labels
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **136 tests / 779 assertions — Pass**.
+- TC-OBJ-099 Pass; accessible label unik berbasis judul dokumen diuji.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910551298.
