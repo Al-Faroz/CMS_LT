@@ -1330,3 +1330,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Perubahan tidak menyentuh schema, SQL, Migration, Seeder, dependency, maupun data.
 - CI #771 pada commit `ebaa71995c2198970ea74b04bfb8b4a0321a3f8a`: PHP 8.2 dan PHP 8.4 Pass, masing-masing **89 tests / 513 assertions**. PHPUnit lokal pemilik setelah pull masih menunggu.
 - CI #769/#770 sempat gagal karena backslash ganda pada nama exception di `Objects.php`; diperbaiki sebelum CI #771. Kegagalan tersebut bukan hasil akhir.
+
+
+## 2026-12-26 — Verifikasi lokal Unit 1.2 dan pengerjaan Unit 1.3
+
+- Pemilik menjalankan `git pull origin main` dan PHPUnit pada PHP 8.2.12: **89 tests / 514 assertions — Pass** untuk Unit 1.2.
+- Unit 1.3 memperketat enam operasi mutasi Object agar memeriksa `transStatus()` sebelum commit dan nilai balik `transCommit()`.
+- Regression contract baru memeriksa enam pemeriksaan status transaksi dan enam hasil commit.
+- Perubahan Unit 1.3 sudah dikirim ke `main`; CI pascaperubahan masih menunggu.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- Pengujian MariaDB untuk skenario commit gagal/rollback dan browser acceptance belum dilakukan.
