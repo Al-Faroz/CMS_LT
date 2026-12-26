@@ -453,3 +453,14 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] CI #845: PHP 8.2/8.4 masing-masing 101 tests / 560 assertions — Pass.
 - [ ] PHPUnit lokal pemilik.
 - [ ] Browser acceptance pada kondisi kosong.
+
+
+### Tahap 7B.9 — Kontrak keamanan Rich Text Sanitizer
+
+- [x] Regression test memeriksa elemen aktif dan embedded dibuang bersama kontennya.
+- [x] Regression test memeriksa atribut event handler, style, dan atribut tak diizinkan dihapus.
+- [x] Regression test memeriksa skema URL berbahaya termasuk entity obfuscation.
+- [x] Regression test memeriksa link internal, HTTPS, dan mailto yang diizinkan.
+- [ ] PHPUnit lokal pemilik.
+- [ ] CI PHP 8.2/8.4.
+- [ ] Security/browser acceptance.
