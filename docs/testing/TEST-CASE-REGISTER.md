@@ -294,9 +294,12 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 
 **Evidence TC-OBJ-075:** CI #787 — PHP 8.2/8.4 masing-masing 90 tests / 515 assertions. Source/contract only; MariaDB failure injection belum diuji.
-| TC-OBJ-076 | FR-069, TH-10 | Object Transactions | Create, Update, Status, Trash, Restore, dan Purge menghentikan operasi jika `transBegin()` gagal; tidak menjalankan query mutasi/audit | Contract | P0 | Not Run |
+| TC-OBJ-076 | FR-069, TH-10 | Object Transactions | Create, Update, Status, Trash, Restore, dan Purge menghentikan operasi jika `transBegin()` gagal; tidak menjalankan query mutasi/audit | Contract | P0 | Pass |
 
-**Test definition TC-OBJ-076:** `ObjectAuditAtomicityContractTest::testEveryObjectWriteChecksTransactionBeginResult`. Automated execution menunggu PHPUnit/CI pascaperubahan; MariaDB failure injection belum diuji.
-| TC-OBJ-077 | FR-069, TH-10 | Object Audit Transactions | Keenam operasi mutasi Object meneruskan koneksi transaksi aktif yang sama ke AuditLogger | Contract | P0 | Not Run |
+**Evidence TC-OBJ-076:** PHPUnit lokal pemilik PHP 8.2.12, 91 tests / 517 assertions — Pass. Source/contract only; MariaDB failure injection belum diuji.
+| TC-OBJ-077 | FR-069, TH-10 | Object Audit Transactions | Keenam operasi mutasi Object meneruskan koneksi transaksi aktif yang sama ke AuditLogger | Contract | P0 | Pass |
 
-**Test definition TC-OBJ-077:** `ObjectAuditAtomicityContractTest::testAllObjectAuditWritesUseTheActiveTransactionConnection`. Automated execution menunggu PHPUnit/CI pascaperubahan; rollback aktual MariaDB tetap perlu diuji.
+**Evidence TC-OBJ-077:** PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67, 92 tests / 520 assertions — Pass; CI #813 PHP 8.2/8.4 success. Source/contract only; rollback aktual MariaDB tetap perlu diuji.
+| TC-OBJ-078 | FR-069, TH-10 | Object Authorization | Sepuluh endpoint Object memakai permission server-side yang tepat; filter menolak permission kosong/tidak cocok dan PermissionService mensyaratkan user aktif | Contract | P0 | Not Run |
+
+**Test definition TC-OBJ-078:** `ObjectPermissionContractTest` — automated execution menunggu PHPUnit/CI pascaperubahan; HTTP authorization integration test masih diperlukan.
