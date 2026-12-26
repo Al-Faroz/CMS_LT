@@ -711,3 +711,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Verifikasi otomatis mencakup create/audit fail-closed, keenam event mutasi Object, dan purge.
 - Bukti masih berupa unit/source contract; uji transaksi dan kegagalan audit langsung pada MariaDB belum dilakukan.
 - Koreksi sintaks namespace exception yang ditemukan CI #769/#770 sudah diperbaiki sebelum run #771.
+
+
+## 2026-12-26 — Unit 1.3: verifikasi hasil transaksi Object
+
+- Menambahkan pemeriksaan `transStatus()` dan hasil `transCommit()` pada Create, Update, perubahan status, Trash, Restore, dan Purge.
+- Menambahkan regression contract untuk seluruh enam jalur mutasi.
+- PHPUnit lokal Unit 1.2: PHP 8.2.12, 89 tests / 514 assertions — Pass. CI Unit 1.3 menunggu.
