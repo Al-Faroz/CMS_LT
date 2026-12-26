@@ -11,7 +11,8 @@ class AuditLogger
         string $summary,
         array $metadata = [],
         ?int $actorId = null,
-        ?string $actorUsername = null
+        ?string $actorUsername = null,
+        bool $throwOnFailure = false
     ): void {
         $session = session();
         $actorId ??= $session->get('auth_user_id');
@@ -24,7 +25,7 @@ class AuditLogger
         $json = $metadata === [] ? null : json_encode($metadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         try {
-            db_connect()->table('audit_logs')->insert([
+            $inserted = db_connect()->table('audit_logs')->insert([
                 'actor_user_id' => $actorId ? (int) $actorId : null,
                 'actor_username' => substr($actorUsername, 0, 80),
                 'event_code' => substr($eventCode, 0, 100),
@@ -36,12 +37,18 @@ class AuditLogger
                 'user_agent' => $userAgent,
                 'created_at' => (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d H:i:s.v'),
             ]);
+            if ($inserted === false) {
+                throw new \RuntimeException('Audit log insert failed.');
+            }
         } catch (\Throwable $exception) {
             // Audit storage must never block authentication or account operations.
             log_message('error', 'Audit log write failed ({event}): {message}', [
                 'event' => $eventCode,
                 'message' => $exception->getMessage(),
             ]);
+            if ($throwOnFailure) {
+                throw $exception;
+            }
         }
     }
 }
