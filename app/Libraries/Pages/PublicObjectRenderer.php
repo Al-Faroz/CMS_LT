@@ -127,7 +127,7 @@ class PublicObjectRenderer
                     $chartType = strtolower($this->scalarString($config['chart_type'] ?? 'bar'));
                     if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) $chartType = 'bar';
                     $chartLabels = ['bar' => 'Bar / Column', 'line' => 'Line', 'pie' => 'Pie', 'doughnut' => 'Doughnut'];
-                    $html .= '<div class="object-chart-data" data-chart-type="' . esc($chartType) . '"><p class="object-chart-fallback">Jenis visualisasi: ' . esc($chartLabels[$chartType]) . '. Data disajikan dalam tabel aksesibel.</p><table><thead><tr><th scope="col">Kategori</th>';
+                    $html .= '<div class="object-chart-data" data-chart-type="' . esc($chartType) . '"><p class="object-chart-fallback">Jenis visualisasi: ' . esc($chartLabels[$chartType]) . '. Data disajikan dalam tabel aksesibel.</p><table><caption>' . esc($title !== '' ? 'Data grafik: ' . $title : 'Data grafik') . '</caption><thead><tr><th scope="col">Kategori</th>';
                     foreach ($series as $entry) {
                         if (! is_array($entry)) continue;
                         $html .= '<th scope="col">' . esc($this->scalarString($entry['name'] ?? 'Seri')) . '</th>';
