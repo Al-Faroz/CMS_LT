@@ -1322,3 +1322,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Normalisasi kolom legacy memeriksa scalar sebelum konversi label/key/type.
 - Key stabil tetap dibuat dari fallback index; label malformed menghasilkan error wajib, type malformed menghasilkan enum error tanpa warning.
 - TC-OBJ-112 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1033: Datatable malformed legacy column scalar guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **147 tests / 837 assertions — Pass**.
+- TC-OBJ-112 Pass; malformed key/label/type dinormalisasi/ditolak tanpa warning.
+- CI #1031/#1032 menemukan label array masih tertinggal pada normalized column; normalizer diperbaiki agar label selalu disimpan sebagai scalar hasil normalisasi. CI #1033 lulus.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51914656672.

@@ -341,3 +341,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Normalisasi kolom legacy tidak lagi meng-cast array/object menjadi string; key fallback deterministik dipertahankan dan type malformed ditolak.
 - TC-OBJ-112 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-112 lulus pada CI #1033: PHP 8.2/8.4 masing-masing **147 tests / 837 assertions — Pass**. CI #1031/#1032 gagal akibat label array belum ternormalisasi; diperbaiki sebelum #1033.

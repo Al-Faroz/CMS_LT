@@ -563,3 +563,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-112 mengunci safe normalization untuk key/label/type non-scalar dan mempertahankan key fallback yang deterministik.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-112 Datatable malformed legacy column scalar guard
+
+- CI #1033 PHP 8.2 dan PHP 8.4 masing-masing **147 tests / 837 assertions — Pass**.
+- Perbaikan setelah failure #1031/#1032 diverifikasi ulang pada kedua runtime.

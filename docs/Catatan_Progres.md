@@ -1899,3 +1899,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Guard scalar diterapkan pada label/key/type ketika normalisasi kolom lama; malformed type ditolak.
 - TC-OBJ-112 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1033: Datatable legacy column scalar validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **147 tests / 837 assertions — Pass**.
+- TC-OBJ-112 Pass setelah label legacy non-scalar juga dinormalisasi menjadi nilai scalar kosong sebelum validasi.
