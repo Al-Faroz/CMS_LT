@@ -512,11 +512,6 @@ class ObjectConfigValidator
 
     private function isValidHttpsHost(string $host): bool
     {
-        if (str_starts_with($host, '[') && str_ends_with($host, ']')) {
-            return filter_var(substr($host, 1, -1), FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false;
-        }
-
-        if (str_contains($host, ':')) return false;
         if (filter_var($host, FILTER_VALIDATE_IP) !== false) return true;
 
         return preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i', $host) === 1;
