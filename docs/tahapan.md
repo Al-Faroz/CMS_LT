@@ -351,5 +351,5 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] AuditLogger menyediakan mode fail-closed untuk pemanggil transaksional.
 - [x] Seluruh enam event mutasi Object menggunakan mode audit ketat.
 - [x] Purge memeriksa hasil delete dan affectedRows serta rollback saat audit gagal.
-- [ ] PHPUnit lokal/CI pascaperubahan.
+- [x] PHPUnit dan CI #771: PHP 8.2/8.4 Pass, masing-masing 89 tests / 513 assertions.
 - [ ] Uji kegagalan audit dan transaksi nyata pada MariaDB.
