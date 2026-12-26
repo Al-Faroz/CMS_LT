@@ -82,3 +82,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
 - PHPUnit lokal pemilik setelah Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. CI Unit 1.4 menunggu.
 - Batas bukti: automated source/contract test belum mensimulasikan kegagalan `transBegin()` pada MariaDB.
+### Unit 1.5 — Ikatan koneksi Audit dengan transaksi Object
+
+- `AuditLogger::record()` kini menerima koneksi database eksplisit opsional; pemanggil lama tetap menggunakan koneksi default.
+- Keenam operasi mutasi Object meneruskan instance koneksi transaksi yang sama ke AuditLogger.
+- Dengan demikian, INSERT Audit Event tidak bergantung pada asumsi bahwa pemanggilan `db_connect()` terpisah selalu mengambil koneksi transaksi yang sama.
+- Regression contract memeriksa dukungan koneksi eksplisit dan seluruh enam pemanggilan Object.
+- Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+- PHPUnit lokal pemilik untuk Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**. CI dan PHPUnit Unit 1.5 menunggu.
