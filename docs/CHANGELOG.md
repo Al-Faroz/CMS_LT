@@ -1533,3 +1533,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Regression test mengunci izin iframe YouTube/Google Drive hanya pada encrypted-media dan picture-in-picture, dengan lazy loading dan strict-origin referrer policy.
 - Autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diizinkan.
 - TC-OBJ-130 lulus CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit dan production build Pass.
+
+
+## 2026-12-26 — Rekonsiliasi register dan verifikasi ADR
+
+- Master dan ringkasan Test Case Register diselaraskan pada 192 ID unik: 104 Pass, 1 Not Run, 87 Not Ready.
+- Memperbarui snapshot OA historis agar tidak terbaca sebagai status implementasi terkini.
+- CI #1106 untuk proposal ADR-023/ADR-024 lulus pada PHP 8.2/8.4 dan frontend audit/build; proposal tetap menunggu keputusan pemilik.

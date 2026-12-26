@@ -2097,3 +2097,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambahkan TC-OBJ-130 untuk mengunci izin minimal provider iframe; tidak memberi autoplay, kamera, mikrofon, geolocation, atau clipboard.
 - CI #1104 lulus: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit/build Pass.
 - Browser/provider acceptance masih terbuka.
+
+
+## 2026-12-26 — Rekonsiliasi status Test Case Register dan ADR infrastruktur
+
+- Audit ulang 192 baris Test ID pada Test Case Register: 192 ID unik tanpa duplikasi; 104 Pass, 1 Not Run, dan 87 Not Ready.
+- Ringkasan awal Master yang masih menyebut 175 skenario serta status OA historis yang menunggu CI diperbarui agar tidak bertentangan dengan register terkini.
+- CI #1106 untuk commit ADR-023/ADR-024 selesai sukses pada PHP 8.2, PHP 8.4, dan frontend audit/build. ADR tetap Proposed; tidak ada approval pemilik atau implementasi schema/storage/origin yang diklaim.
+- Status Not Ready tidak dianggap lulus; browser, MariaDB, hosting, security review, dan owner acceptance tetap terbuka.

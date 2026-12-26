@@ -765,3 +765,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - ADR-023 merinci kontrak yang perlu diputuskan untuk Storage Adapter, metadata, visibility/ACL, referensi Media, upload security, delivery, retention, backup, dan relasi Trash/purge.
 - ADR-024 merinci kebutuhan origin HTTPS terpisah, cookie isolation, child/parent CSP, iframe sandbox, deployment DNS/TLS, dan kompatibilitas konten lama.
 - Tidak ada schema, SQL, upload route, storage path, atau Embed HTML Bridge yang dibuat sebelum keputusan pemilik dan approval SQL yang diwajibkan.
+
+
+### Evidence — ADR decision gate dan status register (26 Desember 2026)
+
+- CI #1106 pada commit proposal ADR-023/ADR-024 selesai sukses: job PHPUnit PHP 8.2, PHPUnit PHP 8.4, serta frontend audit/production build seluruhnya Pass.
+- Rekonsiliasi Test Case Register menemukan 192 ID unik: 104 Pass, 1 Not Run, 87 Not Ready. Snapshot ringkasan awal Master diselaraskan.
+- ADR-023 dan ADR-024 tetap Proposed; tidak ada schema/SQL, upload route, Storage Adapter, atau Embed HTML Bridge yang dibuat sebelum keputusan/approval terkait.
+- Browser, MariaDB, hosting deployment, dan owner acceptance tidak digantikan oleh CI.
