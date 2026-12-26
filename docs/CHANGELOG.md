@@ -755,3 +755,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan regression contract untuk seluruh 14 jalur redirect balik pada save dan pemulihan input form.
 - Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
 - PHPUnit/CI pascaperubahan menunggu.
+
+## 2026-12-26 — Unit 1.7 input preservation CI
+
+- CI #830 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 98 tests / 550 assertions.
+- TC-OBJ-079 ditandai Pass untuk automated source/contract coverage.
+- Browser validation/recovery acceptance tetap diperlukan.
