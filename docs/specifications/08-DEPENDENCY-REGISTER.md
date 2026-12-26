@@ -102,3 +102,6 @@
 - vite.config.js membangun entry resources/js/app.js ke public/assets/build dengan manifest.
 - CI menjalankan npm ci, npm audit --audit-level=high, dan npm run build; hasil 26 Desember 2026: 0 vulnerabilities dan build Pass.
 - Chart.js 4.6.4, CountUp.js 2.10.1, dan Vite 8.4.6 dipasang serta dipin dalam package.json/package-lock. Chart.js dan CountUp.js dimuat sebagai dynamic chunks hanya saat fitur terkait tersedia. Dependency lainnya tetap belum diklaim tersedia.
+
+
+**Evidence ADR-025 (26 Desember 2026):** CI #1108 pada PHP 8.2/8.4 dan frontend audit/production build seluruhnya Pass. Hasil ini mengonfirmasi konsistensi repository/build, bukan browser acceptance visual atau keyboard.

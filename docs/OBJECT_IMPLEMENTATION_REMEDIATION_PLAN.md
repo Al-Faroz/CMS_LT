@@ -780,3 +780,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Audit source/package memastikan tidak ada penggunaan/import Swiper.js. Testimoni memakai native CSS horizontal scroller/scroll-snap; Card Collection memakai responsive CSS grid.
 - DEP-017 dan pemetaan dependency diperbarui; Swiper.js tidak diperlukan/dipasang pada V1 (ADR-025). Tidak ada perubahan perilaku produk atau dependency lockfile.
 - TC-OBJ-126 tetap automated evidence; browser visual, keyboard, dan responsive acceptance belum selesai.
+
+
+### Evidence — dependency review dan status OA-01–OA-07
+
+- CI #1108: PHP 8.2, PHP 8.4, frontend audit, dan production build seluruhnya Pass setelah ADR-025/DEP-017 diperbarui.
+- CI #1109: seluruh job yang sama Pass setelah status Object Authoring Specification diselaraskan dengan implementasi/evidence aktual.
+- Browser acceptance dan integration tests aktual pada MariaDB tetap merupakan gate terpisah.

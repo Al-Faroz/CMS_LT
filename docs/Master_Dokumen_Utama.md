@@ -1580,3 +1580,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Audit source menunjukkan Testimoni sudah memakai horizontal overflow, keyboard focus, CSS scroll-snap, dan reduced-motion; Card Collection memakai responsive CSS grid.
 - Tidak ada import Swiper.js. DEP-017 dan pemetaan Object diperbarui: Swiper.js tidak diperlukan/dipasang pada V1; keputusan teknis dicatat pada ADR-025.
 - TC-OBJ-126 tetap menjadi automated evidence untuk struktur scroller; browser keyboard, visual, dan responsive acceptance belum ditutup. Perubahan ini tidak mengubah kontrak produk.
+
+
+### Evidence — dependency review dan rekonsiliasi Object Authoring Specification
+
+- CI #1108 memverifikasi keputusan dependency native CSS (ADR-025) pada PHP 8.2/8.4 dan frontend audit/build — seluruh job Pass.
+- CI #1109 memverifikasi pembaruan status Object Authoring Specification pada PHP 8.2/8.4 dan frontend audit/build — seluruh job Pass.
+- Dua CI ini memverifikasi source tree dan dokumentasi pada commit terkait; bukan browser/MariaDB/hosting/owner acceptance.

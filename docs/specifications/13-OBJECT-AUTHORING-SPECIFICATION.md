@@ -334,3 +334,6 @@ URL gambar dan tujuan kartu bersifat opsional, tetapi jika diisi harus melewati 
 
 
 - CountUp.js 2.10.1 kini dipin dalam package lock dan digunakan untuk animasi nilai metrik numerik. Nilai SSR tetap menjadi fallback; reduced-motion dihormati. Format number_format masih TBD dan tidak diinterpretasikan otomatis.
+
+
+**Evidence status OA-01–OA-07 (26 Desember 2026):** CI #1109 pada PHP 8.2/8.4 dan frontend audit/production build seluruhnya Pass. Browser, MariaDB, provider, dan owner acceptance tetap pending sesuai skenario terkait.

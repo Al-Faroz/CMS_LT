@@ -1546,3 +1546,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Menghapus Swiper.js sebagai dependency yang direncanakan untuk V1 karena kebutuhan saat ini telah ditangani native CSS: horizontal scroller/scroll-snap untuk Testimoni dan responsive grid untuk Card Collection.
 - Tidak menambah package baru; browser keyboard/visual/responsive acceptance tetap wajib.
+
+
+## 2026-12-26 — CI ADR-025 dan Object Authoring Specification
+
+- CI #1108 lulus seluruh job PHP 8.2/8.4 dan frontend audit/build untuk keputusan native CSS Testimoni/Card Collection.
+- CI #1109 lulus seluruh job PHP 8.2/8.4 dan frontend audit/build untuk koreksi status implementasi OA-01–OA-07.
+- Tidak ada perubahan runtime atau schema pada dua commit dokumentasi tersebut.
