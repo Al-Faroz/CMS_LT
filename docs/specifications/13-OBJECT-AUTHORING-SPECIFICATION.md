@@ -301,3 +301,10 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - URL thumbnail divalidasi melalui safe URL contract; malformed/unsafe URL tidak dirender.
 - Public renderer menampilkan thumbnail dengan `loading="lazy"` dan alt berdasarkan judul video.
 - TC-OBJ-121 lulus CI #1074 pada PHP 8.2/8.4 (158 tests / 870 assertions). Browser image loading/responsive acceptance tetap terbuka.
+
+
+### OA-05 follow-up — Video Gallery responsive player (26 Desember 2026)
+
+- Wrapper embed provider memiliki rasio 16:9; iframe mengisi wrapper dengan lebar/tinggi penuh dan border dihilangkan.
+- Thumbnail dan gambar item memakai max-width 100% dan height auto.
+- TC-OBJ-122 lulus CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions. Visual acceptance desktop/mobile tetap terbuka.

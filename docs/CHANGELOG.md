@@ -1458,3 +1458,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer memakai thumbnail aman dengan `loading="lazy"` dan alt berdasarkan judul video.
 - CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions — Pass. TC-OBJ-121 Pass.
 - CI #1073 sempat gagal karena tiga contract assertion lama masih mengunci perilaku link-only dan bentuk schema lama; assertion diperbarui agar sesuai embed provider dan thumbnail, lalu CI #1074 lulus.
+
+
+## 2026-12-26 — Video Gallery responsive presentation
+
+- Public page memberi rasio 16:9 responsif pada wrapper embed provider; iframe mengisi wrapper tanpa border.
+- Thumbnail dan gambar item dibatasi lebar kontainer, tinggi otomatis, dan sudut membulat.
+- CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions — Pass. TC-OBJ-122 Pass.

@@ -565,3 +565,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Tambahkan thumbnail opsional per video; validasi URL aman dan render alt/lazy loading.
 - TC-OBJ-121 lulus CI #1074 PHP 8.2/8.4 (158 tests / 870 assertions).
+
+
+### Tahap 7B — Video Gallery responsive player (26 Desember 2026)
+
+- Player provider menggunakan wrapper 16:9 responsif; thumbnail mengikuti lebar kontainer.
+- TC-OBJ-122 lulus CI #1076 PHP 8.2/8.4 (159 tests / 873 assertions).

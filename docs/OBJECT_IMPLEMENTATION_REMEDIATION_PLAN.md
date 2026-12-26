@@ -682,3 +682,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Validator memeriksa URL aman; renderer menampilkan thumbnail dengan alt text dan lazy loading.
 - TC-OBJ-121 lulus CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions.
 - CI #1073 gagal pada tiga assertion workspace yang stale setelah perubahan; assertion diperbarui dan #1074 lulus.
+
+
+### Tahap 2 — Video Gallery responsive embed presentation
+
+- Public page menambahkan wrapper aspect-ratio 16:9, iframe fluid, serta image max-width 100%/height auto.
+- TC-OBJ-122 lulus CI #1076 pada PHP 8.2/8.4 masing-masing 159 tests / 873 assertions.
+- Desktop/mobile visual acceptance masih terbuka.

@@ -379,3 +379,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - Workspace menambahkan `image_url` sebagai thumbnail opsional item video.
 - Validator menggunakan URL safety check; renderer mengeluarkan image lazy-loaded dengan alt text judul.
 - TC-OBJ-121 lulus CI #1074 (PHP 8.2/8.4: 158 tests / 870 assertions).
+
+
+### Video Gallery — responsive embed presentation (26 Desember 2026)
+
+- CSS public page memastikan embed provider memakai rasio 16:9 dan iframe fluid; thumbnail responsif terhadap lebar kontainer.
+- TC-OBJ-122 lulus CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions.
+- Browser acceptance tetap belum dilakukan.

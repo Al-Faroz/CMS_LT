@@ -2030,3 +2030,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Public renderer menampilkan thumbnail dengan alt text dan lazy loading.
 - CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions — Pass; TC-OBJ-121 Pass.
 - Catatan koreksi: CI #1073 gagal pada tiga contract assertion yang masih mengunci UI link-only/schema lama; test diperbarui dan seluruh suite kembali lulus di #1074.
+
+
+## 2026-12-26 — Video Gallery responsive presentation
+
+- Styling public page untuk embed 16:9 responsif dan thumbnail/gambar yang tidak melampaui kontainer ditambahkan.
+- CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions — Pass; TC-OBJ-122 Pass.
+- Acceptance visual pada browser desktop/mobile tetap diperlukan.
