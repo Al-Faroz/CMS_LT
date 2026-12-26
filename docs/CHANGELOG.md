@@ -825,7 +825,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Pemeriksaan source menemukan `PageEditor::save()` sebelumnya mengabaikan hasil `transBegin()` dan `transCommit()`, serta menulis `page.content_saved` setelah transaksi konten selesai.
 - Perbaikan: penolakan jika transaksi gagal dimulai; Audit Event kini ditulis fail-closed melalui koneksi transaksi yang sama; `transStatus()` dan hasil `transCommit()` diperiksa sebelum sukses.
-- Menambahkan `PageEditorSaveAtomicityContractTest` (TC-PAGE-001) untuk urutan transaksi dan audit.
+- Menambahkan `PageEditorSaveAtomicityContractTest` (TC-PAGE-011) untuk urutan transaksi dan audit.
 - Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`. CI dan PHPUnit lokal pascaperubahan belum diverifikasi saat catatan ini dibuat.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 
@@ -833,7 +833,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-26 — CI #921: Page Editor Save atomicity
 
 - CI PHP 8.2 dan PHP 8.4 keduanya sukses, masing-masing **108 tests / 618 assertions — Pass**.
-- TC-PAGE-001 Pass untuk automated source/contract coverage.
+- TC-PAGE-011 Pass untuk automated source/contract coverage.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445.
 - MariaDB failure injection/rollback dan browser acceptance tetap perlu diuji.
 
@@ -843,6 +843,6 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Audit lanjutan menemukan race condition: status Object diperiksa sebelum transaksi Page Editor dimulai, sehingga Object berpotensi berubah menjadi Nonaktif/Trash sebelum relasi placement disimpan.
 - `PageEditor::save()` kini mengumpulkan ID Object yang dirujuk, mengurutkannya secara numerik untuk urutan lock deterministik, lalu membaca dan mengunci setiap target menggunakan `SELECT ... FOR UPDATE` di dalam transaksi sebelum Page Block lama dihapus.
 - Jika target tidak lagi Aktif, belum dihapus, atau jenis Object tidak enabled, penyimpanan dibatalkan dan transaksi di-rollback.
-- Regression contract TC-PAGE-002 memeriksa posisi lock, kondisi kegagalan, dan urutan lock deterministik.
+- Regression contract TC-PAGE-012 memeriksa posisi lock, kondisi kegagalan, dan urutan lock deterministik.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 - CI PHP 8.2/8.4 dan PHPUnit lokal pascaperubahan menunggu. `FOR UPDATE` masih perlu diuji pada MariaDB 10.4.32 aktual.

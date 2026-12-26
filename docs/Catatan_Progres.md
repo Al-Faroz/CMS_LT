@@ -1457,7 +1457,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Source review menemukan tiga celah pada `PageEditor::save()`: hasil `transBegin()` tidak diperiksa, hasil `transCommit()` tidak diperiksa, dan Audit Event dicatat setelah transaksi konten selesai.
 - Mengubah penyimpanan agar berhenti jika transaksi tidak dapat dimulai, mencatat `page.content_saved` dengan `throwOnFailure: true` melalui koneksi transaksi aktif, memeriksa `transStatus()`, dan memeriksa hasil commit. Kegagalan ditangani dengan rollback.
-- Menambahkan `PageEditorSaveAtomicityContractTest` untuk mengunci urutan transaksi dan audit (TC-PAGE-001).
+- Menambahkan `PageEditorSaveAtomicityContractTest` untuk mengunci urutan transaksi dan audit (TC-PAGE-011).
 - Commit: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`.
 - CI/PHPUnit pascaperubahan belum diverifikasi. MariaDB failure injection dan browser acceptance tetap terbuka.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
@@ -1466,7 +1466,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-26 — CI Page Editor Save atomicity
 
 - Setelah koreksi syntax pada commit `ee75cff07866d85763aa882b072d81844613eb14`, CI #921 PHP 8.2 dan PHP 8.4 sukses: masing-masing **108 tests / 618 assertions — Pass**.
-- TC-PAGE-001 Pass pada automated source/contract level.
+- TC-PAGE-011 Pass pada automated source/contract level.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445.
 - MariaDB failure injection/rollback dan browser acceptance belum diverifikasi.
 
@@ -1477,5 +1477,5 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambahkan pemeriksaan ulang dan row lock `SELECT ... FOR UPDATE` untuk seluruh Object yang dirujuk setelah transaksi dimulai dan sebelum Page Block lama dihapus.
 - ID target diurutkan numerik sebelum lock untuk menjaga urutan penguncian deterministik pada penyimpanan placement multi-Object.
 - Jika Object berubah menjadi Nonaktif/Trash atau jenisnya tidak enabled sebelum lock diperoleh, seluruh penyimpanan dibatalkan.
-- Regression contract TC-PAGE-002 ditambahkan.
+- Regression contract TC-PAGE-012 ditambahkan.
 - Perubahan belum diverifikasi pada MariaDB lokal; CI PHP 8.2/8.4 menunggu. Tidak ada perubahan SQL/schema/Migration/Seeder/dependency/data.
