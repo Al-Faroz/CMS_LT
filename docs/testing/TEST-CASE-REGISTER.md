@@ -334,3 +334,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-PAGE-001 | FR-069, TH-10 | Page Editor Save | Penggantian Page Block, Object Placement, pembaruan halaman, dan `page.content_saved` Audit Event harus berada dalam satu transaksi; kegagalan audit/status/commit tidak boleh menghasilkan sukses parsial | Contract | P0 | Pass |
 
 **Evidence TC-PAGE-001:** `PageEditorSaveAtomicityContractTest::testPageContentAndAuditShareOneCheckedTransaction` ditambahkan bersama perbaikan transaksi. CI #921 PHP 8.2 dan PHP 8.4 masing-masing 108 tests / 618 assertions — Pass. Rollback aktual pada MariaDB dan browser acceptance belum diuji.
+
+
+| TC-PAGE-002 | FR-069, TH-10 | Page Editor Object Placement | Object yang dirujuk diperiksa ulang dan dikunci dalam transaksi sebelum Page Block diganti; Object yang sudah tidak Aktif, dihapus, atau jenisnya dinonaktifkan tidak dapat disimpan sebagai placement | Contract | P0 | Not Run |
+
+**Evidence TC-PAGE-002:** `PageEditorSaveAtomicityContractTest` mengunci pemeriksaan ulang `SELECT ... FOR UPDATE` setelah transaksi dimulai dan sebelum Page Block dihapus. CI pascaperubahan masih menunggu; race aktual MariaDB dan browser acceptance belum diuji.

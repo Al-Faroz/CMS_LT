@@ -836,3 +836,13 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-PAGE-001 Pass untuk automated source/contract coverage.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445.
 - MariaDB failure injection/rollback dan browser acceptance tetap perlu diuji.
+
+
+## 2026-12-26 — Page Editor: validasi ulang Object Placement dalam transaksi
+
+- Audit lanjutan menemukan race condition: status Object diperiksa sebelum transaksi Page Editor dimulai, sehingga Object berpotensi berubah menjadi Nonaktif/Trash sebelum relasi placement disimpan.
+- `PageEditor::save()` kini mengumpulkan ID Object yang dirujuk, mengurutkannya secara numerik untuk urutan lock deterministik, lalu membaca dan mengunci setiap target menggunakan `SELECT ... FOR UPDATE` di dalam transaksi sebelum Page Block lama dihapus.
+- Jika target tidak lagi Aktif, belum dihapus, atau jenis Object tidak enabled, penyimpanan dibatalkan dan transaksi di-rollback.
+- Regression contract TC-PAGE-002 memeriksa posisi lock, kondisi kegagalan, dan urutan lock deterministik.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- CI PHP 8.2/8.4 dan PHPUnit lokal pascaperubahan menunggu. `FOR UPDATE` masih perlu diuji pada MariaDB 10.4.32 aktual.

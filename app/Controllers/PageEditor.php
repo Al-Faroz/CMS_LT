@@ -171,6 +171,36 @@ class PageEditor extends BaseController
         }
 
         try {
+            // Recheck and lock every referenced Object inside this transaction.
+            // This closes the race where an Object could become inactive or trashed
+            // after the preflight validation but before the placement rows are saved.
+            $objectIdsToLock = [];
+            foreach ($prepared as $blockData) {
+                $instanceId = $blockData['object_instance_id'];
+                if ($instanceId !== null) {
+                    $objectIdsToLock[$instanceId] = $instanceId;
+                }
+            }
+            ksort($objectIdsToLock, SORT_NUMERIC);
+
+            foreach ($objectIdsToLock as $instanceId) {
+                $activeInstance = $db->query(
+                    'SELECT oi.id
+                     FROM object_instances oi
+                     INNER JOIN object_types ot ON ot.id = oi.object_type_id
+                     WHERE oi.id = ?
+                       AND oi.status = ?
+                       AND oi.deleted_at IS NULL
+                       AND ot.is_enabled = 1
+                     FOR UPDATE',
+                    [$instanceId, 'active']
+                )->getRowArray();
+
+                if (! $activeInstance) {
+                    throw new \RuntimeException('Object placement target is no longer active.');
+                }
+            }
+
             $db->table('page_blocks')->where('page_id', $pageId)->delete();
             foreach ($prepared as $blockData) {
                 $instanceId = $blockData['object_instance_id'];

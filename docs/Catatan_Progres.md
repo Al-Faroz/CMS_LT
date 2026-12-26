@@ -1469,3 +1469,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - TC-PAGE-001 Pass pada automated source/contract level.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445.
 - MariaDB failure injection/rollback dan browser acceptance belum diverifikasi.
+
+
+## 2026-12-26 — Perbaikan race condition Object Placement Page Editor
+
+- Audit source menemukan validasi Object Aktif pada Page Editor sebelumnya hanya dilakukan sebelum transaksi dimulai.
+- Menambahkan pemeriksaan ulang dan row lock `SELECT ... FOR UPDATE` untuk seluruh Object yang dirujuk setelah transaksi dimulai dan sebelum Page Block lama dihapus.
+- ID target diurutkan numerik sebelum lock untuk menjaga urutan penguncian deterministik pada penyimpanan placement multi-Object.
+- Jika Object berubah menjadi Nonaktif/Trash atau jenisnya tidak enabled sebelum lock diperoleh, seluruh penyimpanan dibatalkan.
+- Regression contract TC-PAGE-002 ditambahkan.
+- Perubahan belum diverifikasi pada MariaDB lokal; CI PHP 8.2/8.4 menunggu. Tidak ada perubahan SQL/schema/Migration/Seeder/dependency/data.

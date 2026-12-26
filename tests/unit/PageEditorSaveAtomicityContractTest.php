@@ -27,8 +27,13 @@ final class PageEditorSaveAtomicityContractTest extends CIUnitTestCase
         $this->assertNotFalse($status);
         $this->assertNotFalse($commit);
         $this->assertNotFalse($rollback);
-        $this->assertTrue($begin < $delete);
+        $lock = strpos($method, 'FOR UPDATE');
+        $this->assertNotFalse($lock);
+        $this->assertTrue($begin < $lock);
+        $this->assertTrue($lock < $delete);
         $this->assertTrue($delete < $audit);
+        $this->assertStringContainsString('Object placement target is no longer active.', $method);
+        $this->assertStringContainsString('ksort($objectIdsToLock, SORT_NUMERIC)', $method);
         $this->assertTrue($audit < $status);
         $this->assertTrue($status < $commit);
         $this->assertStringContainsString('throwOnFailure: true, connection: $db', $method);
