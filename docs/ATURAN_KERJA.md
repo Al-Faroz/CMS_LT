@@ -281,3 +281,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Create Object Instance Draft tidak boleh berhasil tersimpan tanpa event `object.created`.
 - Purge wajib memeriksa hasil delete dan jumlah baris terdampak sebelum audit/commit.
 - Jangan mengubah perilaku default AuditLogger untuk event non-transaksional yang sudah ada tanpa audit dampak dan persetujuan terpisah.
+
+
+## Pemeriksaan hasil transaksi Object
+
+- Setiap operasi Create/Update/Status/Trash/Restore/Purge harus memeriksa `transStatus()` setelah seluruh query dan Audit Event, sebelum commit.
+- Nilai balik `transCommit()` wajib diperiksa. Jangan mengirim respons sukses jika status transaksi atau commit gagal.
+- Regression test harus mengunci keberadaan pemeriksaan untuk seluruh jalur mutasi, bukan hanya Create/Purge.
