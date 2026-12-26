@@ -498,3 +498,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 150 tests / 844 assertions — Pass.
 - TC-OBJ-115 Pass; browser accessibility acceptance tetap terpisah.
+
+
+### Tahap 7B — Datatable malformed legacy row empty state (26 Desember 2026)
+
+- Renderer menampilkan empty state bila seluruh row legacy tidak valid, bukan tabel kosong.
+- TC-OBJ-116 ditambahkan; CI menunggu.

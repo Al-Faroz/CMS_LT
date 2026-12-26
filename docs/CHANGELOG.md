@@ -1377,3 +1377,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **150 tests / 844 assertions — Pass**.
 - TC-OBJ-115 Pass: tabel Datatable memiliki caption deskriptif.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917132377.
+
+
+## 2026-12-26 — Datatable malformed legacy row empty state
+
+- Renderer memfilter baris non-object pada konfigurasi legacy sebelum menentukan empty state.
+- Jika tidak ada baris valid, ditampilkan empty state dan bukan tabel kosong tanpa isi.
+- TC-OBJ-116 ditambahkan; CI menunggu.

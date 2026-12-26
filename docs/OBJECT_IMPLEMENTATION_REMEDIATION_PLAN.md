@@ -607,3 +607,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-115 Datatable accessible caption
 
 - CI #1051 PHP 8.2 dan PHP 8.4 masing-masing **150 tests / 844 assertions — Pass**.
+
+
+### Tahap 2 — Datatable malformed legacy row empty state
+
+- Renderer memfilter row non-array sebelum evaluasi empty state agar data corrupt tidak menghasilkan tabel tanpa baris.
+- TC-OBJ-116 ditambahkan; CI PHP 8.2/8.4 menunggu.
