@@ -274,3 +274,9 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 | TC-OBJ-070 | FR-069, TH-10 | Object Workspace | Form edit yang dibuka sebelum Object masuk Trash tidak dapat menyimpan konfigurasi setelah soft delete | Contract | P0 | Pass |
 
 Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance transaksi/concurrency aktual di MariaDB dan browser tetap perlu diuji terpisah.
+
+
+| TC-OBJ-071 | FR-069, TH-10 | Object Create | INSERT Object Instance Draft dan event `object.created` berada dalam satu transaksi; kegagalan audit me-rollback create | Contract | P0 | Not Run |
+| TC-OBJ-072 | FR-069, TH-10 | Audit Logger | Mode fail-closed memeriksa hasil INSERT dan melempar exception saat audit gagal | Contract | P0 | Not Run |
+| TC-OBJ-073 | FR-069, TH-10 | Object Audit | Semua enam event mutasi Object memakai mode audit ketat | Contract | P0 | Not Run |
+| TC-OBJ-074 | FR-090–FR-094, TH-10 | Object Purge | Delete harus mengenai satu record; kegagalan delete/audit me-rollback purge | Contract | P0 | Not Run |
