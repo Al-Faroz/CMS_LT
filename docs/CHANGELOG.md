@@ -1137,3 +1137,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
 - TC-OBJ-100 Pass; accessible label berbasis judul/provider dan fallback diuji.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910952062.
+
+
+## 2026-12-26 — Announcement descriptive accessible link labels
+
+- Tautan pengumuman kini memiliki aria-label berbasis judul; tanggal digunakan sebagai fallback kedua, kemudian fallback umum.
+- Teks tautan visual "Baca selengkapnya" tetap dipertahankan.
+- TC-OBJ-101 ditambahkan; CI menunggu.

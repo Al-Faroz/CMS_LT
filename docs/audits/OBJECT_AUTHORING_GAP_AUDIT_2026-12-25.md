@@ -219,3 +219,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-100 lulus pada CI #987: PHP 8.2/8.4 masing-masing **137 tests / 783 assertions — Pass**.
+
+
+### Announcement accessible link labels — 26 Desember 2026
+
+- Link pengumuman memiliki accessible label berbasis judul/tanggal; fallback tersedia.
+- TC-OBJ-101 ditambahkan; CI/browser acceptance menunggu.

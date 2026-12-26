@@ -415,3 +415,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-100 Video Gallery accessible link labels
 
 - CI #987 PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
+
+
+### Tahap 2 — Announcement accessible link labels
+
+- Link pengumuman memiliki accessible label berdasarkan judul/tanggal dengan fallback.
+- TC-OBJ-101 mengunci perilaku; CI menunggu.

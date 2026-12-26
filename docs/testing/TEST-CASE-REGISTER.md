@@ -427,3 +427,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-100 | FR-070, TH-05 | Video Gallery | Tautan video memiliki accessible label berbasis judul serta provider; item tanpa judul menggunakan label provider fallback | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-100:** `PublicObjectRendererTest::testVideoGalleryLinksHaveDescriptiveAccessibleLabels` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-101 | FR-070, TH-05 | Announcement | Tautan pengumuman memiliki accessible label berbasis judul, tanggal, atau fallback; teks visual tetap konsisten | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-101:** `PublicObjectRendererTest::testAnnouncementLinksHaveDescriptiveAccessibleLabels` ditambahkan; CI PHP 8.2/8.4 menunggu.
