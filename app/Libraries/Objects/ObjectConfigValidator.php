@@ -385,6 +385,7 @@ class ObjectConfigValidator
                     }
                     $items[$i]['visibility'] = $visibility;
                 }
+                $config['items'] = $items;
                 $this->requireItems($items, 'items', 'Tambahkan minimal satu testimoni.', $requireComplete, $errors);
                 break;
 
