@@ -262,7 +262,7 @@ class PublicObjectRenderer
                     if ($image !== '') {
                         $imageMarkup = '<img loading="lazy" src="' . esc($image) . '" alt="' . esc($label) . '">';
                         if ($type === 'card_collection' && $url !== '') {
-                            $imageMarkup = '<a href="' . esc($url) . '" aria-label="' . esc($label !== '' ? 'Buka: ' . $label : 'Buka kartu') . '">' . $imageMarkup . '</a>';
+                            $imageMarkup = '<a href="' . esc($url) . '" aria-label="' . esc($label !== '' ? 'Buka kartu: ' . $label : 'Buka kartu') . '">' . $imageMarkup . '</a>';
                         }
                         $html .= $imageMarkup;
                     }
