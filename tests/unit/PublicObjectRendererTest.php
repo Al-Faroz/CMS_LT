@@ -285,6 +285,33 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('<td>INF</td>', $html);
     }
 
+    public function testChartRendererProvidesAccessibleCanvasAndTableFallback(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'chart',
+            'title' => 'Kunjungan',
+            'config_json' => json_encode([
+                'chart_type' => 'bar',
+                'labels' => ['Jan'],
+                'series' => [['name' => 'Pengunjung', 'data' => [10]]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<canvas role="img" aria-label="Grafik: Kunjungan"></canvas>', $html);
+        $this->assertStringContainsString('<table>', $html);
+        $this->assertStringContainsString('<td>10</td>', $html);
+    }
+
+    public function testPublicPageLoadsOnlyTheLocalViteManifestEntry(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/public/page.php');
+
+        $this->assertStringContainsString("FCPATH . 'assets/build/.vite/manifest.json'", $view);
+        $this->assertStringContainsString("str_starts_with($frontendFile, 'assets/')", $view);
+        $this->assertStringContainsString("base_url('assets/build/' . $frontendFile)", $view);
+        $this->assertStringContainsString('type="module"', $view);
+    }
+
     public function testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback(): void
     {
         $html = $this->renderer->render([
