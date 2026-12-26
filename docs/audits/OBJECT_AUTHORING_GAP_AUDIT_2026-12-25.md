@@ -67,13 +67,13 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Grafik:** pengaturan kini memiliki enum Bar/Column, Line, Pie, Doughnut yang divalidasi; renderer menyatakan pilihan dan mempertahankan tabel aksesibel. TC-OBJ-086 Pass pada CI #933. Visualisasi grafik interaktif masih belum tersedia.
 - **Statistik:** field `number_format` tetap belum berfungsi di renderer. Format angka belum memiliki enum/aturan format yang disetujui; tidak diimplementasikan dengan asumsi locale atau pemisah.
 - **Kalender:** field zona waktu dan format tanggal, validasi IANA/time range, serta renderer tanggal/waktu tersedia pada source; browser acceptance masih menunggu.
-- **Album Google Drive:** item gambar manual tersedia; sinkronisasi folder dan mekanisme Google Drive Viewer belum dibuktikan.
-- **Embed Internal:** saat ini renderer menghasilkan tautan aman. Upload satu file HTML masih memerlukan kontrak storage, validasi file, dan penyajian aman yang konsisten; tidak diganti dengan asumsi iframe.
-- **Embed HTML:** sanitizer server-side tersedia; opsi penyajian belum memiliki enum/aturan yang disetujui.
+- **Album Google Drive:** item gambar manual, caption, dan URL Google Drive Viewer per foto tersedia; renderer memeriksa host dan menyediakan fallback aman. Sinkronisasi folder/API tidak tersedia; URL Viewer file nyata belum diuji.
+- **Embed Internal:** renderer menghasilkan tautan aman dan accessible label. Upload satu file HTML masih memerlukan kontrak Media Library/storage, validasi file, dan penyajian aman; tidak diganti dengan asumsi iframe.
+- **Embed HTML:** sanitizer server-side dan regression markup tersedia, tetapi konten masih dirender inline pada app origin. Isolated asset/origin, Embed HTML Bridge, sandbox/CSP tetap belum tersedia sesuai Technical Standards.
 - **FAQ:** CRUD/reorder dan markup details/summary tersedia; opsi tampilan tambahan belum ditetapkan.
 - **Document Library:** judul/deskripsi/URL tersedia. Metadata tipe/ukuran dan upload menunggu kontrak Media Library; tidak membuat upload paralel.
-- **Video Gallery:** penyimpanan tautan tersedia; provider allowlist dan player belum dibangun karena format/provider contract perlu ditetapkan.
-- **Testimoni:** CRUD isi/atribusi tersedia; status Ditampilkan/Disembunyikan dan consent policy perlu dipastikan konsisten dengan spesifikasi sebelum implementasi status.
+- **Video Gallery:** provider enum YouTube/Google Drive/external dan host allowlist telah diimplementasikan; renderer tetap link-only. Player dan thumbnail/metadata contract belum tersedia.
+- **Testimoni:** CRUD isi/atribusi dan status Ditampilkan/Disembunyikan telah tersedia; renderer menyembunyikan item hidden. Consent/identitas dan audit moderasi tetap memerlukan kebijakan/acceptance.
 - **Card Collection:** CRUD kartu/gambar/tautan tersedia; layout options belum ditetapkan.
 - Ini tetap audit source/contract. Browser, MariaDB, provider, responsive/accessibility visual, dan owner acceptance belum dibuktikan oleh CI.
 
