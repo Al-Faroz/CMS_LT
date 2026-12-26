@@ -227,7 +227,7 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Document Library provides structured entries with `title`, `description`, and `url`.
 - Video Gallery provides structured entries with `title`, `description`, and `video_url`.
 - All three collections support add/edit, delete confirmation, and accessible up/down ordering; payload remains `config_json.items`.
-- UI notes explicitly state that Drive folder sync and Media Library upload are not implemented. Provider validation is implemented; YouTube privacy-enhanced embed and Google Drive preview iframe are implemented in the public renderer.
+- UI provides optional thumbnail URL per video, provider allowlist, and provider-specific playback note. Drive folder sync and Media Library upload remain unimplemented. YouTube privacy-enhanced embed and Google Drive preview iframe are implemented in the public renderer.
 - Server-side validation remains `ObjectConfigValidator`; no provider/API integration is implied.
 - Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; renderer tests include TC-OBJ-120. CI #1071 passed PHP 8.2/8.4 (156 tests / 865 assertions each); browser/provider permission and MariaDB acceptance remain pending.
 - No schema/SQL/Migration/Seeder/dependency/production-data changes.
@@ -293,3 +293,11 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - External provider remains a regular safe link; malformed or unrecognized IDs do not generate iframe.
 - Iframe has descriptive title, lazy loading, strict-origin referrer policy, and restricted allow permissions. Original provider link remains available.
 - TC-OBJ-120 passed CI #1071 on PHP 8.2/8.4 (156 tests / 865 assertions). Browser playback and provider access acceptance remain open.
+
+
+### OA-05 follow-up — Video Gallery thumbnail (26 Desember 2026)
+
+- Field `image_url` opsional tersedia pada editor Video Gallery.
+- URL thumbnail divalidasi melalui safe URL contract; malformed/unsafe URL tidak dirender.
+- Public renderer menampilkan thumbnail dengan `loading="lazy"` dan alt berdasarkan judul video.
+- TC-OBJ-121 lulus CI #1074 pada PHP 8.2/8.4 (158 tests / 870 assertions). Browser image loading/responsive acceptance tetap terbuka.

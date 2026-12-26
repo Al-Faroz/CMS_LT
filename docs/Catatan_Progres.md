@@ -2022,3 +2022,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - YouTube menggunakan privacy-enhanced host; Google Drive memakai preview URL yang dibangun dari file ID hasil parsing host allowlist.
 - External URL tetap link-only. Malformed ID/URL tidak membuat iframe.
 - CI #1071 PHP 8.2/8.4: 156 tests / 865 assertions — Pass; TC-OBJ-120 Pass. Acceptance browser/provider permission masih diperlukan.
+
+
+## 2026-12-26 — Video Gallery thumbnail field
+
+- Field thumbnail opsional ditambahkan ke workspace dan divalidasi server-side sebagai URL aman.
+- Public renderer menampilkan thumbnail dengan alt text dan lazy loading.
+- CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions — Pass; TC-OBJ-121 Pass.
+- Catatan koreksi: CI #1073 gagal pada tiga contract assertion yang masih mengunci UI link-only/schema lama; test diperbarui dan seluruh suite kembali lulus di #1074.

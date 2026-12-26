@@ -72,7 +72,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Embed HTML:** sanitizer server-side dan regression markup tersedia, tetapi konten masih dirender inline pada app origin. Isolated asset/origin, Embed HTML Bridge, sandbox/CSP tetap belum tersedia sesuai Technical Standards.
 - **FAQ:** CRUD/reorder dan markup details/summary tersedia; opsi tampilan tambahan belum ditetapkan.
 - **Document Library:** judul/deskripsi/URL tersedia. Metadata tipe/ukuran dan upload menunggu kontrak Media Library; tidak membuat upload paralel.
-- **Video Gallery:** provider enum YouTube/Google Drive/external dan host allowlist telah diimplementasikan; renderer tetap link-only. Player dan thumbnail/metadata contract belum tersedia.
+- **Video Gallery:** provider enum dan host allowlist; YouTube privacy-enhanced embed; Google Drive preview; external tetap link-only; thumbnail opsional dengan URL aman dan alt text. TC-OBJ-120/121 lulus CI #1071/#1074. Browser playback, responsive, akses Drive, dan provider compliance masih perlu acceptance.
 - **Testimoni:** CRUD isi/atribusi dan status Ditampilkan/Disembunyikan telah tersedia; renderer menyembunyikan item hidden. Consent/identitas dan audit moderasi tetap memerlukan kebijakan/acceptance.
 - **Card Collection:** CRUD kartu/gambar/tautan tersedia; layout options belum ditetapkan.
 - Ini tetap audit source/contract. Browser, MariaDB, provider, responsive/accessibility visual, dan owner acceptance belum dibuktikan oleh CI.
@@ -372,3 +372,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Implemented:** video/file ID parsing dan guard; external URL tetap link-only; iframe tidak dihasilkan dari malformed ID.
 - **Automated evidence:** TC-OBJ-120, CI #1071 PHP 8.2/8.4 masing-masing 156 tests / 865 assertions — Pass.
 - **Still open:** browser playback, responsive sizing, keyboard/accessibility, Drive permission cases, provider compliance. Folder sync dan thumbnail/metadata belum termasuk.
+
+
+### Video Gallery — optional thumbnail (26 Desember 2026)
+
+- Workspace menambahkan `image_url` sebagai thumbnail opsional item video.
+- Validator menggunakan URL safety check; renderer mengeluarkan image lazy-loaded dengan alt text judul.
+- TC-OBJ-121 lulus CI #1074 (PHP 8.2/8.4: 158 tests / 870 assertions).

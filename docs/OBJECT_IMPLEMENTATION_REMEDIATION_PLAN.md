@@ -674,3 +674,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Provider external tetap link-only; URL malformed tidak menghasilkan iframe. Link tetap disediakan.
 - TC-OBJ-120 lulus CI #1071: PHP 8.2/8.4 masing-masing 156 tests / 865 assertions.
 - Acceptance browser dan verifikasi akses sharing/provider belum selesai.
+
+
+### Tahap 2 — Video Gallery thumbnail metadata
+
+- Field `image_url` opsional ditambahkan pada workspace Video Gallery.
+- Validator memeriksa URL aman; renderer menampilkan thumbnail dengan alt text dan lazy loading.
+- TC-OBJ-121 lulus CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions.
+- CI #1073 gagal pada tiga assertion workspace yang stale setelah perubahan; assertion diperbarui dan #1074 lulus.

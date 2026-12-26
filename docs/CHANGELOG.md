@@ -1449,3 +1449,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Provider external tetap link-only; malformed URL atau ID tidak menghasilkan iframe.
 - Iframe memiliki title deskriptif, lazy loading, referrer policy strict-origin, dan hanya allow encrypted-media/picture-in-picture.
 - CI #1071 PHP 8.2/8.4 masing-masing 156 tests / 865 assertions — Pass. TC-OBJ-120 Pass.
+
+
+## 2026-12-26 — Video Gallery optional thumbnail
+
+- Workspace Kelola Data Video Gallery kini menyediakan URL thumbnail opsional.
+- Validator menggunakan kontrak URL aman yang sama dengan URL konten; skema berbahaya ditolak.
+- Renderer memakai thumbnail aman dengan `loading="lazy"` dan alt berdasarkan judul video.
+- CI #1074 PHP 8.2/8.4 masing-masing 158 tests / 870 assertions — Pass. TC-OBJ-121 Pass.
+- CI #1073 sempat gagal karena tiga contract assertion lama masih mengunci perilaku link-only dan bentuk schema lama; assertion diperbarui agar sesuai embed provider dan thumbnail, lalu CI #1074 lulus.

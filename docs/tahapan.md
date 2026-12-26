@@ -559,3 +559,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Implementasi player iframe provider allowlist untuk YouTube privacy-enhanced dan Google Drive preview.
 - External provider tetap link-only; malformed IDs tidak membuat iframe.
 - TC-OBJ-120 lulus CI #1071 PHP 8.2/8.4 (156 tests / 865 assertions); acceptance browser/provider masih terbuka.
+
+
+### Tahap 7B — Video Gallery thumbnail (26 Desember 2026)
+
+- Tambahkan thumbnail opsional per video; validasi URL aman dan render alt/lazy loading.
+- TC-OBJ-121 lulus CI #1074 PHP 8.2/8.4 (158 tests / 870 assertions).
