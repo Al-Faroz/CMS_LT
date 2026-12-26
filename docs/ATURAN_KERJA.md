@@ -326,3 +326,8 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Elemen aktif/embedded yang masuk daftar drop harus dihapus bersama kontennya; atribut event handler, style, dan atribut lain yang tidak diizinkan tidak boleh lolos.
 - Link hanya boleh menggunakan skema yang disetujui sanitizer; skema berbahaya termasuk yang disamarkan melalui HTML entity harus ditolak.
 - Test sanitizer tidak boleh dianggap sebagai pengganti pengujian keamanan terintegrasi atau browser.
+
+
+## Bukti penutupan Unit 1.9 — 26 Desember 2026
+- TC-OBJ-081 Pass pada automated source/contract berdasarkan PHPUnit lokal pemilik (105 tests / 596 assertions) dan CI #868 (PHP 8.2/8.4 jobs success).
+- Jangan menyamakan hasil contract test dengan security review atau browser acceptance; keduanya tetap harus diuji terpisah.
