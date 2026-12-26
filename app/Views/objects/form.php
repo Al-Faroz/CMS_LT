@@ -204,7 +204,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
       columns.forEach(col=>{
        const td=document.createElement('td'),columnType=col.type||'text';let input;
        if(columnType==='long_text'){input=document.createElement('textarea');input.rows=2;input.maxLength=5000;input.value=row[col.key]??'';}
-       else if(columnType==='select'){input=document.createElement('select');(Array.isArray(col.options)?col.options:[]).forEach(value=>{const option=document.createElement('option');option.value=String(value);option.textContent=String(value);input.append(option);});input.value=row[col.key]??'';}
+       else if(columnType==='select'){input=document.createElement('select');const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Pilih...';input.append(placeholder);(Array.isArray(col.options)?col.options:[]).forEach(value=>{const option=document.createElement('option');option.value=String(value);option.textContent=String(value);input.append(option);});input.value=row[col.key]??'';}
        else if(columnType==='boolean'){input=document.createElement('input');input.type='checkbox';input.checked=row[col.key]===true||row[col.key]===1||row[col.key]==='1'||row[col.key]==='true';}
        else{input=document.createElement('input');input.type=({integer:'number',decimal:'number',currency:'number',date:'date',datetime:'datetime-local',email:'email',url:'url'})[columnType]||'text';if(['integer','decimal','currency'].includes(columnType)){input.step=columnType==='integer'?'1':'any';}input.maxLength=1000;input.value=row[col.key]??'';}
        input.setAttribute('aria-label',(col.label||col.key)+' baris '+(index+1));

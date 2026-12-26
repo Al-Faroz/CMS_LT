@@ -59,6 +59,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Pilihan Select (satu pilihan per baris)', $view);
         $this->assertStringContainsString("datetime:'datetime-local'", $view);
         $this->assertStringContainsString("input.type='checkbox'", $view);
+        $this->assertStringContainsString("placeholder.textContent='Pilih...'", $view);
     }
 
     public function testDatatableRowsAreCollectedByStableKeyAndValidatedBeforeSubmit(): void
