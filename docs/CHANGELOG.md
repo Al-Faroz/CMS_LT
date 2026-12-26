@@ -1249,3 +1249,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator kini menjaga nilai timezone, tanggal mulai, dan tanggal selesai non-scalar sebelum parsing tanggal/timezone.
 - Field malformed menghasilkan validation error spesifik tanpa konversi array menjadi string.
 - TC-OBJ-107 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1016: Calendar malformed legacy scalar guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
+- TC-OBJ-107 Pass; timezone/date/end malformed array diuji tanpa warning konversi string.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913379395.

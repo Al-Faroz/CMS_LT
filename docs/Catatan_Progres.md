@@ -1839,3 +1839,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Guard scalar diterapkan pada timezone, date/start, dan end untuk mencegah warning dari konfigurasi legacy/corrupt.
 - TC-OBJ-107 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1016: Calendar malformed legacy scalar validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
+- TC-OBJ-107 Pass.

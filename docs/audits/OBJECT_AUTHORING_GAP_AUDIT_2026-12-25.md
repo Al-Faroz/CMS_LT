@@ -296,3 +296,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Timezone, date/start, end, dan title non-scalar diuji sebagai input malformed; validator harus mengembalikan error tanpa warning.
 - TC-OBJ-107 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-107 lulus pada CI #1016: PHP 8.2/8.4 masing-masing **142 tests / 821 assertions — Pass**.

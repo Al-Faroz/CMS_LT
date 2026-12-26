@@ -459,6 +459,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-106:** `ObjectConfigValidatorTest::testVideoGalleryValidatesProviderAllowlistAndProviderHosts` diperluas dengan video_url array; CI PHP 8.2/8.4 menunggu.
 
 
-| TC-OBJ-107 | FR-070, TH-05 | Kalender | Field timezone, tanggal mulai, tanggal selesai, dan judul non-scalar ditolak tanpa warning konversi array | Unit/Contract | P1 | Not Run |
+| TC-OBJ-107 | FR-070, TH-05 | Kalender | Field timezone, tanggal mulai, tanggal selesai, dan judul non-scalar ditolak tanpa warning konversi array | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-107:** `ObjectConfigValidatorTest::testCalendarRejectsMalformedLegacyScalarFieldsWithoutStringConversionWarnings` ditambahkan; CI PHP 8.2/8.4 menunggu.

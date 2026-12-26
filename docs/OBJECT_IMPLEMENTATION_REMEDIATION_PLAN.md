@@ -507,3 +507,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-107 mengunci penanganan non-scalar pada timezone/date/end/title tanpa warning konversi.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-107 Calendar malformed legacy scalar guard
+
+- CI #1016 PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
