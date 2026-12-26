@@ -769,3 +769,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Tujuan: menjaga tampilan kosong tetap jujur dan mencegah data contoh/simulasi.
 - Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
 - PHPUnit/CI pascaperubahan menunggu.
+
+
+## 2026-12-26 — Unit 1.8 automated verification
+
+- CI #845 sukses pada PHP 8.2 dan PHP 8.4, masing-masing 101 tests / 560 assertions.
+- TC-OBJ-080 Pass untuk source/contract coverage; verifikasi lokal dan browser masih diperlukan.
