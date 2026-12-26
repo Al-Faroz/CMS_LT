@@ -410,3 +410,19 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] CI #815: PHP 8.2/8.4 masing-masing 95 tests / 538 assertions — Pass.
 - [ ] HTTP authorization integration test.
 - [ ] Browser acceptance.
+
+### Tahap 7B.6 — Kontrak permission server-side Object
+
+- [x] Regression contract memeriksa permission pada 10 endpoint Object.
+- [x] Regression contract memeriksa penolakan permission kosong/tidak cocok dan syarat user aktif.
+- [x] CI #815: PHP 8.2/8.4 masing-masing 95 tests / 538 assertions — Pass.
+- [x] PHPUnit lokal pemilik: 95 tests / 539 assertions — Pass.
+- [ ] HTTP authorization integration test.
+- [ ] Browser acceptance.
+
+### Tahap 7B.7 — Kontrak preservasi input Object
+
+- [x] Regression contract memeriksa 14 jalur redirect balik pada `Objects::save()`.
+- [x] Regression contract memeriksa pemulihan config JSON, identitas Object, dan workspace step.
+- [ ] PHPUnit/CI pascaperubahan.
+- [ ] Browser validation/recovery acceptance.
