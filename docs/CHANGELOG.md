@@ -737,3 +737,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Keenam operasi mutasi Object mengirim koneksi transaksi aktif ke AuditLogger.
 - Menambahkan regression contract untuk koneksi Audit yang sama.
 - PHPUnit lokal Unit 1.4: 91 tests / 517 assertions — Pass; verifikasi Unit 1.5 menunggu.
+
+## 2026-12-26 — Unit 1.5 verified; Unit 1.6 permission contract coverage
+
+- Unit 1.5: PHPUnit lokal 92 tests / 520 assertions — Pass; CI #813 PHP 8.2/8.4 success.
+- Unit 1.6: menambahkan automated contract test untuk permission pada seluruh endpoint Object, RequirePermission, dan PermissionService.
+- Tidak ada perubahan runtime permission, database, SQL, Migration, Seeder, dependency, atau data.
