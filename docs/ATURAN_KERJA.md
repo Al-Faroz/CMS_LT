@@ -318,3 +318,11 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Empty state harus menggambarkan kondisi data aktual secara jujur: schema belum tersedia, Object Library kosong, Trash kosong, koleksi belum memiliki item, grafik belum memiliki label/seri, atau Datatable belum memiliki kolom/baris.
 - Jangan mengisi empty state dengan contoh, placeholder yang tampak seperti data resmi, atau data simulasi.
 - Automated source/contract coverage tidak menggantikan pemeriksaan browser pada kondisi kosong.
+
+
+## Kontrak keamanan Rich Text Sanitizer
+
+- Rich Text hanya boleh mengeluarkan tag dan atribut yang secara eksplisit diizinkan sanitizer.
+- Elemen aktif/embedded yang masuk daftar drop harus dihapus bersama kontennya; atribut event handler, style, dan atribut lain yang tidak diizinkan tidak boleh lolos.
+- Link hanya boleh menggunakan skema yang disetujui sanitizer; skema berbahaya termasuk yang disamarkan melalui HTML entity harus ditolak.
+- Test sanitizer tidak boleh dianggap sebagai pengganti pengujian keamanan terintegrasi atau browser.
