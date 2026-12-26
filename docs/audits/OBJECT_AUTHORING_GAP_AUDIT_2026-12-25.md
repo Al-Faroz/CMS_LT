@@ -353,3 +353,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-113 lulus pada CI #1044: PHP 8.2/8.4 masing-masing **148 tests / 840 assertions — Pass**.
+
+
+### Grafik — defensive filtering kategori dan seri legacy (26 Desember 2026)
+
+- Renderer memfilter label kategori yang bukan scalar/non-empty dan seri yang tidak memiliki nama scalar non-empty serta data list.
+- Filtering kategori mempertahankan indeks asal, sehingga nilai seri tetap dipetakan ke kategori yang tepat setelah kategori malformed dilewati.
+- Seri dengan data associative/non-list diabaikan konsisten dengan kontrak validator yang mensyaratkan daftar numerik.
+- Regression TC-OBJ-119 ditambahkan. CI #1065 pada implementasi awal lulus PHP 8.2/8.4 masing-masing 154 tests / 855 assertions; follow-up menyelaraskan guard renderer dengan kontrak list dan menunggu CI #1068.

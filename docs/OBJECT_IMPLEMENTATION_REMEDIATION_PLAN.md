@@ -652,3 +652,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-119 Grafik malformed legacy category and series filtering
 
 - CI #1065 PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 855 assertions — Pass**.
+
+
+### Tahap 2 — Grafik legacy category/series shape alignment
+
+- Public renderer memfilter label malformed sambil mempertahankan key indeks dan hanya menerima seri dengan nama valid serta data list.
+- Bentuk data seri list selaras dengan validator server-side; seri associative/non-list tidak ditampilkan.
+- TC-OBJ-119 mencakup kategori malformed di tengah daftar, seri tanpa nama/data, dan seri dengan data non-list.
+- Follow-up pada commit `7aaa5f5b4e3fc279f55a77a199ffad6913a5b0d4`; CI #1068 menunggu.
