@@ -180,7 +180,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Server tetap menjadi otoritas: tipe tak dikenal dan nilai invalid ditolak; URL mengikuti safe URL contract; opsi Select harus cocok; Long Text dibatasi 5.000 karakter.
 - Kolom legacy tanpa metadata tipe dinormalisasi menjadi Text tanpa mengubah stable key atau nilai baris.
 - Currency disimpan sebagai nilai numerik; format simbol/kode/locale belum ditambahkan karena spesifikasi belum menetapkan kebijakan mata uang.
-- TC-OBJ-084 mencakup seluruh tipe, nilai invalid, Select options, dan Draft/activation. CI PHP 8.2/8.4 dan browser acceptance masih menunggu.
+- TC-OBJ-084 mencakup seluruh tipe, nilai invalid, Select options, dan Draft/activation. CI #930 PHP 8.2/8.4 masing-masing 113 tests / 648 assertions — Pass; browser acceptance dan data lama pada database pemilik tetap menunggu.
 
 - Renderer publik menampilkan empty state saat kolom tersedia tetapi belum ada baris; kontrak ini ditutup oleh `PublicObjectRendererTest::testDatatableRendersHonestEmptyStateWhenNoRowsExist`.
 
@@ -202,7 +202,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Pengaturan Grafik menyediakan empat tipe yang ditetapkan: Bar/Column, Line, Pie, Doughnut.
 - Validator menolak enum lain dan menormalisasi konfigurasi legacy tanpa tipe menjadi Bar/Column.
 - Renderer menyatakan tipe yang dipilih dan mempertahankan tabel aksesibel. Grafik visual interaktif belum diimplementasikan karena spesifikasi memisahkan kebutuhan dependency/keputusan interaktif.
-- TC-OBJ-086 mencakup form, validator, dan renderer; CI pascaperubahan menunggu.
+- TC-OBJ-086 mencakup form, validator, dan renderer; CI #933 PHP 8.2/8.4 masing-masing 117 tests / 670 assertions — Pass.
 
 
 ### Evidence — TC-OBJ-085 dan TC-OBJ-086
