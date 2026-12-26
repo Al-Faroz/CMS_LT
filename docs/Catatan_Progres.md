@@ -1863,3 +1863,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Non-scalar URL ditolak sebelum pemeriksaan path/HTTPS, menghindari warning konversi array.
 - TC-OBJ-109 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1022: Embed Internal malformed URL validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **144 tests / 826 assertions — Pass**.
+- TC-OBJ-109 Pass.

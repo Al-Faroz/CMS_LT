@@ -314,3 +314,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - URL non-scalar menghasilkan validation error tanpa warning konversi string.
 - TC-OBJ-109 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-109 lulus pada CI #1022: PHP 8.2/8.4 masing-masing **144 tests / 826 assertions — Pass**.

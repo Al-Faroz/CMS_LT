@@ -1276,3 +1276,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Validator kini memeriksa tipe URL sebelum konversi string; array/object ditolak dengan pesan validasi.
 - TC-OBJ-109 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1022: Embed Internal malformed URL guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **144 tests / 826 assertions — Pass**.
+- TC-OBJ-109 Pass; URL non-scalar ditolak tanpa string conversion warning.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913828539.

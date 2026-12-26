@@ -529,3 +529,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-109 mengunci penolakan URL non-scalar sebelum parsing path/HTTPS.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-109 Embed Internal malformed URL guard
+
+- CI #1022 PHP 8.2 dan PHP 8.4 masing-masing **144 tests / 826 assertions — Pass**.
