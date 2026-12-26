@@ -592,6 +592,16 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testPublicPageProvidesKeyboardAccessibleTestimonialScrollerStyles(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/public/page.php');
+
+        $this->assertStringContainsString('.object-testimonial-track{display:flex;gap:16px;overflow-x:auto', $view);
+        $this->assertStringContainsString('scroll-snap-type:x mandatory', $view);
+        $this->assertStringContainsString('.object-testimonial-track:focus-visible{outline:2px solid #176b4a}', $view);
+        $this->assertStringContainsString('@media(prefers-reduced-motion:reduce)', $view);
+    }
+
     public function testPublicPageProvidesResponsiveCardCollectionGridStyles(): void
     {
         $view = file_get_contents(APPPATH . 'Views/public/page.php');

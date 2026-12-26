@@ -269,6 +269,8 @@ class PublicObjectRenderer
             case 'card_collection':
                 if ($type === 'card_collection') {
                     $html .= '<div class="object-card-grid">';
+                } elseif ($type === 'testimonial') {
+                    $html .= '<div class="object-testimonial-track" role="region" aria-label="Daftar testimoni" tabindex="0">';
                 }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
@@ -327,13 +329,17 @@ class PublicObjectRenderer
                     }
                     $html .= '</article>';
                 }
-                if ($type === 'card_collection') {
+                if ($type === 'card_collection' || $type === 'testimonial') {
                     $html .= '</div>';
                 }
                 break;
         }
 
-        if (strlen($html) === $contentStart || ($type === 'card_collection' && substr($html, $contentStart) === '<div class="object-card-grid"></div>')) {
+        if (
+            strlen($html) === $contentStart
+            || ($type === 'card_collection' && substr($html, $contentStart) === '<div class="object-card-grid"></div>')
+            || ($type === 'testimonial' && substr($html, $contentStart) === '<div class="object-testimonial-track" role="region" aria-label="Daftar testimoni" tabindex="0"></div>')
+        ) {
             $emptyMessages = [
                 'cta_button' => 'Tombol belum dikonfigurasi.',
                 'datatable' => 'Belum ada data tabel untuk ditampilkan.',
