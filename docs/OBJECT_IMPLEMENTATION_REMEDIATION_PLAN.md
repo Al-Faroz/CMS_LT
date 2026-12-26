@@ -99,4 +99,5 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Menambahkan `ObjectPermissionContractTest` untuk mengunci permission pada seluruh 10 endpoint Object: view, create, update, delete, restore, dan purge.
 - Test juga memeriksa bahwa RequirePermission menolak permission kosong/tidak cocok dengan HTTP 403, serta PermissionService membatasi pemeriksaan pada user aktif dan permission code yang diminta.
 - Unit ini menambah automated source/contract coverage; tidak mengubah permission runtime, route, schema, SQL, Migration, Seeder, dependency, atau data.
-- PHPUnit/CI pascaperubahan menunggu. Bukti contract test tidak menggantikan pengujian HTTP authorization langsung.
+- CI #815 pada PHP 8.2 dan PHP 8.4: masing-masing **95 tests / 538 assertions — Pass**.
+- Batas bukti: source/contract test; pengujian HTTP authorization langsung dengan role/permission berbeda tetap diperlukan.
