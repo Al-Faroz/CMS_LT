@@ -181,3 +181,5 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Kolom legacy tanpa metadata tipe dinormalisasi menjadi Text tanpa mengubah stable key atau nilai baris.
 - Currency disimpan sebagai nilai numerik; format simbol/kode/locale belum ditambahkan karena spesifikasi belum menetapkan kebijakan mata uang.
 - TC-OBJ-084 mencakup seluruh tipe, nilai invalid, Select options, dan Draft/activation. CI PHP 8.2/8.4 dan browser acceptance masih menunggu.
+
+- Renderer publik menampilkan empty state saat kolom tersedia tetapi belum ada baris; kontrak ini ditutup oleh `PublicObjectRendererTest::testDatatableRendersHonestEmptyStateWhenNoRowsExist`.

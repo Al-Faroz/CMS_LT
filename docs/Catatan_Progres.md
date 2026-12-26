@@ -1495,3 +1495,5 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Kolom legacy tanpa tipe diperlakukan sebagai Text; stable key dan pemetaan baris tetap dipertahankan.
 - TC-OBJ-084 dan regression contract ditambahkan. CI PHP 8.2/8.4 menunggu.
 - Currency masih berupa nilai numerik; simbol, kode mata uang, dan locale belum ditetapkan spesifikasi. Tidak ada SQL/schema/Migration/Seeder/dependency/data yang diubah.
+
+- Renderer publik Datatable kini menyajikan empty state jujur saat tidak ada baris; test renderer ditambahkan.

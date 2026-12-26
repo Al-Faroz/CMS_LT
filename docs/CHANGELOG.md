@@ -864,3 +864,5 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Currency saat ini menyimpan nilai numerik; kode mata uang/simbol/locale tidak ditambahkan karena belum ditetapkan dalam spesifikasi. Tidak ada perubahan schema/config_json contract.
 - Regression test TC-OBJ-084 ditambahkan; hasil CI menunggu.
 - Tidak ada perubahan SQL, Migration, Seeder, dependency, atau data produksi.
+
+- Renderer publik Datatable menampilkan empty state `Belum ada data untuk ditampilkan.` saat definisi kolom ada tetapi belum ada baris; regression test memastikan tidak ada tabel kosong yang disajikan sebagai data.

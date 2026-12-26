@@ -1011,3 +1011,5 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Validasi tipe nilai dilakukan server-side; kolom legacy tanpa tipe dipertahankan sebagai Text.
 - TC-OBJ-084 ditambahkan untuk kontrak tipe, nilai invalid, Select options, dan Draft/activation. CI pascaperubahan dan browser acceptance belum diverifikasi.
 - Currency saat ini menyimpan nilai numerik; simbol/kode mata uang/locale belum diputuskan. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
+
+- Datatable publik menampilkan empty state yang jujur ketika belum ada baris; regression test renderer ditambahkan bersama TC-OBJ-084.
