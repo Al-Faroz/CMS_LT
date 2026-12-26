@@ -339,7 +339,8 @@ class ObjectConfigValidator
                         $errors["items.$i.provider"] = 'Provider video tidak dikenal.';
                         continue;
                     }
-                    $videoUrl = trim((string) ($item['video_url'] ?? ''));
+                    $videoUrlValue = $item['video_url'] ?? '';
+                    $videoUrl = is_scalar($videoUrlValue) ? trim((string) $videoUrlValue) : '';
                     if ($videoUrl !== '' && $provider === 'youtube' && ! $this->isYoutubeUrl($videoUrl)) {
                         $errors["items.$i.video_url"] = 'URL untuk provider YouTube harus berasal dari youtube.com atau youtu.be.';
                     } elseif ($videoUrl !== '' && $provider === 'google_drive' && ! $this->isGoogleDriveUrl($videoUrl)) {

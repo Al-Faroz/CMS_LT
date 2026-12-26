@@ -446,6 +446,12 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertFalse($unknown['valid']);
         $this->assertArrayHasKey('items.0.provider', $unknown['errors']);
 
+        $malformedVideoUrl = $this->validator->validate('video_gallery', [
+            'items' => [['title' => 'Video', 'provider' => 'youtube', 'video_url' => ['https://youtu.be/abc123']]],
+        ]);
+        $this->assertFalse($malformedVideoUrl['valid']);
+        $this->assertArrayHasKey('items.0.video_url', $malformedVideoUrl['errors']);
+
         $malformed = $this->validator->validate('video_gallery', [
             'items' => [['title' => 'Video', 'provider' => ['youtube'], 'video_url' => 'https://youtu.be/abc123']],
         ]);
