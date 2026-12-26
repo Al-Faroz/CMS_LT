@@ -315,3 +315,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 
 **Evidence TC-OBJ-080:** CI #845 pada PHP 8.2 dan PHP 8.4, masing-masing **101 tests / 560 assertions — Pass**. Status Pass berlaku untuk automated source/contract; PHPUnit lokal pemilik dan browser acceptance masih menunggu.
+
+
+| TC-OBJ-081 | TH-05, FR-070 | Rich Text Sanitizer | Elemen aktif/embedded dan kontennya dibuang; atribut event/style tak diizinkan dihapus; skema link berbahaya termasuk entity obfuscation ditolak; link yang diizinkan dipertahankan | Security/Contract | P0 | Not Run |
+
+**Evidence TC-OBJ-081:** `RichTextSanitizerSecurityContractTest` ditambahkan pada Unit 1.9. PHPUnit lokal dan CI pascaperubahan menunggu; security/browser acceptance tetap diperlukan.
