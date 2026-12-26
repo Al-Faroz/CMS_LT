@@ -307,3 +307,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-079:** CI #830 — PHP 8.2 dan PHP 8.4 masing-masing **98 tests / 550 assertions — Pass**. Source/contract only; browser validation/recovery masih perlu diuji.
 
 **Evidence TC-OBJ-078:** CI #815 — PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**. Source/contract only; HTTP authorization integration test masih diperlukan.
+
+
+| TC-OBJ-080 | FR-066, FR-074 | Object Workspace / Library | Object Library dan Trash menampilkan empty state sesuai kondisi; koleksi dan Grafik tidak menampilkan item contoh; Datatable membedakan belum ada kolom dan belum ada baris | Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-080:** `ObjectEmptyStateContractTest` ditambahkan pada Unit 1.8. PHPUnit lokal dan CI pascaperubahan menunggu; browser acceptance tetap diperlukan.
