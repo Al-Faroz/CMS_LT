@@ -432,6 +432,16 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.visibility', $invalid['errors']);
     }
 
+    public function testInternalEmbedRejectsMalformedNonScalarUrlWithoutStringConversionWarning(): void
+    {
+        $result = $this->validator->validate('internal_embed', [
+            'url' => ['/layanan'],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('url', $result['errors']);
+    }
+
     public function testGoogleDriveAlbumRejectsMalformedLegacyFolderAndViewerUrls(): void
     {
         $result = $this->validator->validate('google_drive_album', [

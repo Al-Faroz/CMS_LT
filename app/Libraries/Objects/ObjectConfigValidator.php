@@ -285,7 +285,13 @@ class ObjectConfigValidator
                 break;
 
             case 'internal_embed':
-                $path = trim((string) ($config['url'] ?? ''));
+                $pathValue = $config['url'] ?? '';
+                if (! is_scalar($pathValue)) {
+                    $errors['url'] = 'URL Embed Internal harus berupa teks.';
+                    $path = '';
+                } else {
+                    $path = trim((string) $pathValue);
+                }
                 // Existing V1 instances may contain HTTPS URLs from the first form;
                 // keep them readable while new relative paths remain same-origin.
                 if ($path !== '' && ! $this->isLocalPath($path) && ! $this->isHttpsUrl($path)) {
