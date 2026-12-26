@@ -416,6 +416,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('src="https://cdn.example.test/photo.jpg"', $html);
     }
 
+    public function testCardCollectionOmitsUnsafeImageAndDestinationUrls(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'card_collection',
+            'config_json' => json_encode([
+                'items' => [[
+                    'title' => 'Kartu aman',
+                    'description' => 'Deskripsi tetap terlihat',
+                    'image_url' => 'javascript:alert(1)',
+                    'url' => 'javascript:alert(2)',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Kartu aman', $html);
+        $this->assertStringContainsString('Deskripsi tetap terlihat', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+        $this->assertStringNotContainsString('<img', $html);
+        $this->assertStringNotContainsString('<a ', $html);
+    }
+
     public function testCardCollectionImageLinksToItsSafeCardDestination(): void
     {
         $html = $this->renderer->render([

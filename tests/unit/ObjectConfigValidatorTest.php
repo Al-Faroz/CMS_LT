@@ -453,6 +453,39 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.viewer_url', $invalid['errors']);
     }
 
+    public function testCardCollectionValidatesOptionalSafeImageAndDestinationUrls(): void
+    {
+        $valid = $this->validator->validate('card_collection', [
+            'items' => [[
+                'title' => 'Layanan',
+                'image_url' => 'https://cdn.example.test/layanan.jpg',
+                'url' => '/layanan',
+            ]],
+        ], true);
+
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalidImage = $this->validator->validate('card_collection', [
+            'items' => [[
+                'title' => 'Layanan',
+                'image_url' => 'javascript:alert(1)',
+            ]],
+        ]);
+
+        $this->assertFalse($invalidImage['valid']);
+        $this->assertArrayHasKey('items.0.image_url', $invalidImage['errors']);
+
+        $invalidDestination = $this->validator->validate('card_collection', [
+            'items' => [[
+                'title' => 'Layanan',
+                'url' => 'javascript:alert(1)',
+            ]],
+        ]);
+
+        $this->assertFalse($invalidDestination['valid']);
+        $this->assertArrayHasKey('items.0.url', $invalidDestination['errors']);
+    }
+
     public function testTestimonialValidatesOptionalSafePhotoUrl(): void
     {
         $valid = $this->validator->validate('testimonial', [
