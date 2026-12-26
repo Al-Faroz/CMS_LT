@@ -492,3 +492,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Tabel Datatable diberi caption deskriptif untuk konteks pembaca layar.
 - TC-OBJ-115 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### CI #1051 — Datatable accessible caption (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 150 tests / 844 assertions — Pass.
+- TC-OBJ-115 Pass; browser accessibility acceptance tetap terpisah.

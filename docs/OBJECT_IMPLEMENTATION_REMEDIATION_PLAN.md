@@ -602,3 +602,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer menambahkan caption deskriptif pada tabel Datatable tanpa mengubah schema data.
 - TC-OBJ-115 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-115 Datatable accessible caption
+
+- CI #1051 PHP 8.2 dan PHP 8.4 masing-masing **150 tests / 844 assertions — Pass**.

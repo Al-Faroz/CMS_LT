@@ -1370,3 +1370,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Tabel Datatable kini memiliki elemen `caption` deskriptif yang mengaitkan data dengan judul Object bila tersedia.
 - TC-OBJ-115 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1051: Datatable accessible table caption
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **150 tests / 844 assertions — Pass**.
+- TC-OBJ-115 Pass: tabel Datatable memiliki caption deskriptif.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917132377.
