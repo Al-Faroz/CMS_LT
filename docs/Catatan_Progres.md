@@ -2051,3 +2051,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambah kontrak untuk validasi URL gambar dan tujuan opsional, serta fallback renderer ketika URL tidak aman.
 - TC-OBJ-124 Pass; CI #1081 PHP 8.2/8.4 masing-masing 165 tests / 894 assertions — Pass.
 - Layout options dan integrasi Media Library belum diimplementasikan karena enum/kontrak belum disepakati.
+
+
+## 2026-12-26 — Card Collection responsive rendering
+
+- Implementasi public renderer kini menampilkan kartu dalam responsive CSS grid dan crop gambar 16:9 yang konsisten.
+- Empty state tetap dipertahankan untuk koleksi kosong atau tanpa item valid.
+- CI #1085 PHP 8.2/8.4 masing-masing 167 tests / 898 assertions — Pass; TC-OBJ-125 Pass.
+- Pilihan layout yang dapat dikonfigurasi dan integrasi Media Library masih terbuka.

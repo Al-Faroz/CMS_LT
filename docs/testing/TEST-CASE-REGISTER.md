@@ -550,3 +550,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-124 | FR-070, TH-05 | Card Collection | Validator menolak URL gambar/tujuan berbahaya; renderer menghilangkan elemen gambar/tautan tidak aman dan mempertahankan teks kartu | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-124:** CI #1081 PHP 8.2/8.4 masing-masing **165 tests / 894 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51924059978).
+
+
+| TC-OBJ-125 | FR-070, TH-05 | Card Collection | Public renderer membungkus kartu dalam responsive CSS grid, gambar memakai rasio 16:9 dan object-fit cover, empty state tetap tampil saat koleksi kosong | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-125:** CI #1085 PHP 8.2/8.4 masing-masing **167 tests / 898 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51925690355).

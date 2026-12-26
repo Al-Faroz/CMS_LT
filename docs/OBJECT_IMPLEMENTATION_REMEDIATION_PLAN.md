@@ -705,3 +705,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Memastikan renderer menghilangkan gambar/tautan dengan URL tidak aman tanpa membuang teks kartu yang valid.
 - TC-OBJ-124 lulus CI #1081 pada PHP 8.2/8.4: masing-masing 165 tests / 894 assertions.
 - Layout options masih menunggu enum/aturan yang disetujui; Media Library reference belum terintegrasi. Browser acceptance tetap terbuka.
+
+
+### Tahap 2 — Card Collection: responsive public rendering
+
+- Implementasi renderer membungkus kartu dalam CSS grid responsif, dengan kolom adaptif, jarak antar-kartu, dan gambar 16:9.
+- Empty state tetap tersedia saat koleksi kosong/tidak memiliki item valid.
+- TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4: masing-masing 167 tests / 898 assertions.
+- Opsi layout terkonfigurasi dan Media Library integration belum selesai; browser/responsive acceptance aktual masih wajib.

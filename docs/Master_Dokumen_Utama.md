@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **186** skenario unik.
-- **98 Pass** pada level unit/contract dengan evidence CI.
+- Total: **187** skenario unik.
+- **99 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1527,3 +1527,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Renderer tidak menghasilkan elemen gambar/tautan dari URL tidak aman dan tetap menampilkan teks kartu.
 - CI #1081 PHP 8.2/8.4 masing-masing **165 tests / 894 assertions — Pass**.
 - Layout options dan Media Library reference masih terbuka; belum ada enum layout atau mekanisme upload paralel.
+
+
+### Card Collection — responsive public rendering (26 Desember 2026)
+
+- Public renderer menampilkan item kartu dalam responsive CSS grid dengan kolom adaptif dan gambar rasio 16:9.
+- Empty state tetap muncul ketika koleksi tidak memiliki item valid.
+- TC-OBJ-125 Pass; CI #1085 PHP 8.2/8.4 masing-masing 167 tests / 898 assertions.
+- Baseline grid tidak menyelesaikan opsi layout terkonfigurasi yang masih memerlukan keputusan; Media Library reference dan browser visual acceptance tetap terbuka.

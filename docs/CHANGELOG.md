@@ -1482,3 +1482,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator menolak skema berbahaya pada kedua field opsional; renderer tidak menghasilkan elemen gambar/tautan dari URL yang tidak aman dan tetap mempertahankan teks kartu.
 - TC-OBJ-124 Pass; CI #1081 PHP 8.2/8.4 masing-masing 165 tests / 894 assertions — Pass.
 - Opsi layout koleksi dan integrasi referensi Media Library tetap terbuka; tidak ada enum layout atau upload paralel yang ditambahkan.
+
+
+## 2026-12-26 — Card Collection responsive public layout
+
+- Renderer Card Collection kini membungkus item dalam CSS grid responsif dengan kolom adaptif, gap konsisten, kartu berbingkai, dan gambar rasio 16:9 dengan object-fit cover.
+- Empty state tetap ditampilkan ketika tidak ada item valid; regression test mengunci layout dan empty-state contract.
+- TC-OBJ-125 Pass; CI #1085 PHP 8.2/8.4 masing-masing 167 tests / 898 assertions — Pass.
+- Ini adalah baseline layout responsif, bukan penyelesaian opsi layout yang masih perlu spesifikasi/persetujuan. Media Library reference tetap belum terintegrasi.

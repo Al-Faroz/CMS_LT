@@ -586,3 +586,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Renderer menghilangkan elemen gambar/tautan tidak aman tanpa menghilangkan teks kartu.
 - TC-OBJ-124 lulus CI #1081 PHP 8.2/8.4 (165 tests / 894 assertions).
 - Layout options dan Media Library reference tetap menunggu kontrak yang disetujui.
+
+
+### Tahap 7D — Card Collection responsive rendering (26 Desember 2026)
+
+- Public renderer menampilkan kartu dalam responsive CSS grid dengan gambar rasio 16:9.
+- Empty state untuk koleksi kosong tetap diuji.
+- TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4 (167 tests / 898 assertions).
+- Layout selector, Media Library reference, dan browser acceptance tetap terbuka.

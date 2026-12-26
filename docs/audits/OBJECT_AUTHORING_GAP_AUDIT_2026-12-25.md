@@ -401,3 +401,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Automated coverage:** URL gambar dan tujuan yang tidak aman ditolak validator; renderer menghilangkan elemen gambar/tautan berbahaya dan mempertahankan teks kartu.
 - **Evidence:** TC-OBJ-124 lulus CI #1081 PHP 8.2/8.4 (165 tests / 894 assertions).
 - **Still open:** layout enum/aturan belum ditetapkan; referensi Media Library belum terintegrasi; responsive/browser acceptance belum dilakukan.
+
+
+### Card Collection responsive layout — 26 Desember 2026
+
+- **Implemented:** responsive CSS grid pada public renderer; kolom adaptif, kartu berbingkai, gambar rasio 16:9.
+- **Regression:** empty state koleksi kosong tetap muncul; TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4 (167 tests / 898 assertions).
+- **Still open:** opsi layout yang dapat dipilih belum memiliki enum/aturan disetujui; Media Library reference belum terintegrasi; visual/browser acceptance belum dilakukan.
