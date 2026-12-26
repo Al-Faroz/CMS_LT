@@ -24,3 +24,5 @@ Catat perubahan status keputusan. Dokumen ini tidak menggantikan isi ADR/TDR. Ba
 - Tidak ada baris changelog ini yang menyatakan package sudah terpasang atau implementasi telah diuji.
 
 
+
+| 26-12-2026 | ADR-023, ADR-024 | Proposed | Kontrak keputusan Media Library/Media Delivery dan Embed HTML isolated-origin Bridge untuk membuka blocker implementasi; belum ada approval/schema atau perubahan source | Proposal teknis; menunggu pemilik |

@@ -757,3 +757,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Iframe tetap lazy-loaded dan memakai strict-origin-when-cross-origin referrer policy; izin autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diberikan.
 - TC-OBJ-130 lulus CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit dan build Pass.
 - Ini adalah automated source/contract evidence; browser playback/provider acceptance tetap terbuka.
+
+
+### Decision gate — Media Library dan Embed HTML Bridge (26 Desember 2026)
+
+- ADR-023 dan ADR-024 ditambahkan sebagai proposal implementasi, bukan keputusan yang dianggap telah disetujui.
+- ADR-023 merinci kontrak yang perlu diputuskan untuk Storage Adapter, metadata, visibility/ACL, referensi Media, upload security, delivery, retention, backup, dan relasi Trash/purge.
+- ADR-024 merinci kebutuhan origin HTTPS terpisah, cookie isolation, child/parent CSP, iframe sandbox, deployment DNS/TLS, dan kompatibilitas konten lama.
+- Tidak ada schema, SQL, upload route, storage path, atau Embed HTML Bridge yang dibuat sebelum keputusan pemilik dan approval SQL yang diwajibkan.

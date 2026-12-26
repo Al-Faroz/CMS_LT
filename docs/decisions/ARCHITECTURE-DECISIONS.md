@@ -156,3 +156,33 @@ Keputusan yang telah disetujui pemilik tidak diubah diam-diam. Rekomendasi basel
 **Konsekuensi:** Object Authoring Specification menjadi acuan field, pola UI, dan acceptance. Perubahan schema/normalisasi data memerlukan ADR terpisah dan SQL langsung. Integrasi provider tidak dianggap selesai hanya karena UI authoring tersedia.
 
 **Alternatif ditolak:** memaksa 14 jenis ke satu form panjang dengan repeater generik; membuat dua Object Instance terpisah untuk konfigurasi dan data.
+
+
+## ADR-023 — Media Library storage, metadata, and delivery
+
+- Status: **Proposed — belum disetujui pemilik; implementation gate.**
+- Konteks: Document Library, Embed Internal (upload satu file HTML), gambar Card Collection/Testimoni, dan Open Graph Image memerlukan satu sumber Media yang dapat direferensikan dan diperiksa hak aksesnya. Saat ini belum ada Media module, schema metadata, Storage Adapter, atau Media Delivery route.
+- Arah yang direkomendasikan mengikuti TDR-008 dan Technical Standards: binary disimpan pada persistent filesystem di luar webroot melalui Storage Adapter; database menyimpan metadata dan storage key; akses file melewati Media Delivery, bukan URL filesystem statis. Abstraksi harus memungkinkan provider storage lain tanpa mengubah Page/Object.
+- Kontrak minimum yang perlu disetujui sebelum coding:
+  1. Kategori file dan MIME allowlist berdasarkan MIME aktual (fileinfo), bukan ekstensi saja.
+  2. Batas ukuran per kategori dan batas jumlah upload per request; nilainya belum ditetapkan.
+  3. Model visibility (public/private) dan permission untuk upload, lihat, ubah metadata, Trash, restore, serta purge.
+  4. Metadata minimum yang diperlukan (misalnya nama asli, storage key acak, MIME, ukuran byte, checksum, uploader, waktu, visibility, dan status Trash); daftar final dan indeks menunggu keputusan/schema review.
+  5. Bentuk referensi Media dari Page/Object/SEO. URL lama yang tersimpan pada config Object harus tetap kompatibel sampai strategi transisi disetujui.
+  6. Kebijakan nama file, download Content-Disposition, cache, retention, cleanup orphan, backup/restore database dan binary yang terkoordinasi.
+  7. Aturan penghapusan: Media yang masih direferensikan tidak dapat di-Trash/purge; pemeriksaan relasi dan Audit Event harus atomik.
+- Keamanan wajib: nama storage acak; tidak memakai nama/path upload sebagai lokasi; MIME dan ukuran diverifikasi server-side; cegah path traversal dan eksekusi; private file tidak memiliki URL statis; permission diperiksa pada setiap delivery; rate limit upload; audit metadata tanpa menyimpan isi file/secret.
+- Perubahan schema hanya melalui SQL langsung setelah approval terpisah, dengan backup, rollback, ERD, strategi kompatibilitas, dan integration tests. Tidak ada Migration/Seeder dan tidak ada upload paralel pada Document Library/Embed Internal.
+- Keputusan pemilik yang dibutuhkan: setujui atau tolak arah TDR-008; tetapkan tipe/ukuran file, visibility/permission, referensi Media, retensi/backup, serta urutan implementasi. Sampai disetujui, Media upload dan Media schema tetap blocked.
+
+## ADR-024 — Embed HTML isolated-origin Bridge
+
+- Status: **Proposed — belum disetujui pemilik; security/deployment gate.**
+- Konteks: RichTextSanitizer saat ini mengeluarkan HTML inline pada origin aplikasi. Technical Standards §5 dan §8 mewajibkan konten Embed HTML sebagai asset terisolasi pada origin/subdomain berbeda, dengan sandbox dan CSP. Sanitizer saja tidak memenuhi isolasi.
+- Arah yang direkomendasikan: simpan konten yang telah disanitasi sebagai asset melalui kontrak Media (ADR-023); sajikan hanya dari HTTPS origin khusus tanpa session cookie aplikasi, tanpa akses ke endpoint management, dan tanpa CORS credential. Halaman utama memuat asset melalui iframe yang dibatasi ke origin tersebut.
+- Origin embed yang tepat belum dipilih. Pilihan yang perlu disepakati: subdomain khusus pada domain website atau domain terpisah. Keduanya memerlukan DNS, TLS, routing, deployment, dan konfigurasi cPanel yang dapat diuji. Cookie aplikasi harus host-only dan tidak dibagikan ke origin embed.
+- Kebijakan child document yang diusulkan: CSP default-src none; script-src none; connect-src none; object-src none; base-uri none; form-action none; frame-ancestors hanya origin website; izin resource tambahan (mis. gambar HTTPS) ditetapkan eksplisit. Iframe sandbox dimulai dari pembatasan paling ketat; token yang dibutuhkan untuk link/fitur konten harus diuji dan disetujui, bukan dibuka secara umum.
+- Parent CSP harus mengizinkan frame hanya dari origin Embed HTML yang dipilih dan provider video yang sudah di-allowlist. Tidak boleh menggunakan unsafe-eval, script inline, atau fallback render inline di origin utama.
+- Kompatibilitas: konten lama tetap tersimpan; tidak ada migrasi massal atau perubahan renderer otomatis sampai strategi fallback/konversi dan rollback disetujui.
+- Keputusan pemilik yang dibutuhkan: origin/domain, kepemilikan DNS/TLS dan proses deployment, kebijakan resource yang boleh dimuat konten, perilaku link/form, sandbox tokens, dan strategi kompatibilitas konten lama. Jika hosting tidak mendukung origin terisolasi, Embed HTML tetap nonaktif untuk publik; jangan menurunkan keamanan menjadi inline rendering.
+
