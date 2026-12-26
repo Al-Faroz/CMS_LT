@@ -522,3 +522,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 152 tests / 848 assertions — Pass.
 - TC-OBJ-117 Pass; browser acceptance tetap terpisah.
+
+
+### Tahap 7B — Datatable malformed legacy column definitions (26 Desember 2026)
+
+- Definisi kolom malformed difilter sebelum rendering; tanpa kolom valid, renderer menampilkan empty state.
+- TC-OBJ-118 ditambahkan; CI menunggu.

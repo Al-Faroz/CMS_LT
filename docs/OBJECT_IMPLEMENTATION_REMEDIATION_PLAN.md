@@ -629,3 +629,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-117 Grafik malformed legacy series
 
 - CI #1058 PHP 8.2 dan PHP 8.4 masing-masing **152 tests / 848 assertions — Pass**.
+
+
+### Tahap 2 — Datatable malformed legacy column definitions
+
+- Renderer memfilter definisi kolom legacy yang tidak memenuhi bentuk minimum untuk key dan label.
+- TC-OBJ-118 ditambahkan; CI PHP 8.2/8.4 menunggu.

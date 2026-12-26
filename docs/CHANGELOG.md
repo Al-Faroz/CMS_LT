@@ -1405,3 +1405,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - PHP 8.2 dan PHP 8.4 masing-masing **152 tests / 848 assertions — Pass**.
 - TC-OBJ-117 Pass: seluruh entri seri malformed menghasilkan empty state.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917896034.
+
+
+## 2026-12-26 — Datatable malformed legacy column definitions
+
+- Renderer memfilter definisi kolom legacy yang malformed sebelum membuat tabel.
+- Jika tidak ada kolom valid, empty state ditampilkan alih-alih header kosong.
+- TC-OBJ-118 ditambahkan; CI menunggu.
