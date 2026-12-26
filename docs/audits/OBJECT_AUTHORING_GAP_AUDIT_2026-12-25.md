@@ -13,15 +13,15 @@
 | Grafik | 2 Step | Enum Bar/Column, Line, Pie, Doughnut; seri numerik tervalidasi; Chart.js lokal dari Vite; canvas visual dan tabel aksesibel | Browser visual acceptance dan deployment build hosting belum dibuktikan; Pie/Doughnut memvisualisasikan seri pertama jika multi-seri. |
 | Statistik | 2 Step | CRUD label/nilai/satuan/sumber; renderer nilai numerik dengan CountUp.js 2.10.1; reduced-motion dan SSR fallback | number_format tersimpan tetapi belum diterapkan; format/locale/rounding rules belum disetujui. Browser visual acceptance masih terbuka. |
 | Kalender | 2 Step | CRUD tanggal mulai/selesai, judul/deskripsi; IANA timezone/date format/range validation; renderer agenda | Browser timezone, responsive, dan visual acceptance masih diperlukan; recurrence/lokasi tetap di luar kontrak baseline. |
-| Album Foto Google Drive | 2 Step | URL folder, foto manual, caption, URL Google Drive Viewer per item; renderer host allowlist | Tidak ada folder sync/API; URL Viewer nyata belum diuji dan opsi tampilan tambahan belum ditetapkan. |
+| Album Foto Google Drive | 2 Step | URL folder, foto manual, caption, URL Google Drive Viewer per item; renderer host allowlist dan responsive grid foto 4:3 | Tidak ada folder sync/API; URL Viewer nyata belum diuji dan opsi tampilan tambahan belum ditetapkan. |
 | Embed Internal | 1 Step | URL/path same-origin atau HTTPS; renderer link aman dengan accessible label | HTML upload masih menunggu Media Library/storage contract; tidak diasumsikan iframe atau arbitrary embed. |
 | Embed HTML | 1 Step | Field HTML; server-side RichTextSanitizer dan regression untuk event/script/iframe/unsafe URL | Sanitizer masih render inline di app origin; isolated asset/origin, Embed HTML Bridge, sandbox/CSP wajib dari Technical Standards belum tersedia. |
 | FAQ/Tanya Jawab | 2 Step | CRUD pertanyaan/jawaban/reorder; semantic details/summary; empty state | Opsi tampilan tambahan belum ditetapkan; keyboard/screen-reader/browser acceptance tetap diperlukan. |
 | Document Library | 2 Step | CRUD judul/deskripsi/URL; safe URL renderer dan accessible link label | Tipe/ukuran/file metadata dan upload menunggu Media Library contract; tidak ada upload paralel. |
-| Video/Video Gallery | 2 Step | CRUD judul/deskripsi/provider/URL; provider enum YouTube/Google Drive/external; validator dan renderer host allowlist; accessible link labels | Renderer masih link-only tanpa player; thumbnail/metadata contract belum ditentukan; provider playback/browser acceptance belum dilakukan. |
+| Video/Video Gallery | 2 Step | CRUD judul/deskripsi/provider/URL; provider enum YouTube/Google Drive/external; host allowlist; YouTube privacy-enhanced player, Google Drive preview, thumbnail opsional, external link-only | Browser playback/provider acceptance, Drive permission cases, dan provider compliance belum dilakukan. |
 | Pengumuman | 2 Step | CRUD judul/isi/tanggal opsional/URL; renderer `<time>` dan accessible link label | Status/publishing lifecycle per item belum disepakati; automatic scheduling tidak termasuk. |
-| Testimoni/Ulasan | 2 Step | CRUD atribusi/isi; foto opsional dengan safe URL; status Ditampilkan/Disembunyikan; renderer mengecualikan hidden dan menampilkan foto aman | Consent identitas/foto/isi, hak penggunaan foto, serta audit moderasi tetap perlu dipastikan sebelum acceptance publik. |
-| Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; image/text link; accessible label berbasis judul | Layout/tampilan koleksi belum memiliki enum/aturan; referensi Media Library belum terintegrasi. |
+| Testimoni/Ulasan | 2 Step | CRUD atribusi/isi; foto opsional dengan safe URL; status Ditampilkan/Disembunyikan; horizontal scroller responsif keyboard-focusable dengan scroll snap/reduced-motion | Consent identitas/foto/isi, hak penggunaan foto, serta audit moderasi tetap perlu dipastikan sebelum acceptance publik. |
+| Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; image/text link; responsive CSS grid, gambar 16:9, accessible label | Layout selector/varian terkonfigurasi belum memiliki enum/aturan; referensi Media Library belum terintegrasi. |
 
 ## 2. Kontrak lintas Object
 
@@ -96,7 +96,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Video Gallery provider validation — 26 Desember 2026
 
 - Provider YouTube, Google Drive, dan URL eksternal kini dipilih eksplisit dan divalidasi server-side; host YouTube/Drive diperiksa sesuai provider.
-- Renderer tetap link-only, bukan player. TC-OBJ-088 ditambahkan; CI/browser acceptance menunggu.
+- Pada perubahan awal provider, renderer masih link-only. Implementasi lanjutan kini menyediakan YouTube privacy-enhanced player dan Google Drive preview; external URL tetap link-only. Browser/provider acceptance tetap terbuka.
 
 
 - TC-OBJ-088 lulus pada CI #941: PHP 8.2/8.4 masing-masing **121 tests / 691 assertions — Pass**. Playback/provider browser acceptance belum diverifikasi.
@@ -439,3 +439,12 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - Chart.js dan CountUp.js kini dynamic import, sehingga halaman tanpa grafik/metrik tidak memuat dependency fitur tersebut.
 - TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; Vite build menghasilkan chunk terpisah.
 - number_format belum diterapkan karena aturan format/locale/rounding belum disetujui. Browser visual acceptance masih terbuka.
+
+
+### Rekonsiliasi status presentasi Object — 26 Desember 2026
+
+- **Video Gallery:** koreksi audit awal: renderer tidak lagi link-only untuk semua provider. YouTube memakai privacy-enhanced embed, Google Drive memakai preview, dan external provider tetap berupa tautan. Thumbnail opsional dan rasio responsif telah diimplementasikan; browser playback/provider acceptance masih wajib.
+- **Google Drive Album:** foto manual sudah disajikan dalam responsive grid dengan caption dan tautan viewer. Sinkronisasi folder/API belum tersedia.
+- **Testimoni:** item visible ditampilkan dalam horizontal scroller yang dapat difokuskan keyboard; item hidden tetap dikecualikan; reduced-motion dihormati.
+- **Card Collection:** responsive grid dan crop gambar 16:9 tersedia; opsi layout yang dapat dipilih dan integrasi Media Library tetap terbuka.
+- **Grafik/Statistik:** Chart.js 4.6.4 dan CountUp.js 2.10.1 dipin; keduanya dynamic import. TC-OBJ-128/129 lulus CI #1094/#1101. Browser visual dan hosting acceptance belum dilakukan.

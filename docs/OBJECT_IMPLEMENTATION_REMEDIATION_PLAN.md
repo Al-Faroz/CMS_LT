@@ -368,7 +368,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Status integrasi provider dan embed — rekonsiliasi 26 Desember 2026
 
 - Google Drive Album: URL Viewer per foto dan renderer host allowlist tersedia; folder sync/API belum ada.
-- Video Gallery: provider allowlist dan renderer host validation tersedia; playback/player belum ada.
+- Video Gallery: provider allowlist, host validation, YouTube privacy-enhanced player, Google Drive preview, dan thumbnail opsional tersedia; external provider tetap link-only. Browser playback/provider acceptance masih terbuka.
 - Embed HTML: sanitizer tersedia, tetapi inline origin aplikasi belum memenuhi isolated origin/Embed HTML Bridge/sandbox/CSP.
 - Automated CI tidak menggantikan browser/provider acceptance.
 

@@ -1,7 +1,7 @@
 # 08 — Dependency Register
 
 **Versi:** 0.4.0-draft | **Tanggal pemeriksaan:** 22 Desember 2026  
-**Status:** pemetaan dependency 14 Objek disetujui sebagai arah produk; versi baseline dicatat dari registry/dokumentasi yang tersedia. Belum ada package yang diklaim terpasang di aplikasi CMS LT. Pengembangan lokal menggunakan XAMPP 3.3.0/PHP 8.2; deployment target cPanel.
+**Status:** pemetaan dependency 14 Objek disetujui sebagai arah produk; Chart.js 4.6.4, CountUp.js 2.10.1, dan Vite 8.4.6 telah dipin untuk fitur Grafik/Statistik. Dependency lainnya tetap berstatus baseline/perencanaan sampai dikunci dan diuji. Pengembangan lokal menggunakan XAMPP 3.3.0/PHP 8.2; deployment target cPanel.
 
 ## 1. Aturan
 - Pin versi exact saat scaffold dan simpan lockfile; jangan memakai latest/CDN runtime.
