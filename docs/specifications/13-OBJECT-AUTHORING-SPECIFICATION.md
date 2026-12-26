@@ -227,9 +227,9 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Document Library provides structured entries with `title`, `description`, and `url`.
 - Video Gallery provides structured entries with `title`, `description`, and `video_url`.
 - All three collections support add/edit, delete confirmation, and accessible up/down ordering; payload remains `config_json.items`.
-- UI notes explicitly state that Drive folder sync, Media Library upload, provider validation, and automatic video player embedding are not implemented.
+- UI notes explicitly state that Drive folder sync and Media Library upload are not implemented. Provider validation is implemented; YouTube privacy-enhanced embed and Google Drive preview iframe are implemented in the public renderer.
 - Server-side validation remains `ObjectConfigValidator`; no provider/API integration is implied.
-- Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`. CI pending; browser/MariaDB acceptance pending.
+- Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`; renderer tests include TC-OBJ-120. CI #1071 passed PHP 8.2/8.4 (156 tests / 865 assertions each); browser/provider permission and MariaDB acceptance remain pending.
 - No schema/SQL/Migration/Seeder/dependency/production-data changes.
 
 
@@ -284,3 +284,12 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ### OA-04 — kelengkapan sumber metrik Statistik
 - Pada aktivasi, setiap metrik Statistik wajib memiliki definisi/sumber (`source`) selain label dan nilai. Draft tetap dapat disimpan parsial.
+
+
+### OA-05 follow-up — Video Gallery provider embeds (26 Desember 2026)
+
+- YouTube URL host allowlist and exact 11-character video ID parsing generate privacy-enhanced `youtube-nocookie.com/embed/{id}`.
+- Google Drive/Docs allowlist plus recognized file ID generate `drive.google.com/file/d/{id}/preview`.
+- External provider remains a regular safe link; malformed or unrecognized IDs do not generate iframe.
+- Iframe has descriptive title, lazy loading, strict-origin referrer policy, and restricted allow permissions. Original provider link remains available.
+- TC-OBJ-120 passed CI #1071 on PHP 8.2/8.4 (156 tests / 865 assertions). Browser playback and provider access acceptance remain open.

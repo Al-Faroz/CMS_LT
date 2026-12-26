@@ -665,3 +665,12 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-119 follow-up legacy shape alignment
 
 - CI #1068 PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 856 assertions — Pass**.
+
+
+### Tahap 2 — Video Gallery provider embeds
+
+- Renderer membuat iframe YouTube privacy-enhanced hanya dari URL/ID yang tervalidasi.
+- Renderer membuat Google Drive preview hanya dari URL Drive/Docs allowlist dengan file ID yang dikenali.
+- Provider external tetap link-only; URL malformed tidak menghasilkan iframe. Link tetap disediakan.
+- TC-OBJ-120 lulus CI #1071: PHP 8.2/8.4 masing-masing 156 tests / 865 assertions.
+- Acceptance browser dan verifikasi akses sharing/provider belum selesai.

@@ -1440,3 +1440,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 856 assertions — Pass**.
 - Follow-up TC-OBJ-119 memastikan seri hanya menerima data list sesuai validator dan filtering kategori mempertahankan indeks.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51918823907.
+
+
+## 2026-12-26 — Video Gallery provider embeds
+
+- Video Gallery kini membangun YouTube privacy-enhanced embed (`youtube-nocookie.com`) dari URL allowlist dan ID video 11 karakter yang valid.
+- Google Drive file URL yang memuat file ID valid ditampilkan melalui Drive preview. Tautan asli tetap tersedia sebagai fallback/aksi buka.
+- Provider external tetap link-only; malformed URL atau ID tidak menghasilkan iframe.
+- Iframe memiliki title deskriptif, lazy loading, referrer policy strict-origin, dan hanya allow encrypted-media/picture-in-picture.
+- CI #1071 PHP 8.2/8.4 masing-masing 156 tests / 865 assertions — Pass. TC-OBJ-120 Pass.

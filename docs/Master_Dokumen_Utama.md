@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **181** skenario unik.
-- **93 Pass** pada level unit/contract dengan evidence CI.
+- Total: **182** skenario unik.
+- **94 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1485,3 +1485,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - CI #1068 PHP 8.2/8.4 masing-masing **154 tests / 856 assertions — Pass**.
 - Renderer dan validator kini konsisten pada bentuk data seri list.
+
+
+### Video Gallery — provider embed dasar (26 Desember 2026)
+
+- YouTube: renderer menghasilkan privacy-enhanced iframe dari host allowlist dan video ID yang valid.
+- Google Drive: renderer menghasilkan URL preview dari file ID pada URL Drive yang diizinkan.
+- External provider tetap link-only; malformed URL/ID tidak membuat iframe. Link asli dipertahankan.
+- TC-OBJ-120 Pass; CI #1071 PHP 8.2/8.4 masing-masing 156 tests / 865 assertions.
+- Browser playback, permission sharing Google Drive, mobile/responsive, dan provider terms acceptance masih terbuka.

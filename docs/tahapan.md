@@ -552,3 +552,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 154 tests / 856 assertions — Pass.
 - TC-OBJ-119 Pass; browser visual/accessibility acceptance tetap terpisah.
+
+
+### Tahap 7B — Video Gallery provider embed (26 Desember 2026)
+
+- Implementasi player iframe provider allowlist untuk YouTube privacy-enhanced dan Google Drive preview.
+- External provider tetap link-only; malformed IDs tidak membuat iframe.
+- TC-OBJ-120 lulus CI #1071 PHP 8.2/8.4 (156 tests / 865 assertions); acceptance browser/provider masih terbuka.

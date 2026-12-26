@@ -525,3 +525,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-119 | FR-070, TH-05 | Grafik | Renderer memfilter label kategori dan seri legacy malformed serta mempertahankan indeks nilai seri yang valid | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-119:** CI #1068 PHP 8.2/8.4 masing-masing **154 tests / 856 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51918823907).
+
+
+| TC-OBJ-120 | FR-070, TH-05 | Video Gallery | YouTube privacy-enhanced embed dan Google Drive preview dibangun hanya dari provider/host allowlist serta ID video/file valid; external URL tetap link | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-120:** CI #1071 PHP 8.2/8.4 masing-masing **156 tests / 865 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51919906567).

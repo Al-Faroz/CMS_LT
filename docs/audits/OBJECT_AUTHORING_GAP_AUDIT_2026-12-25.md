@@ -364,3 +364,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - Follow-up renderer pada commit `7aaa5f5b4e3fc279f55a77a199ffad6913a5b0d4` menyelaraskan validasi seri dengan kontrak data list. CI #1068 PHP 8.2/8.4 masing-masing **154 tests / 856 assertions — Pass**. TC-OBJ-119 Pass.
+
+
+### Video Gallery — provider playback implementation (26 Desember 2026)
+
+- **Implemented:** YouTube privacy-enhanced embed dan Google Drive preview iframe dari provider URL allowlist.
+- **Implemented:** video/file ID parsing dan guard; external URL tetap link-only; iframe tidak dihasilkan dari malformed ID.
+- **Automated evidence:** TC-OBJ-120, CI #1071 PHP 8.2/8.4 masing-masing 156 tests / 865 assertions — Pass.
+- **Still open:** browser playback, responsive sizing, keyboard/accessibility, Drive permission cases, provider compliance. Folder sync dan thumbnail/metadata belum termasuk.
