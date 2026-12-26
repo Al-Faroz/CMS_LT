@@ -866,3 +866,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Kegagalan status transaksi atau commit tidak boleh menghasilkan respons sukses.
 - Regression contract mencakup enam jalur mutasi: Create, Update, status, Trash, Restore, dan Purge.
 - PHPUnit lokal pemilik pada commit sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI Unit 1.3 dan pengujian kegagalan transaksi MariaDB masih menunggu.
+
+
+### Evidence Unit 1.3 — CI #787
+
+- CI #787: https://github.com/Al-Faroz/CMS_LT/actions/runs/51887742316.
+- Commit: `d685b2e21f454f4a06a7c72c9924927dd836cf6c`.
+- PHP 8.2 dan PHP 8.4: masing-masing **90 tests / 515 assertions — Pass**.
+- PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: PHP 8.2.12, **89 tests / 514 assertions — Pass**.
+- Bukti CI memeriksa kontrak source. Pengujian transaksi/commit failure langsung pada MariaDB dan browser acceptance tetap belum dilakukan.
