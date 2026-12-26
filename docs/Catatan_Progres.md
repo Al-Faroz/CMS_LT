@@ -1791,9 +1791,3 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
 - TC-OBJ-104 Pass.
-
-
-## 2026-12-26 — CI #999: Embed HTML sanitizer coverage
-
-- PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
-- TC-OBJ-104 Pass.
