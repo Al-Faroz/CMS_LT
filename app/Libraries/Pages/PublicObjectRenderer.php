@@ -133,7 +133,8 @@ class PublicObjectRenderer
                             if (! is_array($entry)) continue;
                             $values = is_array($entry['data'] ?? null) ? $entry['data'] : [];
                             $value = $values[$index] ?? '';
-                            $html .= '<td>' . esc(is_scalar($value) ? (string) $value : '') . '</td>';
+                            $displayValue = is_numeric($value) && is_finite((float) $value) ? (string) $value : '';
+                            $html .= '<td>' . esc($displayValue) . '</td>';
                         }
                         $html .= '</tr>';
                     }

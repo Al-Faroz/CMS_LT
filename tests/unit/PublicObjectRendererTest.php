@@ -149,6 +149,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         }
     }
 
+    public function testChartRendererOmitsNonFiniteAndMalformedLegacyValues(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'chart',
+            'config_json' => json_encode([
+                'labels' => ['Valid', 'Infinity', 'NaN', 'Malformed'],
+                'series' => [[
+                    'name' => 'Seri',
+                    'data' => [42, INF, NAN, 'bukan angka'],
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<td>42</td>', $html);
+        $this->assertStringContainsString('<th scope="row">Infinity</th><td></td>', $html);
+        $this->assertStringContainsString('<th scope="row">NaN</th><td></td>', $html);
+        $this->assertStringContainsString('<th scope="row">Malformed</th><td></td>', $html);
+        $this->assertStringNotContainsString('<td>INF</td>', $html);
+        $this->assertStringNotContainsString('<td>NAN</td>', $html);
+    }
+
     public function testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback(): void
     {
         $html = $this->renderer->render([
