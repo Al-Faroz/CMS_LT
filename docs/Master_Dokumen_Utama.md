@@ -953,5 +953,6 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Menambahkan `RichTextSanitizerSecurityContractTest` untuk mengunci pembuangan elemen aktif/tertanam beserta kontennya, penghapusan atribut event/style tak diizinkan, penolakan skema tautan berbahaya termasuk entity obfuscation, dan retensi tautan yang diizinkan.
 - Unit ini menambah regression test; tidak mengubah runtime, database, SQL, Migration, Seeder, dependency, atau data.
-- PHPUnit lokal dan CI pascaperubahan menunggu.
-- Bukti automated test tidak menggantikan security review dan browser acceptance.
+- PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **105 tests / 596 assertions — Pass**.
+- CI #868 pada commit `62ec77c7e72a57d8b39a125bc26ca48fea4463b2`: job PHP 8.2 dan PHP 8.4 **success**. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51890924637.
+- TC-OBJ-081 Pass pada level automated source/contract. Bukti automated test tidak menggantikan security review dan browser acceptance.
