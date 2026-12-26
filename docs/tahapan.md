@@ -441,7 +441,7 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Regression contract memeriksa empty state koleksi dan Grafik.
 - [x] Regression contract membedakan Datatable tanpa kolom dan tanpa baris.
 - [ ] PHPUnit lokal pemilik.
-- [ ] CI PHP 8.2/8.4.
+- [x] CI #877 PHP 8.2/8.4 jobs success.
 - [ ] Browser acceptance pada kondisi kosong.
 
 
