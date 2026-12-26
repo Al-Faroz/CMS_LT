@@ -114,13 +114,18 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $html = $this->renderer->render([
             'type_code' => 'html_embed',
             'config_json' => json_encode([
-                'html' => '<p>Aman</p><script>alert(1)</script><iframe src="https://evil.test"></iframe>',
+                'html' => '<p onclick="alert(1)">Aman</p><script>alert(1)</script><iframe src="https://evil.test"></iframe><a href="javascript:alert(1)" onmouseover="alert(1)">Tautan berbahaya</a><a href="https://example.test/aman" target="_blank" onclick="alert(1)">Tautan aman</a>',
             ]),
         ]);
 
         $this->assertStringContainsString('<p>Aman</p>', $html);
         $this->assertStringNotContainsString('<script', $html);
         $this->assertStringNotContainsString('<iframe', $html);
+        $this->assertStringNotContainsString('onclick', $html);
+        $this->assertStringNotContainsString('onmouseover', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+        $this->assertStringContainsString('href="https://example.test/aman"', $html);
+        $this->assertStringNotContainsString('target="_blank"', $html);
     }
 
 
