@@ -1287,3 +1287,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Regression contract: `tests/unit/ObjectLifecycleConcurrencyContractTest.php`.
 - Tidak ada perubahan schema/database/SQL/Migration/Seeder/dependency/data.
 - PHPUnit/CI setelah commit ini menunggu; browser/MariaDB acceptance belum dilakukan.
+
+
+### Koreksi regression assertion konfigurasi JSON — 26 Desember 2026
+
+- CI #753 dan #754 mengonfirmasi dua assertion lama masih mencari `JSON.parse(JSON.stringify(initialConfig||{}))`, padahal implementasi form yang benar pada main menggunakan object spread `const out={...(initialConfig||{})};`.
+- Assertion pada `ObjectWorkspaceContractTest` dan `DataCollectionsWorkspaceContractTest` diselaraskan dengan kontrak source terkini. Tidak mengubah kode aplikasi.
+- CI #755 menjalankan lifecycle concurrency patch; hasil menunggu. CI baru setelah koreksi assertion akan menjadi bukti suite terkini.
