@@ -858,3 +858,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI #771 pada commit `ebaa71995c2198970ea74b04bfb8b4a0321a3f8a`: PHP 8.2 dan PHP 8.4 Pass, masing-masing 89 tests / 513 assertions.
 - Cakupan: source/contract untuk atomic create, fail-closed audit, seluruh enam event mutasi Object, dan purge.
 - Belum membuktikan transaksi/rollback aktual pada MariaDB atau acceptance browser; verifikasi lokal pemilik setelah pull masih diperlukan.
+
+
+### Unit 1.3 — Pemeriksaan hasil transaksi Object
+
+- Setiap operasi mutasi Object wajib memeriksa `transStatus()` sebelum commit dan memeriksa hasil balik `transCommit()`.
+- Kegagalan status transaksi atau commit tidak boleh menghasilkan respons sukses.
+- Regression contract mencakup enam jalur mutasi: Create, Update, status, Trash, Restore, dan Purge.
+- PHPUnit lokal pemilik pada commit sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI Unit 1.3 dan pengujian kegagalan transaksi MariaDB masih menunggu.
