@@ -1151,3 +1151,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
 - TC-OBJ-101 Pass; accessible label berbasis judul/tanggal dan fallback diuji.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51911095831.
+
+
+## 2026-12-26 — Embed Internal descriptive accessible link label
+
+- Tautan Embed Internal memiliki aria-label berbasis judul konfigurasi; fallback umum dipakai bila judul kosong.
+- Teks tautan visual dan validasi URL tetap tidak berubah.
+- TC-OBJ-102 ditambahkan; CI menunggu.

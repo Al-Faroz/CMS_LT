@@ -426,3 +426,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-101 Announcement accessible link labels
 
 - CI #989 PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
+
+
+### Tahap 2 — Embed Internal accessible link labels
+
+- Link Embed Internal memiliki accessible label berdasarkan judul konfigurasi dengan fallback.
+- TC-OBJ-102 mengunci perilaku tanpa mengubah kontrak URL; CI menunggu.
