@@ -347,4 +347,34 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertFalse($result['valid']);
         $this->assertArrayHasKey('items', $result['errors']);
     }
+
+    public function testRejectsMalformedHttpsHostsAcrossObjectUrlFields(): void
+    {
+        $cases = [
+            'cta_button' => [
+                'label' => 'Buka',
+                'url' => 'https://bad host.example/path',
+            ],
+            'internal_embed' => [
+                'url' => 'https://bad host.example/path',
+            ],
+            'document_library' => [
+                'items' => [[
+                    'title' => 'Dokumen',
+                    'url' => 'https://bad host.example/file.pdf',
+                ]],
+            ],
+            'video_gallery' => [
+                'items' => [[
+                    'title' => 'Video',
+                    'video_url' => 'https://bad host.example/video',
+                ]],
+            ],
+        ];
+
+        foreach ($cases as $type => $config) {
+            $result = $this->validator->validate($type, $config);
+            $this->assertFalse($result['valid'], $type . ' must reject malformed HTTPS hosts.');
+        }
+    }
 }
