@@ -344,3 +344,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-112 lulus pada CI #1033: PHP 8.2/8.4 masing-masing **147 tests / 837 assertions — Pass**. CI #1031/#1032 gagal akibat label array belum ternormalisasi; diperbaiki sebelum #1033.
+
+
+### Datatable malformed legacy Boolean display — 26 Desember 2026
+
+- Renderer mempertahankan nilai Boolean valid dan mengosongkan nilai legacy yang tidak dikenal/non-scalar, bukan memaksanya menjadi false.
+- TC-OBJ-113 ditambahkan; CI/browser acceptance menunggu.

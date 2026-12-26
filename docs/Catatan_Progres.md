@@ -1905,3 +1905,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **147 tests / 837 assertions — Pass**.
 - TC-OBJ-112 Pass setelah label legacy non-scalar juga dinormalisasi menjadi nilai scalar kosong sebelum validasi.
+
+
+## 2026-12-26 — Datatable Boolean legacy defensive rendering
+
+- Nilai malformed/non-scalar pada kolom Boolean tidak lagi salah direpresentasikan sebagai false.
+- TC-OBJ-113 ditambahkan; CI PHP 8.2/8.4 menunggu.

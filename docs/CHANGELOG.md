@@ -1330,3 +1330,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-112 Pass; malformed key/label/type dinormalisasi/ditolak tanpa warning.
 - CI #1031/#1032 menemukan label array masih tertinggal pada normalized column; normalizer diperbaiki agar label selalu disimpan sebagai scalar hasil normalisasi. CI #1033 lulus.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51914656672.
+
+
+## 2026-12-26 — Datatable malformed legacy Boolean display
+
+- Renderer hanya menampilkan true/false untuk nilai Boolean yang dikenali: native bool, string true/false, atau 1/0.
+- Nilai legacy lain dan non-scalar tidak lagi dipaksa menjadi false; ditampilkan kosong sampai data diperbaiki.
+- TC-OBJ-113 ditambahkan; CI menunggu.

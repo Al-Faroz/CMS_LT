@@ -569,3 +569,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #1033 PHP 8.2 dan PHP 8.4 masing-masing **147 tests / 837 assertions — Pass**.
 - Perbaikan setelah failure #1031/#1032 diverifikasi ulang pada kedua runtime.
+
+
+### Tahap 2 — Datatable malformed legacy Boolean display
+
+- TC-OBJ-113 mengunci agar nilai malformed/non-scalar tidak salah disajikan sebagai Boolean false.
+- CI PHP 8.2/8.4 menunggu.
