@@ -2105,3 +2105,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Ringkasan awal Master yang masih menyebut 175 skenario serta status OA historis yang menunggu CI diperbarui agar tidak bertentangan dengan register terkini.
 - CI #1106 untuk commit ADR-023/ADR-024 selesai sukses pada PHP 8.2, PHP 8.4, dan frontend audit/build. ADR tetap Proposed; tidak ada approval pemilik atau implementasi schema/storage/origin yang diklaim.
 - Status Not Ready tidak dianggap lulus; browser, MariaDB, hosting, security review, dan owner acceptance tetap terbuka.
+
+
+## 2026-12-26 — Penyederhanaan dependency Testimoni/Card Collection
+
+- Audit source dan package manifest memastikan Testimoni memakai native CSS scroller/scroll-snap, sedangkan Card Collection memakai CSS grid; tidak ada import Swiper.js.
+- DEP-017 dan mapping dependency diselaraskan: Swiper.js tidak diperlukan/dipasang pada V1. Keputusan teknis dicatat pada ADR-025 tanpa mengubah perilaku produk.
+- Browser visual, keyboard, dan responsive acceptance tetap terbuka; CSS contract tests tidak dianggap sebagai browser acceptance.

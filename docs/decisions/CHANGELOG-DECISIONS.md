@@ -26,3 +26,6 @@ Catat perubahan status keputusan. Dokumen ini tidak menggantikan isi ADR/TDR. Ba
 
 
 | 26-12-2026 | ADR-023, ADR-024 | Proposed | Kontrak keputusan Media Library/Media Delivery dan Embed HTML isolated-origin Bridge untuk membuka blocker implementasi; belum ada approval/schema atau perubahan source | Proposal teknis; menunggu pemilik |
+
+
+| 26-12-2026 | ADR-025 | Technical implementation baseline | Testimoni menggunakan native CSS scroller/scroll-snap dan Card Collection menggunakan CSS grid; Swiper.js tidak diperlukan/dipasang pada V1 | Tidak mengubah kontrak produk; browser acceptance tetap terbuka |

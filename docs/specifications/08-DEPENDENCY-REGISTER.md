@@ -30,7 +30,7 @@
 | DEP-014 | PDF.js | 5.x | Apache-2.0 | Preview PDF; worker dibundel lokal dan file size dibatasi. |
 | DEP-015 | GLightbox | 3.x | MIT | Presentasi/lightbox media/video. |
 | DEP-016 | YouTube IFrame Player API | API eksternal | Terms of Service Google/YouTube | Pemutar video; bukan dependency npm inti. |
-| DEP-017 | Swiper.js | 12.x | MIT | Carousel Testimoni/Card Collection. |
+| DEP-017 | Swiper.js | Tidak digunakan pada V1 | MIT | Tidak diperlukan: Testimoni memakai native CSS horizontal scroller/scroll-snap; Card Collection memakai responsive CSS grid. Hindari dependency yang tidak digunakan. Evaluasi ulang hanya bila acceptance browser membuktikan kebutuhan fitur yang tidak dapat dipenuhi CSS native. |
 | DEP-018 | Editor.js tools | Versi kompatibel dengan core | Lisensi per package; umumnya Apache/MIT tetapi wajib periksa | Pilih tools minimal; setiap tool punya schema data dan test sendiri. |
 | DEP-019 | CodeIgniter 4 | 4.7.7 | MIT | Backend framework baseline; PHP 8.2+. |
 | DEP-020 | PHP | 8.2.x minimum | PHP License | Runtime baseline untuk XAMPP lokal; source harus kompatibel PHP 8.2. Hosting cPanel dapat memakai versi lebih baru yang didukung CI4. |
@@ -57,8 +57,8 @@
 | Document Library | Tabulator + PDF.js |
 | Video / Video Gallery | GLightbox + YouTube IFrame Player API |
 | Pengumuman | Bootstrap 5 |
-| Testimoni / Ulasan | Swiper.js |
-| Card Collection | Bootstrap 5 + Swiper.js |
+| Testimoni / Ulasan | Native CSS overflow + scroll-snap (tanpa package tambahan) |
+| Card Collection | Responsive CSS grid (tanpa package carousel) |
 
 ## 4. License gates
 1. **CKEditor 5:** dual license. Open-source build GPL-2.0-or-later; commercial plans memiliki syarat dan batas fitur. Tentukan apakah distribusi CMS LT memenuhi GPL atau butuh lisensi komersial. Jangan mengaktifkan premium features tanpa license.

@@ -1540,3 +1540,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Master dan ringkasan Test Case Register diselaraskan pada 192 ID unik: 104 Pass, 1 Not Run, 87 Not Ready.
 - Memperbarui snapshot OA historis agar tidak terbaca sebagai status implementasi terkini.
 - CI #1106 untuk proposal ADR-023/ADR-024 lulus pada PHP 8.2/8.4 dan frontend audit/build; proposal tetap menunggu keputusan pemilik.
+
+
+## 2026-12-26 — Native CSS untuk Testimoni dan Card Collection
+
+- Menghapus Swiper.js sebagai dependency yang direncanakan untuk V1 karena kebutuhan saat ini telah ditangani native CSS: horizontal scroller/scroll-snap untuk Testimoni dan responsive grid untuk Card Collection.
+- Tidak menambah package baru; browser keyboard/visual/responsive acceptance tetap wajib.

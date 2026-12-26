@@ -773,3 +773,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Rekonsiliasi Test Case Register menemukan 192 ID unik: 104 Pass, 1 Not Run, 87 Not Ready. Snapshot ringkasan awal Master diselaraskan.
 - ADR-023 dan ADR-024 tetap Proposed; tidak ada schema/SQL, upload route, Storage Adapter, atau Embed HTML Bridge yang dibuat sebelum keputusan/approval terkait.
 - Browser, MariaDB, hosting deployment, dan owner acceptance tidak digantikan oleh CI.
+
+
+### Tahap 2 — Testimoni dan Card Collection: dependency review
+
+- Audit source/package memastikan tidak ada penggunaan/import Swiper.js. Testimoni memakai native CSS horizontal scroller/scroll-snap; Card Collection memakai responsive CSS grid.
+- DEP-017 dan pemetaan dependency diperbarui; Swiper.js tidak diperlukan/dipasang pada V1 (ADR-025). Tidak ada perubahan perilaku produk atau dependency lockfile.
+- TC-OBJ-126 tetap automated evidence; browser visual, keyboard, dan responsive acceptance belum selesai.

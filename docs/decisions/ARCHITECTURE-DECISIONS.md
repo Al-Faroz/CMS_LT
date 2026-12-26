@@ -186,3 +186,12 @@ Keputusan yang telah disetujui pemilik tidak diubah diam-diam. Rekomendasi basel
 - Kompatibilitas: konten lama tetap tersimpan; tidak ada migrasi massal atau perubahan renderer otomatis sampai strategi fallback/konversi dan rollback disetujui.
 - Keputusan pemilik yang dibutuhkan: origin/domain, kepemilikan DNS/TLS dan proses deployment, kebijakan resource yang boleh dimuat konten, perilaku link/form, sandbox tokens, dan strategi kompatibilitas konten lama. Jika hosting tidak mendukung origin terisolasi, Embed HTML tetap nonaktif untuk publik; jangan menurunkan keamanan menjadi inline rendering.
 
+
+
+## ADR-025 — Native CSS presentation for Testimoni and Card Collection
+
+- Status: **Technical implementation baseline — no new dependency; browser acceptance remains open.**
+- Konteks: Dependency register lama memetakan Swiper.js untuk Testimoni dan Card Collection. Implementasi yang sudah ada menggunakan horizontal overflow + CSS scroll-snap untuk Testimoni dan responsive CSS grid untuk Card Collection; tidak ada kode yang mengimpor Swiper.js.
+- Keputusan implementasi: V1 mempertahankan primitive browser/CSS native. Tidak memasang Swiper.js dan tidak menambah Bootstrap carousel hanya untuk dua Object ini. Testimoni tetap keyboard-focusable, memiliki scroll snap, dan menghormati prefers-reduced-motion; Card Collection tetap grid adaptif dengan empty state.
+- Alasan: kebutuhan struktur yang disepakati sudah dipenuhi oleh implementasi native yang lebih ringan dan tidak menambah dependency/runtime surface. Dependency tidak dipasang hanya karena pernah tercantum dalam rancangan.
+- Batas: keputusan ini tidak menyatakan visual/responsive/browser acceptance selesai. Jika browser test menemukan kebutuhan aksesibilitas/interaction yang tidak dapat dipenuhi native CSS, ajukan evaluasi ulang dengan evidence dan perbandingan biaya.
