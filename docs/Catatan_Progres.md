@@ -1371,3 +1371,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Unit 1.5 / TC-OBJ-077 ditutup Pass pada level automated source/contract.
 - Unit 1.6 menambahkan `ObjectPermissionContractTest`: pemeriksaan permission untuk 10 endpoint Object, penolakan permission kosong/tidak cocok oleh filter, dan syarat user aktif serta permission code pada PermissionService.
 - TC-OBJ-078 masih Not Run sampai hasil PHPUnit/CI pascaperubahan tersedia. HTTP authorization integration test tetap terpisah.
+
+## 2026-12-26 — CI Unit 1.6 permission Object
+
+- CI #815 pada PHP 8.2 dan PHP 8.4: masing-masing **95 tests / 538 assertions — Pass**.
+- TC-OBJ-078 Pass untuk automated source/contract coverage.
+- Belum mengklaim HTTP authorization integration atau browser acceptance.
