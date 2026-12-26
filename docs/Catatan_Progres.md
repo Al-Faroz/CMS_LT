@@ -1425,3 +1425,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc. Fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 - CI #877 pada PHP 8.2 dan PHP 8.4: kedua job **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu.
+
+
+## 2026-12-26 — Perbaikan version check Permanent Purge
+
+- Pemeriksaan source aktual menemukan satu celah pada mandat optimistic concurrency lifecycle: DELETE Permanent Purge hanya memakai ID dan kondisi berada di Trash, belum mengunci status serta `config_version` yang dibaca sebelum transaksi.
+- Memperbaiki `app/Controllers/Objects.php`: DELETE kini mensyaratkan ID, deleted state, status, dan `config_version` yang sama. Jika record berubah lifecycle bersamaan, DELETE tidak mengenai satu row dan transaksi tidak mencatat audit sukses.
+- Menambahkan regression contract `testPurgeUsesOptimisticVersionAndTrashState` pada `tests/unit/ObjectLifecycleConcurrencyContractTest.php`.
+- Commit kode/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`.
+- CI run #914 sedang queued pada PHP 8.2/8.4. PHPUnit lokal pemilik dan verifikasi browser/MariaDB belum dilakukan; tidak ada klaim acceptance.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.

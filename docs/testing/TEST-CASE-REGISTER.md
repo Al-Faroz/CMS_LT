@@ -324,3 +324,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-082 | FR-070, TH-05 | Object URL Validator | URL HTTPS dengan host malformed ditolak pada CTA Button, Embed Internal, Document Library, dan Video Gallery; path lokal satu-origin tetap diterima | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-082:** `ObjectConfigValidatorTest::testRejectsMalformedHttpsHostsAcrossObjectUrlFields`; PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67 **106 tests / 600 assertions — Pass**; CI #877 PHP 8.2/8.4 jobs success (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). Pass terbatas pada automated unit/contract coverage; security review dan browser acceptance tetap terpisah.
+
+
+| TC-OBJ-083 | FR-069, TH-10 | Object Purge | Permanent Purge hanya menghapus record yang masih berada di Trash dengan status dan config_version yang sama seperti hasil baca; stale lifecycle state ditolak | Contract | P0 | Not Run |

@@ -790,3 +790,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - ObjectConfigValidator kini memeriksa sintaks domain/IP host HTTPS pada jalur URL umum dan Embed Internal.
 - Path lokal satu-origin tetap diterima; URL dengan userinfo ditolak.
 - CI #877 PHP 8.2 dan PHP 8.4 jobs success. PHPUnit lokal pemilik masih menunggu.
+
+
+## 2026-12-26 — Penutupan gap optimistic concurrency Permanent Purge
+
+- DELETE Permanent Purge kini mensyaratkan ID, deleted state, status, dan `config_version` yang sama dengan record hasil baca; stale lifecycle state tidak dapat dihapus berdasarkan data lama.
+- Regression contract ditambahkan pada `ObjectLifecycleConcurrencyContractTest` (TC-OBJ-083).
+- Commit kode/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`. CI PHP 8.2/8.4 sedang berjalan; status Pass belum diklaim.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.

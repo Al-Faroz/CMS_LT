@@ -22,7 +22,7 @@ Matriks source, bug, gap, keputusan, TBD, test, CI, browser, acceptance tersimpa
 5. Permission server-side, input preservation, empty state jujur, sanitasi/URL safety, dan renderer aman.
 6. Regression test mencakup seluruh kontrak bersama sebelum browser acceptance.
 
-Unit 1.1 yang sedang dikerjakan: status transition, Trash, dan Restore menggunakan ID + status + deleted state + config_version sebagai kondisi update; setiap transisi menaikkan config_version; audit dicatat dalam transaksi; save konfigurasi menolak Object yang sudah di-Trash.
+Fondasi lifecycle Unit 1.1: status transition, Trash, dan Restore menggunakan ID + status + deleted state + config_version sebagai kondisi update; setiap transisi menaikkan config_version; audit dicatat dalam transaksi; save konfigurasi menolak Object yang sudah di-Trash. Pemeriksaan lanjutan menemukan Permanent Purge belum mengikat DELETE pada status dan config_version hasil baca; gap ini ditutup pada commit `7925ff3bc32966e2c397f69058fefe4888e918a1` dan dikunci oleh TC-OBJ-083.
 
 ## Tahap 2 — 13 Object non-Pengumuman
 Selesaikan satu per satu sesuai urutan; acceptance setiap Object harus lulus sebelum berpindah:

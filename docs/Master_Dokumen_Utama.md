@@ -177,7 +177,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 107 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 108 skenario yang menautkan test ke FR, AC, atau TH.
 - Status setiap test case mengikuti bukti aktual pada register. TC-OBJ-025–030 OA-01 telah Pass pada CI #521 dan PHPUnit lokal; OA-02 sedang menunggu CI serta browser verification.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
@@ -830,7 +830,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Tahap 1 — stabilisasi fondasi lintas Object (26 Desember 2026)
 
 - Rencana kerja aktif: `docs/OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md`; matriks baseline: `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md`.
-- Unit 1.1 memperkuat lifecycle seluruh jenis Object: perubahan status, Trash, dan Restore memakai optimistic concurrency berdasarkan `config_version` serta status/deleted state.
+- Unit 1.1 memperkuat lifecycle seluruh jenis Object: perubahan status, Trash, Restore, dan Permanent Purge memakai optimistic concurrency berdasarkan `config_version` serta status/deleted state. Permanent Purge juga mengikat DELETE pada status dan versi hasil baca agar tidak menghapus record yang telah berubah lifecycle.
 - Setiap transisi menaikkan `config_version` dan mencatat Audit Event dalam transaksi yang sama. Stale request ditolak.
 - Save konfigurasi mensyaratkan Object belum berada di Trash.
 - Tidak ada perubahan schema/database, SQL, Migration, Seeder, dependency, atau data. Status CI/browser dicatat terpisah.
@@ -965,3 +965,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
 - CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu. Security review dan browser acceptance tetap terpisah.
 - TC-OBJ-082 menunggu hasil verifikasi.
+
+
+### Penutupan gap optimistic concurrency pada Permanent Purge — 26 Desember 2026
+
+- Pemeriksaan source pada `main` menemukan bahwa Permanent Purge sebelumnya hanya membatasi DELETE dengan ID dan `deleted_at IS NOT NULL`; kondisi `status` dan `config_version` hasil baca belum ikut menjadi syarat DELETE.
+- `app/Controllers/Objects.php` kini mengikat DELETE pada ID, deleted state, status, dan `config_version` yang sama seperti hasil baca. Jika lifecycle berubah lebih dahulu, jumlah baris terdampak bukan satu dan transaksi/audit dibatalkan.
+- Regression test `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState` ditambahkan. TC-OBJ-083 menunggu hasil CI.
+- Commit implementasi/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
