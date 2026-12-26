@@ -353,6 +353,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Jangan tampil', $html);
     }
 
+    public function testCollectionRenderersRejectUnsafeLegacyLinkSchemes(): void
+    {
+        $cases = [
+            'document_library' => ['items' => [['title' => 'Dokumen', 'url' => 'javascript:alert(1)']]],
+            'announcement' => ['items' => [['title' => 'Pengumuman', 'url' => 'data:text/html,alert(1)']]],
+            'card_collection' => ['items' => [['title' => 'Kartu', 'url' => 'javascript:alert(1)']]],
+            'internal_embed' => ['title' => 'Konten', 'url' => '//attacker.example/path'],
+        ];
+
+        foreach ($cases as $type => $config) {
+            $html = $this->renderer->render([
+                'type_code' => $type,
+                'config_json' => json_encode($config),
+            ]);
+            $this->assertStringNotContainsString('javascript:', $html, $type);
+            $this->assertStringNotContainsString('data:text/html', $html, $type);
+            $this->assertStringNotContainsString('//attacker.example', $html, $type);
+            $this->assertStringNotContainsString('<a ', $html, $type);
+        }
+    }
+
     public function testCardCollectionLinksHaveDescriptiveAccessibleLabels(): void
     {
         $html = $this->renderer->render([
