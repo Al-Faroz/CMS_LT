@@ -24,9 +24,9 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
         $method = $this->controllerMethod('changeStatus', 'delete');
 
         $this->assertStringContainsString("->where('deleted_at',null)", $method);
-        $this->assertStringContainsString("->where('status',$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)$o['config_version']+1", $method);
+        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
+        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
+        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -39,9 +39,9 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
         $method = $this->controllerMethod('delete', 'restore');
 
         $this->assertStringContainsString("->where('deleted_at',null)", $method);
-        $this->assertStringContainsString("->where('status',$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)$o['config_version']+1", $method);
+        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
+        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
+        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -54,9 +54,9 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
         $method = $this->controllerMethod('restore', 'purge');
 
         $this->assertStringContainsString("where('deleted_at IS NOT NULL',null,false)", $method);
-        $this->assertStringContainsString("->where('status',$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)$o['config_version']+1", $method);
+        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
+        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
+        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -67,6 +67,6 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
     public function testEditSaveCannotUpdateAnObjectAlreadyMovedToTrash(): void
     {
         $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
-        $this->assertStringContainsString("->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])", $source);
+        $this->assertStringContainsString("->where('id',\$id)->where('deleted_at',null)->where('config_version',(int)\$old['config_version'])", $source);
     }
 }

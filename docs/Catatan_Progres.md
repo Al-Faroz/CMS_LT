@@ -1294,3 +1294,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #753 dan #754 mengonfirmasi dua assertion lama masih mencari `JSON.parse(JSON.stringify(initialConfig||{}))`, padahal implementasi form yang benar pada main menggunakan object spread `const out={...(initialConfig||{})};`.
 - Assertion pada `ObjectWorkspaceContractTest` dan `DataCollectionsWorkspaceContractTest` diselaraskan dengan kontrak source terkini. Tidak mengubah kode aplikasi.
 - CI #755 menjalankan lifecycle concurrency patch; hasil menunggu. CI baru setelah koreksi assertion akan menjadi bukti suite terkini.
+
+
+### Koreksi test lifecycle — 26 Desember 2026
+
+- CI #755 menemukan syntax error pada regression test baru: interpolasi variabel array di dalam expected string PHP.
+- Expected string diperbaiki dengan escaping variabel agar yang diuji adalah source literal. Kode aplikasi tidak berubah pada koreksi ini.
+- CI #756 akan memverifikasi koreksi assertion workspace dan lifecycle; hasil menunggu.

@@ -680,3 +680,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-26 — Koreksi regression assertion JSON workspace
 - Menyelaraskan dua contract assertion lama dari pola clone JSON ke object spread yang benar-benar digunakan source saat ini.
 - Pemicu: CI #753/#754 gagal hanya pada dua assertion source contract tersebut (81 tests / 452 assertions).
+
+
+### Koreksi test lifecycle
+- Memperbaiki syntax error PHP pada expected string `ObjectLifecycleConcurrencyContractTest` yang disebabkan interpolasi variabel array. Kode aplikasi tidak berubah.
