@@ -547,6 +547,15 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testPublicPageStylesVideoEmbedsAndThumbnailsResponsively(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/public/page.php');
+
+        $this->assertStringContainsString('.object-video-embed{position:relative;aspect-ratio:16/9;max-width:100%', $view);
+        $this->assertStringContainsString('.object-video-embed iframe{display:block;width:100%;height:100%;border:0}', $view);
+        $this->assertStringContainsString('.object-item img{display:block;max-width:100%;height:auto', $view);
+    }
+
     public function testVideoGalleryRendersOptionalSafeThumbnail(): void
     {
         $html = $this->renderer->render([
