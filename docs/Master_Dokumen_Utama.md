@@ -1013,3 +1013,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Currency saat ini menyimpan nilai numerik; simbol/kode mata uang/locale belum diputuskan. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data produksi.
 
 - Datatable publik menampilkan empty state yang jujur ketika belum ada baris; regression test renderer ditambahkan bersama TC-OBJ-084.
+
+
+### Evidence — Datatable typed columns (26 Desember 2026)
+
+- TC-OBJ-084 Pass pada CI #930: PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions**.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
+- Browser acceptance dan validasi data lama pada database pemilik tetap diperlukan; Currency masih berupa numeric value sampai format mata uang diputuskan.

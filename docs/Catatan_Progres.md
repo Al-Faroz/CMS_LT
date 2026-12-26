@@ -1497,3 +1497,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Currency masih berupa nilai numerik; simbol, kode mata uang, dan locale belum ditetapkan spesifikasi. Tidak ada SQL/schema/Migration/Seeder/dependency/data yang diubah.
 
 - Renderer publik Datatable kini menyajikan empty state jujur saat tidak ada baris; test renderer ditambahkan.
+
+
+## 2026-12-26 — CI #930: Datatable typed columns
+
+- PHP 8.2 dan PHP 8.4 keduanya Pass: **113 tests / 648 assertions** per runtime.
+- TC-OBJ-084 Pass pada automated unit/contract level.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
+- Browser acceptance, data lama pada database pemilik, dan kebijakan tampilan Currency belum diverifikasi/disepakati.

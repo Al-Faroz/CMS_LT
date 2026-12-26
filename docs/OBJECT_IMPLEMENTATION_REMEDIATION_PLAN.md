@@ -183,3 +183,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - TC-OBJ-084 mencakup seluruh tipe, nilai invalid, Select options, dan Draft/activation. CI PHP 8.2/8.4 dan browser acceptance masih menunggu.
 
 - Renderer publik menampilkan empty state saat kolom tersedia tetapi belum ada baris; kontrak ini ditutup oleh `PublicObjectRendererTest::testDatatableRendersHonestEmptyStateWhenNoRowsExist`.
+
+
+### Evidence — TC-OBJ-084 Datatable typed columns
+
+- CI #930 pada commit `0a184702d0f54d2c407c131d0da17457a44c5b87`: PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions — Pass**.
+- Automated unit/contract Pass. Browser acceptance, data lama pada database pemilik, dan keputusan simbol/kode/locale Currency tetap terbuka.

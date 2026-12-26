@@ -866,3 +866,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Tidak ada perubahan SQL, Migration, Seeder, dependency, atau data produksi.
 
 - Renderer publik Datatable menampilkan empty state `Belum ada data untuk ditampilkan.` saat definisi kolom ada tetapi belum ada baris; regression test memastikan tidak ada tabel kosong yang disajikan sebagai data.
+
+
+## 2026-12-26 — CI #930: Datatable typed columns
+
+- CI pada commit `0a184702d0f54d2c407c131d0da17457a44c5b87` sukses pada PHP 8.2 dan PHP 8.4, masing-masing **113 tests / 648 assertions — Pass**.
+- TC-OBJ-084 Pass untuk automated unit/contract coverage, termasuk tipe kolom, nilai invalid, Select options, dan empty state renderer.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
+- Browser acceptance, pemeriksaan data lama pada database pemilik, dan currency presentation policy tetap belum diverifikasi.
+- CI #927 awal gagal hanya karena satu assertion kontrak lama masih mencari pola validasi sebelum refactor; assertion diselaraskan pada #928 dan suite kembali Pass. Tidak ada failure runtime tersisa pada #930.
