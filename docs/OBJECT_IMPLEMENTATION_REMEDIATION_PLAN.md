@@ -660,3 +660,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Bentuk data seri list selaras dengan validator server-side; seri associative/non-list tidak ditampilkan.
 - TC-OBJ-119 mencakup kategori malformed di tengah daftar, seri tanpa nama/data, dan seri dengan data non-list.
 - Follow-up pada commit `7aaa5f5b4e3fc279f55a77a199ffad6913a5b0d4`; CI #1068 menunggu.
+
+
+### Evidence — TC-OBJ-119 follow-up legacy shape alignment
+
+- CI #1068 PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 856 assertions — Pass**.

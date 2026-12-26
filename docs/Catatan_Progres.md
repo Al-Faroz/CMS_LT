@@ -2008,3 +2008,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 855 assertions — Pass**.
 - TC-OBJ-119 Pass.
+
+
+## 2026-12-26 — CI #1068: Grafik legacy shape alignment
+
+- PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 856 assertions — Pass**.
+- TC-OBJ-119 tetap Pass dengan assertion tambahan untuk menolak seri associative/non-list.

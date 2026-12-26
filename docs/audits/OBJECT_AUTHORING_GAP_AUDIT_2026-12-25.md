@@ -361,3 +361,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - Filtering kategori mempertahankan indeks asal, sehingga nilai seri tetap dipetakan ke kategori yang tepat setelah kategori malformed dilewati.
 - Seri dengan data associative/non-list diabaikan konsisten dengan kontrak validator yang mensyaratkan daftar numerik.
 - Regression TC-OBJ-119 ditambahkan. CI #1065 pada implementasi awal lulus PHP 8.2/8.4 masing-masing 154 tests / 855 assertions; follow-up menyelaraskan guard renderer dengan kontrak list dan menunggu CI #1068.
+
+
+- Follow-up renderer pada commit `7aaa5f5b4e3fc279f55a77a199ffad6913a5b0d4` menyelaraskan validasi seri dengan kontrak data list. CI #1068 PHP 8.2/8.4 masing-masing **154 tests / 856 assertions — Pass**. TC-OBJ-119 Pass.

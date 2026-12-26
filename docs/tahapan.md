@@ -546,3 +546,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 154 tests / 855 assertions — Pass.
 - TC-OBJ-119 Pass; browser acceptance tetap terpisah.
+
+
+### CI #1068 — Grafik legacy shape alignment (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 154 tests / 856 assertions — Pass.
+- TC-OBJ-119 Pass; browser visual/accessibility acceptance tetap terpisah.

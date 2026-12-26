@@ -1433,3 +1433,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 855 assertions — Pass**.
 - TC-OBJ-119 Pass: kategori malformed difilter dengan mempertahankan key/index; seri malformed diabaikan.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51918566734.
+
+
+## 2026-12-26 — CI #1068: Grafik legacy shape alignment
+
+- PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 856 assertions — Pass**.
+- Follow-up TC-OBJ-119 memastikan seri hanya menerima data list sesuai validator dan filtering kategori mempertahankan indeks.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51918823907.

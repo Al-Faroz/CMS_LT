@@ -1479,3 +1479,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — TC-OBJ-119 Grafik malformed legacy category and series filtering
 
 - CI #1065 PHP 8.2/8.4 masing-masing **154 tests / 855 assertions — Pass**.
+
+
+### Evidence follow-up — TC-OBJ-119 Grafik legacy shape alignment
+
+- CI #1068 PHP 8.2/8.4 masing-masing **154 tests / 856 assertions — Pass**.
+- Renderer dan validator kini konsisten pada bentuk data seri list.
