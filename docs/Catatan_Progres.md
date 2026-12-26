@@ -1340,3 +1340,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Perubahan Unit 1.3 sudah dikirim ke `main`; CI pascaperubahan masih menunggu.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 - Pengujian MariaDB untuk skenario commit gagal/rollback dan browser acceptance belum dilakukan.
+
+
+### Hasil CI Unit 1.3 — 26 Desember 2026
+
+- CI #787 pada commit `d685b2e21f454f4a06a7c72c9924927dd836cf6c`: PHP 8.2 dan PHP 8.4 Pass, masing-masing **90 tests / 515 assertions**.
+- TC-OBJ-075 tercakup dalam regression contract.
+- Hasil PHPUnit lokal pemilik sebelum Unit 1.3: PHP 8.2.12, 89 tests / 514 assertions — Pass.
+- MariaDB integration untuk kegagalan commit/rollback serta browser acceptance belum dilakukan.
