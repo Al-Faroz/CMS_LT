@@ -963,14 +963,5 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - ObjectConfigValidator kini memakai pemeriksaan sintaks host yang konsisten untuk URL HTTPS, termasuk validasi domain dan IP, pada helper isSafeUrl() dan isHttpsUrl().
 - URL path lokal satu-origin tetap dipertahankan; URL HTTPS dengan userinfo tetap ditolak.
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
-- CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344).
-- PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **106 tests / 600 assertions — OK**.
-- TC-OBJ-082 Pass untuk automated unit/contract coverage. Security review dan browser acceptance tetap terpisah.
-
-### Unit 1.11 — Dukungan host HTTPS IPv6
-
-- Audit lanjutan Unit 1.10 menemukan host IPv6 valid dalam format bracket URL (`https://[alamat-ipv6]/...`) belum diterima oleh validator maupun public renderer, meskipun kontrak Unit 1.10 menyatakan IP valid diperbolehkan.
-- Validator dan renderer diperbarui untuk menerima IPv6 bracketed yang lolos `FILTER_VALIDATE_IP` dengan flag IPv6, sambil menolak host bertitik dua yang tidak dibungkus bracket atau IPv6 malformed.
-- Regression tests ditambahkan untuk CTA Button, Embed Internal, Document Library, Video Gallery, dan public renderer.
-- Test/runtime commits: `659ed6c98a26b97a841350043df2ca5d360ce673`, `97dcbfc9bc058fbeb56e1ec9d808de1f8f457351`, `708c75a50cb42777b98afdb0e5530dc896ed73bd`, `32514fa0149cd9b0bee776d40684511efacc73af`.
-- CI #901 sedang berjalan; PHPUnit lokal pemilik menunggu. TC-OBJ-083 belum dinyatakan Pass. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu. Security review dan browser acceptance tetap terpisah.
+- TC-OBJ-082 menunggu hasil verifikasi.
