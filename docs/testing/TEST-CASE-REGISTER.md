@@ -442,3 +442,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-103 | FR-070, TH-05 | Card Collection | Tautan kartu memiliki accessible label berbasis judul dan fallback untuk kartu tanpa judul | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-103:** `PublicObjectRendererTest::testCardCollectionLinksHaveDescriptiveAccessibleLabels` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-104 | FR-070, TH-05 | Embed HTML | Renderer sanitizer menghapus event handler, script/iframe, URL javascript, dan atribut target; tautan HTTPS aman tetap tersedia | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-104:** `PublicObjectRendererTest::testHtmlEmbedUsesRichTextSanitizerAllowlist` diperluas untuk event handler dan URL berbahaya; CI PHP 8.2/8.4 menunggu.

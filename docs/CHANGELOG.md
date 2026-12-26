@@ -1179,3 +1179,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 793 assertions — Pass**.
 - TC-OBJ-103 Pass; accessible label berbasis judul/fallback diuji.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51911514517.
+
+
+## 2026-12-26 — Embed HTML sanitizer regression coverage
+
+- Regression test Embed HTML diperluas untuk atribut event, tautan javascript, atribut target, serta tautan HTTPS aman.
+- Script/iframe dan event handler harus hilang; safe HTTPS link tetap dipertahankan.
+- TC-OBJ-104 ditambahkan; CI menunggu.

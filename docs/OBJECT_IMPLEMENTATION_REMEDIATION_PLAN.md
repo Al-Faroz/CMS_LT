@@ -448,3 +448,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-103 Card Collection accessible link labels
 
 - CI #996 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 793 assertions — Pass**.
+
+
+### Tahap 2 — Embed HTML sanitizer regression coverage
+
+- TC-OBJ-104 menguji stripping event handler/unsafe URL dan preservasi HTTPS link aman.
+- Automated sanitizer test tidak menutup kebutuhan isolated origin/Bridge/sandbox/CSP; CI menunggu.
