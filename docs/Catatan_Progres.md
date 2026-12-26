@@ -1356,3 +1356,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Pemilik menjalankan PHPUnit lokal setelah menarik Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. Angka ini adalah baseline sebelum regression test Unit 1.4.
 - CI pascaperubahan Unit 1.4 masih menunggu. Uji failure injection MariaDB belum dilakukan.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+### Tahap 1.5 — Koneksi Audit mengikuti transaksi Object (26 Desember 2026)
+
+- AuditLogger menerima parameter koneksi database eksplisit opsional; default lama tetap dipertahankan.
+- Keenam jalur mutasi Object meneruskan koneksi transaksi yang sama saat menulis Audit Event.
+- Regression contract memeriksa pemakaian koneksi eksplisit dan enam pemanggilan.
+- Hasil PHPUnit lokal pemilik untuk Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**.
+- PHPUnit/CI pascaperubahan Unit 1.5 menunggu. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
