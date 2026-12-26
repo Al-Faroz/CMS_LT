@@ -956,3 +956,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **105 tests / 596 assertions — Pass**.
 - CI #868 pada commit `62ec77c7e72a57d8b39a125bc26ca48fea4463b2`: job PHP 8.2 dan PHP 8.4 **success**. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51890924637.
 - TC-OBJ-081 Pass pada level automated source/contract. Bukti automated test tidak menggantikan security review dan browser acceptance.
+
+### Unit 1.10 — Validasi sintaks host HTTPS pada Object URL
+
+- Regression test ditambahkan untuk menolak host HTTPS malformed pada CTA Button, Embed Internal, Document Library, dan Video Gallery.
+- ObjectConfigValidator kini memakai pemeriksaan sintaks host yang konsisten untuk URL HTTPS, termasuk validasi domain dan IP, pada helper isSafeUrl() dan isHttpsUrl().
+- URL path lokal satu-origin tetap dipertahankan; URL HTTPS dengan userinfo tetap ditolak.
+- Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
+- PHPUnit lokal pemilik dan CI pascaperubahan menunggu. Security review dan browser acceptance tetap terpisah.
+- TC-OBJ-082 menunggu hasil verifikasi.
