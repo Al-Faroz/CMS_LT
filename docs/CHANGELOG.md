@@ -703,3 +703,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menerapkan mode ketat pada seluruh event mutasi Object dan memperketat pemeriksaan purge.
 - Menambahkan regression contract untuk atomic create/audit.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+## 2026-12-26 — CI #771: atomic Create dan Audit Object
+
+- PHP 8.2 dan PHP 8.4 Pass; masing-masing 89 tests / 513 assertions.
+- Verifikasi otomatis mencakup create/audit fail-closed, keenam event mutasi Object, dan purge.
+- Bukti masih berupa unit/source contract; uji transaksi dan kegagalan audit langsung pada MariaDB belum dilakukan.
+- Koreksi sintaks namespace exception yang ditemukan CI #769/#770 sudah diperbaiki sebelum run #771.
