@@ -964,12 +964,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - URL path lokal satu-origin tetap dipertahankan; URL HTTPS dengan userinfo tetap ditolak.
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
 - CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu. Security review dan browser acceptance tetap terpisah.
-- TC-OBJ-082 menunggu hasil verifikasi.
+- TC-OBJ-082 Pass untuk automated unit/contract pada CI #877 (PHP 8.2/8.4: masing-masing 106 tests / 599 assertions); PHPUnit lokal pemilik, security review, dan browser acceptance masih menunggu.
 
 
 ### Penutupan gap optimistic concurrency pada Permanent Purge — 26 Desember 2026
 
 - Pemeriksaan source pada `main` menemukan bahwa Permanent Purge sebelumnya hanya membatasi DELETE dengan ID dan `deleted_at IS NOT NULL`; kondisi `status` dan `config_version` hasil baca belum ikut menjadi syarat DELETE.
 - `app/Controllers/Objects.php` kini mengikat DELETE pada ID, deleted state, status, dan `config_version` yang sama seperti hasil baca. Jika lifecycle berubah lebih dahulu, jumlah baris terdampak bukan satu dan transaksi/audit dibatalkan.
-- Regression test `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState` ditambahkan. TC-OBJ-083 menunggu hasil CI.
-- Commit implementasi/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- Regression test `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState` ditambahkan. TC-OBJ-083 Pass pada CI #916: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions**.
+- Commit implementasi/test: `7925ff3bc32966e2c397f69058fefe4888e918a1` dan perbaikan test `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`. CI #916: https://github.com/Al-Faroz/CMS_LT/actions/runs/51901235852. PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance tetap menunggu. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.

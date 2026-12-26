@@ -1435,3 +1435,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Commit kode/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`.
 - CI run #914 sedang queued pada PHP 8.2/8.4. PHPUnit lokal pemilik dan verifikasi browser/MariaDB belum dilakukan; tidak ada klaim acceptance.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+## 2026-12-26 — CI Permanent Purge concurrency dan rekonsiliasi evidence URL
+
+- CI #914/#915 gagal karena syntax error pada assertion baru di `ObjectLifecycleConcurrencyContractTest`; kondisi source literal diganti ke nowdoc pada commit `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`.
+- CI #916 sukses pada PHP 8.2 dan PHP 8.4, masing-masing **107 tests / 605 assertions**. TC-OBJ-083 Pass untuk automated source/contract.
+- PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance tetap menunggu.
+- Rekonsiliasi TC-OBJ-082: log CI #877 menunjukkan **106 tests / 599 assertions** per runtime. Klaim lokal 106/600 pada Test Case Register sebelumnya tidak memiliki dukungan pada catatan progres/changelog terbaru, sehingga dihapus; status automated CI tetap Pass.

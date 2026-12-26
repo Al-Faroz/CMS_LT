@@ -798,3 +798,16 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Regression contract ditambahkan pada `ObjectLifecycleConcurrencyContractTest` (TC-OBJ-083).
 - Commit kode/test: `7925ff3bc32966e2c397f69058fefe4888e918a1`. CI PHP 8.2/8.4 sedang berjalan; status Pass belum diklaim.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+## 2026-12-26 — Verifikasi CI penutupan gap Permanent Purge
+
+- CI #914/#915 lebih dahulu gagal karena syntax error pada assertion baru yang menginterpolasi array key di string PHP; test diperbaiki menggunakan nowdoc untuk kondisi source literal.
+- Commit koreksi test: `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`.
+- CI #916 sukses pada PHP 8.2 dan PHP 8.4, masing-masing **107 tests / 605 assertions**. TC-OBJ-083 Pass untuk automated source/contract.
+- PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance masih menunggu.
+
+## 2026-12-26 — Koreksi evidence TC-OBJ-082
+
+- Register diselaraskan dengan log CI #877: PHP 8.2 dan PHP 8.4 masing-masing **106 tests / 599 assertions**. Klaim PHPUnit lokal 106/600 dihapus karena tidak didukung bukti yang tersedia pada catatan progres/changelog terkini.
+- TC-OBJ-082 tetap Pass untuk CI automated unit/contract; PHPUnit lokal pemilik dan security/browser acceptance tetap menunggu.

@@ -142,3 +142,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Regression test mencakup CTA Button, Embed Internal, Document Library, dan Video Gallery.
 - Test commit 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit 0719498ca034d3351c6c31072b00c0cf92be370d.
 - CI #877: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik menunggu; browser/security acceptance tetap diperlukan.
+
+
+### Evidence — TC-OBJ-083 Permanent Purge concurrency
+
+- Regression contract memastikan DELETE Permanent Purge memakai ID, deleted state, status, dan `config_version` hasil baca.
+- CI #916 pada commit `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**.
+- PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance masih menunggu. Automated source/contract Pass tidak menggantikan acceptance tersebut.
