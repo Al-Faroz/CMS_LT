@@ -90,7 +90,16 @@ class PublicObjectRenderer
                         foreach ($columns as $column) {
                             $key = is_array($column) ? (string) ($column['key'] ?? $column['name'] ?? '') : (string) $column;
                             $value = $row[$key] ?? '';
-                            $html .= '<td>' . esc(is_scalar($value) ? (string) $value : '') . '</td>';
+                            $columnType = is_array($column) ? (string) ($column['type'] ?? 'text') : 'text';
+                            if ($columnType === 'boolean' && $value !== null && $value !== '') {
+                                $booleanValue = is_bool($value)
+                                    ? $value
+                                    : in_array(strtolower(trim((string) $value)), ['1', 'true'], true);
+                                $displayValue = $booleanValue ? 'true' : 'false';
+                            } else {
+                                $displayValue = is_scalar($value) ? (string) $value : '';
+                            }
+                            $html .= '<td>' . esc($displayValue) . '</td>';
                         }
                         $html .= '</tr>';
                     }

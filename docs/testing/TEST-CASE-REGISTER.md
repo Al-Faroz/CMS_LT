@@ -344,3 +344,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-084 | FR-069, FR-070, TH-05 | Datatable | Seluruh 11 tipe kolom tersedia pada workspace; server memvalidasi nilai sesuai tipe, Select dibatasi daftar opsi, Long Text memiliki batas 5.000 karakter, Draft tetap dapat disimpan parsial, dan tabel publik menampilkan empty state jujur saat belum ada baris | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-084:** Regression test baru mencakup tipe Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, dan Select; termasuk nilai invalid, opsi Select, serta aturan Draft/aktivasi. CI #930 PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions — Pass**. Browser acceptance dan validasi data lama tetap terpisah.
+
+
+| TC-OBJ-085 | FR-070, TH-05 | Datatable Renderer | Nilai Boolean pada Datatable publik mempertahankan nilai true dan false; false tidak dirender sebagai sel kosong akibat casting PHP | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-085:** `PublicObjectRendererTest::testDatatableRendersBooleanCellsWithoutLosingFalseValues` mengunci representasi kedua nilai boolean untuk native bool dan string boolean. CI pascaperubahan menunggu.

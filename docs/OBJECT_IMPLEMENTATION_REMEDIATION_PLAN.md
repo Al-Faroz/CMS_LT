@@ -189,3 +189,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #930 pada commit `0a184702d0f54d2c407c131d0da17457a44c5b87`: PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions — Pass**.
 - Automated unit/contract Pass. Browser acceptance, data lama pada database pemilik, dan keputusan simbol/kode/locale Currency tetap terbuka.
+
+
+### Datatable — Boolean renderer correction
+
+- Typed Boolean cells kini dirender eksplisit sebagai `true` atau `false`; casting false menjadi string kosong telah dihindari.
+- TC-OBJ-085 menguji native bool dan string bool. CI PHP 8.2/8.4 menunggu.

@@ -1505,3 +1505,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - TC-OBJ-084 Pass pada automated unit/contract level.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
 - Browser acceptance, data lama pada database pemilik, dan kebijakan tampilan Currency belum diverifikasi/disepakati.
+
+
+## 2026-12-26 — Koreksi render nilai Boolean Datatable
+
+- Menutup bug typed-column: nilai checkbox false sebelumnya ter-cast menjadi string kosong oleh renderer publik.
+- Renderer mempertahankan true/false secara eksplisit dan test menguji bool native serta string.
+- TC-OBJ-085 ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -875,3 +875,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
 - Browser acceptance, pemeriksaan data lama pada database pemilik, dan currency presentation policy tetap belum diverifikasi.
 - CI #927 awal gagal hanya karena satu assertion kontrak lama masih mencari pola validasi sebelum refactor; assertion diselaraskan pada #928 dan suite kembali Pass. Tidak ada failure runtime tersisa pada #930.
+
+
+## 2026-12-26 — Datatable renderer: pertahankan nilai Boolean false
+
+- Audit lanjutan menemukan renderer mengubah boolean false menjadi string kosong melalui casting PHP, sementara UI Kelola Data menyimpan checkbox sebagai boolean native.
+- Renderer kini menampilkan nilai boolean secara eksplisit sebagai `true` atau `false`, termasuk input string legacy; false tidak lagi hilang sebagai sel kosong.
+- Regression test TC-OBJ-085 ditambahkan. CI pascaperubahan menunggu.

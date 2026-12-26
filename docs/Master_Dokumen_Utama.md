@@ -1020,3 +1020,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - TC-OBJ-084 Pass pada CI #930: PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions**.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51904245273.
 - Browser acceptance dan validasi data lama pada database pemilik tetap diperlukan; Currency masih berupa numeric value sampai format mata uang diputuskan.
+
+
+### Datatable — representasi nilai Boolean
+
+- Renderer publik menampilkan `true`/`false` secara eksplisit agar nilai false tidak hilang akibat casting PHP.
+- Regression test TC-OBJ-085 ditambahkan; CI pascaperubahan menunggu.
