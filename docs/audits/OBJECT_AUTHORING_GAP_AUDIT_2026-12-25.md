@@ -335,3 +335,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-111 lulus pada CI #1028: PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass**.
+
+
+### Datatable malformed legacy column scalar guard — 26 Desember 2026
+
+- Normalisasi kolom legacy tidak lagi meng-cast array/object menjadi string; key fallback deterministik dipertahankan dan type malformed ditolak.
+- TC-OBJ-112 ditambahkan; CI/browser acceptance menunggu.

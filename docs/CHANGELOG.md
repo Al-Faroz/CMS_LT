@@ -1315,3 +1315,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **146 tests / 833 assertions — Pass**.
 - TC-OBJ-111 Pass; chart_type, series.name, dan announcement.date non-scalar ditolak.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51914251065.
+
+
+## 2026-12-26 — Datatable malformed legacy column scalar guard
+
+- Normalisasi kolom legacy memeriksa scalar sebelum konversi label/key/type.
+- Key stabil tetap dibuat dari fallback index; label malformed menghasilkan error wajib, type malformed menghasilkan enum error tanpa warning.
+- TC-OBJ-112 ditambahkan; CI menunggu.

@@ -482,3 +482,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-111 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-111:** CI #1028 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914251065).
+
+
+| TC-OBJ-112 | FR-070, TH-05 | Datatable | Legacy column key, label, dan type non-scalar dinormalisasi/ditolak tanpa warning konversi string; key stabil tetap dihasilkan | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-112:** `ObjectConfigValidatorTest::testDatatableNormalizationRejectsMalformedLegacyColumnScalarsWithoutStringConversionWarnings` ditambahkan; CI PHP 8.2/8.4 menunggu.

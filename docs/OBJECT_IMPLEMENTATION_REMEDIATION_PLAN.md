@@ -557,3 +557,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-111 Chart / Announcement malformed scalar guard
 
 - CI #1028 PHP 8.2 dan PHP 8.4 masing-masing **146 tests / 833 assertions — Pass**.
+
+
+### Tahap 2 — Datatable malformed legacy column scalar guard
+
+- TC-OBJ-112 mengunci safe normalization untuk key/label/type non-scalar dan mempertahankan key fallback yang deterministik.
+- CI PHP 8.2/8.4 menunggu.
