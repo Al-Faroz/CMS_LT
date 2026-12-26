@@ -362,6 +362,6 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Enam jalur mutasi memeriksa `transStatus()` sebelum commit.
 - [x] Enam jalur mutasi memeriksa hasil `transCommit()`.
 - [x] Regression contract memeriksa keenam jalur.
-- [ ] CI PHP 8.2/8.4 pascaperubahan.
+- [x] CI #787: PHP 8.2/8.4 Pass, masing-masing 90 tests / 515 assertions.
 - [ ] Integration test kegagalan transaksi/commit pada MariaDB.
 - [ ] Browser acceptance.
