@@ -205,7 +205,8 @@ class PublicObjectRenderer
             case 'internal_embed':
                 $url = $this->safeUrl($this->scalarString($config['url'] ?? ''));
                 if ($url !== '') {
-                    $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">Buka konten terkait</a></p>';
+                    $linkAriaLabel = $title !== '' ? 'Buka konten terkait: ' . $title : 'Buka konten terkait';
+                    $html .= '<p><a href="' . esc($url) . '" aria-label="' . esc($linkAriaLabel) . '" rel="noopener noreferrer">Buka konten terkait</a></p>';
                 }
                 break;
 

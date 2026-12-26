@@ -348,6 +348,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Jangan tampil', $html);
     }
 
+    public function testInternalEmbedLinkHasDescriptiveAccessibleLabel(): void
+    {
+        $named = $this->renderer->render([
+            'type_code' => 'internal_embed',
+            'config_json' => json_encode([
+                'title' => 'Portal Layanan',
+                'url' => '/layanan',
+            ]),
+        ]);
+        $fallback = $this->renderer->render([
+            'type_code' => 'internal_embed',
+            'config_json' => json_encode(['url' => '/layanan']),
+        ]);
+
+        $this->assertStringContainsString('aria-label="Buka konten terkait: Portal Layanan"', $named);
+        $this->assertStringContainsString('aria-label="Buka konten terkait"', $fallback);
+        $this->assertStringContainsString('href="/layanan"', $named);
+    }
+
     public function testAnnouncementLinksHaveDescriptiveAccessibleLabels(): void
     {
         $html = $this->renderer->render([
