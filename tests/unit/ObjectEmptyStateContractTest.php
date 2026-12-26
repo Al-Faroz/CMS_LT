@@ -12,7 +12,7 @@ final class ObjectEmptyStateContractTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/objects/index.php');
 
         $this->assertStringContainsString('Schema belum tersedia.', $view);
-        $this->assertStringContainsString("$trash?'Trash kosong.':'Belum ada Object Instance.'", $view);
+        $this->assertStringContainsString('$trash?\'Trash kosong.\':\'Belum ada Object Instance.\'', $view);
         $this->assertStringNotContainsString('Contoh Object', $view);
         $this->assertStringNotContainsString('Data simulasi', $view);
     }
