@@ -1082,3 +1082,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Semua tipe Object sekarang mempunyai empty state eksplisit ketika tidak ada konten/aksi valid yang dapat dirender; FAQ mempertahankan pesan khusus.
 - TC-OBJ-089 ditambahkan untuk 13 tipe Object. CI pascaperubahan menunggu.
+
+
+### Evidence — Public Object empty states
+
+- TC-OBJ-089 Pass pada CI #945: PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions**.

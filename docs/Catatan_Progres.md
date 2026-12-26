@@ -1579,3 +1579,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menutup gap empty state publik untuk 13 tipe Object selain FAQ yang sudah memiliki regression tersendiri.
 - Renderer tidak lagi diam-diam mengeluarkan section kosong saat tidak ada data/aksi valid.
 - TC-OBJ-089 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #945: Public Object empty states
+
+- PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
+- TC-OBJ-089 Pass untuk empty state renderer 13 tipe Object.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906775480.

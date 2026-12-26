@@ -262,3 +262,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - PublicObjectRenderer kini menampilkan pesan empty state sesuai tipe ketika tidak ada konten/aksi valid yang dirender, bukan section kosong.
 - FAQ mempertahankan pesan khusus yang diuji terpisah; TC-OBJ-089 menguji 13 tipe lainnya.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-089 public empty states
+
+- CI #945 PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
+- Automated empty-state renderer contracts Pass; browser verification tetap diperlukan.

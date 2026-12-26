@@ -109,3 +109,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Semua tipe Object selain FAQ kini mendapat fallback empty state eksplisit ketika renderer tidak menghasilkan konten/aksi valid. FAQ memiliki pesan khusus dari TC-OBJ-087.
 - TC-OBJ-089 menguji 13 tipe lainnya; CI menunggu.
+
+
+- TC-OBJ-089 lulus pada CI #945: PHP 8.2/8.4 masing-masing **122 tests / 720 assertions — Pass** untuk 13 tipe Object.

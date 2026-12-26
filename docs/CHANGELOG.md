@@ -956,3 +956,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer kini menampilkan empty state terstruktur saat konten/aksi valid tidak ada pada seluruh tipe Object; sebelumnya sejumlah tipe menghasilkan section kosong tanpa penjelasan.
 - FAQ tetap menggunakan pesan khusus yang telah diuji. Datatable dan koleksi lain mendapat pesan sesuai konteks.
 - TC-OBJ-089 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #945: Public Object empty states
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
+- TC-OBJ-089 Pass untuk 13 tipe Object; FAQ tetap dikunci oleh TC-OBJ-087.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906775480.
