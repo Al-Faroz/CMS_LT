@@ -166,7 +166,10 @@ class PageEditor extends BaseController
             ];
         }
 
-        $db->transBegin();
+        if (! $db->transBegin()) {
+            return redirect()->back()->with('error', 'Transaksi penyimpanan konten tidak dapat dimulai.');
+        }
+
         try {
             $db->table('page_blocks')->where('page_id', $pageId)->delete();
             foreach ($prepared as $blockData) {
@@ -183,8 +186,20 @@ class PageEditor extends BaseController
             $db->table('pages')->where('id', $pageId)->update([
                 'updated_by' => (int) session()->get('auth_user_id'),
             ]);
-            $db->transCommit();
-        } catch (\Throwable $exception) {
+
+            (new AuditLogger())->record('page.content_saved', 'page', $pageId, 'Konten halaman disimpan.', [
+                'block_count' => count($prepared),
+                'object_placement_count' => count(array_filter($prepared, static fn ($block): bool => $block['block_type'] === 'objectReference')),
+                'content_bytes' => $totalLength,
+            ], throwOnFailure: true, connection: $db);
+
+            if (! $db->transStatus()) {
+                throw new \\RuntimeException('Page Editor save transaction failed.');
+            }
+            if (! $db->transCommit()) {
+                throw new \\RuntimeException('Page Editor save commit failed.');
+            }
+        } catch (\\Throwable $exception) {
             $db->transRollback();
             log_message('error', 'Page Editor save failed for page {pageId}: {message}', [
                 'pageId' => $pageId,
@@ -192,12 +207,6 @@ class PageEditor extends BaseController
             ]);
             return redirect()->back()->with('error', 'Konten gagal disimpan. Konten sebelumnya dipertahankan.');
         }
-
-        (new AuditLogger())->record('page.content_saved', 'page', $pageId, 'Konten halaman disimpan.', [
-            'block_count' => count($prepared),
-            'object_placement_count' => count(array_filter($prepared, static fn ($block): bool => $block['block_type'] === 'objectReference')),
-            'content_bytes' => $totalLength,
-        ]);
 
         return redirect()->to(site_url('admin/pages/' . $pageId . '/editor'))->with('success', 'Konten halaman berhasil disimpan.');
     }
