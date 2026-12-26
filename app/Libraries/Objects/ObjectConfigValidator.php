@@ -505,8 +505,16 @@ class ObjectConfigValidator
         return is_array($parts)
             && strtolower((string) ($parts['scheme'] ?? '')) === 'https'
             && ! empty($parts['host'])
+            && $this->isValidHttpsHost((string) $parts['host'])
             && ! isset($parts['user'])
             && ! isset($parts['pass']);
+    }
+
+    private function isValidHttpsHost(string $host): bool
+    {
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) return true;
+
+        return preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i', $host) === 1;
     }
 
     private function isLocalPath(string $path): bool
@@ -524,6 +532,7 @@ class ObjectConfigValidator
         return is_array($parts)
             && strtolower((string) ($parts['scheme'] ?? '')) === 'https'
             && ! empty($parts['host'])
+            && $this->isValidHttpsHost((string) $parts['host'])
             && ! isset($parts['user'])
             && ! isset($parts['pass']);
     }
