@@ -1102,3 +1102,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pengamanan konversi scalar diperluas ke metadata/config dan item renderer untuk CTA, Statistik, FAQ, Datatable, Grafik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, dan Pengumuman.
 - Nilai array/object dari konfigurasi legacy/corrupt diabaikan, bukan dikonversi menjadi string. Nilai scalar valid tetap ditampilkan.
 - TC-OBJ-098 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #981: Public renderer scalar safety across Object types
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.
+- TC-OBJ-098 Pass untuk field non-scalar legacy pada beberapa jenis Object.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910232415.

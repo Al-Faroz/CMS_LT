@@ -414,6 +414,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-097:** `PublicObjectRendererTest::testDocumentLibraryRendererIgnoresMalformedLegacyArrayFields` ditambahkan; CI PHP 8.2/8.4 menunggu.
 
 
-| TC-OBJ-098 | FR-070, TH-05 | Public Object Renderer | Field konfigurasi legacy non-scalar di berbagai jenis Object diabaikan dengan aman tanpa warning/output "Array"; nilai scalar valid tetap dirender | Unit/Contract | P1 | Not Run |
+| TC-OBJ-098 | FR-070, TH-05 | Public Object Renderer | Field konfigurasi legacy non-scalar di berbagai jenis Object diabaikan dengan aman tanpa warning/output "Array"; nilai scalar valid tetap dirender | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-098:** `PublicObjectRendererTest::testPublicRendererIgnoresMalformedLegacyScalarFieldsAcrossObjectTypes` ditambahkan; CI PHP 8.2/8.4 menunggu.

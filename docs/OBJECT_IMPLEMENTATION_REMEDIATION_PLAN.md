@@ -388,3 +388,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Konversi nilai scalar dipusatkan pada helper renderer; field array/object dari konfigurasi lama tidak dikonversi ke string.
 - Regression test lintas tipe mengunci tidak adanya output "Array" dan mempertahankan item scalar valid. TC-OBJ-098; CI menunggu.
+
+
+### Evidence — TC-OBJ-098 public renderer scalar safety
+
+- CI #981 PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.

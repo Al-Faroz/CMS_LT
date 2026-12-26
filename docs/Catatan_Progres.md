@@ -1713,3 +1713,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Defensive scalar conversion diterapkan lintas renderer Object; malformed array/object field tidak lagi dipaksa menjadi string.
 - TC-OBJ-098 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #981: public renderer scalar safety
+
+- PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.
+- TC-OBJ-098 Pass.

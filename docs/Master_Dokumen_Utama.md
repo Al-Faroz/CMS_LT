@@ -1202,3 +1202,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Field konfigurasi legacy non-scalar pada metadata dan konten CTA, Statistik, FAQ, Datatable, Grafik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, dan Pengumuman diabaikan dengan aman.
 - Nilai scalar valid tetap dirender. TC-OBJ-098 ditambahkan; CI menunggu.
+
+
+### Evidence — Public renderer scalar safety across Object types
+
+- TC-OBJ-098 Pass pada CI #981: PHP 8.2/8.4 masing-masing **135 tests / 775 assertions**.

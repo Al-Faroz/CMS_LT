@@ -198,3 +198,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Konversi defensif scalar diperluas ke metadata dan item lintas tipe Object; malformed non-scalar legacy fields diabaikan.
 - TC-OBJ-098 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-098 lulus pada CI #981: PHP 8.2/8.4 masing-masing **135 tests / 775 assertions — Pass**.
