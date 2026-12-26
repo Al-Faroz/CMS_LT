@@ -455,6 +455,30 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('src="https://cdn.example.test/foto.jpg"', $html);
     }
 
+    public function testTestimonialRendersOptionalSafePhotoWithAttributionAltText(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'testimonial',
+            'config_json' => json_encode([
+                'items' => [[
+                    'title' => 'Warga',
+                    'description' => 'Pelayanan baik',
+                    'image_url' => 'https://cdn.example.test/warga.jpg',
+                    'visibility' => 'visible',
+                ], [
+                    'title' => 'Unsafe photo',
+                    'description' => 'Teks tetap aman',
+                    'image_url' => 'javascript:alert(1)',
+                    'visibility' => 'visible',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<img loading="lazy" src="https://cdn.example.test/warga.jpg" alt="Warga">', $html);
+        $this->assertStringNotContainsString('javascript:alert(1)', $html);
+        $this->assertStringContainsString('Teks tetap aman', $html);
+    }
+
     public function testTestimonialRendererSuppressesHiddenItemsAndKeepsLegacyVisible(): void
     {
         $html = $this->renderer->render([

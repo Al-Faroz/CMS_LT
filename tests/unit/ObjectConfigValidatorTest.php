@@ -453,6 +453,29 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.viewer_url', $invalid['errors']);
     }
 
+    public function testTestimonialValidatesOptionalSafePhotoUrl(): void
+    {
+        $valid = $this->validator->validate('testimonial', [
+            'items' => [[
+                'title' => 'Atribusi opsional',
+                'description' => 'Isi testimoni',
+                'image_url' => 'https://cdn.example.test/testimonial.jpg',
+            ]],
+        ], true);
+
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalid = $this->validator->validate('testimonial', [
+            'items' => [[
+                'description' => 'Isi testimoni',
+                'image_url' => 'javascript:alert(1)',
+            ]],
+        ]);
+
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('items.0.image_url', $invalid['errors']);
+    }
+
     public function testTestimonialValidatesVisibilityAndDefaultsLegacyItemsToVisible(): void
     {
         $legacy = $this->validator->validate('testimonial', [

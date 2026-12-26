@@ -415,6 +415,7 @@ class ObjectConfigValidator
                         continue;
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Atribusi', 180, $errors);
+                    $this->itemUrl($item, 'image_url', "items.$i.image_url", 'Foto testimoni', $errors);
                     $this->itemText($item, 'description', "items.$i.description", 'Isi testimoni', 3000, $errors, $requireComplete);
                     $visibilityValue = $item['visibility'] ?? 'visible';
                     if (! is_string($visibilityValue)) {
