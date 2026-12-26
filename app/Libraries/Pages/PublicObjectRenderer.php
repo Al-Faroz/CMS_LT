@@ -226,7 +226,12 @@ class PublicObjectRenderer
                     if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($date) . '</time>';
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
-                    if ($url !== '') $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">Baca selengkapnya</a></p>';
+                    if ($url !== '') {
+                        $linkLabel = $label !== ''
+                            ? 'Baca selengkapnya: ' . $label
+                            : ($date !== '' ? 'Baca pengumuman tanggal ' . $date : 'Baca pengumuman');
+                        $html .= '<p><a href="' . esc($url) . '" aria-label="' . esc($linkLabel) . '" rel="noopener noreferrer">Baca selengkapnya</a></p>';
+                    }
                     $html .= '</article>';
                 }
                 break;
