@@ -501,9 +501,7 @@ class ObjectConfigValidator
                 $column['key'] = $candidate;
                 $typeValue = $column['type'] ?? 'text';
                 $column['type'] = is_scalar($typeValue) ? (strtolower(trim((string) $typeValue)) ?: 'text') : '__invalid__';
-                if ($label !== '') {
-                    $column['label'] = $label;
-                }
+                $column['label'] = $label;
                 $config['columns'][$index] = $column;
                 $used[$candidate] = true;
                 $keys[$index] = $candidate;
