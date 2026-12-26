@@ -1459,3 +1459,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — TC-OBJ-118 Datatable malformed legacy column definitions
 
 - CI #1061 PHP 8.2/8.4 masing-masing **153 tests / 850 assertions — Pass**.
+
+
+### Verifikasi PHPUnit lokal pemilik dan kelanjutan CI (26 Desember 2026)
+
+- Setelah fast-forward ke commit `a06555a`, pemilik menjalankan PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67: **151 tests / 847 assertions — OK**.
+- CI #1054 untuk commit tersebut mencatat **151 tests / 846 assertions** pada PHP 8.2 dan PHP 8.4. Selisih satu assertion dicatat apa adanya; tidak ada test gagal.
+- Perbaikan lanjutan TC-OBJ-117 dan TC-OBJ-118 lulus CI #1058 dan #1061. CI terbaru #1063 pada PHP 8.2/8.4 masing-masing **153 tests / 850 assertions — Pass**.
+- Verifikasi lokal 151-test dilakukan sebelum dua regression test lanjutan; tidak dinyatakan sebagai verifikasi lokal untuk commit terbaru. Browser, MariaDB integration, dan owner acceptance tetap terpisah.
