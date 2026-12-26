@@ -255,3 +255,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence tambahan — TC-OBJ-088 legacy provider
 
 - CI #943 PHP 8.2/8.4 masing-masing **121 tests / 694 assertions — Pass** untuk default provider legacy dan penolakan provider non-string.
+
+
+### Tahap 2 — Empty state publik lintas Object
+
+- PublicObjectRenderer kini menampilkan pesan empty state sesuai tipe ketika tidak ada konten/aksi valid yang dirender, bukan section kosong.
+- FAQ mempertahankan pesan khusus yang diuji terpisah; TC-OBJ-089 menguji 13 tipe lainnya.
+- CI PHP 8.2/8.4 menunggu.

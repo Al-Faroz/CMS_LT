@@ -364,3 +364,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-088 | FR-070, TH-05 | Video Gallery | Provider YouTube, Google Drive, dan URL eksternal dipilih eksplisit; URL YouTube/Drive harus cocok dengan host provider; provider dan nilai malformed ditolak; renderer menggunakan label link sesuai provider tanpa mengklaim player | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-088:** `ObjectConfigValidatorTest::testVideoGalleryValidatesProviderAllowlistAndProviderHosts`, `DatatableWorkspaceContractTest::testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsLinkOnlyBehavior`, dan `PublicObjectRendererTest::testVideoGalleryRendererUsesProviderSpecificLinkLabel` CI #943 PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 694 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51906390557).
+
+
+| TC-OBJ-089 | FR-070, TH-05 | Public Object Renderer | Semua 13 jenis Object yang memiliki konten/aksi menampilkan empty state yang jujur ketika tidak ada konten valid untuk dirender; tidak menghasilkan section kosong | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-089:** `PublicObjectRendererTest::testPublicRendererShowsHonestEmptyStatesForEmptyObjectTypes` menguji empty state untuk CTA Button, Datatable, Grafik, Statistik, Kalender, Album Foto, Embed Internal, Embed HTML, Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection. FAQ memiliki regression test terpisah TC-OBJ-087. CI PHP 8.2/8.4 menunggu.

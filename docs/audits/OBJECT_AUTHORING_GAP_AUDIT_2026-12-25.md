@@ -103,3 +103,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - Regression lanjutan CI #943: PHP 8.2/8.4 masing-masing **121 tests / 694 assertions — Pass**, termasuk kompatibilitas video legacy tanpa provider.
+
+
+### Empty state public renderer — 26 Desember 2026
+
+- Semua tipe Object selain FAQ kini mendapat fallback empty state eksplisit ketika renderer tidak menghasilkan konten/aksi valid. FAQ memiliki pesan khusus dari TC-OBJ-087.
+- TC-OBJ-089 menguji 13 tipe lainnya; CI menunggu.

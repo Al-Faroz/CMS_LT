@@ -949,3 +949,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 694 assertions — Pass**.
 - Regression coverage memastikan konfigurasi video legacy tanpa provider diperlakukan sebagai URL eksternal; nilai provider malformed ditolak.
 - TC-OBJ-088 tetap Pass; run https://github.com/Al-Faroz/CMS_LT/actions/runs/51906390557.
+
+
+## 2026-12-26 — Public Object renderer: empty state lintas tipe
+
+- Renderer kini menampilkan empty state terstruktur saat konten/aksi valid tidak ada pada seluruh tipe Object; sebelumnya sejumlah tipe menghasilkan section kosong tanpa penjelasan.
+- FAQ tetap menggunakan pesan khusus yang telah diuji. Datatable dan koleksi lain mendapat pesan sesuai konteks.
+- TC-OBJ-089 ditambahkan; CI PHP 8.2/8.4 menunggu.
