@@ -2090,3 +2090,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Chart.js/CountUp.js dimuat hanya ketika halaman menggunakan grafik/statistik.
 - CI #1101 lulus: 173 tests / 921 assertions pada PHP 8.2 dan 8.4; npm audit high+ 0 vulnerabilities; Vite build sukses.
 - number_format tetap terbuka sampai format/locale/rounding rules disetujui.
+
+
+## 2026-12-26 — Video Gallery iframe permission regression
+
+- Menambahkan TC-OBJ-130 untuk mengunci izin minimal provider iframe; tidak memberi autoplay, kamera, mikrofon, geolocation, atau clipboard.
+- CI #1104 lulus: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit/build Pass.
+- Browser/provider acceptance masih terbuka.

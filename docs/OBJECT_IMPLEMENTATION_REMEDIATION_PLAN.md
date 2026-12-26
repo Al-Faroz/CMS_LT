@@ -749,3 +749,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities dan Vite production build Pass.
 - number_format belum diterapkan karena enum/locale/rounding rules belum disetujui; browser visual acceptance dan hosting deployment tetap terbuka.
 - Chart.js juga diubah menjadi dynamic import sehingga halaman tanpa grafik tidak mengunduh library grafik.
+
+
+### Tahap 2 — Video Gallery: least-privilege iframe permissions (26 Desember 2026)
+
+- Regression test memastikan provider iframe hanya memperoleh izin encrypted-media dan picture-in-picture.
+- Iframe tetap lazy-loaded dan memakai strict-origin-when-cross-origin referrer policy; izin autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diberikan.
+- TC-OBJ-130 lulus CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit dan build Pass.
+- Ini adalah automated source/contract evidence; browser playback/provider acceptance tetap terbuka.

@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **191** skenario unik.
-- **103 Pass** pada level unit/contract dengan evidence CI.
+- Total: **192** skenario unik.
+- **104 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1567,3 +1567,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CountUp.js 2.10.1 dipin untuk animasi nilai metrik numerik. Server-rendered value tetap tersedia; prefers-reduced-motion menonaktifkan animasi.
 - Chart.js dan CountUp.js dimuat secara dinamis hanya pada halaman yang menggunakan fitur terkait. TC-OBJ-129 lulus CI #1101 (PHP 8.2/8.4: 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; production build Pass).
 - number_format masih menunggu aturan enum/locale/rounding yang disetujui. Tahap browser dan hosting acceptance belum selesai.
+
+
+### Video Gallery — pembatasan izin iframe (26 Desember 2026)
+
+- Provider iframe dibatasi pada encrypted-media dan picture-in-picture; autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diberikan. Lazy loading dan strict-origin referrer policy dipertahankan.
+- TC-OBJ-130 lulus CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit/build Pass. Browser provider acceptance tetap terbuka.

@@ -448,3 +448,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Testimoni:** item visible ditampilkan dalam horizontal scroller yang dapat difokuskan keyboard; item hidden tetap dikecualikan; reduced-motion dihormati.
 - **Card Collection:** responsive grid dan crop gambar 16:9 tersedia; opsi layout yang dapat dipilih dan integrasi Media Library tetap terbuka.
 - **Grafik/Statistik:** Chart.js 4.6.4 dan CountUp.js 2.10.1 dipin; keduanya dynamic import. TC-OBJ-128/129 lulus CI #1094/#1101. Browser visual dan hosting acceptance belum dilakukan.
+
+
+### Video Gallery — least-privilege provider iframe (26 Desember 2026)
+
+- Iframe YouTube/Google Drive hanya diberi izin encrypted-media dan picture-in-picture, lazy-load, serta strict-origin-when-cross-origin referrer policy. Izin autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diberikan.
+- TC-OBJ-130 lulus CI #1104 (174 tests / 928 assertions pada PHP 8.2/8.4). Ini bukan browser/provider acceptance.

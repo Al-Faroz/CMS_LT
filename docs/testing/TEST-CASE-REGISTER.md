@@ -575,3 +575,7 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-129 | FR-070, TH-05 | Statistik | CountUp.js 2.10.1 dimuat hanya saat halaman memiliki nilai metrik numerik; menghormati prefers-reduced-motion dan mempertahankan nilai SSR jika chunk gagal dimuat | Unit/Contract + Frontend Build | P1 | Pass |
 
 **Evidence TC-OBJ-129:** CI #1101 PHP 8.2/8.4 masing-masing **173 tests / 921 assertions — Pass**; npm ci, npm audit high+ (0 vulnerabilities), dan Vite production build dengan chunk Chart/CountUp terpisah — Pass (https://github.com/Al-Faroz/CMS_LT/actions/runs/51948194967).
+
+| TC-OBJ-130 | FR-070, TH-05 | Video Gallery | Provider iframe hanya menerima izin encrypted-media dan picture-in-picture; iframe lazy-loaded, membatasi referrer, dan tidak memberi izin autoplay, kamera, mikrofon, geolocation, atau clipboard | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-130:** CI #1104 PHP 8.2/8.4 masing-masing **174 tests / 928 assertions — Pass**; frontend audit dan production build — Pass (https://github.com/Al-Faroz/CMS_LT/actions/runs/51958840099).

@@ -1526,3 +1526,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Chart.js dan CountUp.js menggunakan dynamic import sehingga chunk hanya diminta ketika halaman memiliki grafik/metrik terkait.
 - TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; Vite production build Pass.
 - number_format belum diterapkan karena aturan format/locale/rounding belum disetujui.
+
+
+## 2026-12-26 — Video Gallery least-privilege iframe permissions
+
+- Regression test mengunci izin iframe YouTube/Google Drive hanya pada encrypted-media dan picture-in-picture, dengan lazy loading dan strict-origin referrer policy.
+- Autoplay, kamera, mikrofon, geolocation, dan clipboard tidak diizinkan.
+- TC-OBJ-130 lulus CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit dan production build Pass.
