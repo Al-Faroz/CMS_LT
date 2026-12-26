@@ -141,4 +141,4 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Host domain mengikuti sintaks DNS; IP valid tetap diperbolehkan. URL userinfo ditolak. Path lokal satu-origin tetap diperbolehkan sesuai kontrak.
 - Regression test mencakup CTA Button, Embed Internal, Document Library, dan Video Gallery.
 - Test commit 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit 0719498ca034d3351c6c31072b00c0cf92be370d.
-- PHPUnit lokal/CI menunggu; browser/security acceptance tetap diperlukan.
+- CI #877: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik menunggu; browser/security acceptance tetap diperlukan.
