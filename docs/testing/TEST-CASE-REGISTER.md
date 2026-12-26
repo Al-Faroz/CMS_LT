@@ -323,4 +323,4 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 | TC-OBJ-082 | FR-070, TH-05 | Object URL Validator | URL HTTPS dengan host malformed ditolak pada CTA Button, Embed Internal, Document Library, dan Video Gallery; path lokal satu-origin tetap diterima | Unit/Contract | P0 | Not Run |
 
-**Evidence TC-OBJ-082:** Test ObjectConfigValidatorTest::testRejectsMalformedHttpsHostsAcrossObjectUrlFields dan perbaikan host validation pada ObjectConfigValidator. PHPUnit lokal/CI pascaperubahan menunggu; security/browser acceptance tetap terpisah.
+**Evidence TC-OBJ-082:** Test ObjectConfigValidatorTest::testRejectsMalformedHttpsHostsAcrossObjectUrlFields dan perbaikan host validation pada ObjectConfigValidator. CI #877 PHP 8.2/8.4 jobs success; PHPUnit lokal pemilik menunggu. Security/browser acceptance tetap terpisah.
