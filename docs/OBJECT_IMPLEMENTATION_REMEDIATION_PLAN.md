@@ -443,3 +443,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Link kartu diberi accessible label berbasis judul dan fallback.
 - TC-OBJ-103 mengunci perilaku untuk tautan gambar dan tautan teks; CI menunggu.
+
+
+### Evidence — TC-OBJ-103 Card Collection accessible link labels
+
+- CI #996 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 793 assertions — Pass**.

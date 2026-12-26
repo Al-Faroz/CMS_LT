@@ -243,3 +243,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Link kartu memiliki accessible label berdasarkan judul; fallback tersedia.
 - TC-OBJ-103 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-103 lulus pada CI #996: PHP 8.2/8.4 masing-masing **140 tests / 793 assertions — Pass**.

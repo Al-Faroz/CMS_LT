@@ -1773,3 +1773,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Link kartu memiliki accessible label berbasis judul, dengan fallback untuk kartu tanpa judul.
 - TC-OBJ-103 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #996: Card Collection accessible links
+
+- PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 793 assertions — Pass**.
+- TC-OBJ-103 Pass.
