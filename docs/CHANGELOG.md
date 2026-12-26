@@ -789,4 +789,4 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Regression test menolak host HTTPS malformed pada CTA Button, Embed Internal, Document Library, dan Video Gallery.
 - ObjectConfigValidator kini memeriksa sintaks domain/IP host HTTPS pada jalur URL umum dan Embed Internal.
 - Path lokal satu-origin tetap diterima; URL dengan userinfo ditolak.
-- PHPUnit lokal dan CI pascaperubahan menunggu.
+- CI #877 PHP 8.2 dan PHP 8.4 jobs success. PHPUnit lokal pemilik masih menunggu.
