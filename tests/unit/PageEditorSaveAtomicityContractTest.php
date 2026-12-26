@@ -15,7 +15,7 @@ final class PageEditorSaveAtomicityContractTest extends CIUnitTestCase
         $method = substr($source, $start);
 
         $begin = strpos($method, 'if (! $db->transBegin())');
-        $delete = strpos($method, "->where('page_id', $pageId)->delete()");
+        $delete = strpos($method, '->where(\'page_id\', $pageId)->delete()');
         $audit = strpos($method, "->record('page.content_saved'");
         $status = strpos($method, '$db->transStatus()');
         $commit = strpos($method, '$db->transCommit()');

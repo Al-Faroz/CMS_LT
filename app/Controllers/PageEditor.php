@@ -194,12 +194,12 @@ class PageEditor extends BaseController
             ], throwOnFailure: true, connection: $db);
 
             if (! $db->transStatus()) {
-                throw new \\RuntimeException('Page Editor save transaction failed.');
+                throw new \RuntimeException('Page Editor save transaction failed.');
             }
             if (! $db->transCommit()) {
-                throw new \\RuntimeException('Page Editor save commit failed.');
+                throw new \RuntimeException('Page Editor save commit failed.');
             }
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             $db->transRollback();
             log_message('error', 'Page Editor save failed for page {pageId}: {message}', [
                 'pageId' => $pageId,
