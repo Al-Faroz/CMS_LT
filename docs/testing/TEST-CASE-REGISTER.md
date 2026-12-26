@@ -288,3 +288,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 - PHP 8.2 dan PHP 8.4: masing-masing **89 tests / 513 assertions — Pass**.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51887360904.
 - Status Pass hanya untuk unit/source contract. Uji transaksi nyata, rollback karena audit insert gagal, dan browser acceptance MariaDB tetap perlu dilakukan.
+
+
+| TC-OBJ-075 | FR-069, TH-10 | Object Transactions | Create, Update, status, Trash, Restore, dan Purge memeriksa status transaksi dan hasil commit; tidak boleh mengembalikan sukses saat commit gagal | Contract | P0 | Not Run |
