@@ -1328,4 +1328,5 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Purge kini memeriksa keberhasilan delete serta affectedRows sebelum mencatat audit dan commit.
 - Regression contract ditambahkan pada `ObjectAuditAtomicityContractTest`.
 - Perubahan tidak menyentuh schema, SQL, Migration, Seeder, dependency, maupun data.
-- Verifikasi PHPUnit lokal pemilik dan CI pascaperubahan masih menunggu.
+- CI #771 pada commit `ebaa71995c2198970ea74b04bfb8b4a0321a3f8a`: PHP 8.2 dan PHP 8.4 Pass, masing-masing **89 tests / 513 assertions**. PHPUnit lokal pemilik setelah pull masih menunggu.
+- CI #769/#770 sempat gagal karena backslash ganda pada nama exception di `Objects.php`; diperbaiki sebelum CI #771. Kegagalan tersebut bukan hasil akhir.
