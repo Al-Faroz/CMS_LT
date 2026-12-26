@@ -919,3 +919,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Menambahkan regression contract untuk seluruh redirect balik pada `Objects::save()` dan pemulihan submitted config/identity/workspace step pada form.
 - TC-OBJ-079 menunggu PHPUnit/CI pascaperubahan.
 - Pengujian browser untuk input recovery setelah validasi gagal tetap diperlukan.
+
+### Tahap 7B.7 — Kontrak preservasi input Object
+
+- CI #830: PHP 8.2 dan PHP 8.4 masing-masing **98 tests / 550 assertions — Pass**.
+- TC-OBJ-079 Pass untuk automated source/contract coverage pada seluruh 14 redirect balik dan pemulihan nilai form.
+- Browser validation/recovery acceptance tetap terbuka.
