@@ -89,4 +89,14 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Dengan demikian, INSERT Audit Event tidak bergantung pada asumsi bahwa pemanggilan `db_connect()` terpisah selalu mengambil koneksi transaksi yang sama.
 - Regression contract memeriksa dukungan koneksi eksplisit dan seluruh enam pemanggilan Object.
 - Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
-- PHPUnit lokal pemilik untuk Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**. CI dan PHPUnit Unit 1.5 menunggu.
+- PHPUnit lokal pemilik setelah Unit 1.5: PHP 8.2.12 / PHPUnit 10.5.67, **92 tests / 520 assertions — Pass**.
+- CI #813 pada commit `2a588bf1dee659ef0e4c1ed839f3cb1a2d299742`: PHP 8.2 dan PHP 8.4 jobs **success**.
+- Batas bukti: source/contract tests saja; rollback aktual pada MariaDB dan browser acceptance belum dilakukan.
+
+
+### Unit 1.6 — Kontrak permission server-side Object
+
+- Menambahkan `ObjectPermissionContractTest` untuk mengunci permission pada seluruh 10 endpoint Object: view, create, update, delete, restore, dan purge.
+- Test juga memeriksa bahwa RequirePermission menolak permission kosong/tidak cocok dengan HTTP 403, serta PermissionService membatasi pemeriksaan pada user aktif dan permission code yang diminta.
+- Unit ini menambah automated source/contract coverage; tidak mengubah permission runtime, route, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit/CI pascaperubahan menunggu. Bukti contract test tidak menggantikan pengujian HTTP authorization langsung.
