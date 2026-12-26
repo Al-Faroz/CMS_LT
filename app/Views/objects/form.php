@@ -233,7 +233,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  function currentType(){const opt=typeSelect.options[typeSelect.selectedIndex];return opt?.dataset.code||initialType;}
  function collect(){
   const type=currentType(),schema=schemas[type];if(!schema)return {};
-  const out=JSON.parse(JSON.stringify(initialConfig||{}));
+  const out={...(initialConfig||{})};
   if(type==='chart'&&typeof host._chartGet==='function'){const st=host._chartGet();out.labels=st.labels;out.series=st.series;return out;}
   if(['statistic','calendar','faq','announcement','testimonial','card_collection','google_drive_album','document_library','video_gallery'].includes(type)&&typeof host._collectionGet==='function'){out.items=host._collectionGet();return out;}
   if(type==='datatable'&&typeof host._datatableGet==='function'){const state=host._datatableGet();out.columns=state.columns;out.rows=state.rows;host.querySelectorAll('.config-section').forEach(sec=>sec.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;if(k==='title'||k==='description')out[k]=el.value.trim();}));return out;}
