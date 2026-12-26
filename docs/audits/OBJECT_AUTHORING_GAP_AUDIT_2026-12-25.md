@@ -138,3 +138,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - TC-OBJ-040–051 dan TC-OBJ-080 telah memiliki automated contract coverage yang dijalankan pada CI #956; status diperbarui menjadi Pass.
 - TC-OBJ-057 tidak diubah karena membutuhkan pengujian browser nyata.
+
+
+### Card Collection image link — 26 Desember 2026
+
+- Gambar kartu kini dapat membuka URL tujuan aman yang sama dengan tautan teks; aksesibilitas menggunakan alt/aria label berbasis judul kartu.
+- TC-OBJ-092 ditambahkan; CI/browser acceptance menunggu.

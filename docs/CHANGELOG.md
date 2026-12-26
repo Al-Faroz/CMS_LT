@@ -1012,3 +1012,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
 - CI #957 pada PHP 8.2 dan 8.4 masing-masing **128 tests / 740 assertions — Pass**.
 - Browser, DB concurrency, deployment, dan owner acceptance tetap dibedakan dari automated CI.
+
+
+## 2026-12-26 — Card Collection: gambar menjadi tautan kartu
+
+- Pada Card Collection, gambar kartu kini menjadi tautan ke URL tujuan yang sudah melewati safe URL renderer. Tautan teks tetap tersedia.
+- Link image menggunakan accessible label berbasis judul kartu; alt text gambar tetap memakai judul.
+- Tidak menambah field/schema/dependency. TC-OBJ-092 ditambahkan; CI menunggu.

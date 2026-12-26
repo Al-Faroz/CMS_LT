@@ -1627,3 +1627,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
 - TC-OBJ-057 menunggu browser keyboard/responsive/accessibility. 88 Not Ready belum dianggap lulus.
 - CI #957 PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**.
+
+
+## 2026-12-26 — Card Collection image link
+
+- Gambar kartu kini mengarah ke URL tujuan kartu jika URL aman tersedia. Alt text dan accessible label memakai judul kartu.
+- TC-OBJ-092 ditambahkan; CI PHP 8.2/8.4 menunggu.

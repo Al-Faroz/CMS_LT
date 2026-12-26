@@ -382,3 +382,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 
 **Rekonsiliasi evidence TC-OBJ-040–051 dan TC-OBJ-080:** status automated contract **Pass** berdasarkan CI #956 (PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions**): `DataCollectionsWorkspaceContractTest`, `ExternalCollectionsWorkspaceContractTest`, `SingleStepObjectWorkspaceContractTest`, `ObjectConfigValidatorTest`, `RichTextSanitizerSecurityContractTest`, dan `ObjectEmptyStateContractTest`. Ini bukan bukti browser acceptance; TC-OBJ-057 tetap Not Run sampai uji browser keyboard, responsive, dan accessibility dilaksanakan. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907635007.
+
+
+| TC-OBJ-092 | FR-070, TH-05 | Card Collection | Gambar kartu dengan URL tujuan aman menjadi tautan ke tujuan kartu; URL berbahaya tidak dirender; alt text memakai judul kartu | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-092:** `PublicObjectRendererTest::testCardCollectionImageLinksToItsSafeCardDestination` ditambahkan. CI PHP 8.2/8.4 menunggu.

@@ -308,3 +308,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
 - TC-OBJ-057 tetap membutuhkan browser verification; Not Ready lainnya membutuhkan implementasi/integrasi/E2E/operasional.
 - CI #957 PHP 8.2/8.4 masing-masing 128 tests / 740 assertions — Pass.
+
+
+### Tahap 2 — Card Collection image destination link
+
+- Gambar kartu ditautkan ke URL tujuan aman bila tersedia; alt text dan accessible label memakai judul kartu.
+- Tautan teks yang sudah ada dipertahankan. TC-OBJ-092 menguji renderer. CI menunggu.
