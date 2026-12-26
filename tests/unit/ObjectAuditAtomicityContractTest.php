@@ -12,8 +12,10 @@ final class ObjectAuditAtomicityContractTest extends CIUnitTestCase
         $source = file_get_contents(APPPATH . 'Libraries/Identity/AuditLogger.php');
 
         $this->assertStringContainsString('bool $throwOnFailure = false', $source);
+        $this->assertStringContainsString('?ConnectionInterface $connection = null', $source);
+        $this->assertStringContainsString('$connection ??= db_connect();', $source);
         $insertStart = <<<'SOURCE'
-$inserted = db_connect()->table('audit_logs')->insert([
+$inserted = $connection->table('audit_logs')->insert([
 SOURCE;
         $this->assertStringContainsString($insertStart, $source);
         $this->assertStringContainsString('if ($inserted === false)', $source);
@@ -67,6 +69,14 @@ SOURCE;
 
         $this->assertCount(6, $statusChecks[0], 'Create, update, status, trash, restore, and purge must check transaction status.');
         $this->assertCount(6, $commitChecks[0], 'Every Object transaction must check the commit result.');
+    }
+
+    public function testAllObjectAuditWritesUseTheActiveTransactionConnection(): void
+    {
+        $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
+        preg_match_all('/throwOnFailure:true,connection:\\$db\\)/', $source, $boundCalls);
+
+        $this->assertCount(6, $boundCalls[0], 'Every Object audit write must use the same connection as its business transaction.');
     }
 
     public function testEveryObjectWriteChecksTransactionBeginResult(): void
