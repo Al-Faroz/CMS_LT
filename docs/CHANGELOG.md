@@ -890,3 +890,17 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator server-side menerima hanya enum tersebut; konfigurasi legacy tanpa tipe dinormalisasi sebagai Bar/Column.
 - Renderer menampilkan tipe terpilih secara eksplisit dan mempertahankan tabel data aksesibel. Ini belum merupakan visualisasi grafik interaktif; dependency/library dan keputusan visualisasi interaktif tetap terpisah sesuai spesifikasi.
 - TC-OBJ-086 ditambahkan untuk form, validator, dan renderer. CI pascaperubahan menunggu.
+
+
+## 2026-12-26 — CI #932: Datatable Boolean renderer
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **114 tests / 650 assertions — Pass**.
+- TC-OBJ-085 Pass untuk automated renderer contract.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905052253.
+
+## 2026-12-26 — CI #933: Grafik visualization type contract
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **117 tests / 670 assertions — Pass**.
+- TC-OBJ-086 Pass untuk pengaturan enum, validasi server-side, dan renderer fallback yang menyatakan tipe.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843.
+- Visualisasi grafik interaktif tetap belum tersedia; fallback tabel aksesibel adalah perilaku yang terverifikasi.

@@ -346,11 +346,11 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-084:** Regression test baru mencakup tipe Text, Long Text, Integer, Decimal, Currency, Date, DateTime, Boolean, Email, URL, dan Select; termasuk nilai invalid, opsi Select, serta aturan Draft/aktivasi. CI #930 PHP 8.2 dan PHP 8.4 masing-masing **113 tests / 648 assertions — Pass**. Browser acceptance dan validasi data lama tetap terpisah.
 
 
-| TC-OBJ-085 | FR-070, TH-05 | Datatable Renderer | Nilai Boolean pada Datatable publik mempertahankan nilai true dan false; false tidak dirender sebagai sel kosong akibat casting PHP | Unit/Contract | P1 | Not Run |
+| TC-OBJ-085 | FR-070, TH-05 | Datatable Renderer | Nilai Boolean pada Datatable publik mempertahankan nilai true dan false; false tidak dirender sebagai sel kosong akibat casting PHP | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-085:** `PublicObjectRendererTest::testDatatableRendersBooleanCellsWithoutLosingFalseValues` mengunci representasi kedua nilai boolean untuk native bool dan string boolean. CI pascaperubahan menunggu.
+**Evidence TC-OBJ-085:** `PublicObjectRendererTest::testDatatableRendersBooleanCellsWithoutLosingFalseValues` mengunci representasi kedua nilai boolean untuk native bool dan string boolean. CI #932 PHP 8.2 dan PHP 8.4 masing-masing **114 tests / 650 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51905052253).
 
 
-| TC-OBJ-086 | FR-070, TH-05 | Grafik | Pengaturan menyediakan empat tipe visualisasi yang disetujui (Bar/Column, Line, Pie, Doughnut); validator menolak tipe tidak dikenal; renderer tetap menyediakan tabel data aksesibel dan menyatakan tipe terpilih | Unit/Contract | P1 | Not Run |
+| TC-OBJ-086 | FR-070, TH-05 | Grafik | Pengaturan menyediakan empat tipe visualisasi yang disetujui (Bar/Column, Line, Pie, Doughnut); validator menolak tipe tidak dikenal; renderer tetap menyediakan tabel data aksesibel dan menyatakan tipe terpilih | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-086:** `ObjectConfigValidatorTest::testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar`, `DatatableWorkspaceContractTest::testChartSettingsExposeTheFourApprovedVisualizationTypes`, dan `PublicObjectRendererTest::testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback`. CI pascaperubahan menunggu. Visualisasi grafik interaktif belum diklaim tersedia.
+**Evidence TC-OBJ-086:** `ObjectConfigValidatorTest::testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar`, `DatatableWorkspaceContractTest::testChartSettingsExposeTheFourApprovedVisualizationTypes`, dan `PublicObjectRendererTest::testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback`. CI #933 PHP 8.2 dan PHP 8.4 masing-masing **117 tests / 670 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843). Visualisasi grafik interaktif belum diklaim tersedia.

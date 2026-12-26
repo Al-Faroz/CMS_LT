@@ -1520,3 +1520,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Validasi server menolak tipe tak dikenal dan mempertahankan konfigurasi lama dengan default Bar/Column.
 - Renderer menyebut tipe yang dipilih dan tetap menyajikan data tabular aksesibel. Grafik visual interaktif belum tersedia dan tidak diklaim selesai.
 - TC-OBJ-086 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #932/#933: Datatable dan Grafik
+
+- TC-OBJ-085: PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass**.
+- TC-OBJ-086: PHP 8.2/8.4 masing-masing **117 tests / 670 assertions — Pass**.
+- Bukti run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905052253 dan https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843.
+- Browser acceptance tetap terbuka. Grafik interaktif belum tersedia.

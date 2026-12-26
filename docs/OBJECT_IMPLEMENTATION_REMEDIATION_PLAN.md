@@ -203,3 +203,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Validator menolak enum lain dan menormalisasi konfigurasi legacy tanpa tipe menjadi Bar/Column.
 - Renderer menyatakan tipe yang dipilih dan mempertahankan tabel aksesibel. Grafik visual interaktif belum diimplementasikan karena spesifikasi memisahkan kebutuhan dependency/keputusan interaktif.
 - TC-OBJ-086 mencakup form, validator, dan renderer; CI pascaperubahan menunggu.
+
+
+### Evidence — TC-OBJ-085 dan TC-OBJ-086
+
+- CI #932: PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass** untuk Boolean renderer.
+- CI #933: PHP 8.2/8.4 masing-masing **117 tests / 670 assertions — Pass** untuk tipe visualisasi Grafik.
+- Grafik interaktif dan browser acceptance belum diverifikasi.
