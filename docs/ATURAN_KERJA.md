@@ -272,3 +272,12 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 4. Semua teks/atribut harus di-escape; HTML Embed tetap melewati `RichTextSanitizer`. Action links eksternal menggunakan `rel="noopener noreferrer"`.
 5. Pertahankan semantic HTML dan keyboard-accessible controls. Klaim screen-reader/responsive acceptance hanya setelah uji browser.
 6. Audit log yang sudah ada pada write flow dipertahankan; jangan menambahkan event duplikat. Jangan mengklaim cache invalidation tanpa cache layer yang nyata dan teruji.
+
+
+## Aturan atomicity Object dan Audit
+
+- Setiap mutasi Object yang menghasilkan Audit Event wajib menyimpan mutasi dan event tersebut dalam satu transaksi database.
+- Untuk operasi transaksional, AuditLogger harus dipanggil dalam mode fail-closed; kegagalan insert audit membatalkan mutasi utama.
+- Create Object Instance Draft tidak boleh berhasil tersimpan tanpa event `object.created`.
+- Purge wajib memeriksa hasil delete dan jumlah baris terdampak sebelum audit/commit.
+- Jangan mengubah perilaku default AuditLogger untuk event non-transaksional yang sudah ada tanpa audit dampak dan persetujuan terpisah.
