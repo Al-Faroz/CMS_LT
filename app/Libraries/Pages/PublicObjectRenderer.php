@@ -333,7 +333,7 @@ class PublicObjectRenderer
                 break;
         }
 
-        if (strlen($html) === $contentStart) {
+        if (strlen($html) === $contentStart || ($type === 'card_collection' && substr($html, $contentStart) === '<div class="object-card-grid"></div>')) {
             $emptyMessages = [
                 'cta_button' => 'Tombol belum dikonfigurasi.',
                 'datatable' => 'Belum ada data tabel untuk ditampilkan.',
