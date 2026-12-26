@@ -1052,3 +1052,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-087 Pass pada CI #937: PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions**.
 - Browser acceptance tetap diperlukan.
+
+### Catatan acceptance terbuka — Embed HTML dan dependency visual
+
+- HTML Embed telah melewati sanitizer server-side, tetapi hasilnya masih dirender inline pada origin aplikasi. Technical Standards mensyaratkan Embed HTML Bridge, asset terisolasi, dan origin/subdomain terpisah dengan sandbox/CSP; bagian ini belum diimplementasikan dan tidak boleh dianggap security acceptance selesai.
+- Chart.js dan CountUp.js masih dependency yang tercatat sebagai arah produk, belum package yang dipasang/dipin di aplikasi. Grafik interaktif dan animasi angka belum tersedia.

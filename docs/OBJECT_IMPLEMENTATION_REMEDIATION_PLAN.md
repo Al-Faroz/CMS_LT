@@ -229,3 +229,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #937 PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
 - Automated renderer contract Pass; browser acceptance tetap terbuka.
+
+### Security/dependency gate — Embed HTML, Grafik, Statistik
+
+- Embed HTML sanitizer inline tidak menggantikan persyaratan isolated asset/origin pada Technical Standards. Embed HTML Bridge + sandbox/CSP terpisah tetap wajib sebelum acceptance keamanan.
+- Chart.js 4.x dan CountUp.js 2.x tercatat pada Dependency Register, tetapi belum dipasang/pin dalam aplikasi. Jangan mengklaim grafik interaktif atau animasi angka tersedia.
+- Statistik number_format belum memiliki aturan enum/locale yang disetujui; jangan mengarang format.

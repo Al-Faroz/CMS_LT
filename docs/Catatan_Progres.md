@@ -1547,3 +1547,5 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
 - TC-OBJ-087 Pass pada automated renderer contract.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266.
+
+- Pemeriksaan silang Technical Standards menemukan gap tambahan: Embed HTML sudah disanitasi tetapi masih dirender inline pada origin aplikasi, belum melalui Embed HTML Bridge dan origin terisolasi sebagaimana standar keamanan. Grafik/Statistik juga belum memakai Chart.js/CountUp.js karena keduanya masih dependency terencana, bukan package terpasang.
