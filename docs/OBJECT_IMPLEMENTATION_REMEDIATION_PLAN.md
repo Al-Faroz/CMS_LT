@@ -64,3 +64,13 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Regression contract baru memeriksa create, strict audit, seluruh event Object, dan purge.
 - Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
 - CI #771 Pass pada PHP 8.2 dan PHP 8.4: masing-masing 89 tests / 513 assertions. Contract test lulus; MariaDB transaction-failure acceptance dan browser acceptance masih belum dilakukan.
+
+
+### Unit 1.3 — Pemeriksaan hasil transaksi
+
+- Semua enam operasi mutasi Object (Create, Update, perubahan status, Trash, Restore, Purge) kini memeriksa `transStatus()` sebelum commit.
+- Semua enam operasi memeriksa nilai balik `transCommit()`; commit yang gagal diperlakukan sebagai kegagalan operasi dan masuk ke jalur penanganan exception/rollback.
+- Regression contract tambahan mengunci enam pemeriksaan status transaksi dan enam hasil commit.
+- Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+- PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI untuk perubahan Unit 1.3 masih menunggu.
+- Batas bukti: pemeriksaan source/contract bukan simulasi kegagalan commit pada MariaDB; integration acceptance masih diperlukan.
