@@ -761,3 +761,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI #830 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 98 tests / 550 assertions.
 - TC-OBJ-079 ditandai Pass untuk automated source/contract coverage.
 - Browser validation/recovery acceptance tetap diperlukan.
+
+
+## 2026-12-26 — Unit 1.8: kontrak empty state Object
+
+- Menambahkan regression contract untuk empty state Object Library/Trash, koleksi workspace, dan Datatable tanpa kolom/baris.
+- Tujuan: menjaga tampilan kosong tetap jujur dan mencegah data contoh/simulasi.
+- Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit/CI pascaperubahan menunggu.
