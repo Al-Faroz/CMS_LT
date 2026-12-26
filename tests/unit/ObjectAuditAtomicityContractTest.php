@@ -58,6 +58,17 @@ SOURCE;
         $this->assertCount(6, $strictCalls[0], 'Every Object audit event must fail the transaction if audit storage fails.');
     }
 
+
+    public function testEveryObjectWriteChecksTransactionStatusAndCommitResult(): void
+    {
+        $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
+        preg_match_all('/if\(!\$db->transStatus\(\)\)/', $source, $statusChecks);
+        preg_match_all('/if\(!\$db->transCommit\(\)\)/', $source, $commitChecks);
+
+        $this->assertCount(6, $statusChecks[0], 'Create, update, status, trash, restore, and purge must check transaction status.');
+        $this->assertCount(6, $commitChecks[0], 'Every Object transaction must check the commit result.');
+    }
+
     public function testPermanentPurgeChecksTargetAndRollsBackWhenAuditFails(): void
     {
         $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
