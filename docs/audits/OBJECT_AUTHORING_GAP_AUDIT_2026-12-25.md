@@ -210,3 +210,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-099 lulus pada CI #985: PHP 8.2/8.4 masing-masing **136 tests / 779 assertions — Pass**.
+
+
+### Video Gallery accessible link labels — 26 Desember 2026
+
+- Link video memiliki accessible label yang mencantumkan judul dan provider; item tanpa judul memakai fallback.
+- TC-OBJ-100 ditambahkan; CI/browser acceptance menunggu.

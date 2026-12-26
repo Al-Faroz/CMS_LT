@@ -404,3 +404,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-099 Document Library accessible link labels
 
 - CI #985 PHP 8.2 dan PHP 8.4 masing-masing **136 tests / 779 assertions — Pass**.
+
+
+### Tahap 2 — Video Gallery accessible link labels
+
+- Tautan video diberi accessible label berbasis judul dan provider; item tanpa judul memakai label provider.
+- TC-OBJ-100 mengunci perilaku ini; CI menunggu.

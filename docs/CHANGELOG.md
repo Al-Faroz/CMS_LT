@@ -1123,3 +1123,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **136 tests / 779 assertions — Pass**.
 - TC-OBJ-099 Pass; accessible label unik berbasis judul dokumen diuji.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910551298.
+
+
+## 2026-12-26 — Video Gallery descriptive accessible link labels
+
+- Tautan Video Gallery kini memiliki aria-label berbasis judul dan provider untuk membedakan beberapa video ketika dibaca sebagai daftar tautan.
+- Item tanpa judul tetap memiliki label fallback yang menyebut jenis provider.
+- TC-OBJ-100 ditambahkan; CI menunggu.

@@ -1731,3 +1731,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **136 tests / 779 assertions — Pass**.
 - TC-OBJ-099 Pass.
+
+
+## 2026-12-26 — Video Gallery accessible link labels
+
+- Link video memiliki accessible label yang menyertakan judul dan provider; fallback tersedia untuk judul kosong.
+- TC-OBJ-100 ditambahkan; CI menunggu.
