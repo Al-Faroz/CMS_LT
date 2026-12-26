@@ -472,3 +472,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-109 | FR-070, TH-05 | Embed Internal | URL non-scalar ditolak dengan validation error tanpa warning konversi array | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-109:** `ObjectConfigValidatorTest::testInternalEmbedRejectsMalformedNonScalarUrlWithoutStringConversionWarning` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-110 | FR-070, TH-05 | Embed HTML | Konten HTML non-scalar ditolak dengan validation error tanpa warning konversi array sebelum sanitasi | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-110:** `ObjectConfigValidatorTest::testHtmlEmbedRejectsMalformedNonScalarContentWithoutStringConversionWarning` ditambahkan; CI PHP 8.2/8.4 menunggu.

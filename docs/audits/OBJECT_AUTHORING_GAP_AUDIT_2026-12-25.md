@@ -317,3 +317,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-109 lulus pada CI #1022: PHP 8.2/8.4 masing-masing **144 tests / 826 assertions — Pass**.
+
+
+### Embed HTML malformed content guard — 26 Desember 2026
+
+- Konten HTML non-scalar menghasilkan validation error sebelum sanitasi.
+- TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.

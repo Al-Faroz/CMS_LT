@@ -1869,3 +1869,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **144 tests / 826 assertions — Pass**.
 - TC-OBJ-109 Pass.
+
+
+## 2026-12-26 — Embed HTML malformed content validation
+
+- Non-scalar HTML content ditolak sebelum panjang konten dan pemeriksaan isi dijalankan.
+- TC-OBJ-110 ditambahkan; CI menunggu.

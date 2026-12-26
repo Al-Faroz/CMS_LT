@@ -1283,3 +1283,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **144 tests / 826 assertions — Pass**.
 - TC-OBJ-109 Pass; URL non-scalar ditolak tanpa string conversion warning.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913828539.
+
+
+## 2026-12-26 — Embed HTML malformed content guard
+
+- Validator kini memeriksa tipe konten HTML sebelum konversi dan sanitasi; array/object ditolak dengan pesan validasi.
+- TC-OBJ-110 ditambahkan; CI menunggu.
