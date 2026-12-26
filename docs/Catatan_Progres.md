@@ -1363,3 +1363,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Regression contract memeriksa pemakaian koneksi eksplisit dan enam pemanggilan.
 - Hasil PHPUnit lokal pemilik untuk Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**.
 - PHPUnit/CI pascaperubahan Unit 1.5 menunggu. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+## 2026-12-26 — Verifikasi Unit 1.5 dan Unit 1.6
+
+- Pemilik mengonfirmasi setelah pull commit `2a588bf1dee659ef0e4c1ed839f3cb1a2d299742`: PHP 8.2.12 / PHPUnit 10.5.67, **92 tests / 520 assertions — OK**.
+- CI #813 pada commit tersebut sukses untuk PHP 8.2 dan PHP 8.4.
+- Unit 1.5 / TC-OBJ-077 ditutup Pass pada level automated source/contract.
+- Unit 1.6 menambahkan `ObjectPermissionContractTest`: pemeriksaan permission untuk 10 endpoint Object, penolakan permission kosong/tidak cocok oleh filter, dan syarat user aktif serta permission code pada PermissionService.
+- TC-OBJ-078 masih Not Run sampai hasil PHPUnit/CI pascaperubahan tersedia. HTTP authorization integration test tetap terpisah.
