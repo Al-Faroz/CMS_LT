@@ -592,6 +592,14 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testPublicPageProvidesResponsiveCardCollectionGridStyles(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/public/page.php');
+
+        $this->assertStringContainsString('.object-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))', $view);
+        $this->assertStringContainsString('.object-card-grid>.object-item img{width:100%;aspect-ratio:16/9;object-fit:cover}', $view);
+    }
+
     public function testPublicPageStylesGoogleDriveAlbumFiguresResponsively(): void
     {
         $view = file_get_contents(APPPATH . 'Views/public/page.php');

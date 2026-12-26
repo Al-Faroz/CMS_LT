@@ -267,6 +267,9 @@ class PublicObjectRenderer
             case 'video_gallery':
             case 'testimonial':
             case 'card_collection':
+                if ($type === 'card_collection') {
+                    $html .= '<div class="object-card-grid">';
+                }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
                     if ($type === 'testimonial') {
@@ -323,6 +326,9 @@ class PublicObjectRenderer
                         $html .= '<p><a href="' . esc($url) . '"' . $ariaAttribute . ' rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';
                     }
                     $html .= '</article>';
+                }
+                if ($type === 'card_collection') {
+                    $html .= '</div>';
                 }
                 break;
         }
