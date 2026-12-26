@@ -1875,3 +1875,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Non-scalar HTML content ditolak sebelum panjang konten dan pemeriksaan isi dijalankan.
 - TC-OBJ-110 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — Chart and Announcement malformed fields
+
+- Guard scalar diterapkan pada chart_type/nama seri/tanggal pengumuman untuk konfigurasi legacy/corrupt.
+- TC-OBJ-110 ditambahkan; CI menunggu.

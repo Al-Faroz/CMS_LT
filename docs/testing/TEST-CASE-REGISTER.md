@@ -477,3 +477,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-110 | FR-070, TH-05 | Embed HTML | Konten HTML non-scalar ditolak dengan validation error tanpa warning konversi array sebelum sanitasi | Unit/Contract | P1 | Not Run |
 
 **Evidence TC-OBJ-110:** `ObjectConfigValidatorTest::testHtmlEmbedRejectsMalformedNonScalarContentWithoutStringConversionWarning` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-110 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-110:** `ObjectConfigValidatorTest::testChartAndAnnouncementRejectMalformedLegacyScalarFields` ditambahkan; CI PHP 8.2/8.4 menunggu.

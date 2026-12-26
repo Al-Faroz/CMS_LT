@@ -323,3 +323,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Konten HTML non-scalar menghasilkan validation error sebelum sanitasi.
 - TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.
+
+
+### Chart / Announcement malformed scalar guard — 26 Desember 2026
+
+- Input non-scalar chart_type, series.name, dan announcement.date ditolak sebelum konversi string.
+- TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.

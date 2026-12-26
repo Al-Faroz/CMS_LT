@@ -540,3 +540,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-110 mengunci penolakan konten HTML non-scalar sebelum pemeriksaan panjang/isi.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Tahap 2 — Chart / Announcement malformed scalar guard
+
+- TC-OBJ-110 mengunci penanganan non-scalar pada chart_type, nama seri, dan tanggal Pengumuman.
+- CI PHP 8.2/8.4 menunggu.

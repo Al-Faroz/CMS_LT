@@ -1354,3 +1354,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Field html non-scalar ditolak sebelum sanitasi/pemeriksaan konten; tidak dikonversi menjadi string.
 - TC-OBJ-110 ditambahkan; CI menunggu.
+
+
+### Grafik dan Pengumuman — malformed legacy scalar validation
+
+- chart_type dan nama seri Grafik serta tanggal Pengumuman non-scalar ditolak dengan validation error.
+- TC-OBJ-110 ditambahkan; CI menunggu.

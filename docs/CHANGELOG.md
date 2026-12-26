@@ -1289,3 +1289,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Validator kini memeriksa tipe konten HTML sebelum konversi dan sanitasi; array/object ditolak dengan pesan validasi.
 - TC-OBJ-110 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — Chart / Announcement malformed scalar validation
+
+- Validator memeriksa tipe chart_type, nama seri, dan tanggal pengumuman sebelum konversi string.
+- Nilai array/object legacy menghasilkan validation error spesifik, tanpa warning konversi.
+- TC-OBJ-110 ditambahkan; CI menunggu.
