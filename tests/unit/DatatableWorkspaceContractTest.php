@@ -69,6 +69,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("['google_drive','Google Drive']", $view);
         $this->assertStringContainsString("['external','URL eksternal']", $view);
         $this->assertStringContainsString('belum membuat embed player otomatis', $view);
+        $this->assertStringContainsString("d[0]==='provider'?'external':''", $view);
     }
 
     public function testChartSettingsExposeTheFourApprovedVisualizationTypes(): void

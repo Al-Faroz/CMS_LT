@@ -374,6 +374,12 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
             $this->assertSame($provider, $result['config']['items'][0]['provider']);
         }
 
+        $legacy = $this->validator->validate('video_gallery', [
+            'items' => [['title' => 'Legacy video', 'video_url' => 'https://video.example.test/watch/legacy']],
+        ], true);
+        $this->assertTrue($legacy['valid'], json_encode($legacy['errors']));
+        $this->assertSame('external', $legacy['config']['items'][0]['provider']);
+
         $wrongHost = $this->validator->validate('video_gallery', [
             'items' => [['title' => 'Video', 'provider' => 'youtube', 'video_url' => 'https://video.example.test/watch/1']],
         ], true);
