@@ -261,3 +261,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Regression test mengunci penolakan javascript/data/protocol-relative URL pada empat jenis Object.
 - TC-OBJ-105 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-105 lulus pada CI #1005: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**.

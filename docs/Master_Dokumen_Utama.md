@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **166** skenario unik.
-- **77 Pass** pada level unit/contract dengan evidence CI.
+- Total: **167** skenario unik.
+- **78 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **88 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1280,3 +1280,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Link renderer memeriksa ulang skema dan path untuk mencegah konfigurasi legacy/corrupt melewati validasi server-side.
 - TC-OBJ-105 mengunci penolakan javascript/data/protocol-relative URL pada empat jenis Object; CI menunggu.
+
+
+### Evidence — Public renderer unsafe legacy links
+
+- TC-OBJ-105 Pass pada CI #1005: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions**.

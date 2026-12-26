@@ -1200,3 +1200,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Regression test mencakup Document Library, Announcement, Card Collection, dan Embed Internal.
 - Skema javascript/data serta protocol-relative URL dari legacy config tidak boleh menghasilkan tautan publik.
 - TC-OBJ-105 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1005: Public renderer unsafe legacy links
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+- TC-OBJ-105 Pass; javascript/data/protocol-relative URL tidak menghasilkan link publik.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51912310472.

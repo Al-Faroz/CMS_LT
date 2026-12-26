@@ -466,3 +466,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-105 mengunci defense-in-depth safe URL pada Document Library, Announcement, Card Collection, dan Embed Internal.
 - Skema javascript/data dan protocol-relative URL tidak boleh menghasilkan link publik; CI menunggu.
+
+
+### Evidence — TC-OBJ-105 public renderer unsafe legacy links
+
+- CI #1005 PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.

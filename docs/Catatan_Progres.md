@@ -1797,3 +1797,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Test lintas collection/internal embed mengunci penolakan javascript/data dan protocol-relative URL pada renderer.
 - TC-OBJ-105 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1005: Public renderer unsafe legacy links
+
+- PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+- TC-OBJ-105 Pass.
