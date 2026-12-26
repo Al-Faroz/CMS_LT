@@ -385,3 +385,20 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [ ] PHPUnit/CI pascaperubahan Unit 1.5.
 - [ ] Integration test rollback/failure injection MariaDB.
 - [ ] Browser acceptance.
+
+### Tahap 7B.5 — Koneksi Audit mengikuti transaksi Object
+
+- [x] AuditLogger menerima koneksi database eksplisit.
+- [x] Keenam mutasi Object meneruskan koneksi transaksi yang sama ke AuditLogger.
+- [x] Regression contract mencakup seluruh enam pemanggilan.
+- [x] PHPUnit lokal pemilik: 92 tests / 520 assertions — Pass.
+- [x] CI #813: PHP 8.2 dan PHP 8.4 success.
+- [ ] Integration test rollback/failure injection MariaDB.
+- [ ] Browser acceptance.
+
+### Tahap 7B.6 — Kontrak permission server-side Object
+
+- [x] Regression contract memeriksa permission pada 10 endpoint Object.
+- [x] Regression contract memeriksa penolakan permission kosong/tidak cocok dan syarat user aktif.
+- [ ] PHPUnit/CI pascaperubahan.
+- [ ] HTTP authorization integration test.
