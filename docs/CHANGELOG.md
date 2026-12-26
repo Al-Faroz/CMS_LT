@@ -775,3 +775,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - CI #845 sukses pada PHP 8.2 dan PHP 8.4, masing-masing 101 tests / 560 assertions.
 - TC-OBJ-080 Pass untuk source/contract coverage; verifikasi lokal dan browser masih diperlukan.
+
+
+## 2026-12-26 — Unit 1.9: regression contract Rich Text Sanitizer
+
+- Menambahkan test adversarial untuk elemen aktif/embedded, atribut event/style, URL scheme berbahaya/entity obfuscation, dan link yang diizinkan.
+- Perubahan hanya pada test dan dokumentasi; tidak mengubah runtime, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal/CI pascaperubahan menunggu.
