@@ -352,3 +352,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-095 Video Gallery renderer provider host allowlist
 
 - CI #968 PHP 8.2 dan PHP 8.4 masing-masing **132 tests / 759 assertions — Pass**.
+
+
+### Tahap 2 — Grafik renderer finite value check
+
+- Public renderer mengosongkan nilai seri legacy non-finite/malformed, sejalan dengan validator.
+- TC-OBJ-096 mengunci fallback tabel aksesibel; CI menunggu.

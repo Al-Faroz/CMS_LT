@@ -402,3 +402,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-095 | FR-071, TH-05 | Video Gallery | Public renderer mengulang host allowlist sesuai provider YouTube/Google Drive; provider tidak dikenal atau URL legacy host mismatch tidak menghasilkan tautan | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-095:** `PublicObjectRendererTest::testVideoGalleryRendererRechecksProviderHostsForLegacyConfig` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-096 | FR-067, TH-05 | Grafik | Public renderer tidak menampilkan nilai seri legacy non-finite atau malformed pada fallback tabel aksesibel | Unit/Contract | P0 | Not Run |
+
+**Evidence TC-OBJ-096:** `PublicObjectRendererTest::testChartRendererOmitsNonFiniteAndMalformedLegacyValues` ditambahkan; CI PHP 8.2/8.4 menunggu.

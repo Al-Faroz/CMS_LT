@@ -174,3 +174,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-095 lulus pada CI #968: PHP 8.2/8.4 masing-masing **132 tests / 759 assertions — Pass**.
+
+
+### Grafik renderer finite value validation — 26 Desember 2026
+
+- Fallback tabel aksesibel tidak merender angka non-finite/malformed dari konfigurasi legacy.
+- TC-OBJ-096 ditambahkan; CI/browser acceptance menunggu.

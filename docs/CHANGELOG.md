@@ -1068,3 +1068,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **132 tests / 759 assertions — Pass**.
 - TC-OBJ-095 Pass.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908881172.
+
+
+## 2026-12-26 — Grafik: renderer rejects invalid legacy values
+
+- Public renderer kini hanya menampilkan nilai seri yang numerik dan finite pada fallback tabel aksesibel.
+- Nilai legacy non-finite atau malformed ditampilkan kosong, konsisten dengan validasi aktivasi.
+- TC-OBJ-096 ditambahkan; CI menunggu.
