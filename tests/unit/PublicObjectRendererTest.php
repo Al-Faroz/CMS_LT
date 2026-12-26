@@ -348,6 +348,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Jangan tampil', $html);
     }
 
+    public function testVideoGalleryLinksHaveDescriptiveAccessibleLabels(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Profil Organisasi', 'provider' => 'youtube', 'video_url' => 'https://youtu.be/profile123'],
+                    ['title' => 'Dokumentasi Kegiatan', 'provider' => 'google_drive', 'video_url' => 'https://drive.google.com/file/d/abc123/view'],
+                    ['provider' => 'external', 'video_url' => 'https://media.example.test/video.mp4'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('aria-label="Buka video YouTube: Profil Organisasi"', $html);
+        $this->assertStringContainsString('aria-label="Buka video di Google Drive: Dokumentasi Kegiatan"', $html);
+        $this->assertStringContainsString('aria-label="Buka video"', $html);
+        $this->assertSame(3, substr_count($html, 'aria-label='));
+    }
+
     public function testVideoGalleryRendererUsesProviderSpecificLinkLabel(): void
     {
         $html = $this->renderer->render([
