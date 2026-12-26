@@ -97,3 +97,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Provider YouTube, Google Drive, dan URL eksternal kini dipilih eksplisit dan divalidasi server-side; host YouTube/Drive diperiksa sesuai provider.
 - Renderer tetap link-only, bukan player. TC-OBJ-088 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-088 lulus pada CI #941: PHP 8.2/8.4 masing-masing **121 tests / 691 assertions — Pass**. Playback/provider browser acceptance belum diverifikasi.

@@ -1557,3 +1557,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Validasi server memeriksa allowlist provider serta host YouTube/Drive; input provider non-string ditolak.
 - Renderer tetap berupa tautan dengan label provider, bukan player. Integrasi playback dan browser acceptance masih terbuka.
 - TC-OBJ-088 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #941: Video Gallery provider validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions — Pass**.
+- TC-OBJ-088 Pass pada automated unit/contract level.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906204935.
+- Browser playback/provider acceptance masih terbuka; renderer tetap link-only.

@@ -1064,3 +1064,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Workspace menyediakan provider YouTube, Google Drive, dan URL eksternal. Validator memeriksa provider serta host yang sesuai.
 - Renderer tetap menampilkan tautan aman; player/embed otomatis belum tersedia.
 - TC-OBJ-088 ditambahkan; CI pascaperubahan menunggu.
+
+
+### Evidence — Video Gallery provider validation
+
+- TC-OBJ-088 Pass pada CI #941: PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions**.
+- Validasi provider/host dan renderer link label teruji pada automated contract; playback otomatis dan browser acceptance belum tersedia.

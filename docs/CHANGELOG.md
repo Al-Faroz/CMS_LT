@@ -934,3 +934,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer menampilkan label tautan sesuai provider. Tidak ada klaim player otomatis; integrasi playback tetap belum dibangun.
 - Kolom provider legacy tanpa nilai diperlakukan sebagai external agar konfigurasi lama tetap dapat dibaca.
 - TC-OBJ-088 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #941: Video Gallery provider validation
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions — Pass**.
+- TC-OBJ-088 Pass untuk workspace provider, validasi provider/host, dan label renderer.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906204935.
+- CI #940 awal gagal karena satu assertion lama masih mencari keterangan sebelum provider validation ditambahkan. Assertion kontrak diselaraskan pada commit `0500e40`; tidak ada failure runtime tersisa pada #941.

@@ -244,3 +244,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Renderer menampilkan tautan dengan label provider; tidak mengklaim playback/player otomatis.
 - Konfigurasi lama tanpa provider dinormalisasi sebagai external.
 - TC-OBJ-088 mencakup validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-088 Video Gallery provider validation
+
+- CI #941 PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions — Pass**.
+- Automated provider validation Pass; player integration dan browser acceptance tetap terbuka.
