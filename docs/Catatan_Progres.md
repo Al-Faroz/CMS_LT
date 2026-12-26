@@ -1251,3 +1251,15 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHPUnit lokal: 4 passed, 1 failed. Kegagalan menunjukkan patch sebelumnya belum menerapkan cast object pada ekspresi PHP.
 - Sumber diperbaiki dengan `json_encode((object) $configData, ...)`; regression test kini memeriksa cast PHP dan object spread collector.
 - Menunggu hasil PHPUnit lokal dan CI berikutnya.
+
+
+## 2026-12-26 — Baseline dan rencana remediasi 14 Object
+
+- Rencana aktif: `docs/OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md`.
+- Branch `main` saat pemeriksaan berada pada commit `e7881424b36fe05e1e223c7d2b7ffcfaca489763` (`fix(objects): encode empty config as JSON object`).
+- Source diperiksa: Form `app/Views/objects/form.php`, Controller `app/Controllers/Objects.php`, Validator `app/Libraries/Objects/ObjectConfigValidator.php`, Renderer `app/Libraries/Pages/PublicObjectRenderer.php`, regression tests Object, Master, spesifikasi authoring, audit gap, dan Test Case Register.
+- Temuan: dua regression contract masih mengharapkan pola lama `JSON.parse(JSON.stringify(initialConfig||{}))`, sedangkan source kini menggunakan object spread `const out={...(initialConfig||{})}` dan konfigurasi awal di-encode sebagai object PHP. Assertion perlu diselaraskan dengan kontrak source baru; source tidak boleh dikembalikan ke pola lama.
+- CI baseline: run #749 dan #750 gagal pada PHP 8.2 dan PHP 8.4. Run #750 mencatat 81 tests / 452 assertions dan 2 failures: `DataCollectionsWorkspaceContractTest::testCollectionPayloadIsCollectedWithoutReplacingOtherConfiguration` dan `ObjectWorkspaceContractTest::testFormHasUnsavedChangeGuardAndPreservesOtherWorkspaceStep`. Keduanya menunjuk assertion clone lama. CI belum lulus.
+- Audit statis bukan browser verification. Browser acceptance workspace dan seluruh Object masih perlu bukti; tidak ada Owner Accepted baru.
+- Koreksi konsep pemilik: Pengumuman adalah Popup/Modal, bukan Post/daftar berita. Dikerjakan paling akhir setelah 13 Object lain dan integrasi/acceptance 13 Object selesai. Detail timer, kemunculan ulang, dan banyak popup Aktif tetap TBD.
+- Tidak ada perubahan schema/database/SQL/Migration/Seeder, dependency, atau data produksi pada baseline ini.

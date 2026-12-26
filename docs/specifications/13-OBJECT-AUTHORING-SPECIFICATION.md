@@ -1,6 +1,6 @@
 # Object Authoring Specification — CMS LT
 
-**Versi:** 1.0.0 | **Tanggal:** 25 Desember 2026  
+**Versi:** 1.1.0-draft | **Tanggal:** 26 Desember 2026  
 **Status:** Baseline desain V1 disetujui pemilik; implementasi dua tahap belum dikerjakan.  
 **Cakupan:** pola authoring, konfigurasi, pengelolaan data, validasi, preview, dan pemeliharaan 14 jenis Object.
 
@@ -23,7 +23,7 @@ Memisahkan pengaturan Object dari pekerjaan mengelola konten/item ketika keduany
 | 9 | FAQ / Tanya Jawab | 2 Step | Identitas dan opsi tampilan FAQ | Kelola pertanyaan/jawaban |
 | 10 | Document Library | 2 Step | Identitas dan opsi tampilan pustaka | Kelola dokumen, metadata, dan tautan/file |
 | 11 | Video / Video Gallery | 2 Step | Identitas dan opsi tampilan galeri | Kelola video, metadata, dan urutan |
-| 12 | Pengumuman | 2 Step | Identitas dan opsi tampilan daftar | Kelola item pengumuman |
+| 12 | Pengumuman (Popup/Modal) | 2 Step | Identitas dan pengaturan popup yang telah disetujui | Kelola komponen konten popup |
 | 13 | Testimoni / Ulasan | 2 Step | Identitas dan opsi tampilan | Kelola item testimoni |
 | 14 | Card Collection | 2 Step | Identitas dan opsi tampilan koleksi | Kelola kartu |
 
@@ -110,8 +110,23 @@ Tahap 1: identitas pustaka dan opsi tampilan. Tahap 2: CRUD dokumen, judul, desk
 ### 6.11 Video Gallery — 2 Step
 Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD video, judul, deskripsi, provider, URL/video ID, thumbnail/metadata yang didukung, dan urutan. Provider wajib allowlist.
 
-### 6.12 Pengumuman — 2 Step
-Tahap 1: identitas dan opsi daftar/tampilan. Tahap 2: CRUD item pengumuman, judul, isi, tanggal, tautan terkait, dan status item sesuai lifecycle yang kelak disepakati. Penjadwalan otomatis belum termasuk.
+### 6.12 Pengumuman — Popup/Modal, 2 Step
+
+**Konsep produk yang dikonfirmasi pemilik pada 26 Desember 2026:** Pengumuman adalah popup/modal yang muncul ketika website dibuka. Ini bukan Post, bukan daftar berita, dan bukan kumpulan artikel.
+
+Perilaku yang telah ditetapkan:
+- Popup dapat berisi gambar, teks/informasi, tombol/CTA, dan elemen konten lain setelah kontraknya ditetapkan.
+- Pengunjung dapat menutup popup secara manual melalui kontrol Close.
+- Popup dapat menutup otomatis setelah durasi tertentu.
+- Popup mengikuti lifecycle Object Draft/Aktif/Nonaktif; hanya Object Aktif yang boleh dirender publik.
+
+Pola authoring tetap 2 Step sebagai baseline katalog:
+- Tahap 1: identitas dan pengaturan popup yang sudah disetujui.
+- Tahap 2: pengelolaan komponen konten popup.
+
+**Belum diputuskan — wajib diselesaikan sebelum implementasi:** struktur/kombinasi komponen; durasi, batas/default, dan awal hitung mundur; kemunculan ulang setelah ditutup; aturan banyak popup Aktif; serta detail desktop/mobile dan aksesibilitas modal. Jangan mengasumsikan rincian tersebut.
+
+Implementasi daftar Pengumuman yang saat ini ada diperlakukan sebagai perilaku lama; data lama tidak boleh dihapus atau dikonversi sebelum strategi kompatibilitas disetujui. Penjadwalan publikasi otomatis bukan bagian dari perilaku yang telah disetujui.
 
 ### 6.13 Testimoni — 2 Step
 Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD isi, atribusi yang diizinkan, urutan, dan status moderasi hanya setelah kebijakan identitas/izin ditetapkan. Jangan mengarang identitas atau testimoni.
@@ -133,7 +148,7 @@ Tahap 1: identitas dan opsi layout/tampilan koleksi. Tahap 2: CRUD kartu, judul,
 1. **OA-01 — Kontrak dan validator:** schema per jenis, normalisasi, server-side validation, kompatibilitas config lama.
 2. **OA-02 — Workspace authoring:** one-step dan two-step navigation, state, permission, unsaved handling.
 3. **OA-03 — Datatable:** definisi kolom, grid CRUD baris, key mapping, concurrency.
-4. **OA-04 — Data collections:** Grafik, Statistik, Kalender, FAQ, Pengumuman, Testimoni, Card Collection.
+4. **OA-04 — Data collections:** Grafik, Statistik, Kalender, FAQ, Testimoni, Card Collection. Pengumuman Popup ditunda ke unit paling akhir.
 5. **OA-05 — External/content collections:** Album Foto Google Drive, Document Library, Video Gallery; integrasi provider tetap unit terpisah.
 6. **OA-06 — Single-step objects:** CTA Button, Embed Internal, Embed HTML.
 7. **OA-07 — Preview, renderer, audit, cache, accessibility, regression:** uji semua 14 jenis dan seluruh alur.
@@ -156,7 +171,7 @@ Urutan teknis dapat disesuaikan bila dependency aktual mengharuskan; perubahan u
 
 ## 10. Batas dan isu lanjutan
 
-Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library interaktif, recurring calendar, penjadwalan pengumuman, moderasi/consent testimoni, file upload khusus, dan pagination server-side untuk dataset besar bukan otomatis bagian pemisahan step. Perubahan dari JSON ke tabel relasional tidak boleh dilakukan tanpa ADR dan SQL langsung terpisah. Field rinci/provider allowlist/limit item dapat berkembang melalui versi spesifikasi dan test terkait.
+Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library interaktif, recurring calendar, penjadwalan publikasi pengumuman, moderasi/consent testimoni, file upload khusus, dan pagination server-side untuk dataset besar bukan otomatis bagian pemisahan step. Pengumuman Popup dikerjakan paling akhir setelah 13 Object lain dan integrasi/acceptance-nya selesai. Perubahan dari JSON ke tabel relasional tidak boleh dilakukan tanpa ADR dan SQL langsung terpisah. Field rinci/provider allowlist/limit item dapat berkembang melalui versi spesifikasi dan test terkait.
 
 ## 11. Status implementasi OA-01
 

@@ -82,7 +82,7 @@ MUST = kebutuhan baseline dari keputusan/tujuan tercatat; SHOULD = kebutuhan pen
 | FR-058 | FAQ / Tanya Jawab | Kelola pertanyaan/jawaban dan urutannya. | P1 |
 | FR-059 | Document Library | Kelola metadata dan file/tautan; validasi tipe, ukuran, dan akses. | P1 |
 | FR-060 | Video / Video Gallery | Kelola referensi video/provider yang diizinkan dan susunan galeri. | P1 |
-| FR-061 | Pengumuman | Kelola isi, metadata, status; lifecycle rinci TBD. | P1 |
+| FR-061 | Pengumuman (Popup/Modal) | Tampilkan popup saat website dibuka; konten dapat memuat gambar, teks/informasi, dan tombol/CTA; pengunjung dapat menutup manual atau popup menutup otomatis setelah durasi tertentu. Rincian komponen, timer, kemunculan ulang, dan banyak popup Aktif TBD. Bukan Post/daftar berita. | P1 |
 | FR-062 | Testimoni / Ulasan | Kelola item dan penyajian; moderasi/izin identitas TBD. | P1 |
 | FR-063 | Card Collection | Kelola kartu, konten, tautan, media opsional, dan urutan. | P1 |
 
@@ -179,3 +179,7 @@ Detail normatif per jenis berada di [Object Authoring Specification](13-OBJECT-A
 | FR-071 | Workspace two-step Object memisahkan Pengaturan Object dan Kelola Data, menjaga konfigurasi tahap lain saat penyimpanan parsial, menolak stale config_version, dan memperingatkan perubahan belum tersimpan. Route setiap tahap tetap dilindungi permission Object yang sesuai. | P0 |
 
 | FR-072 | Datatable authoring menyediakan CRUD baris dalam grid berdasarkan stable column key; reorder kolom tidak mengubah pasangan nilai; rename/remove key yang digunakan wajib meminta konfirmasi dan memindahkan/menghapus nilai terkait secara eksplisit; validasi dilakukan client dan server. | P0 |
+
+
+### Koreksi FR-061 — 26 Desember 2026
+Pengumuman dikonfirmasi sebagai Popup/Modal, bukan daftar berita atau Post. Perilaku tingkat tinggi yang disetujui: muncul saat website dibuka, mendukung konten gambar/teks/tombol, dapat ditutup manual, dan dapat menutup otomatis setelah durasi tertentu. Rincian timer, struktur komponen final, kemunculan ulang, dan banyak popup Aktif tetap TBD. Implementasi dijadwalkan paling akhir setelah 13 Object lainnya dan integrasinya selesai.

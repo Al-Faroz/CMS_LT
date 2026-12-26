@@ -1,7 +1,7 @@
 # MASTER DOKUMEN UTAMA — CMS LT (LematTeles)
 
-> **Versi:** 1.2.7-draft (OA-04 validation hardening and CI evidence, 25 Desember 2026)  
-> **Tanggal:** 25 Desember 2026  
+> **Versi:** 1.2.8-draft (Object remediation plan and popup announcement decision, 26 Desember 2026)  
+> **Tanggal:** 26 Desember 2026  
 > **Status:** Baseline dokumentasi terpadu; siap menjadi pedoman implementasi setelah pemilik meninjau keputusan teknis yang masih berstatus rekomendasi.  
 > **Ruang lingkup:** CMS LT/LematTeles. Bukan CMS PPID.
 
@@ -64,7 +64,7 @@ Keputusan berikut menjadi batas produk V1:
 6. **Reusable Object:** Object Instance terpisah dari Page placement; satu instance dapat digunakan beberapa Page; dampak perubahan ditampilkan sebelum penyimpanan; melepas placement tidak menghapus instance.
 7. **Page Editor:** Editor.js sebagai arah block builder dan CKEditor 5 untuk Rich Text.
 8. **Drag-and-drop:** SortableJS untuk Navigation tree dan pengurutan item umum; Editor.js tetap mengendalikan urutan/lifecycle blok Page Editor. Alternatif tombol/keyboard wajib tersedia.
-9. **Katalog 14 jenis Object:** CTA Button; Datatable; Grafik; Statistik; Kalender; Album Foto Google Drive; Embed Internal; Embed HTML; FAQ/Tanya Jawab; Document Library; Video/Video Gallery; Pengumuman; Testimoni/Ulasan; Card Collection.
+9. **Katalog 14 jenis Object:** CTA Button; Datatable; Grafik; Statistik; Kalender; Album Foto Google Drive; Embed Internal; Embed HTML; FAQ/Tanya Jawab; Document Library; Video/Video Gallery; Pengumuman (Popup/Modal); Testimoni/Ulasan; Card Collection;
 10. **No dummy production:** data sintetis hanya fixture test terisolasi; produksi memakai konten nyata atau empty state jujur.
 11. **Navigation targets:** Menu dan Submenu mendukung target Page, internal URL, dan external URL; Menu parent boleh tanpa target.
 12. **Object lifecycle:** Draft → Aktif → Nonaktif; hanya Aktif dapat dipasang dan dirender publik.
@@ -73,6 +73,15 @@ Keputusan berikut menjadi batas produk V1:
 15. **SEO V1:** Title/Description otomatis dengan override manual, canonical/robots otomatis, OG Image dipilih manual, X Card mengikuti Open Graph.
 
 Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada ADR/decision changelog.
+
+### 4.1 Rencana remediasi Object — 26 Desember 2026
+
+- Rencana kerja aktif: [PLAN PERBAIKAN BUG & GAP IMPLEMENTASI OBJECT](OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md).
+- Pengumuman adalah **Popup/Modal**, bukan Post, daftar berita, atau kumpulan artikel. Popup muncul saat website dibuka, dapat memuat gambar/teks/tombol, dapat ditutup manual, dan dapat menutup otomatis setelah durasi tertentu.
+- Pengumuman dikerjakan **paling akhir**, setelah seluruh 13 Object lain serta integrasi/acceptance 13 Object tersebut selesai. Rincian popup yang belum diputuskan tidak boleh diasumsikan.
+- Implementasi daftar item Pengumuman yang sudah ada merupakan perilaku lama yang belum menjadi acceptance untuk konsep popup. Data lama tidak boleh dihapus atau dikonversi tanpa strategi kompatibilitas yang disetujui.
+- Baseline CI 26 Desember 2026 pada commit `e7881424b36fe05e1e223c7d2b7ffcfaca489763`: run #749 dan #750 gagal pada dua assertion test yang masih mengharapkan pola clone konfigurasi lama. Status CI bukan Pass.
+
 
 ## 5. Baseline teknis dan status persetujuan
 

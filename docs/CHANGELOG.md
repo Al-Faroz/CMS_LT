@@ -655,3 +655,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-26
 - Fix Object authoring: konfigurasi awal kosong kini diperlakukan sebagai JSON object, bukan Array, agar pembuatan instance baru menyimpan field konfigurasi dengan benar.
 - Menambahkan regression contract untuk mencegah payload konfigurasi baru kembali menjadi JSON list.
+
+
+## 2026-12-26 — Rencana remediasi Object dan koreksi konsep Pengumuman
+- Menambahkan `docs/OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md` sebagai rencana kerja aktif.
+- Menegaskan Pengumuman sebagai Popup/Modal, bukan Post/daftar berita; pelaksanaannya paling akhir setelah 13 Object lain dan integrasi/acceptance-nya.
+- Menyelaraskan Master, Object Authoring Specification, Functional Requirements, aturan kerja, roadmap, dan Test Case Register.
+- Baseline CI pada main commit `e7881424b36fe05e1e223c7d2b7ffcfaca489763`: run #749 dan #750 gagal pada dua assertion test yang masih mengharapkan pola clone konfigurasi lama. Tidak mengklaim CI lulus.
