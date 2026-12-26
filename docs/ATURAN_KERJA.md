@@ -288,3 +288,8 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Setiap operasi Create/Update/Status/Trash/Restore/Purge harus memeriksa `transStatus()` setelah seluruh query dan Audit Event, sebelum commit.
 - Nilai balik `transCommit()` wajib diperiksa. Jangan mengirim respons sukses jika status transaksi atau commit gagal.
 - Regression test harus mengunci keberadaan pemeriksaan untuk seluruh jalur mutasi, bukan hanya Create/Purge.
+## Pemeriksaan awal transaksi Object
+
+- Setiap jalur mutasi Object wajib memeriksa hasil `transBegin()` sebelum menjalankan query mutasi atau menulis Audit Event.
+- Jika transaksi tidak berhasil dimulai, hentikan operasi; jangan lanjutkan ke query, audit, atau respons sukses.
+- Regression contract harus mencakup seluruh jalur Create, Update, Status, Trash, Restore, dan Purge.
