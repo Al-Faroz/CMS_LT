@@ -242,15 +242,15 @@ class PublicObjectRenderer
                         $visibility = is_string($visibilityValue) ? strtolower(trim($visibilityValue)) : 'hidden';
                         if ($visibility !== 'visible') continue;
                     }
-                    $label = trim((string) ($item['title'] ?? $item['label'] ?? $item['name'] ?? ''));
-                    $body = trim((string) ($item['description'] ?? $item['text'] ?? $item['content'] ?? ''));
-                    $rawUrl = (string) ($item['url'] ?? $item['video_url'] ?? '');
+                    $label = trim($this->scalarString($item['title'] ?? $item['label'] ?? $item['name'] ?? ''));
+                    $body = trim($this->scalarString($item['description'] ?? $item['text'] ?? $item['content'] ?? ''));
+                    $rawUrl = $this->scalarString($item['url'] ?? $item['video_url'] ?? '');
                     $providerValue = $item['provider'] ?? 'external';
                     $provider = is_string($providerValue) ? strtolower(trim($providerValue)) : '';
                     $url = $type === 'video_gallery'
                         ? $this->videoGalleryUrl($rawUrl, $provider)
                         : $this->safeUrl($rawUrl);
-                    $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
+                    $image = $this->safeUrl($this->scalarString($item['image_url'] ?? ''));
                     if ($label === '' && $body === '' && $url === '' && $image === '') continue;
                     $html .= '<article class="object-item">';
                     if ($image !== '') {
@@ -302,6 +302,11 @@ class PublicObjectRenderer
 
         $html .= '</section>';
         return $html;
+    }
+
+    private function scalarString(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 
     private function videoGalleryUrl(string $url, string $provider): string

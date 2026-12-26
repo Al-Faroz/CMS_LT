@@ -200,6 +200,33 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('YouTube valid', $html);
     }
 
+    public function testDocumentLibraryRendererIgnoresMalformedLegacyArrayFields(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'document_library',
+            'config_json' => json_encode([
+                'items' => [
+                    [
+                        'title' => ['unexpected'],
+                        'description' => ['unexpected'],
+                        'url' => ['unexpected'],
+                        'image_url' => ['unexpected'],
+                    ],
+                    [
+                        'title' => 'Panduan',
+                        'description' => 'Dokumen resmi',
+                        'url' => 'https://example.test/panduan.pdf',
+                    ],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Panduan', $html);
+        $this->assertStringContainsString('Dokumen resmi', $html);
+        $this->assertStringContainsString('href="https://example.test/panduan.pdf"', $html);
+        $this->assertStringNotContainsString('Array', $html);
+    }
+
     public function testGoogleDriveAlbumRendererRejectsNonDriveLegacyFolderAndViewerUrls(): void
     {
         $html = $this->renderer->render([
