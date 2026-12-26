@@ -27,7 +27,7 @@ final class ObjectInputPreservationContractTest extends CIUnitTestCase
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
-        $this->assertStringContainsString("$oldConfigJson = old('config_json');", $view);
+        $this->assertStringContainsString("\$oldConfigJson = old('config_json');", $view);
         $this->assertStringContainsString('json_decode($oldConfigJson, true)', $view);
         $this->assertStringContainsString('$decodedOldConfig === [] || ! array_is_list($decodedOldConfig)', $view);
         $this->assertStringContainsString('$configData = $decodedOldConfig;', $view);
@@ -37,8 +37,8 @@ final class ObjectInputPreservationContractTest extends CIUnitTestCase
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
-        $this->assertStringContainsString("old('name', $object['name'] ?? '')", $view);
-        $this->assertStringContainsString("old('object_type_id', $object['object_type_id'] ?? '')", $view);
+        $this->assertStringContainsString("old('name', \$object['name'] ?? '')", $view);
+        $this->assertStringContainsString("old('object_type_id', \$object['object_type_id'] ?? '')", $view);
         $this->assertStringContainsString("old('workspace_step', 'settings')", $view);
         $this->assertStringContainsString('name="config_json"', $view);
     }
