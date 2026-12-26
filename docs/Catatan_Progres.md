@@ -1308,3 +1308,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #756 menunjukkan escaping variabel di expected string PHP masih menghasilkan parse error pada test baru.
 - Expected source fragment diganti menjadi PHP nowdoc agar literal source dapat dibandingkan tanpa interpolasi atau escaping yang ambigu.
 - Kode aplikasi tidak berubah. CI #757 akan memverifikasi test final.
+
+
+### Tahap 1.1 — hasil CI #758
+
+- Commit implementasi: `6406f78e9356932d48e22ba8dac0a74ac3d80d82`.
+- Regression assertion workspace diselaraskan pada commit `af462fe80e63d798936f9f684c91bd47f635a66a`; regression lifecycle diperbaiki dan difinalkan pada commit `21c5972aff6b48ec9fd0f3ea31dc84eb84442897`.
+- CI #758: [GitHub Actions](https://github.com/Al-Faroz/CMS_LT/actions/runs/51886717750) — PHP 8.2 dan PHP 8.4 Pass; masing-masing **85 tests / 488 assertions**.
+- Empat test baru mencakup kontrak optimistic concurrency dan atomic audit untuk status, Trash, Restore, serta penolakan stale save setelah soft delete.
+- Bukti ini automated source/contract tests. Belum membuktikan transaksi MariaDB, dua request konkuren aktual, maupun browser acceptance.
+- Catatan koreksi: CI #755/#756 gagal saat test lifecycle awal belum valid secara sintaks; test final menggunakan nowdoc dan CI #758 berhasil. CI #753/#754 gagal karena dua assertion lama yang sudah diselaraskan.

@@ -339,5 +339,5 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Trash/Restore memakai optimistic concurrency dan version bump.
 - [x] Audit Event berada dalam transaksi mutasi lifecycle.
 - [x] Save konfigurasi mensyaratkan Object belum dihapus lunak.
-- [ ] PHPUnit dan CI PHP 8.2/8.4.
+- [x] PHPUnit dan CI PHP 8.2/8.4 — CI #758 Pass (85 tests / 488 assertions per runtime).
 - [ ] Browser/MariaDB acceptance Draft → Aktif → Nonaktif → Trash → Restore dan stale request.

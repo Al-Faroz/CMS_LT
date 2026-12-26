@@ -834,3 +834,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Setiap transisi menaikkan `config_version` dan mencatat Audit Event dalam transaksi yang sama. Stale request ditolak.
 - Save konfigurasi mensyaratkan Object belum berada di Trash.
 - Tidak ada perubahan schema/database, SQL, Migration, Seeder, dependency, atau data. Status CI/browser dicatat terpisah.
+
+
+### Evidence Tahap 1.1 — CI #758 (26 Desember 2026)
+
+- PHP 8.2 dan PHP 8.4: **85 tests / 488 assertions — Pass** per runtime.
+- Mencakup kontrak status transition, Trash, Restore, optimistic version, audit transaction wiring, dan stale save guard.
+- Evidence: https://github.com/Al-Faroz/CMS_LT/actions/runs/51886717750.
+- Batas bukti: belum merupakan integration test transaksi MariaDB atau browser acceptance.

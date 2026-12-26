@@ -688,3 +688,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ### Koreksi kedua regression test lifecycle
 - Expected source fragment pada `ObjectLifecycleConcurrencyContractTest` kini memakai nowdoc agar tidak memicu interpolasi atau parse error PHP.
+
+
+## 2026-12-26 — CI #758: Tahap 1.1 automated verification
+- PHP 8.2 dan PHP 8.4 Pass; masing-masing 85 tests / 488 assertions.
+- Kontrak lifecycle Object dan assertion konfigurasi workspace sudah terverifikasi otomatis.
+- Browser dan MariaDB concurrency acceptance tetap belum dilakukan.

@@ -269,8 +269,8 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 
 ### Tahap 1 — lifecycle concurrency dan atomic audit
 
-| TC-OBJ-068 | FR-041, FR-069, TH-10 | Object Lifecycle | Status transition memakai status dan config_version terkini; setiap transisi menaikkan config_version; stale transition ditolak | Contract/Integration | P0 | Not Run |
-| TC-OBJ-069 | FR-090–FR-094, TH-10 | Object Trash | Trash dan Restore memakai conditional update dan version bump; mutasi serta Audit Event berada dalam satu transaksi | Contract/Integration | P0 | Not Run |
-| TC-OBJ-070 | FR-069, TH-10 | Object Workspace | Form edit yang dibuka sebelum Object masuk Trash tidak dapat menyimpan konfigurasi setelah soft delete | Contract/Integration | P0 | Not Run |
+| TC-OBJ-068 | FR-041, FR-069, TH-10 | Object Lifecycle | Status transition memakai status dan config_version terkini; setiap transisi menaikkan config_version; stale transition ditolak | Contract | P0 | Pass |
+| TC-OBJ-069 | FR-090–FR-094, TH-10 | Object Trash | Trash dan Restore memakai conditional update dan version bump; mutasi serta Audit Event berada dalam satu transaksi | Contract | P0 | Pass |
+| TC-OBJ-070 | FR-069, TH-10 | Object Workspace | Form edit yang dibuka sebelum Object masuk Trash tidak dapat menyimpan konfigurasi setelah soft delete | Contract | P0 | Pass |
 
-Catatan: regression contract memeriksa source wiring. Status Pass memerlukan CI; acceptance transaksi/concurrency di MariaDB tetap perlu diuji terpisah.
+Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance transaksi/concurrency aktual di MariaDB dan browser tetap perlu diuji terpisah.
