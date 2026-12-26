@@ -1415,3 +1415,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **105 tests / 596 assertions — Pass**.
 - CI #868 pada PHP 8.2 dan PHP 8.4: kedua job **success**. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51890924637.
 - TC-OBJ-081 Pass untuk automated source/contract coverage; security review dan browser acceptance tetap terbuka.
+
+## 2026-12-26 — Unit 1.10: validasi sintaks host HTTPS
+
+- Audit menemukan ObjectConfigValidator hanya memeriksa keberadaan host HTTPS, belum memeriksa sintaks host seperti renderer publik.
+- Regression test menolak host malformed pada CTA Button, Embed Internal, Document Library, dan Video Gallery.
+- Validator kini memvalidasi domain/IP HTTPS melalui helper bersama pada jalur URL umum dan URL Embed Internal.
+- Path lokal satu-origin tetap diterima; URL dengan userinfo tetap ditolak.
+- Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc. Fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal dan CI pascaperubahan masih menunggu.
