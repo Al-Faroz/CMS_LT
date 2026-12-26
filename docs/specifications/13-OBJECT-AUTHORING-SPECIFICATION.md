@@ -114,7 +114,7 @@ Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD video, judul, deskripsi, pro
 Tahap 1: identitas dan opsi daftar/tampilan. Tahap 2: CRUD item pengumuman, judul, isi, tanggal, tautan terkait, dan status item sesuai lifecycle yang kelak disepakati. Penjadwalan otomatis belum termasuk.
 
 ### 6.13 Testimoni — 2 Step
-Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD isi, atribusi yang diizinkan, urutan, dan status moderasi hanya setelah kebijakan identitas/izin ditetapkan. Jangan mengarang identitas atau testimoni.
+Tahap 1: identitas dan opsi tampilan. Tahap 2: CRUD isi, atribusi/nama opsional, foto opsional melalui URL aman, urutan, dan status Ditampilkan/Disembunyikan. Pengelola wajib memastikan izin publikasi identitas, foto, dan isi sebelum ditampilkan. Jangan mengarang identitas atau testimoni.
 
 ### 6.14 Card Collection — 2 Step
 Tahap 1: identitas dan opsi layout/tampilan koleksi. Tahap 2: CRUD kartu, judul, deskripsi, gambar opsional, tautan, dan urutan. Validasi URL dan referensi Media.
@@ -308,3 +308,11 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - Wrapper embed provider memiliki rasio 16:9; iframe mengisi wrapper dengan lebar/tinggi penuh dan border dihilangkan.
 - Thumbnail dan gambar item memakai max-width 100% dan height auto.
 - TC-OBJ-122 lulus CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions. Visual acceptance desktop/mobile tetap terbuka.
+
+
+### Testimoni — foto opsional (26 Desember 2026)
+
+- Editor item menyediakan atribusi/nama opsional dan URL foto opsional.
+- URL foto mengikuti safe URL validation. Public renderer menampilkan foto aman dengan lazy loading dan alt text berbasis atribusi; item hidden tetap tidak dirender.
+- Pengelola wajib memastikan izin publikasi identitas, foto, dan isi.
+- TC-OBJ-123 lulus CI #1079 pada PHP 8.2/8.4 (162 tests / 881 assertions). Consent/hak foto dan browser acceptance masih terbuka.

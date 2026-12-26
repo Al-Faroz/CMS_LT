@@ -689,3 +689,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Public page menambahkan wrapper aspect-ratio 16:9, iframe fluid, serta image max-width 100%/height auto.
 - TC-OBJ-122 lulus CI #1076 pada PHP 8.2/8.4 masing-masing 159 tests / 873 assertions.
 - Desktop/mobile visual acceptance masih terbuka.
+
+
+### Tahap 2 — Testimoni: foto opsional
+
+- Mengikuti kebutuhan unit 13 Object pada remediation plan: nama/atribusi dan foto bersifat opsional; publikasi identitas/foto/isi memerlukan izin pengelola.
+- Workspace menambahkan field foto opsional. Validator memeriksa URL aman. Renderer menampilkan foto hanya untuk testimoni visible, dengan lazy loading dan alt text berbasis atribusi.
+- TC-OBJ-123 lulus CI #1079 pada PHP 8.2/8.4: masing-masing 162 tests / 881 assertions.
+- Acceptance consent, hak penggunaan foto, responsive, dan browser tetap terbuka.

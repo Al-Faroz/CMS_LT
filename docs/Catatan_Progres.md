@@ -2037,3 +2037,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Styling public page untuk embed 16:9 responsif dan thumbnail/gambar yang tidak melampaui kontainer ditambahkan.
 - CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions — Pass; TC-OBJ-122 Pass.
 - Acceptance visual pada browser desktop/mobile tetap diperlukan.
+
+
+## 2026-12-26 — Testimoni foto opsional
+
+- Field foto opsional ditambahkan ke workspace Testimoni; safe URL validation dan rendering lazy-loaded dengan alt text.
+- Catatan consent sekarang secara eksplisit mencakup identitas, foto, dan isi.
+- CI #1079 PHP 8.2/8.4 masing-masing 162 tests / 881 assertions — Pass; TC-OBJ-123 Pass.

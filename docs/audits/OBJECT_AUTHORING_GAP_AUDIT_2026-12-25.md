@@ -20,7 +20,7 @@
 | Document Library | 2 Step | CRUD judul/deskripsi/URL; safe URL renderer dan accessible link label | Tipe/ukuran/file metadata dan upload menunggu Media Library contract; tidak ada upload paralel. |
 | Video/Video Gallery | 2 Step | CRUD judul/deskripsi/provider/URL; provider enum YouTube/Google Drive/external; validator dan renderer host allowlist; accessible link labels | Renderer masih link-only tanpa player; thumbnail/metadata contract belum ditentukan; provider playback/browser acceptance belum dilakukan. |
 | Pengumuman | 2 Step | CRUD judul/isi/tanggal opsional/URL; renderer `<time>` dan accessible link label | Status/publishing lifecycle per item belum disepakati; automatic scheduling tidak termasuk. |
-| Testimoni/Ulasan | 2 Step | CRUD atribusi/isi; status Ditampilkan/Disembunyikan; renderer mengecualikan hidden | Kebijakan consent/identitas dan audit moderasi tetap perlu dipastikan sebelum acceptance publik. |
+| Testimoni/Ulasan | 2 Step | CRUD atribusi/isi; foto opsional dengan safe URL; status Ditampilkan/Disembunyikan; renderer mengecualikan hidden dan menampilkan foto aman | Consent identitas/foto/isi, hak penggunaan foto, serta audit moderasi tetap perlu dipastikan sebelum acceptance publik. |
 | Card Collection | 2 Step | CRUD judul/deskripsi/gambar URL/URL tujuan; image/text link; accessible label berbasis judul | Layout/tampilan koleksi belum memiliki enum/aturan; referensi Media Library belum terintegrasi. |
 
 ## 2. Kontrak lintas Object
@@ -386,3 +386,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - CSS public page memastikan embed provider memakai rasio 16:9 dan iframe fluid; thumbnail responsif terhadap lebar kontainer.
 - TC-OBJ-122 lulus CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions.
 - Browser acceptance tetap belum dilakukan.
+
+
+### Testimoni — foto opsional (26 Desember 2026)
+
+- **Implemented:** field `image_url` opsional pada workspace, safe URL validation, lazy-loaded rendering dengan alt berbasis atribusi.
+- **Implemented:** renderer tetap menyembunyikan item hidden; legacy items tanpa foto tetap didukung.
+- **Automated evidence:** TC-OBJ-123 lulus CI #1079 PHP 8.2/8.4 (162 tests / 881 assertions).
+- **Still open:** consent dan hak penggunaan foto harus diverifikasi oleh pengelola; browser/responsive acceptance dan audit moderasi belum dibuktikan.

@@ -1465,3 +1465,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Public page memberi rasio 16:9 responsif pada wrapper embed provider; iframe mengisi wrapper tanpa border.
 - Thumbnail dan gambar item dibatasi lebar kontainer, tinggi otomatis, dan sudut membulat.
 - CI #1076 PHP 8.2/8.4 masing-masing 159 tests / 873 assertions — Pass. TC-OBJ-122 Pass.
+
+
+## 2026-12-26 — Testimoni optional photo
+
+- Workspace Testimoni kini menyediakan URL foto opsional; nama/atribusi tetap opsional.
+- Panduan consent diperluas untuk mencakup identitas, foto, dan isi sebelum item ditampilkan.
+- Validator menerapkan safe URL check pada foto; renderer menggunakan lazy-loaded image dengan alt berdasarkan atribusi. Item hidden tetap tidak dirender.
+- TC-OBJ-123 Pass; CI #1079 PHP 8.2/8.4 masing-masing 162 tests / 881 assertions — Pass.
+- CI #1078 sempat gagal pada satu contract assertion yang masih mencari teks panduan consent lama; assertion diselaraskan dan CI #1079 lulus.
