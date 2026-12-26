@@ -166,6 +166,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testVideoGalleryRendererRechecksProviderHostsForLegacyConfig(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'YouTube palsu', 'provider' => 'youtube', 'video_url' => 'https://attacker.example/video'],
+                    ['title' => 'Drive palsu', 'provider' => 'google_drive', 'video_url' => 'https://attacker.example/file'],
+                    ['title' => 'Provider tidak dikenal', 'provider' => 'other', 'video_url' => 'https://attacker.example/other'],
+                    ['title' => 'YouTube valid', 'provider' => 'youtube', 'video_url' => 'https://youtu.be/valid123'],
+                    ['title' => 'Tautan eksternal', 'provider' => 'external', 'video_url' => 'https://media.example.test/video.mp4'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringNotContainsString('attacker.example', $html);
+        $this->assertStringContainsString('href="https://youtu.be/valid123"', $html);
+        $this->assertStringContainsString('href="https://media.example.test/video.mp4"', $html);
+        $this->assertStringContainsString('YouTube valid', $html);
+    }
+
     public function testGoogleDriveAlbumRendererRejectsNonDriveLegacyFolderAndViewerUrls(): void
     {
         $html = $this->renderer->render([

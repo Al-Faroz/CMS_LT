@@ -243,7 +243,12 @@ class PublicObjectRenderer
                     }
                     $label = trim((string) ($item['title'] ?? $item['label'] ?? $item['name'] ?? ''));
                     $body = trim((string) ($item['description'] ?? $item['text'] ?? $item['content'] ?? ''));
-                    $url = $this->safeUrl((string) ($item['url'] ?? $item['video_url'] ?? ''));
+                    $rawUrl = (string) ($item['url'] ?? $item['video_url'] ?? '');
+                    $providerValue = $item['provider'] ?? 'external';
+                    $provider = is_string($providerValue) ? strtolower(trim($providerValue)) : '';
+                    $url = $type === 'video_gallery'
+                        ? $this->videoGalleryUrl($rawUrl, $provider)
+                        : $this->safeUrl($rawUrl);
                     $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
                     if ($label === '' && $body === '' && $url === '' && $image === '') continue;
                     $html .= '<article class="object-item">';
@@ -257,8 +262,6 @@ class PublicObjectRenderer
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
                     if ($url !== '') {
-                        $providerValue = $item['provider'] ?? 'external';
-                        $provider = is_string($providerValue) ? strtolower($providerValue) : 'external';
                         $linkLabel = $type === 'video_gallery'
                             ? match ($provider) {
                                 'youtube' => 'Buka video YouTube',
@@ -298,6 +301,21 @@ class PublicObjectRenderer
 
         $html .= '</section>';
         return $html;
+    }
+
+    private function videoGalleryUrl(string $url, string $provider): string
+    {
+        if ($provider === 'google_drive') return $this->googleDriveUrl($url);
+
+        $safeUrl = $this->safeUrl($url);
+        if ($safeUrl === '' || $provider === 'external') return $safeUrl;
+        if ($provider !== 'youtube' || str_starts_with($safeUrl, '/')) return '';
+
+        $host = strtolower((string) parse_url($safeUrl, PHP_URL_HOST));
+        return in_array($host, [
+            'youtube.com', 'www.youtube.com', 'm.youtube.com',
+            'youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com',
+        ], true) ? $safeUrl : '';
     }
 
     private function googleDriveUrl(string $url): string
