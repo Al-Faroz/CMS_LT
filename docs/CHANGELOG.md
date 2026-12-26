@@ -989,3 +989,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer membungkus foto dengan tautan ke viewer pada tab baru dan `rel="noopener noreferrer"`. Konfigurasi lama tanpa viewer URL tetap membuka URL gambar.
 - Tidak menambah API atau sinkronisasi folder Drive.
 - TC-OBJ-091 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #955: Google Drive Album Viewer link
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions — Pass**.
+- TC-OBJ-091 Pass untuk host allowlist, workspace field, dan renderer tab baru.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907514271.
+- CI #953/#954 sempat gagal karena assertion lama pada ExternalCollectionsWorkspaceContractTest masih mengharapkan keterangan dan field album sebelum penambahan viewer URL. Assertion diselaraskan pada commit `caf3980`; #955 lulus.

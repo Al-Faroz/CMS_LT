@@ -289,3 +289,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Item foto menyediakan `viewer_url` opsional yang hanya menerima host Google Drive; `image_url` tetap menjadi sumber gambar.
 - Renderer membuka viewer pada tab baru dengan `noopener noreferrer`. Konfigurasi legacy tanpa viewer URL fallback ke image URL.
 - Ini memenuhi navigasi viewer berbasis URL, bukan integrasi API atau sinkronisasi folder. TC-OBJ-091 menguji validator, workspace, dan renderer. CI menunggu.
+
+
+### Evidence — TC-OBJ-091 Google Drive Album Viewer link
+
+- CI #955 PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions — Pass**.
+- Automated viewer-link contract Pass; verifikasi browser dengan akun/berkas Drive nyata tetap terbuka.

@@ -1107,3 +1107,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Setiap foto dapat memiliki URL Google Drive Viewer terpisah yang divalidasi; klik foto membuka viewer pada tab baru.
 - Konfigurasi legacy tetap dapat membuka URL gambar. Sinkronisasi folder/API Drive belum tersedia.
 - TC-OBJ-091 ditambahkan; CI pascaperubahan menunggu.
+
+
+### Evidence — Google Drive Album Viewer link
+
+- TC-OBJ-091 Pass pada CI #955: PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions**.
+- Uji browser Google Drive nyata tetap diperlukan; automated test hanya membuktikan URL validation dan markup link.

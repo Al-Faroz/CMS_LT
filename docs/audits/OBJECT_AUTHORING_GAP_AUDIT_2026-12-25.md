@@ -129,3 +129,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - URL Viewer per foto tersedia dan divalidasi host Google Drive; klik foto membuka URL tersebut pada tab baru dengan rel aman.
 - URL gambar tetap sumber tampilan. Legacy fallback tersedia. API/sinkronisasi folder tidak diklaim.
 - TC-OBJ-091 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-091 lulus pada CI #955: PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**. Uji viewer terhadap file Google Drive nyata belum dilakukan.
