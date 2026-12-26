@@ -268,3 +268,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #945 PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
 - Automated empty-state renderer contracts Pass; browser verification tetap diperlukan.
+
+
+### Tahap 2 — Testimoni: Ditampilkan/Disembunyikan
+
+- Item Testimoni memiliki enum visibility `visible`/`hidden`; validator memeriksa tipe dan enum.
+- Renderer menekan item hidden; legacy tanpa visibility tetap visible agar kompatibel dengan data yang sebelumnya telah dipublikasikan.
+- UI menyertakan pengingat izin publikasi. Tidak ditambahkan form publik atau workflow moderasi berjenjang.
+- TC-OBJ-090 menguji validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.

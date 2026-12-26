@@ -1586,3 +1586,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
 - TC-OBJ-089 Pass untuk empty state renderer 13 tipe Object.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906775480.
+
+
+## 2026-12-26 — Testimoni: kontrol visibilitas
+
+- Menambahkan status Ditampilkan/Disembunyikan pada item Testimoni.
+- Item tersembunyi tidak dirender; legacy tanpa status tetap tampil. Validasi server menolak enum dan tipe yang tidak valid.
+- UI mengingatkan verifikasi izin publikasi. TC-OBJ-090 ditambahkan; CI menunggu.

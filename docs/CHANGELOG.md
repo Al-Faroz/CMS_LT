@@ -963,3 +963,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass**.
 - TC-OBJ-089 Pass untuk 13 tipe Object; FAQ tetap dikunci oleh TC-OBJ-087.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51906775480.
+
+
+## 2026-12-26 — Testimoni: status Ditampilkan/Disembunyikan
+
+- Workspace Testimoni menyediakan status publikasi Ditampilkan/Disembunyikan.
+- Validator server-side menerima enum tersebut dan menolak nilai tak dikenal/malformed.
+- Renderer publik tidak merender item Disembunyikan. Konfigurasi lama tanpa status tetap Ditampilkan untuk menjaga perilaku konten yang sebelumnya sudah publik.
+- UI mengingatkan pengelola memastikan izin publikasi identitas dan isi. Tidak ada form publik atau workflow moderasi berjenjang.
+- TC-OBJ-090 ditambahkan; CI PHP 8.2/8.4 menunggu.

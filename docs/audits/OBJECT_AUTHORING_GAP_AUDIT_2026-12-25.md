@@ -112,3 +112,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-089 lulus pada CI #945: PHP 8.2/8.4 masing-masing **122 tests / 720 assertions — Pass** untuk 13 tipe Object.
+
+
+### Testimoni visibility — 26 Desember 2026
+
+- Status Ditampilkan/Disembunyikan tersedia per item; renderer tidak mempublikasikan item hidden.
+- Legacy tanpa status tetap visible untuk menjaga kompatibilitas. UI memberi pengingat izin publikasi.
+- TC-OBJ-090 ditambahkan; CI/browser acceptance menunggu.

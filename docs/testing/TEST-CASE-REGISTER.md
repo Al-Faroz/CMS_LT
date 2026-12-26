@@ -369,3 +369,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-089 | FR-070, TH-05 | Public Object Renderer | Semua 13 jenis Object yang memiliki konten/aksi menampilkan empty state yang jujur ketika tidak ada konten valid untuk dirender; tidak menghasilkan section kosong | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-089:** `PublicObjectRendererTest::testPublicRendererShowsHonestEmptyStatesForEmptyObjectTypes` menguji empty state untuk CTA Button, Datatable, Grafik, Statistik, Kalender, Album Foto, Embed Internal, Embed HTML, Document Library, Video Gallery, Pengumuman, Testimoni, dan Card Collection. FAQ memiliki regression test terpisah TC-OBJ-087. CI #945 PHP 8.2 dan PHP 8.4 masing-masing **122 tests / 720 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51906775480).
+
+
+| TC-OBJ-090 | FR-070, TH-05 | Testimoni | Pengelola dapat memilih Ditampilkan/Disembunyikan; validator menolak status tak dikenal dan nilai malformed; renderer menyembunyikan item Disembunyikan; konfigurasi lama tanpa status tetap Ditampilkan untuk kompatibilitas | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-090:** `ObjectConfigValidatorTest::testTestimonialValidatesVisibilityAndDefaultsLegacyItemsToVisible`, `DatatableWorkspaceContractTest::testTestimonialWorkspaceExposesVisibilityControlAndConsentReminder`, dan `PublicObjectRendererTest::testTestimonialRendererSuppressesHiddenItemsAndKeepsLegacyVisible` ditambahkan. CI PHP 8.2/8.4 menunggu.
