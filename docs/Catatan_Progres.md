@@ -1959,3 +1959,12 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.
 - TC-OBJ-116 Pass.
+
+
+## 2026-12-26 — Verifikasi PHPUnit lokal pemilik setelah fast-forward
+
+- Pemilik melakukan `git pull --ff-only` dan berhasil fast-forward dari `8fc95be` ke `a06555a`.
+- PHPUnit lokal: PHP 8.2.12 / PHPUnit 10.5.67, **151 tests / 847 assertions — OK**, durasi 0,873 detik.
+- CI #1054 pada PHP 8.2 dan PHP 8.4 mencatat **151 tests / 846 assertions — Pass**.
+- Jumlah test konsisten; terdapat selisih satu assertion antara laporan lokal pemilik dan CI. Kedua eksekusi lulus, tetapi selisih assertion dicatat untuk ditelusuri sebelum dianggap identik sepenuhnya.
+- Ini bukti unit test lokal pada lingkungan pemilik; bukan bukti browser/E2E, MariaDB integration, atau acceptance operasional.
