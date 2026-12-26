@@ -1498,3 +1498,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Hanya item visible yang dirender; wrapper kosong tetap menghasilkan empty state yang jujur.
 - TC-OBJ-126 Pass; CI #1087 PHP 8.2/8.4 masing-masing 168 tests / 902 assertions — Pass.
 - Implementasi menggunakan native browser scrolling; belum mengklaim Swiper.js atau kontrol carousel khusus.
+
+
+## 2026-12-26 — Google Drive Album responsive photo grid
+
+- Foto manual Google Drive Album kini disajikan dalam responsive grid dengan kolom adaptif, gambar rasio 4:3/object-fit cover, caption, dan tautan viewer.
+- Empty state tetap muncul ketika tidak ada foto valid; tautan folder Drive tetap tersedia secara terpisah.
+- TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions — Pass.
+- Integrasi folder sync/API Google Drive belum dibuat dan tidak diklaim selesai.

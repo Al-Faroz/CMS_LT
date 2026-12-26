@@ -2066,3 +2066,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menambahkan horizontal scroller responsif untuk testimoni yang visible, dapat difokuskan keyboard, memakai scroll snap, dan menghormati prefers-reduced-motion.
 - Empty state tetap muncul jika tidak ada testimoni visible.
 - TC-OBJ-126 Pass; CI #1087 PHP 8.2/8.4 masing-masing 168 tests / 902 assertions — Pass.
+
+
+## 2026-12-26 — Google Drive Album responsive public UI
+
+- Foto manual album kini menggunakan responsive grid dan rasio thumbnail 4:3, dengan caption serta link viewer tetap dipertahankan.
+- TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions — Pass.
+- Folder synchronization/API Google Drive masih belum tersedia.

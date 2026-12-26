@@ -721,3 +721,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Item hidden tetap tidak ditampilkan; empty state tetap tampil ketika daftar visible kosong.
 - TC-OBJ-126 lulus CI #1087 PHP 8.2/8.4: masing-masing 168 tests / 902 assertions.
 - Browser visual acceptance dan keputusan dependency Swiper.js tetap terbuka.
+
+
+### Tahap 2 — Google Drive Album: responsive manual photo grid
+
+- Public renderer menampilkan foto manual dalam responsive grid dengan crop 4:3, caption, dan tautan viewer.
+- Tautan folder tetap terpisah; tidak ada klaim sinkronisasi otomatis.
+- TC-OBJ-127 lulus CI #1089 PHP 8.2/8.4: masing-masing 169 tests / 906 assertions.
+- Google Drive API/folder synchronization dan browser acceptance masih terbuka.

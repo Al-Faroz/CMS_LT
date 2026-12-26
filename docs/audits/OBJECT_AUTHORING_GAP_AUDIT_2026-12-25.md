@@ -416,3 +416,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Regression:** item hidden tidak dirender; empty state tetap muncul jika tidak ada item visible.
 - **Evidence:** TC-OBJ-126 lulus CI #1087 PHP 8.2/8.4 (168 tests / 902 assertions).
 - **Still open:** browser/responsive acceptance aktual; apakah native scrolling memenuhi kebutuhan atau perlu Swiper.js.
+
+
+### Google Drive Album responsive grid — 26 Desember 2026
+
+- **Implemented:** responsive grid untuk foto manual, thumbnail 4:3, caption, dan viewer link.
+- **Regression:** empty state tetap muncul jika tidak ada foto valid; TC-OBJ-127 lulus CI #1089 PHP 8.2/8.4 (169 tests / 906 assertions).
+- **Still open:** folder sync/API Google Drive dan browser visual acceptance.

@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **188** skenario unik.
-- **100 Pass** pada level unit/contract dengan evidence CI.
+- Total: **189** skenario unik.
+- **101 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1543,3 +1543,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Empty state tetap dipertahankan saat tidak ada item visible.
 - TC-OBJ-126 Pass; CI #1087 PHP 8.2/8.4 masing-masing 168 tests / 902 assertions.
 - Browser visual acceptance dan keputusan apakah Swiper.js tetap diperlukan belum ditutup.
+
+
+### Google Drive Album — responsive photo grid (26 Desember 2026)
+
+- Foto manual ditampilkan dalam responsive grid dengan kolom adaptif dan thumbnail rasio 4:3; caption dan tautan viewer tetap tersedia.
+- Empty state untuk foto kosong/tidak valid tetap dipertahankan.
+- TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions.
+- Sinkronisasi folder/API Google Drive dan browser visual acceptance masih terbuka.

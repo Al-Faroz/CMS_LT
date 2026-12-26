@@ -560,3 +560,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-126 | FR-070, TH-05 | Testimoni | Public renderer menampilkan testimoni visible dalam horizontal scroller responsif yang dapat difokuskan keyboard, dengan scroll snap dan reduced-motion fallback; empty state tetap tampil | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-126:** CI #1087 PHP 8.2/8.4 masing-masing **168 tests / 902 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51926809699).
+
+
+| TC-OBJ-127 | FR-070, TH-05 | Google Drive Album | Foto manual ditampilkan dalam responsive grid dengan crop 4:3, caption dan tautan viewer; empty state tetap tampil jika tidak ada foto valid | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-127:** CI #1089 PHP 8.2/8.4 masing-masing **169 tests / 906 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51927141112).
