@@ -496,3 +496,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Validator memeriksa host provider hanya terhadap nilai scalar video_url; malformed non-scalar tetap menghasilkan validation error tanpa warning.
 - TC-OBJ-106 ditambahkan; CI menunggu.
+
+
+### Evidence — TC-OBJ-106 Video Gallery malformed legacy URL guard
+
+- CI #1013 PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 816 assertions — Pass**.

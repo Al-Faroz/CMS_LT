@@ -287,3 +287,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Non-scalar video_url tidak lagi dipaksa menjadi string setelah itemUrl menghasilkan error.
 - TC-OBJ-106 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-106 lulus pada CI #1013: PHP 8.2/8.4 masing-masing **141 tests / 816 assertions — Pass**.

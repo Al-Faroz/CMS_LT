@@ -454,6 +454,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-105:** `PublicObjectRendererTest::testCollectionRenderersRejectUnsafeLegacyLinkSchemes` lulus pada CI #1005 PHP 8.2/8.4 masing-masing **141 tests / 814 assertions** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51912310472).
 
 
-| TC-OBJ-106 | FR-070, TH-05 | Video Gallery | URL video legacy non-scalar ditolak tanpa warning konversi array; error field video_url tetap spesifik | Unit/Contract | P1 | Not Run |
+| TC-OBJ-106 | FR-070, TH-05 | Video Gallery | URL video legacy non-scalar ditolak tanpa warning konversi array; error field video_url tetap spesifik | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-106:** `ObjectConfigValidatorTest::testVideoGalleryValidatesProviderAllowlistAndProviderHosts` diperluas dengan video_url array; CI PHP 8.2/8.4 menunggu.

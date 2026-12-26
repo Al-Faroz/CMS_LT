@@ -1235,3 +1235,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator tidak lagi memaksa nilai video_url non-scalar menjadi string saat pemeriksaan provider.
 - itemUrl tetap menghasilkan error field yang spesifik; nilai array legacy tidak memicu konversi string.
 - TC-OBJ-106 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1013: Video Gallery malformed legacy URL guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 816 assertions — Pass**.
+- TC-OBJ-106 Pass; video_url array ditolak tanpa konversi string.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913072456.
