@@ -1348,3 +1348,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - TC-OBJ-075 tercakup dalam regression contract.
 - Hasil PHPUnit lokal pemilik sebelum Unit 1.3: PHP 8.2.12, 89 tests / 514 assertions — Pass.
 - MariaDB integration untuk kegagalan commit/rollback serta browser acceptance belum dilakukan.
+### Tahap 1.4 — Pemeriksaan awal transaksi Object (26 Desember 2026)
+
+- Pemeriksaan hasil `transBegin()` ditambahkan pada enam operasi mutasi: Create, Update, perubahan status, Trash, Restore, dan Purge.
+- Kegagalan memulai transaksi menghentikan operasi sebelum query mutasi maupun Audit Event dijalankan.
+- Regression contract `testEveryObjectWriteChecksTransactionBeginResult` ditambahkan.
+- Pemilik menjalankan PHPUnit lokal setelah menarik Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. Angka ini adalah baseline sebelum regression test Unit 1.4.
+- CI pascaperubahan Unit 1.4 masih menunggu. Uji failure injection MariaDB belum dilakukan.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
