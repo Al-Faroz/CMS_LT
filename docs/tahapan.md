@@ -341,3 +341,15 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Save konfigurasi mensyaratkan Object belum dihapus lunak.
 - [x] PHPUnit dan CI PHP 8.2/8.4 — CI #758 Pass (85 tests / 488 assertions per runtime).
 - [ ] Browser/MariaDB acceptance Draft → Aktif → Nonaktif → Trash → Restore dan stale request.
+
+
+### Tahap 7B.2 — Atomic Create dan Audit Object
+
+**Status:** Source dan regression contract ditambahkan; PHPUnit/CI pascaperubahan menunggu.
+
+- [x] Create Object Instance dan `object.created` berada dalam satu transaksi.
+- [x] AuditLogger menyediakan mode fail-closed untuk pemanggil transaksional.
+- [x] Seluruh enam event mutasi Object menggunakan mode audit ketat.
+- [x] Purge memeriksa hasil delete dan affectedRows serta rollback saat audit gagal.
+- [ ] PHPUnit lokal/CI pascaperubahan.
+- [ ] Uji kegagalan audit dan transaksi nyata pada MariaDB.
