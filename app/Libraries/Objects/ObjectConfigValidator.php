@@ -206,7 +206,8 @@ class ObjectConfigValidator
 
             case 'calendar':
                 $this->text($config, 'timezone', 'Zona waktu', 80, $errors);
-                $timezone = trim((string) ($config['timezone'] ?? ''));
+                $timezoneValue = $config['timezone'] ?? '';
+                $timezone = is_scalar($timezoneValue) ? trim((string) $timezoneValue) : '';
                 if ($timezone !== '' && ! in_array($timezone, \DateTimeZone::listIdentifiers(), true) && $timezone !== 'UTC') {
                     $errors['timezone'] = 'Zona waktu harus menggunakan identifier IANA yang valid.';
                 }
@@ -217,14 +218,22 @@ class ObjectConfigValidator
                         $errors["items.$i"] = 'Agenda harus berupa object.';
                         continue;
                     }
-                    $date = trim((string) ($item['date'] ?? $item['start'] ?? ''));
-                    $title = trim((string) ($item['title'] ?? $item['label'] ?? ''));
-                    if ($date !== '' && ! $this->validDate($date)) {
+                    $dateValue = $item['date'] ?? $item['start'] ?? '';
+                    $date = is_scalar($dateValue) ? trim((string) $dateValue) : '';
+                    $titleValue = $item['title'] ?? $item['label'] ?? '';
+                    $title = is_scalar($titleValue) ? trim((string) $titleValue) : '';
+                    if (! is_scalar($dateValue)) {
+                        $errors["items.$i.date"] = 'Tanggal agenda harus berupa teks.';
+                    } elseif ($date !== '' && ! $this->validDate($date)) {
                         $errors["items.$i.date"] = 'Tanggal agenda tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
                     } elseif ($requireComplete && $date === '') {
                         $errors["items.$i.date"] = 'Tanggal agenda wajib diisi.';
                     }
-                    $end = trim((string) ($item['end'] ?? ''));
+                    $endValue = $item['end'] ?? '';
+                    $end = is_scalar($endValue) ? trim((string) $endValue) : '';
+                    if (! is_scalar($endValue)) {
+                        $errors["items.$i.end"] = 'Tanggal/waktu selesai harus berupa teks.';
+                    }
                     if ($end !== '' && ! $this->validDate($end)) {
                         $errors["items.$i.end"] = 'Tanggal/waktu selesai tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
                     } elseif ($date !== '' && $end !== '' && $this->validDate($date) && $this->validDate($end)) {

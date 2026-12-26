@@ -332,6 +332,24 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('timezone', $invalid['errors']);
     }
 
+    public function testCalendarRejectsMalformedLegacyScalarFieldsWithoutStringConversionWarnings(): void
+    {
+        $result = $this->validator->validate('calendar', [
+            'timezone' => ['Asia/Jakarta'],
+            'items' => [[
+                'date' => ['2026-12-25'],
+                'end' => ['2026-12-25T10:00:00+07:00'],
+                'title' => ['Agenda'],
+            ]],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('timezone', $result['errors']);
+        $this->assertArrayHasKey('items.0.date', $result['errors']);
+        $this->assertArrayHasKey('items.0.end', $result['errors']);
+        $this->assertArrayHasKey('items.0.title', $result['errors']);
+    }
+
     public function testCalendarRejectsInvalidClockAndTimezoneOffsetValues(): void
     {
         foreach ([
