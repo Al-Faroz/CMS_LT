@@ -1377,3 +1377,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #815 pada PHP 8.2 dan PHP 8.4: masing-masing **95 tests / 538 assertions — Pass**.
 - TC-OBJ-078 Pass untuk automated source/contract coverage.
 - Belum mengklaim HTTP authorization integration atau browser acceptance.
+
+## 2026-12-26 — Unit 1.6 lokal dan Unit 1.7
+
+- Pemilik mengonfirmasi PHPUnit lokal setelah Unit 1.6: PHP 8.2.12 / PHPUnit 10.5.67, **95 tests / 539 assertions — OK**.
+- CI #815 tetap tercatat **95 tests / 538 assertions** pada masing-masing runtime PHP 8.2/8.4; selisih satu assertion lokal tidak mengubah hasil pass.
+- Unit 1.7 menambahkan `ObjectInputPreservationContractTest` untuk 14 redirect balik pada `Objects::save()` dan pemulihan config JSON, identitas Object, serta workspace step di form.
+- TC-OBJ-079 masih Not Run sampai PHPUnit/CI pascaperubahan tersedia. Browser verification belum dilakukan.
