@@ -312,7 +312,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
             ]),
         ]);
 
-        $this->assertStringContainsString('<a href="/layanan" aria-label="Buka: Layanan">', $html);
+        $this->assertSame(2, substr_count($html, 'aria-label="Buka kartu: Layanan"'));
         $this->assertStringContainsString('src="https://cdn.example.test/layanan.jpg"', $html);
         $this->assertStringContainsString('alt="Layanan"', $html);
         $this->assertStringContainsString('href="/layanan"', $html);
