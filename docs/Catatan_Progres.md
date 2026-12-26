@@ -1821,3 +1821,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Tree main tidak memiliki Media module/Storage Adapter/Media routes, Embed HTML Bridge, maupun Vite/package scaffold.
 - Folder migration hanya .gitkeep. Ini menegaskan blocker kontrak Media dan deployment untuk Document Library upload, Embed Internal, serta Embed HTML isolated origin.
+
+
+## 2026-12-26 — Video Gallery malformed URL validation
+
+- Guard scalar ditambahkan setelah URL validation agar malformed legacy video_url tidak memicu warning konversi array.
+- TC-OBJ-106 ditambahkan; CI menunggu.

@@ -1228,3 +1228,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Repository tree tidak memuat Media module, Storage Adapter, Media routes, Embed HTML Bridge, atau frontend build scaffold.
 - Tidak ada migration Media. Upload tidak dibuat sebelum kontrak storage, metadata, permission, serving, retention, dan approval ditetapkan.
+
+
+## 2026-12-26 — Video Gallery malformed legacy URL guard
+
+- Validator tidak lagi memaksa nilai video_url non-scalar menjadi string saat pemeriksaan provider.
+- itemUrl tetap menghasilkan error field yang spesifik; nilai array legacy tidak memicu konversi string.
+- TC-OBJ-106 ditambahkan; CI menunggu.

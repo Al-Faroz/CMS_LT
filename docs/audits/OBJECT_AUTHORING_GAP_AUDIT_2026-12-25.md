@@ -281,3 +281,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - app/Database/Migrations hanya berisi .gitkeep; tidak ada migration Media yang dapat dijadikan kontrak aktif.
 - Implikasi: Document Library upload dan Embed Internal HTML file belum dapat dibangun secara aman di atas abstraksi Media yang tersedia; jangan membuat upload paralel atau menebak schema/storage policy. Embed HTML isolated-origin Bridge juga belum dapat diselesaikan hanya dengan sanitizer inline.
 - Ini adalah inventory source tree, bukan bukti runtime/deployment; keputusan Storage Adapter, metadata, ACL, serving, cleanup, dan isolated origin tetap memerlukan kontrak arsitektur serta persetujuan yang sesuai.
+
+
+### Video Gallery malformed legacy URL guard — 26 Desember 2026
+
+- Non-scalar video_url tidak lagi dipaksa menjadi string setelah itemUrl menghasilkan error.
+- TC-OBJ-106 ditambahkan; CI/browser acceptance menunggu.

@@ -490,3 +490,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Migration folder hanya .gitkeep; tidak ada schema Media yang boleh diasumsikan.
 - Document Library upload dan Embed Internal HTML-file handling tetap blocked sampai kontrak Storage Adapter, DB metadata/ACL, safe delivery, retention/cleanup, serta approval tersedia.
 - Embed HTML isolated-origin Bridge/sandbox/CSP juga memerlukan deployment/origin contract. Sanitizer tests tidak memenuhi syarat isolasi.
+
+
+### Tahap 2 — Video Gallery malformed legacy URL guard
+
+- Validator memeriksa host provider hanya terhadap nilai scalar video_url; malformed non-scalar tetap menghasilkan validation error tanpa warning.
+- TC-OBJ-106 ditambahkan; CI menunggu.
