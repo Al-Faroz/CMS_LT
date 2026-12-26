@@ -510,6 +510,32 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.viewer_url', $result['errors']);
     }
 
+    public function testVideoGalleryValidatesOptionalThumbnailUrl(): void
+    {
+        $valid = $this->validator->validate('video_gallery', [
+            'items' => [[
+                'title' => 'Video profil',
+                'provider' => 'youtube',
+                'video_url' => 'https://youtu.be/dQw4w9WgXcQ',
+                'image_url' => 'https://cdn.example.test/video-thumbnail.jpg',
+            ]],
+        ], true);
+
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalid = $this->validator->validate('video_gallery', [
+            'items' => [[
+                'title' => 'Video profil',
+                'provider' => 'youtube',
+                'video_url' => 'https://youtu.be/dQw4w9WgXcQ',
+                'image_url' => 'javascript:alert(1)',
+            ]],
+        ], true);
+
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('items.0.image_url', $invalid['errors']);
+    }
+
     public function testVideoGalleryValidatesProviderAllowlistAndProviderHosts(): void
     {
         foreach ([

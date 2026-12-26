@@ -359,6 +359,7 @@ class ObjectConfigValidator
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Judul video', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Keterangan video', 2000, $errors);
+                    $this->itemUrl($item, 'image_url', "items.$i.image_url", 'Thumbnail video', $errors);
                     $this->itemUrl($item, 'video_url', "items.$i.video_url", 'URL video', $errors, $requireComplete);
                     $providerValue = $item['provider'] ?? 'external';
                     if (! is_string($providerValue)) {

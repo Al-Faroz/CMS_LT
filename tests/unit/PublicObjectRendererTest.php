@@ -547,6 +547,29 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testVideoGalleryRendersOptionalSafeThumbnail(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [[
+                    'title' => 'Video profil',
+                    'provider' => 'youtube',
+                    'video_url' => 'https://youtu.be/dQw4w9WgXcQ',
+                    'image_url' => 'https://cdn.example.test/video-thumbnail.jpg',
+                ], [
+                    'title' => 'Thumbnail tidak aman',
+                    'provider' => 'external',
+                    'video_url' => 'https://media.example.test/video.mp4',
+                    'image_url' => 'javascript:alert(1)',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<img loading="lazy" src="https://cdn.example.test/video-thumbnail.jpg" alt="Video profil">', $html);
+        $this->assertStringNotContainsString('javascript:alert(1)', $html);
+    }
+
     public function testVideoGalleryEmbedsAllowlistedYoutubeAndGoogleDriveVideos(): void
     {
         $html = $this->renderer->render([
