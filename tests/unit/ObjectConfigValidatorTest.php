@@ -239,6 +239,18 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('series.0.data.1', $result['errors']);
     }
 
+    public function testChartRejectsNonFiniteNumericValues(): void
+    {
+        foreach ([INF, -INF, NAN, '1e9999'] as $value) {
+            $result = $this->validator->validate('chart', [
+                'labels' => ['A'],
+                'series' => [['name' => 'Seri', 'data' => [$value]]],
+            ]);
+            $this->assertFalse($result['valid']);
+            $this->assertArrayHasKey('series.0.data.0', $result['errors']);
+        }
+    }
+
     public function testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar(): void
     {
         foreach (['bar', 'line', 'pie', 'doughnut'] as $type) {

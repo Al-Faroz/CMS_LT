@@ -175,8 +175,8 @@ class ObjectConfigValidator
                         continue;
                     }
                     foreach ($values as $j => $value) {
-                        if (! is_numeric($value)) {
-                            $errors["series.$i.data.$j"] = 'Nilai grafik harus berupa angka.';
+                        if (! is_numeric($value) || ! is_finite((float) $value)) {
+                            $errors["series.$i.data.$j"] = 'Nilai grafik harus berupa angka finite yang valid.';
                         }
                     }
                     if ($labels !== [] && count($values) !== count($labels)) {
