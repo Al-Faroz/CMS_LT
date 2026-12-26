@@ -322,7 +322,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Embed HTML malformed content guard — 26 Desember 2026
 
 - Konten HTML non-scalar menghasilkan validation error sebelum sanitasi.
-- TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.
+- TC-OBJ-110 lulus pada CI #1026 (PHP 8.2/8.4: 145 tests / 828 assertions).
 
 
 ### Chart / Announcement malformed scalar guard — 26 Desember 2026
@@ -331,7 +331,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.
 
 
-- TC-OBJ-107–110 lulus pada CI #1016/#1019/#1027/#1026 (PHP 8.2/8.4); TC-OBJ-111 menunggu CI #1028.
+- TC-OBJ-107–110 lulus pada CI #1016/#1019/#1027/#1026 (PHP 8.2/8.4); TC-OBJ-111 Pass pada CI #1028.
 
 
 - TC-OBJ-111 lulus pada CI #1028: PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass**.
@@ -340,7 +340,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Datatable malformed legacy column scalar guard — 26 Desember 2026
 
 - Normalisasi kolom legacy tidak lagi meng-cast array/object menjadi string; key fallback deterministik dipertahankan dan type malformed ditolak.
-- TC-OBJ-112 ditambahkan; CI/browser acceptance menunggu.
+- TC-OBJ-112 lulus pada CI #1033 (PHP 8.2/8.4: 147 tests / 837 assertions).
 
 
 - TC-OBJ-112 lulus pada CI #1033: PHP 8.2/8.4 masing-masing **147 tests / 837 assertions — Pass**. CI #1031/#1032 gagal akibat label array belum ternormalisasi; diperbaiki sebelum #1033.

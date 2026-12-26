@@ -1353,7 +1353,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Embed HTML — malformed content validation
 
 - Field html non-scalar ditolak sebelum sanitasi/pemeriksaan konten; tidak dikonversi menjadi string.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-110 Pass pada CI #1026.
 
 
 ### Grafik dan Pengumuman — malformed legacy scalar validation
@@ -1376,7 +1376,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Datatable — malformed legacy column scalar validation
 
 - Kolom legacy dengan key/label/type non-scalar tidak memicu warning konversi; key fallback tetap stabil, label/type ditolak secara validasi.
-- TC-OBJ-112 ditambahkan; CI menunggu.
+- TC-OBJ-112 Pass pada CI #1033 (147 tests / 837 assertions).
 
 
 ### Evidence — TC-OBJ-112 Datatable malformed legacy column scalar guard

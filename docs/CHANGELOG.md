@@ -1288,7 +1288,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-26 — Embed HTML malformed content guard
 
 - Validator kini memeriksa tipe konten HTML sebelum konversi dan sanitasi; array/object ditolak dengan pesan validasi.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-110 Pass pada CI #1026.
 
 
 ## 2026-12-26 — Chart / Announcement malformed scalar validation
@@ -1301,7 +1301,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 ## 2026-12-26 — Chart / Announcement malformed scalar guard
 
 - TC-OBJ-111 ditambahkan untuk menolak chart_type, series.name, dan announcement.date non-scalar.
-- CI #1027 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** untuk perubahan validator Embed Internal sebelumnya; perubahan TC-OBJ-111 menunggu CI #1028.
+- CI #1027 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** untuk perubahan validator Embed Internal sebelumnya; perubahan TC-OBJ-111 Pass pada CI #1028.
 
 
 ## 2026-12-26 — Embed HTML malformed content guard CI
@@ -1321,7 +1321,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Normalisasi kolom legacy memeriksa scalar sebelum konversi label/key/type.
 - Key stabil tetap dibuat dari fallback index; label malformed menghasilkan error wajib, type malformed menghasilkan enum error tanpa warning.
-- TC-OBJ-112 ditambahkan; CI menunggu.
+- TC-OBJ-112 Pass pada CI #1033 (147 tests / 837 assertions).
 
 
 ## 2026-12-26 — CI #1033: Datatable malformed legacy column scalar guard

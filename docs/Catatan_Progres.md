@@ -1874,7 +1874,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-26 — Embed HTML malformed content validation
 
 - Non-scalar HTML content ditolak sebelum panjang konten dan pemeriksaan isi dijalankan.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-110 Pass pada CI #1026.
 
 
 ## 2026-12-26 — Chart and Announcement malformed fields
@@ -1886,7 +1886,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-26 — Object validator scalar guard coverage
 
 - TC-OBJ-107 Pass pada CI #1016 (142 tests / 821 assertions), TC-OBJ-108 pada CI #1019 (143 / 824), TC-OBJ-109 pada CI #1027 (146 / 833), dan TC-OBJ-110 pada CI #1026 (145 / 828), semua pada PHP 8.2/8.4.
-- TC-OBJ-111 untuk Grafik/Pengumuman menunggu CI #1028.
+- TC-OBJ-111 untuk Grafik/Pengumuman Pass pada CI #1028.
 
 
 ## 2026-12-26 — CI #1028: Chart / Announcement scalar validation
@@ -1898,7 +1898,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-26 — Datatable malformed legacy column values
 
 - Guard scalar diterapkan pada label/key/type ketika normalisasi kolom lama; malformed type ditolak.
-- TC-OBJ-112 ditambahkan; CI menunggu.
+- TC-OBJ-112 Pass pada CI #1033 (147 tests / 837 assertions).
 
 
 ## 2026-12-26 — CI #1033: Datatable legacy column scalar validation
