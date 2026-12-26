@@ -70,7 +70,7 @@ class Objects extends BaseController
   $data=['object_type_id'=>$typeId,'name'=>$name,'config_json'=>json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'updated_by'=>$uid];
   if($id===null){
    $data+=['status'=>'draft','created_by'=>$uid,'config_version'=>1];
-   $db->transBegin();
+   if(!$db->transBegin())return redirect()->back()->withInput()->with('error','Transaksi pembuatan Object tidak dapat dimulai.');
    try{
     if(!$db->table('object_instances')->insert($data))throw new \RuntimeException('Object Instance insert failed.');
     $id=(int)$db->insertID();
@@ -88,7 +88,7 @@ class Objects extends BaseController
   }
   $impact=$this->affectedPages($id);
   if($old['status']==='active'&&$impact!==[]&&$this->request->getPost('confirm_impact')!=='1')return redirect()->back()->withInput()->with('error','Tinjau halaman terdampak dan centang konfirmasi sebelum menyimpan.');
-  $db->transBegin();
+  if(!$db->transBegin())return redirect()->back()->withInput()->with('error','Transaksi penyimpanan Object tidak dapat dimulai.');
   try{
    $db->table('object_instances')->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])->update($data+['config_version'=>(int)$old['config_version']+1]);
    if($db->affectedRows()!==1){$db->transRollback();return redirect()->back()->withInput()->with('error','Konfigurasi Object berubah bersamaan. Muat ulang sebelum mencoba lagi.');}
@@ -128,7 +128,7 @@ class Objects extends BaseController
   $update=['status'=>$next,'config_version'=>(int)$o['config_version']+1,'updated_by'=>$uid];
   if($next==='active')$update['config_json']=json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
 
-  $db->transBegin();
+  if(!$db->transBegin())return redirect()->to(site_url('admin/objects'))->with('error','Transaksi perubahan status Object tidak dapat dimulai.');
   try{
    $db->table('object_instances')
     ->where('id',$id)
@@ -157,7 +157,7 @@ class Objects extends BaseController
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects'))->with('error','Object masih dipasang pada halaman. Lepas placement terlebih dahulu.');
 
   $uid=(int)session()->get('auth_user_id');
-  $db->transBegin();
+  if(!$db->transBegin())return redirect()->to(site_url('admin/objects'))->with('error','Transaksi Trash Object tidak dapat dimulai.');
   try{
    $db->table('object_instances')
     ->where('id',$id)
@@ -185,7 +185,7 @@ class Objects extends BaseController
   if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
 
   $uid=(int)session()->get('auth_user_id');
-  $db->transBegin();
+  if(!$db->transBegin())return redirect()->to(site_url('admin/objects/trash'))->with('error','Transaksi pemulihan Object tidak dapat dimulai.');
   try{
    $db->table('object_instances')
     ->where('id',$id)
@@ -212,7 +212,7 @@ class Objects extends BaseController
   $o=$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->get()->getRowArray();
   if(!$o)return redirect()->to(site_url('admin/objects/trash'))->with('error','Object tidak ditemukan.');
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects/trash'))->with('error','Object masih memiliki placement.');
-  $db->transBegin();
+  if(!$db->transBegin())return redirect()->to(site_url('admin/objects/trash'))->with('error','Transaksi purge Object tidak dapat dimulai.');
   try{
    if(!$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->delete()||$db->affectedRows()!==1)throw new \RuntimeException('Object purge target changed or delete failed.');
    (new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']],throwOnFailure:true);
