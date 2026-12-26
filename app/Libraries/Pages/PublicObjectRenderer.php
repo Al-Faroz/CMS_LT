@@ -41,6 +41,7 @@ class PublicObjectRenderer
         if ($description !== '') $html .= '<p>' . esc($description) . '</p>';
 
         $items = is_array($config['items'] ?? null) ? $config['items'] : [];
+        $contentStart = strlen($html);
         switch ($type) {
             case 'cta_button':
                 $url = $this->safeUrl((string) ($config['url'] ?? ''));
@@ -259,8 +260,31 @@ class PublicObjectRenderer
                 break;
         }
 
+        if (strlen($html) === $contentStart) {
+            $emptyMessages = [
+                'cta_button' => 'Tombol belum dikonfigurasi.',
+                'datatable' => 'Belum ada data tabel untuk ditampilkan.',
+                'chart' => 'Belum ada data grafik untuk ditampilkan.',
+                'statistic' => 'Belum ada data statistik.',
+                'calendar' => 'Belum ada agenda.',
+                'google_drive_album' => 'Belum ada foto dalam album.',
+                'internal_embed' => 'Konten terkait belum tersedia.',
+                'html_embed' => 'Belum ada konten untuk ditampilkan.',
+                'faq' => 'Belum ada pertanyaan.',
+                'document_library' => 'Belum ada dokumen.',
+                'video_gallery' => 'Belum ada video.',
+                'announcement' => 'Belum ada pengumuman.',
+                'testimonial' => 'Belum ada testimoni.',
+                'card_collection' => 'Belum ada kartu konten.',
+            ];
+            $message = $emptyMessages[$type] ?? '';
+            if ($message !== '') {
+                $html .= '<p class="object-empty">' . esc($message) . '</p>';
+            }
+        }
+
         $html .= '</section>';
-        return $html === '<section class="public-object public-object-' . esc($type) . '"></section>' ? '' : $html;
+        return $html;
     }
 
     private function safeUrl(string $url): string

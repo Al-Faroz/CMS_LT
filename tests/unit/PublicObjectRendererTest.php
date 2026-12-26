@@ -184,6 +184,34 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('rel="noopener noreferrer"', $html);
     }
 
+    public function testPublicRendererShowsHonestEmptyStatesForEmptyObjectTypes(): void
+    {
+        $messages = [
+            'cta_button' => 'Tombol belum dikonfigurasi.',
+            'datatable' => 'Belum ada data tabel untuk ditampilkan.',
+            'chart' => 'Belum ada data grafik untuk ditampilkan.',
+            'statistic' => 'Belum ada data statistik.',
+            'calendar' => 'Belum ada agenda.',
+            'google_drive_album' => 'Belum ada foto dalam album.',
+            'internal_embed' => 'Konten terkait belum tersedia.',
+            'html_embed' => 'Belum ada konten untuk ditampilkan.',
+            'document_library' => 'Belum ada dokumen.',
+            'video_gallery' => 'Belum ada video.',
+            'announcement' => 'Belum ada pengumuman.',
+            'testimonial' => 'Belum ada testimoni.',
+            'card_collection' => 'Belum ada kartu konten.',
+        ];
+
+        foreach ($messages as $type => $message) {
+            $html = $this->renderer->render([
+                'type_code' => $type,
+                'config_json' => json_encode(new \stdClass()),
+            ]);
+            $this->assertStringContainsString('class="object-empty"', $html, $type);
+            $this->assertStringContainsString($message, $html, $type);
+        }
+    }
+
     public function testFaqRendererShowsHonestEmptyStateWhenNoQuestionsExist(): void
     {
         $html = $this->renderer->render([
