@@ -307,7 +307,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/public/page.php');
 
         $this->assertStringContainsString("FCPATH . 'assets/build/.vite/manifest.json'", $view);
-        $this->assertStringContainsString("str_starts_with($frontendFile, 'assets/')", $view);
+        $this->assertStringContainsString("str_starts_with(\$frontendFile, 'assets/')", $view);
         $this->assertStringContainsString("base_url('assets/build/' . $frontendFile)", $view);
         $this->assertStringContainsString('type="module"', $view);
     }
@@ -324,7 +324,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         ]);
 
         $this->assertStringContainsString('data-chart-type="line"', $html);
-        $this->assertStringContainsString('Jenis visualisasi: Line.', $html);
+        $this->assertStringContainsString('Visualisasi Line tersedia ketika asset grafik lokal dimuat.', $html);
         $this->assertStringContainsString('<table>', $html);
         $this->assertStringContainsString('<td>10</td>', $html);
     }

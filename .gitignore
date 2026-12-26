@@ -111,3 +111,6 @@ vendor/
 
 # Visual Studio Code
 .vscode/
+
+# Vite production output (recreated by npm run build)
+/public/assets/build/
