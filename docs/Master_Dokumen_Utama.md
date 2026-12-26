@@ -809,3 +809,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Perbaikan: normalisasi konfigurasi awal agar selalu plain object dan pengumpulan payload memakai object spread. Berlaku untuk pembuatan seluruh jenis Object baru, termasuk Album Foto Google Drive.
 - Regression contract ditambahkan pada `ExternalCollectionsWorkspaceContractTest`.
 - Perubahan tidak menyentuh schema, SQL, Migration, Seeder, dependency, atau data produksi. CI berjalan setelah commit; browser acceptance lokal tetap menunggu pemilik.
+
+
+## 2026-12-26 — OA-05 koreksi implementasi JSON Object
+- Pengujian lokal pemilik membuktikan patch sebelumnya belum mengubah ekspresi PHP `json_encode($configData)`; regression test gagal.
+- Perbaikan final dilakukan pada batas PHP-to-JavaScript: `json_encode((object) $configData, ...)` memastikan konfigurasi kosong dikirim sebagai JSON `{}`, bukan `[]`.
+- Regression test diselaraskan untuk memverifikasi cast object PHP. Payload collector tetap menggunakan object spread.
