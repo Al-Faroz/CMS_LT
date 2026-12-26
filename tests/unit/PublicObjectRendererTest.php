@@ -592,6 +592,14 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(3, substr_count($html, 'Baca selengkapnya</a>'));
     }
 
+    public function testPublicPageStylesGoogleDriveAlbumFiguresResponsively(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/public/page.php');
+
+        $this->assertStringContainsString('.public-object figure{margin:12px 0}', $view);
+        $this->assertStringContainsString('.public-object figure img{display:block;max-width:100%;height:auto', $view);
+    }
+
     public function testPublicPageStylesVideoEmbedsAndThumbnailsResponsively(): void
     {
         $view = file_get_contents(APPPATH . 'Views/public/page.php');
