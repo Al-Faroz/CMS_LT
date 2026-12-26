@@ -164,10 +164,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Pemeriksaan awal Object Aktif sebelum transaksi dipertahankan sebagai validasi input cepat.
 - Sebelum mengganti Page Block, seluruh target Object kini diperiksa ulang dan dikunci dalam transaksi dengan `SELECT ... FOR UPDATE`; urutan ID numerik deterministik.
 - Target yang tidak lagi Aktif, telah dihapus, atau jenisnya tidak enabled menyebabkan rollback.
-- TC-PAGE-012 menutup automated source/contract gap ini. Uji concurrency aktual pada MariaDB dan browser acceptance tetap wajib sebelum unit dianggap sepenuhnya diterima.
+- TC-PAGE-014 menutup automated source/contract gap ini. Uji concurrency aktual pada MariaDB dan browser acceptance tetap wajib sebelum unit dianggap sepenuhnya diterima.
 
 
-### Evidence — TC-PAGE-012
+### Evidence — TC-PAGE-014
 
 - CI #923 pada commit `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 622 assertions — Pass**.
 - Automated source/contract Pass; uji locking/concurrency MariaDB dan browser acceptance belum dilakukan.

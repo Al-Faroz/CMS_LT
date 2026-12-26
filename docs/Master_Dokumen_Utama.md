@@ -1002,4 +1002,4 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence terbaru — Page Editor Object Placement
 
 - Commit `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`, CI #923: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 622 assertions — Pass**.
-- TC-PAGE-012 Pass untuk automated source/contract. MariaDB locking/concurrency aktual dan browser acceptance masih terbuka.
+- TC-PAGE-014 Pass untuk automated source/contract. MariaDB locking/concurrency aktual dan browser acceptance masih terbuka.
