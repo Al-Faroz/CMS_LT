@@ -1390,3 +1390,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #830 pada PHP 8.2 dan PHP 8.4: masing-masing **98 tests / 550 assertions — Pass**.
 - TC-OBJ-079 Pass pada level source/contract.
 - Belum ada klaim browser acceptance untuk pemulihan form setelah validasi gagal.
+
+
+## 2026-12-26 — Unit 1.7 lokal dan Unit 1.8 empty state
+
+- Pemilik mengonfirmasi PHPUnit lokal Unit 1.7: PHP 8.2.12 / PHPUnit 10.5.67, **98 tests / 551 assertions — OK**. CI #830 tetap **98 tests / 550 assertions** pada PHP 8.2 dan PHP 8.4; perbedaan satu assertion dicatat apa adanya.
+- Unit 1.8 menambahkan `ObjectEmptyStateContractTest` untuk empty state Object Library/Trash, koleksi workspace, serta Datatable tanpa kolom/baris.
+- Tidak mengubah runtime, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit/CI Unit 1.8 menunggu. Browser acceptance tetap terpisah.
