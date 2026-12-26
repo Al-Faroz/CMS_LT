@@ -139,7 +139,8 @@ class PublicObjectRenderer
                         if (! is_array($entry)) return false;
                         $name = $entry['name'] ?? null;
                         return is_scalar($name) && trim((string) $name) !== ''
-                            && is_array($entry['data'] ?? null);
+                            && is_array($entry['data'] ?? null)
+                            && array_is_list($entry['data']);
                     }))
                     : [];
                 if ($labels !== [] && $series !== []) {

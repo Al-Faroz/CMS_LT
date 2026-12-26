@@ -64,11 +64,12 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $html = $this->renderer->render([
             'type_code' => 'chart',
             'config_json' => json_encode([
-                'labels' => ['Awal' => 'Januari', 'Kosong' => ['bad'], 'Akhir' => 'Maret'],
+                'labels' => ['Januari', ['bad'], 'Maret'],
                 'series' => [
                     ['name' => ['bad'], 'data' => [10, 20, 30]],
                     ['name' => 'Tanpa data'],
-                    ['name' => 'Pengunjung', 'data' => ['Awal' => 12, 'Kosong' => 99, 'Akhir' => 34]],
+                    ['name' => 'Data bukan list', 'data' => ['kategori' => 88]],
+                    ['name' => 'Pengunjung', 'data' => [12, 99, 34]],
                 ],
             ]),
         ]);
@@ -77,6 +78,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<th scope="row">Maret</th><td>34</td>', $html);
         $this->assertStringNotContainsString('Kosong', $html);
         $this->assertStringNotContainsString('Tanpa data', $html);
+        $this->assertStringNotContainsString('Data bukan list', $html);
         $this->assertStringNotContainsString('>20</td>', $html);
     }
 
