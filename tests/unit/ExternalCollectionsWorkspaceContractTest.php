@@ -12,8 +12,8 @@ final class ExternalCollectionsWorkspaceContractTest extends CIUnitTestCase
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
-        $this->assertStringContainsString('const initialConfigValue=', $view);
-        $this->assertStringContainsString('!Array.isArray(initialConfigValue)', $view);
+        $this->assertStringContainsString('json_encode((object) $configData', $view);
+        $this->assertStringContainsString('const initialConfig=', $view);
         $this->assertStringContainsString('const out={...(initialConfig||{})};', $view);
     }
 
