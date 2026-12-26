@@ -749,3 +749,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI #815 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 95 tests / 538 assertions.
 - TC-OBJ-078 ditandai Pass untuk automated source/contract coverage.
 - HTTP authorization integration test masih diperlukan.
+
+## 2026-12-26 — Unit 1.7 Object input preservation
+
+- Menambahkan regression contract untuk seluruh 14 jalur redirect balik pada save dan pemulihan input form.
+- Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit/CI pascaperubahan menunggu.
