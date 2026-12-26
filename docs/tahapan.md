@@ -471,6 +471,6 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Regression test memeriksa host HTTPS malformed pada Embed Internal.
 - [x] Regression test memeriksa host HTTPS malformed pada Document Library dan Video Gallery.
 - [x] Validator memeriksa sintaks host domain/IP untuk URL HTTPS.
-- [ ] PHPUnit lokal pemilik.
-- [ ] CI PHP 8.2/8.4.
-- [ ] Security/browser acceptance.
+- [x] PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67: 106 tests / 600 assertions — Pass.
+- [x] CI #877 PHP 8.2/8.4 jobs success.
+- [ ] Security review/browser acceptance.
