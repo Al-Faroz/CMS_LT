@@ -293,3 +293,8 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Setiap jalur mutasi Object wajib memeriksa hasil `transBegin()` sebelum menjalankan query mutasi atau menulis Audit Event.
 - Jika transaksi tidak berhasil dimulai, hentikan operasi; jangan lanjutkan ke query, audit, atau respons sukses.
 - Regression contract harus mencakup seluruh jalur Create, Update, Status, Trash, Restore, dan Purge.
+## Koneksi transaksi dan Audit Object
+
+- Audit Event untuk mutasi Object harus menggunakan instance koneksi database yang sama dengan transaksi mutasi bisnis.
+- Jangan mengandalkan asumsi bahwa pemanggilan koneksi default yang terpisah selalu identik dengan koneksi transaksi pemanggil.
+- AuditLogger boleh mempertahankan koneksi default untuk pemanggil non-transaksional; pemanggil transaksional wajib memberikan koneksi secara eksplisit.
