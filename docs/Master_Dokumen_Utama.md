@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **165** skenario unik.
-- **76 Pass** pada level unit/contract dengan evidence CI.
+- Total: **166** skenario unik.
+- **77 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **88 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1268,3 +1268,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Test sanitizer mengunci penghapusan event handler, script/iframe, javascript URL, dan atribut target; tautan HTTPS aman tetap dipertahankan.
 - Ini hanya membuktikan sanitizer markup, bukan isolated origin/Embed HTML Bridge/sandbox/CSP yang masih menjadi gap deployment. TC-OBJ-104 ditambahkan; CI menunggu.
+
+
+### Evidence — Embed HTML sanitizer regression coverage
+
+- TC-OBJ-104 Pass pada CI #999: PHP 8.2/8.4 masing-masing **140 tests / 798 assertions**.
+- Evidence ini tidak menggantikan isolasi origin dan CSP untuk Embed HTML.

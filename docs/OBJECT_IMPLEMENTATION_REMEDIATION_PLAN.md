@@ -454,3 +454,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-104 menguji stripping event handler/unsafe URL dan preservasi HTTPS link aman.
 - Automated sanitizer test tidak menutup kebutuhan isolated origin/Bridge/sandbox/CSP; CI menunggu.
+
+
+### Evidence — TC-OBJ-104 Embed HTML sanitizer regression coverage
+
+- CI #999 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
+- Isolated origin/Bridge/sandbox/CSP tetap terbuka.
