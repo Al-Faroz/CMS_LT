@@ -270,7 +270,11 @@ class PublicObjectRenderer
                                 default => 'Buka video',
                             }
                             : ($type === 'document_library' ? 'Buka dokumen' : 'Buka');
-                        $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';
+                        $linkAriaLabel = $type === 'document_library' && $label !== ''
+                            ? 'Buka dokumen: ' . $label
+                            : $linkLabel;
+                        $ariaAttribute = $type === 'document_library' ? ' aria-label="' . esc($linkAriaLabel) . '"' : '';
+                        $html .= '<p><a href="' . esc($url) . '"' . $ariaAttribute . ' rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';
                     }
                     $html .= '</article>';
                 }

@@ -200,6 +200,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('YouTube valid', $html);
     }
 
+    public function testDocumentLibraryLinksHaveDistinctAccessibleLabels(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'document_library',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Panduan Layanan', 'url' => 'https://example.test/panduan.pdf'],
+                    ['title' => 'Laporan Tahunan', 'url' => 'https://example.test/laporan.pdf'],
+                    ['url' => 'https://example.test/umum.pdf'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('aria-label="Buka dokumen: Panduan Layanan"', $html);
+        $this->assertStringContainsString('aria-label="Buka dokumen: Laporan Tahunan"', $html);
+        $this->assertStringContainsString('aria-label="Buka dokumen"', $html);
+        $this->assertSame(3, substr_count($html, '>Buka dokumen</a>'));
+    }
+
     public function testPublicRendererIgnoresMalformedLegacyScalarFieldsAcrossObjectTypes(): void
     {
         $cases = [
