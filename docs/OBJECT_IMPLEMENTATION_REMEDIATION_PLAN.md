@@ -363,3 +363,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-096 Grafik renderer finite fallback
 
 - CI #972 PHP 8.2 dan PHP 8.4 masing-masing **133 tests / 763 assertions — Pass**.
+
+
+### Status integrasi provider dan embed — rekonsiliasi 26 Desember 2026
+
+- Google Drive Album: URL Viewer per foto dan renderer host allowlist tersedia; folder sync/API belum ada.
+- Video Gallery: provider allowlist dan renderer host validation tersedia; playback/player belum ada.
+- Embed HTML: sanitizer tersedia, tetapi inline origin aplikasi belum memenuhi isolated origin/Embed HTML Bridge/sandbox/CSP.
+- Automated CI tidak menggantikan browser/provider acceptance.

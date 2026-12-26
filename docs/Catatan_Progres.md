@@ -1687,3 +1687,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **133 tests / 763 assertions — Pass**.
 - TC-OBJ-096 Pass.
+
+
+## 2026-12-26 — Rekonsiliasi ringkasan Master dengan source terbaru
+
+- Memperjelas bahwa Google Drive Album telah memiliki URL Viewer per foto dan renderer host allowlist, tetapi belum sinkronisasi folder/API.
+- Memperjelas bahwa Video Gallery sudah memiliki provider/host allowlist, tetapi belum memiliki playback/player.
+- Memperjelas bahwa HTML Embed masih inline pada origin aplikasi dan belum memenuhi isolated origin/Bridge/sandbox/CSP.
+- Status ini konsisten dengan CI #964–#974; browser/provider acceptance dan infrastruktur Media Library/deployment tetap terbuka.
