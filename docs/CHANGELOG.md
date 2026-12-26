@@ -743,3 +743,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Unit 1.5: PHPUnit lokal 92 tests / 520 assertions — Pass; CI #813 PHP 8.2/8.4 success.
 - Unit 1.6: menambahkan automated contract test untuk permission pada seluruh endpoint Object, RequirePermission, dan PermissionService.
 - Tidak ada perubahan runtime permission, database, SQL, Migration, Seeder, dependency, atau data.
+
+## 2026-12-26 — Unit 1.6 permission contract CI
+
+- CI #815 lulus pada PHP 8.2 dan PHP 8.4, masing-masing 95 tests / 538 assertions.
+- TC-OBJ-078 ditandai Pass untuk automated source/contract coverage.
+- HTTP authorization integration test masih diperlukan.
