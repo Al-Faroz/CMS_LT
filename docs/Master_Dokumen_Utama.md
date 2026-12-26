@@ -901,3 +901,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Regression contract ditambahkan untuk seluruh 10 endpoint Object dan pemeriksaan RequirePermission/PermissionService.
 - TC-OBJ-078 masih Not Run sampai PHPUnit dan CI pascaperubahan berhasil.
 - Bukti source/contract tidak menggantikan HTTP authorization integration test.
+
+### Tahap 7B.6 — Kontrak permission server-side Object
+
+- CI #815: PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**.
+- TC-OBJ-078 Pass pada level source/contract untuk route, filter, dan PermissionService.
+- HTTP authorization integration test dengan akun/role berbeda masih terbuka; browser acceptance juga belum dilakukan.
