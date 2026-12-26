@@ -353,3 +353,15 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Purge memeriksa hasil delete dan affectedRows serta rollback saat audit gagal.
 - [x] PHPUnit dan CI #771: PHP 8.2/8.4 Pass, masing-masing 89 tests / 513 assertions.
 - [ ] Uji kegagalan audit dan transaksi nyata pada MariaDB.
+
+
+### Tahap 7B.3 — Pemeriksaan hasil transaksi Object
+
+**Status:** Implementasi dan regression contract sudah dikirim; CI menunggu.
+
+- [x] Enam jalur mutasi memeriksa `transStatus()` sebelum commit.
+- [x] Enam jalur mutasi memeriksa hasil `transCommit()`.
+- [x] Regression contract memeriksa keenam jalur.
+- [ ] CI PHP 8.2/8.4 pascaperubahan.
+- [ ] Integration test kegagalan transaksi/commit pada MariaDB.
+- [ ] Browser acceptance.
