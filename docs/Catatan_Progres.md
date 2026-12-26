@@ -1737,3 +1737,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Link video memiliki accessible label yang menyertakan judul dan provider; fallback tersedia untuk judul kosong.
 - TC-OBJ-100 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #987: Video Gallery accessible links
+
+- PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
+- TC-OBJ-100 Pass.

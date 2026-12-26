@@ -1130,3 +1130,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Tautan Video Gallery kini memiliki aria-label berbasis judul dan provider untuk membedakan beberapa video ketika dibaca sebagai daftar tautan.
 - Item tanpa judul tetap memiliki label fallback yang menyebut jenis provider.
 - TC-OBJ-100 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #987: Video Gallery accessible link labels
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
+- TC-OBJ-100 Pass; accessible label berbasis judul/provider dan fallback diuji.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910952062.

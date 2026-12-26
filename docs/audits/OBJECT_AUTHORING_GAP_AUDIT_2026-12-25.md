@@ -216,3 +216,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Link video memiliki accessible label yang mencantumkan judul dan provider; item tanpa judul memakai fallback.
 - TC-OBJ-100 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-100 lulus pada CI #987: PHP 8.2/8.4 masing-masing **137 tests / 783 assertions — Pass**.

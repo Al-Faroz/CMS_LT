@@ -410,3 +410,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Tautan video diberi accessible label berbasis judul dan provider; item tanpa judul memakai label provider.
 - TC-OBJ-100 mengunci perilaku ini; CI menunggu.
+
+
+### Evidence — TC-OBJ-100 Video Gallery accessible link labels
+
+- CI #987 PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
