@@ -294,6 +294,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 
 **Evidence TC-OBJ-075:** CI #787 — PHP 8.2/8.4 masing-masing 90 tests / 515 assertions. Source/contract only; MariaDB failure injection belum diuji.
-| TC-OBJ-076 | FR-069, TH-10 | Object Transactions | Create, Update, Status, Trash, Restore, dan Purge menghentikan operasi jika `transBegin()` gagal; tidak menjalankan query mutasi/audit | Contract | P0 | Pass |
+| TC-OBJ-076 | FR-069, TH-10 | Object Transactions | Create, Update, Status, Trash, Restore, dan Purge menghentikan operasi jika `transBegin()` gagal; tidak menjalankan query mutasi/audit | Contract | P0 | Not Run |
 
-**Evidence TC-OBJ-076:** `ObjectAuditAtomicityContractTest::testEveryObjectWriteChecksTransactionBeginResult`. Status Pass terbatas pada source/contract assertion; MariaDB failure injection belum diuji.
+**Test definition TC-OBJ-076:** `ObjectAuditAtomicityContractTest::testEveryObjectWriteChecksTransactionBeginResult`. Automated execution menunggu PHPUnit/CI pascaperubahan; MariaDB failure injection belum diuji.
