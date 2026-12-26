@@ -1398,3 +1398,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Unit 1.8 menambahkan `ObjectEmptyStateContractTest` untuk empty state Object Library/Trash, koleksi workspace, serta Datatable tanpa kolom/baris.
 - Tidak mengubah runtime, schema, SQL, Migration, Seeder, dependency, atau data.
 - PHPUnit/CI Unit 1.8 menunggu. Browser acceptance tetap terpisah.
+
+
+## 2026-12-26 — CI Unit 1.8 empty state Object
+
+- CI #845: PHP 8.2 dan PHP 8.4 keduanya **success**, masing-masing **101 tests / 560 assertions — Pass**.
+- TC-OBJ-080 Pass pada level automated source/contract.
+- PHPUnit lokal pemilik masih menunggu. Browser acceptance untuk empty state tetap terpisah.
