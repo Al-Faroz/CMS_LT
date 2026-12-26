@@ -300,6 +300,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-077 | FR-069, TH-10 | Object Audit Transactions | Keenam operasi mutasi Object meneruskan koneksi transaksi aktif yang sama ke AuditLogger | Contract | P0 | Pass |
 
 **Evidence TC-OBJ-077:** PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67, 92 tests / 520 assertions — Pass; CI #813 PHP 8.2/8.4 success. Source/contract only; rollback aktual MariaDB tetap perlu diuji.
-| TC-OBJ-078 | FR-069, TH-10 | Object Authorization | Sepuluh endpoint Object memakai permission server-side yang tepat; filter menolak permission kosong/tidak cocok dan PermissionService mensyaratkan user aktif | Contract | P0 | Not Run |
+| TC-OBJ-078 | FR-069, TH-10 | Object Authorization | Sepuluh endpoint Object memakai permission server-side yang tepat; filter menolak permission kosong/tidak cocok dan PermissionService mensyaratkan user aktif | Contract | P0 | Pass |
 
-**Test definition TC-OBJ-078:** `ObjectPermissionContractTest` — automated execution menunggu PHPUnit/CI pascaperubahan; HTTP authorization integration test masih diperlukan.
+**Evidence TC-OBJ-078:** CI #815 — PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**. Source/contract only; HTTP authorization integration test masih diperlukan.
