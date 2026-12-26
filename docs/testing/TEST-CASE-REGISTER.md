@@ -565,3 +565,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-127 | FR-070, TH-05 | Google Drive Album | Foto manual ditampilkan dalam responsive grid dengan crop 4:3, caption dan tautan viewer; empty state tetap tampil jika tidak ada foto valid | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-127:** CI #1089 PHP 8.2/8.4 masing-masing **169 tests / 906 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51927141112).
+
+
+| TC-OBJ-128 | FR-070, TH-05 | Grafik | Vite production build memuat Chart.js lokal untuk Bar/Line/Pie/Doughnut; grafik membaca tabel server-rendered; tabel aksesibel tetap tersedia; npm audit high+ bersih | Unit/Contract + Frontend Build | P1 | Pass |
+
+**Evidence TC-OBJ-128:** CI #1094 PHP 8.2/8.4 masing-masing **171 tests / 913 assertions — Pass**; frontend npm ci, npm audit --audit-level=high (0 vulnerabilities), dan npm run build — Pass (https://github.com/Al-Faroz/CMS_LT/actions/runs/51928369509).

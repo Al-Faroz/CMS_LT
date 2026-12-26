@@ -2073,3 +2073,12 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Foto manual album kini menggunakan responsive grid dan rasio thumbnail 4:3, dengan caption serta link viewer tetap dipertahankan.
 - TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions — Pass.
 - Folder synchronization/API Google Drive masih belum tersedia.
+
+
+## 2026-12-26 — Fondasi frontend dan Grafik interaktif
+
+- Fondasi Vite ditambahkan; Chart.js 4.6.4 dan Vite 8.4.6 dipin dengan package-lock.
+- Grafik publik kini memiliki canvas untuk visualisasi Bar/Line/Pie/Doughnut yang dibangun dari tabel server-rendered; tabel tetap menjadi alternatif aksesibel.
+- Manifest Vite dimuat hanya dari asset lokal. Jika build belum tersedia, tabel fallback tetap tampil.
+- CI frontend: npm ci, npm audit (0 vulnerabilities), production build Pass. PHPUnit PHP 8.2/8.4: masing-masing 171 tests / 913 assertions.
+- Browser visual acceptance dan proses build/deploy hosting masih terbuka.

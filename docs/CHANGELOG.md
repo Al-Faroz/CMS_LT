@@ -1506,3 +1506,14 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Empty state tetap muncul ketika tidak ada foto valid; tautan folder Drive tetap tersedia secara terpisah.
 - TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions — Pass.
 - Integrasi folder sync/API Google Drive belum dibuat dan tidak diklaim selesai.
+
+
+## 2026-12-26 — Chart.js interactive rendering and Vite build foundation
+
+- Menambahkan frontend scaffold Vite dengan exact pins Chart.js 4.6.4 dan Vite 8.4.6; npm lockfile committed.
+- Public renderer menyiapkan canvas berlabel aksesibel dan mempertahankan tabel data sebagai fallback/alternatif aksesibel.
+- Frontend module membangun Bar, Line, Pie, dan Doughnut dari tabel server-rendered; Pie/Doughnut menampilkan seri pertama dan tabel tetap memuat seluruh seri.
+- Public page hanya memuat asset lokal melalui Vite manifest; tanpa build output, tabel fallback tetap tersedia.
+- CI menjalankan npm ci, npm audit --audit-level=high (0 vulnerabilities), dan npm run build.
+- TC-OBJ-128 Pass; CI #1094 PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; frontend build/audit Pass.
+- Browser visual acceptance dan deployment build pipeline di hosting masih perlu diverifikasi.

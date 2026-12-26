@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **189** skenario unik.
-- **101 Pass** pada level unit/contract dengan evidence CI.
+- Total: **190** skenario unik.
+- **102 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1551,3 +1551,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Empty state untuk foto kosong/tidak valid tetap dipertahankan.
 - TC-OBJ-127 Pass; CI #1089 PHP 8.2/8.4 masing-masing 169 tests / 906 assertions.
 - Sinkronisasi folder/API Google Drive dan browser visual acceptance masih terbuka.
+
+
+### Grafik interaktif — fondasi frontend (26 Desember 2026)
+
+- Vite 8.4.6 dan Chart.js 4.6.4 dipin dengan npm lockfile; asset dibangun lokal ke public/assets/build.
+- Public renderer menyediakan canvas berlabel dan tabel aksesibel. JS membangun Bar/Line/Pie/Doughnut dari tabel yang dihasilkan server. Pie/Doughnut memakai seri pertama; tabel memuat semua seri.
+- Public page membaca entry manifest lokal dengan path guard; tanpa build output, tabel fallback tetap berfungsi.
+- CI #1094: PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; npm ci, npm audit high+ (0 vulnerabilities), dan Vite production build — Pass.
+- Browser acceptance, pengujian visual/responsive, dan deployment pipeline pada hosting belum dilakukan.
