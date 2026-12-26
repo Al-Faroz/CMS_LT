@@ -54,7 +54,7 @@ jobs:
           cache: npm
 
       - name: Install locked frontend dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci
 
       - name: Audit frontend dependencies
         run: npm audit --audit-level=high
