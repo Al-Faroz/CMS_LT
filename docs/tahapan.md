@@ -443,3 +443,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [ ] PHPUnit lokal pemilik.
 - [ ] CI PHP 8.2/8.4.
 - [ ] Browser acceptance pada kondisi kosong.
+
+
+### Tahap 7B.8 — Kontrak empty state Object
+
+- [x] Regression contract memeriksa empty state Object Library dan Trash.
+- [x] Regression contract memeriksa empty state koleksi dan Grafik.
+- [x] Regression contract membedakan Datatable tanpa kolom dan tanpa baris.
+- [x] CI #845: PHP 8.2/8.4 masing-masing 101 tests / 560 assertions — Pass.
+- [ ] PHPUnit lokal pemilik.
+- [ ] Browser acceptance pada kondisi kosong.
