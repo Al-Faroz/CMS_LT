@@ -180,3 +180,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Fallback tabel aksesibel tidak merender angka non-finite/malformed dari konfigurasi legacy.
 - TC-OBJ-096 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-096 lulus pada CI #972: PHP 8.2/8.4 masing-masing **133 tests / 763 assertions — Pass**.

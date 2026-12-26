@@ -358,3 +358,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Public renderer mengosongkan nilai seri legacy non-finite/malformed, sejalan dengan validator.
 - TC-OBJ-096 mengunci fallback tabel aksesibel; CI menunggu.
+
+
+### Evidence — TC-OBJ-096 Grafik renderer finite fallback
+
+- CI #972 PHP 8.2 dan PHP 8.4 masing-masing **133 tests / 763 assertions — Pass**.

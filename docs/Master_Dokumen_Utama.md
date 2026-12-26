@@ -1180,3 +1180,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Fallback tabel aksesibel hanya menampilkan angka finite; nilai legacy non-finite/malformed menjadi sel kosong.
 - TC-OBJ-096 ditambahkan; CI menunggu.
+
+
+### Evidence — Grafik renderer finite fallback
+
+- TC-OBJ-096 Pass pada CI #972: PHP 8.2/8.4 masing-masing **133 tests / 763 assertions**.

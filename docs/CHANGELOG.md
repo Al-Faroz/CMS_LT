@@ -1075,3 +1075,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Public renderer kini hanya menampilkan nilai seri yang numerik dan finite pada fallback tabel aksesibel.
 - Nilai legacy non-finite atau malformed ditampilkan kosong, konsisten dengan validasi aktivasi.
 - TC-OBJ-096 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #972: Grafik renderer finite fallback
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **133 tests / 763 assertions — Pass**.
+- TC-OBJ-096 Pass; malformed/overflow JSON fixture diuji dengan raw JSON.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51909088736.
