@@ -252,11 +252,6 @@ class PublicObjectRenderer
         }
 
         $host = (string) $parts['host'];
-        if (str_starts_with($host, '[') && str_ends_with($host, ']')) {
-            return filter_var(substr($host, 1, -1), FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false ? $url : '';
-        }
-
-        if (str_contains($host, ':')) return '';
         if (filter_var($host, FILTER_VALIDATE_IP) !== false) return $url;
 
         return preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i', $host)
