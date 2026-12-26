@@ -819,3 +819,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Hasil lokal: **107 tests / 606 assertions — Pass**; 0,677 detik; memory 20 MB.
 - CI #916/#917 pada PHP 8.2/8.4: masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion dicatat tanpa menyamakan angka antar-environment.
 - TC-OBJ-083 memiliki bukti automated CI dan lokal. Browser acceptance dan MariaDB concurrency/failure injection belum dilakukan.
+
+
+## 2026-12-26 — Page Editor: atomicity konten dan audit
+
+- Pemeriksaan source menemukan `PageEditor::save()` sebelumnya mengabaikan hasil `transBegin()` dan `transCommit()`, serta menulis `page.content_saved` setelah transaksi konten selesai.
+- Perbaikan: penolakan jika transaksi gagal dimulai; Audit Event kini ditulis fail-closed melalui koneksi transaksi yang sama; `transStatus()` dan hasil `transCommit()` diperiksa sebelum sukses.
+- Menambahkan `PageEditorSaveAtomicityContractTest` (TC-PAGE-001) untuk urutan transaksi dan audit.
+- Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`. CI dan PHPUnit lokal pascaperubahan belum diverifikasi saat catatan ini dibuat.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.

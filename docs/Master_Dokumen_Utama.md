@@ -981,3 +981,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Runtime PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**; waktu 0,677 detik; memory 20 MB.
 - CI #916 dan #917: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion antara lokal dan CI dicatat apa adanya; tidak ada test yang gagal.
 - TC-OBJ-083 kini memiliki bukti automated CI dan PHPUnit lokal. Browser acceptance serta MariaDB concurrency/failure injection masih terbuka.
+
+
+### Page Editor Save — atomicity konten dan Audit Event (26 Desember 2026)
+
+- `PageEditor::save()` sebelumnya tidak memeriksa hasil `transBegin()` maupun `transCommit()`; Audit Event `page.content_saved` dicatat di luar transaksi konten. Kondisi ini memungkinkan hasil simpan konten dan audit tidak konsisten.
+- Source diperbaiki: transaksi wajib berhasil dimulai; penggantian Page Block dan Object Placement, update metadata Page, serta Audit Event fail-closed menggunakan koneksi yang sama; status transaksi dan hasil commit wajib sukses sebelum redirect sukses.
+- Regression contract `PageEditorSaveAtomicityContractTest` ditambahkan sebagai TC-PAGE-001.
+- Commit implementasi/test: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`.
+- Status saat pencatatan: menunggu CI dan PHPUnit lokal. Uji rollback/failure injection MariaDB serta browser acceptance belum dilakukan. Tidak ada perubahan schema/SQL.

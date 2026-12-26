@@ -1451,3 +1451,13 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**; waktu 0,677 detik; memory 20 MB.
 - CI #916/#917 PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion lokal/CI dicatat apa adanya; semua test lulus.
 - TC-OBJ-083 automated CI dan verifikasi lokal pemilik Pass. MariaDB concurrency/failure injection dan browser acceptance tetap belum diverifikasi.
+
+
+## 2026-12-26 — Perbaikan atomicity Page Editor Save
+
+- Source review menemukan tiga celah pada `PageEditor::save()`: hasil `transBegin()` tidak diperiksa, hasil `transCommit()` tidak diperiksa, dan Audit Event dicatat setelah transaksi konten selesai.
+- Mengubah penyimpanan agar berhenti jika transaksi tidak dapat dimulai, mencatat `page.content_saved` dengan `throwOnFailure: true` melalui koneksi transaksi aktif, memeriksa `transStatus()`, dan memeriksa hasil commit. Kegagalan ditangani dengan rollback.
+- Menambahkan `PageEditorSaveAtomicityContractTest` untuk mengunci urutan transaksi dan audit (TC-PAGE-001).
+- Commit: `e4d5206169599ec230963b8d48e25ada8b9f0d0c`.
+- CI/PHPUnit pascaperubahan belum diverifikasi. MariaDB failure injection dan browser acceptance tetap terbuka.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
