@@ -22,8 +22,8 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
-        $this->assertStringContainsString("['video_url','URL video','url']]}};", $view);
-        $this->assertStringNotContainsString("['video_url','URL video','url']]}}};", $view);
+        $this->assertStringContainsString("['image_url','Thumbnail video (opsional)','url']]}};", $view);
+        $this->assertStringNotContainsString("['image_url','Thumbnail video (opsional)','url']]}}};", $view);
     }
 
     public function testWorkspaceStepIsReadAndValidatedOnServer(): void

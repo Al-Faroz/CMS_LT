@@ -36,13 +36,13 @@ final class ExternalCollectionsWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("File tidak diunggah atau disalin ke Media Library", $view);
     }
 
-    public function testVideoGalleryStoresVideoLinksWithoutClaimingEmbedIntegration(): void
+    public function testVideoGallerySupportsProviderEmbedsAndSafeThumbnailInput(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
         $this->assertStringContainsString("video_gallery:{title:'Daftar video'", $view);
         $this->assertStringContainsString("fields:[['title','Judul video'],['description','Keterangan','textarea'],['provider','Provider','select',[['youtube','YouTube'],['google_drive','Google Drive'],['external','URL eksternal']]],['video_url','URL video','url'],['image_url','Thumbnail video (opsional)','url']]", $view);
-        $this->assertStringContainsString("memvalidasi host provider, tetapi menyimpan tautan saja; belum membuat embed player otomatis", $view);
+        $this->assertStringContainsString("YouTube dan Google Drive ditampilkan melalui embed provider", $view);
     }
 
     public function testExternalCollectionsUseSharedCrudOrderingAndPersistItems(): void

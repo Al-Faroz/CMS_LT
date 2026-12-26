@@ -77,13 +77,13 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('Pastikan izin publikasi identitas dan isi', $view);
     }
 
-    public function testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsLinkOnlyBehavior(): void
+    public function testVideoGalleryWorkspaceExposesApprovedProvidersAndExplainsEmbedBehavior(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
         $this->assertStringContainsString("['youtube','YouTube']", $view);
         $this->assertStringContainsString("['google_drive','Google Drive']", $view);
         $this->assertStringContainsString("['external','URL eksternal']", $view);
-        $this->assertStringContainsString('belum membuat embed player otomatis', $view);
+        $this->assertStringContainsString('ditampilkan melalui embed provider', $view);
         $this->assertStringContainsString("d[0]==='provider'?'external':(d[0]==='visibility'?'visible':'')", $view);
     }
 
