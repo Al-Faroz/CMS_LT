@@ -194,7 +194,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Datatable — Boolean renderer correction
 
 - Typed Boolean cells kini dirender eksplisit sebagai `true` atau `false`; casting false menjadi string kosong telah dihindari.
-- TC-OBJ-085 menguji native bool dan string bool. CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-085 menguji native bool dan string bool. CI #932 PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass**.
 
 
 ### Tahap 2 — Grafik: tipe visualisasi (source implemented; interactive rendering pending)
@@ -222,7 +222,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — FAQ public empty state
 
 - Renderer FAQ menampilkan empty state jika tidak ada pertanyaan valid; item kosong tidak menghasilkan markup details/summary.
-- TC-OBJ-087 menguji kondisi tersebut. CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-087 menguji kondisi tersebut. CI #937 PHP 8.2/8.4 masing-masing **118 tests / 672 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-087 FAQ empty state
@@ -243,7 +243,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Validator menolak provider tak dikenal dan memeriksa host YouTube/Drive; URL eksternal tetap melalui safe URL validation.
 - Renderer menampilkan tautan dengan label provider; tidak mengklaim playback/player otomatis.
 - Konfigurasi lama tanpa provider dinormalisasi sebagai external.
-- TC-OBJ-088 mencakup validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-088 mencakup validator, workspace, dan renderer. CI #943 PHP 8.2/8.4 masing-masing **121 tests / 694 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-088 Video Gallery provider validation
@@ -261,7 +261,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - PublicObjectRenderer kini menampilkan pesan empty state sesuai tipe ketika tidak ada konten/aksi valid yang dirender, bukan section kosong.
 - FAQ mempertahankan pesan khusus yang diuji terpisah; TC-OBJ-089 menguji 13 tipe lainnya.
-- CI PHP 8.2/8.4 menunggu.
+- CI #945 PHP 8.2/8.4 masing-masing **122 tests / 720 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-089 public empty states
@@ -275,7 +275,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Item Testimoni memiliki enum visibility `visible`/`hidden`; validator memeriksa tipe dan enum.
 - Renderer menekan item hidden; legacy tanpa visibility tetap visible agar kompatibel dengan data yang sebelumnya telah dipublikasikan.
 - UI menyertakan pengingat izin publikasi. Tidak ditambahkan form publik atau workflow moderasi berjenjang.
-- TC-OBJ-090 menguji validator, workspace, dan renderer. CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-090 menguji validator, workspace, dan renderer. CI #951 PHP 8.2/8.4 masing-masing **125 tests / 731 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-090 Testimoni visibility
@@ -288,7 +288,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Item foto menyediakan `viewer_url` opsional yang hanya menerima host Google Drive; `image_url` tetap menjadi sumber gambar.
 - Renderer membuka viewer pada tab baru dengan `noopener noreferrer`. Konfigurasi legacy tanpa viewer URL fallback ke image URL.
-- Ini memenuhi navigasi viewer berbasis URL, bukan integrasi API atau sinkronisasi folder. TC-OBJ-091 menguji validator, workspace, dan renderer. CI menunggu.
+- Ini memenuhi navigasi viewer berbasis URL, bukan integrasi API atau sinkronisasi folder. TC-OBJ-091 menguji validator, workspace, dan renderer. CI #955 PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-091 Google Drive Album Viewer link
@@ -313,13 +313,13 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Card Collection image destination link
 
 - Gambar kartu ditautkan ke URL tujuan aman bila tersedia; alt text dan accessible label memakai judul kartu.
-- Tautan teks yang sudah ada dipertahankan. TC-OBJ-092 menguji renderer. CI menunggu.
+- Tautan teks yang sudah ada dipertahankan. TC-OBJ-092 menguji renderer. CI #957 PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**.
 
 
 ### Tahap 2 — Grafik finite numeric validation
 
 - Validator seri Grafik kini mensyaratkan angka finite dan menolak INF, -INF, NAN, serta overflow.
-- TC-OBJ-093 mengunci perilaku tersebut. CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-093 mengunci perilaku tersebut. CI #961 PHP 8.2/8.4 masing-masing **130 tests / 752 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-093 Grafik finite numeric validation
@@ -330,7 +330,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Google Drive Album renderer host allowlist
 
 - Renderer memvalidasi ulang URL folder dan viewer dengan allowlist host Drive/Docs; URL legacy dari host lain tidak dirender.
-- Viewer invalid fallback ke image URL aman. TC-OBJ-094 mengunci perilaku; CI menunggu.
+- Viewer invalid fallback ke image URL aman. TC-OBJ-094 mengunci perilaku; CI #966 PHP 8.2/8.4 masing-masing **131 tests / 755 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-094 Google Drive Album renderer host allowlist
@@ -346,7 +346,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Video Gallery renderer provider allowlist
 
 - Renderer memeriksa ulang host URL berdasarkan provider, termasuk konfigurasi legacy yang tidak melalui validator saat save.
-- TC-OBJ-095 mengunci YouTube, Google Drive, external, dan provider tak dikenal; CI menunggu.
+- TC-OBJ-095 mengunci YouTube, Google Drive, external, dan provider tak dikenal; CI #968 PHP 8.2/8.4 masing-masing **132 tests / 759 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-095 Video Gallery renderer provider host allowlist
@@ -357,7 +357,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Grafik renderer finite value check
 
 - Public renderer mengosongkan nilai seri legacy non-finite/malformed, sejalan dengan validator.
-- TC-OBJ-096 mengunci fallback tabel aksesibel; CI menunggu.
+- TC-OBJ-096 mengunci fallback tabel aksesibel; CI #972 PHP 8.2/8.4 masing-masing **133 tests / 763 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-096 Grafik renderer finite fallback
@@ -376,7 +376,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Document Library renderer defensive scalar handling
 
 - Public renderer mengabaikan field non-scalar dari konfigurasi legacy pada koleksi; nilai valid tetap dirender.
-- TC-OBJ-097 mengunci perilaku untuk judul, deskripsi, URL, dan gambar; CI menunggu.
+- TC-OBJ-097 mengunci perilaku untuk judul, deskripsi, URL, dan gambar; CI #977 PHP 8.2/8.4 masing-masing **134 tests / 767 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-097 Document Library malformed legacy fields
@@ -387,7 +387,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Public renderer defensive scalar handling across Object types
 
 - Konversi nilai scalar dipusatkan pada helper renderer; field array/object dari konfigurasi lama tidak dikonversi ke string.
-- Regression test lintas tipe mengunci tidak adanya output "Array" dan mempertahankan item scalar valid. TC-OBJ-098; CI menunggu.
+- Regression test lintas tipe mengunci tidak adanya output "Array" dan mempertahankan item scalar valid. TC-OBJ-098; CI #981 PHP 8.2/8.4 masing-masing **135 tests / 775 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-098 public renderer scalar safety
@@ -398,7 +398,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Document Library accessible link labels
 
 - Tautan dokumen memiliki aria-label berbasis judul, dengan fallback untuk item tanpa judul.
-- TC-OBJ-099 mengunci perilaku aksesibilitas; CI menunggu.
+- TC-OBJ-099 mengunci perilaku aksesibilitas; CI #985 PHP 8.2/8.4 masing-masing **136 tests / 779 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-099 Document Library accessible link labels
@@ -409,7 +409,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Video Gallery accessible link labels
 
 - Tautan video diberi accessible label berbasis judul dan provider; item tanpa judul memakai label provider.
-- TC-OBJ-100 mengunci perilaku ini; CI menunggu.
+- TC-OBJ-100 mengunci perilaku ini; CI #987 PHP 8.2/8.4 masing-masing **137 tests / 783 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-100 Video Gallery accessible link labels
@@ -420,7 +420,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Announcement accessible link labels
 
 - Link pengumuman memiliki accessible label berdasarkan judul/tanggal dengan fallback.
-- TC-OBJ-101 mengunci perilaku; CI menunggu.
+- TC-OBJ-101 mengunci perilaku; CI #989 PHP 8.2/8.4 masing-masing **137 tests / 783 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-101 Announcement accessible link labels
@@ -431,7 +431,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Embed Internal accessible link labels
 
 - Link Embed Internal memiliki accessible label berdasarkan judul konfigurasi dengan fallback.
-- TC-OBJ-102 mengunci perilaku tanpa mengubah kontrak URL; CI menunggu.
+- TC-OBJ-102 mengunci perilaku tanpa mengubah kontrak URL; CI #993 PHP 8.2/8.4 masing-masing **139 tests / 790 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-102 Embed Internal accessible link label
@@ -442,7 +442,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Card Collection accessible link labels
 
 - Link kartu diberi accessible label berbasis judul dan fallback.
-- TC-OBJ-103 mengunci perilaku untuk tautan gambar dan tautan teks; CI menunggu.
+- TC-OBJ-103 mengunci perilaku untuk tautan gambar dan tautan teks; CI #1010 PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-103 Card Collection accessible link labels
@@ -453,7 +453,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Embed HTML sanitizer regression coverage
 
 - TC-OBJ-104 menguji stripping event handler/unsafe URL dan preservasi HTTPS link aman.
-- Automated sanitizer test tidak menutup kebutuhan isolated origin/Bridge/sandbox/CSP; CI menunggu.
+- Automated sanitizer test tidak menutup kebutuhan isolated origin/Bridge/sandbox/CSP; CI #999 PHP 8.2/8.4 masing-masing **140 tests / 798 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-104 Embed HTML sanitizer regression coverage
@@ -465,7 +465,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Public renderer unsafe legacy links
 
 - TC-OBJ-105 mengunci defense-in-depth safe URL pada Document Library, Announcement, Card Collection, dan Embed Internal.
-- Skema javascript/data dan protocol-relative URL tidak boleh menghasilkan link publik; CI menunggu.
+- Skema javascript/data dan protocol-relative URL tidak boleh menghasilkan link publik; CI #1005 PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-105 public renderer unsafe legacy links
@@ -475,7 +475,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 ### Tahap 2 — Card Collection image/text accessible label consistency
 
-- Label link gambar dan teks menggunakan pola yang sama. TC-OBJ-103 diperluas; CI baru menunggu.
+- Label link gambar dan teks menggunakan pola yang sama. TC-OBJ-103 diperluas; CI #1010 PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-103 Card Collection accessible label consistency
@@ -495,7 +495,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Video Gallery malformed legacy URL guard
 
 - Validator memeriksa host provider hanya terhadap nilai scalar video_url; malformed non-scalar tetap menghasilkan validation error tanpa warning.
-- TC-OBJ-106 ditambahkan; CI menunggu.
+- TC-OBJ-106 ditambahkan; CI #1013 PHP 8.2/8.4 masing-masing **141 tests / 816 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-106 Video Gallery malformed legacy URL guard
