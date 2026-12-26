@@ -1633,3 +1633,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Gambar kartu kini mengarah ke URL tujuan kartu jika URL aman tersedia. Alt text dan accessible label memakai judul kartu.
 - TC-OBJ-092 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — Grafik numeric validation
+
+- Nilai seri grafik harus numerik dan finite; INF, -INF, NAN, dan overflow ditolak.
+- TC-OBJ-093 ditambahkan; CI PHP 8.2/8.4 menunggu.

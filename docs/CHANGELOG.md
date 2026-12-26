@@ -1019,3 +1019,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pada Card Collection, gambar kartu kini menjadi tautan ke URL tujuan yang sudah melewati safe URL renderer. Tautan teks tetap tersedia.
 - Link image menggunakan accessible label berbasis judul kartu; alt text gambar tetap memakai judul.
 - Tidak menambah field/schema/dependency. TC-OBJ-092 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — Grafik: validasi nilai numerik finite
+
+- Validator Grafik kini menolak nilai INF, -INF, NAN, dan overflow numerik; hanya angka finite yang diterima.
+- Mencegah data tidak terdefinisi masuk ke seri grafik dan fallback tabel aksesibel.
+- TC-OBJ-093 ditambahkan; CI menunggu.

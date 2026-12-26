@@ -144,3 +144,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Gambar kartu kini dapat membuka URL tujuan aman yang sama dengan tautan teks; aksesibilitas menggunakan alt/aria label berbasis judul kartu.
 - TC-OBJ-092 ditambahkan; CI/browser acceptance menunggu.
+
+
+### Grafik finite numeric validation — 26 Desember 2026
+
+- Validasi seri Grafik menolak nilai numerik non-finite, termasuk INF/-INF/NAN/overflow.
+- TC-OBJ-093 ditambahkan; CI/browser acceptance tetap dibedakan.

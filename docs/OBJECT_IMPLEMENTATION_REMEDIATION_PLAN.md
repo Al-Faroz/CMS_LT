@@ -314,3 +314,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Gambar kartu ditautkan ke URL tujuan aman bila tersedia; alt text dan accessible label memakai judul kartu.
 - Tautan teks yang sudah ada dipertahankan. TC-OBJ-092 menguji renderer. CI menunggu.
+
+
+### Tahap 2 — Grafik finite numeric validation
+
+- Validator seri Grafik kini mensyaratkan angka finite dan menolak INF, -INF, NAN, serta overflow.
+- TC-OBJ-093 mengunci perilaku tersebut. CI PHP 8.2/8.4 menunggu.
