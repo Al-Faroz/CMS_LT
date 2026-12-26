@@ -237,3 +237,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-102 lulus pada CI #993: PHP 8.2/8.4 masing-masing **139 tests / 790 assertions — Pass**.
+
+
+### Card Collection accessible link labels — 26 Desember 2026
+
+- Link kartu memiliki accessible label berdasarkan judul; fallback tersedia.
+- TC-OBJ-103 ditambahkan; CI/browser acceptance menunggu.

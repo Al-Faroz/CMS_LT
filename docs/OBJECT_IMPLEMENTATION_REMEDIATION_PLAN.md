@@ -437,3 +437,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-102 Embed Internal accessible link label
 
 - CI #993 PHP 8.2 dan PHP 8.4 masing-masing **139 tests / 790 assertions — Pass**.
+
+
+### Tahap 2 — Card Collection accessible link labels
+
+- Link kartu diberi accessible label berbasis judul dan fallback.
+- TC-OBJ-103 mengunci perilaku untuk tautan gambar dan tautan teks; CI menunggu.

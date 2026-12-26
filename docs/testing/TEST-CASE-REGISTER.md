@@ -437,3 +437,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-102 | FR-070, TH-05 | Embed Internal | Tautan Embed Internal memiliki accessible label berdasarkan judul konfigurasi dan fallback aman; URL same-origin tetap dipertahankan | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-102:** `PublicObjectRendererTest::testInternalEmbedLinkHasDescriptiveAccessibleLabel` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-103 | FR-070, TH-05 | Card Collection | Tautan kartu memiliki accessible label berbasis judul dan fallback untuk kartu tanpa judul | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-103:** `PublicObjectRendererTest::testCardCollectionLinksHaveDescriptiveAccessibleLabels` ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -1165,3 +1165,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **139 tests / 790 assertions — Pass**.
 - TC-OBJ-102 Pass; judul dan fallback accessible label diuji.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51911340496.
+
+
+## 2026-12-26 — Card Collection descriptive accessible link labels
+
+- Tautan kartu kini memiliki aria-label berbasis judul; kartu tanpa judul menggunakan fallback "Buka kartu".
+- Label tautan pada gambar dan tautan teks konsisten.
+- TC-OBJ-103 ditambahkan; CI menunggu.
