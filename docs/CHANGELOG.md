@@ -781,4 +781,5 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Menambahkan test adversarial untuk elemen aktif/embedded, atribut event/style, URL scheme berbahaya/entity obfuscation, dan link yang diizinkan.
 - Perubahan hanya pada test dan dokumentasi; tidak mengubah runtime, schema, SQL, Migration, Seeder, dependency, atau data.
-- PHPUnit lokal/CI pascaperubahan menunggu.
+- PHPUnit lokal pemilik PHP 8.2.12: 105 tests / 596 assertions — Pass; CI #868 PHP 8.2 dan PHP 8.4 jobs success.
+- TC-OBJ-081 Pass untuk automated source/contract; security review dan browser acceptance tetap diperlukan.
