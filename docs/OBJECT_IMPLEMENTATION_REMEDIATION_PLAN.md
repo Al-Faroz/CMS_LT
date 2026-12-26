@@ -301,3 +301,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Seluruh automated workspace/validator/sanitizer/empty-state contracts yang dirujuk pada skenario tersebut lulus pada CI #956: PHP 8.2/8.4 masing-masing **128 tests / 740 assertions**.
 - TC-OBJ-057 tetap terbuka untuk browser accessibility, responsive, dan keyboard verification.
+
+
+### Snapshot evidence register — 26 Desember 2026
+
+- 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
+- TC-OBJ-057 tetap membutuhkan browser verification; Not Ready lainnya membutuhkan implementasi/integrasi/E2E/operasional.
+- CI #957 PHP 8.2/8.4 masing-masing 128 tests / 740 assertions — Pass.

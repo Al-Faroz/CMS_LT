@@ -1620,3 +1620,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - TC-OBJ-040–051 dan TC-OBJ-080 kini Pass pada CI #956 (128 tests / 740 assertions di PHP 8.2 dan 8.4).
 - TC-OBJ-057 tetap terbuka khusus browser accessibility/responsive/keyboard.
+
+
+## 2026-12-26 — Snapshot Test Case Register
+
+- 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
+- TC-OBJ-057 menunggu browser keyboard/responsive/accessibility. 88 Not Ready belum dianggap lulus.
+- CI #957 PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**.

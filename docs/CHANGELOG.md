@@ -1005,3 +1005,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Bukti meliputi DataCollectionsWorkspace, ExternalCollectionsWorkspace, SingleStepObjectWorkspace, ObjectConfigValidator, RichTextSanitizerSecurityContract, dan ObjectEmptyStateContract.
 - TC-OBJ-057 tetap Not Run karena browser keyboard/responsive/accessibility belum diverifikasi.
 - Register total tetap 153 skenario. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907635007.
+
+
+## 2026-12-26 — Snapshot Test Case Register
+
+- 153 skenario unik: 64 Pass, 1 Not Run, 88 Not Ready.
+- CI #957 pada PHP 8.2 dan 8.4 masing-masing **128 tests / 740 assertions — Pass**.
+- Browser, DB concurrency, deployment, dan owner acceptance tetap dibedakan dari automated CI.
