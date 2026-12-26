@@ -1256,3 +1256,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
 - TC-OBJ-107 Pass; timezone/date/end malformed array diuji tanpa warning konversi string.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913379395.
+
+
+## 2026-12-26 — Google Drive Album malformed legacy URL guard
+
+- Validator tidak lagi memaksa folder_url dan viewer_url non-scalar menjadi string setelah validasi URL.
+- Host allowlist hanya memeriksa nilai scalar; malformed legacy fields menghasilkan validation error.
+- TC-OBJ-108 ditambahkan; CI menunggu.

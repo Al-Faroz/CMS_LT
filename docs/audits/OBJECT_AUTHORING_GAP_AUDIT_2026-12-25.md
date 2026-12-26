@@ -299,3 +299,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-107 lulus pada CI #1016: PHP 8.2/8.4 masing-masing **142 tests / 821 assertions — Pass**.
+
+
+### Google Drive Album malformed legacy URL guard — 26 Desember 2026
+
+- Folder URL dan Viewer URL non-scalar menghasilkan validation error tanpa warning konversi string.
+- TC-OBJ-108 ditambahkan; CI/browser acceptance menunggu.

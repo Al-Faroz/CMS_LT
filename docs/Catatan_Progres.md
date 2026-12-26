@@ -1845,3 +1845,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
 - TC-OBJ-107 Pass.
+
+
+## 2026-12-26 — Google Drive Album malformed URL validation
+
+- Guard scalar diterapkan pada folder_url dan viewer_url untuk mencegah warning dari konfigurasi legacy/corrupt.
+- TC-OBJ-108 ditambahkan; CI menunggu.

@@ -512,3 +512,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-107 Calendar malformed legacy scalar guard
 
 - CI #1016 PHP 8.2 dan PHP 8.4 masing-masing **142 tests / 821 assertions — Pass**.
+
+
+### Tahap 2 — Google Drive Album malformed legacy URL guard
+
+- TC-OBJ-108 mengunci penanganan non-scalar folder_url/viewer_url; pemeriksaan host hanya berjalan pada scalar URL.
+- CI PHP 8.2/8.4 menunggu.
