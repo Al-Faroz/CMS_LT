@@ -251,6 +251,31 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         }
     }
 
+    public function testChartAndAnnouncementRejectMalformedLegacyScalarFields(): void
+    {
+        $chart = $this->validator->validate('chart', [
+            'chart_type' => ['pie'],
+            'labels' => ['Kategori A'],
+            'series' => [[
+                'name' => ['Jumlah'],
+                'data' => [10],
+            ]],
+        ]);
+        $this->assertFalse($chart['valid']);
+        $this->assertArrayHasKey('chart_type', $chart['errors']);
+        $this->assertArrayHasKey('series.0.name', $chart['errors']);
+
+        $announcement = $this->validator->validate('announcement', [
+            'items' => [[
+                'title' => 'Info',
+                'description' => 'Pengumuman',
+                'date' => ['2026-12-26'],
+            ]],
+        ]);
+        $this->assertFalse($announcement['valid']);
+        $this->assertArrayHasKey('items.0.date', $announcement['errors']);
+    }
+
     public function testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar(): void
     {
         foreach (['bar', 'line', 'pie', 'doughnut'] as $type) {

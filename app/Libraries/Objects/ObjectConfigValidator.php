@@ -148,11 +148,17 @@ class ObjectConfigValidator
                 break;
 
             case 'chart':
-                $chartType = strtolower(trim((string) ($config['chart_type'] ?? 'bar')));
-                if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) {
-                    $errors['chart_type'] = 'Tipe visualisasi grafik tidak dikenal.';
+                $chartTypeValue = $config['chart_type'] ?? 'bar';
+                if (! is_string($chartTypeValue)) {
+                    $errors['chart_type'] = 'Tipe visualisasi grafik harus berupa teks.';
+                    $chartType = '';
                 } else {
-                    $config['chart_type'] = $chartType;
+                    $chartType = strtolower(trim($chartTypeValue));
+                    if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) {
+                        $errors['chart_type'] = 'Tipe visualisasi grafik tidak dikenal.';
+                    } else {
+                        $config['chart_type'] = $chartType;
+                    }
                 }
                 $labels = $this->list($config, 'labels', 'Label kategori', $errors, self::MAX_ITEMS);
                 foreach ($labels as $i => $label) {
@@ -166,8 +172,9 @@ class ObjectConfigValidator
                         $errors["series.$i"] = 'Seri harus berupa object.';
                         continue;
                     }
-                    if (trim((string) ($entry['name'] ?? '')) === '') {
-                        $errors["series.$i.name"] = 'Nama seri wajib diisi.';
+                    $seriesName = $entry['name'] ?? '';
+                    if (! is_scalar($seriesName) || trim((string) $seriesName) === '') {
+                        $errors["series.$i.name"] = 'Nama seri wajib diisi dan harus berupa teks.';
                     }
                     $values = $entry['data'] ?? [];
                     if (! is_array($values) || ! array_is_list($values)) {
@@ -385,9 +392,14 @@ class ObjectConfigValidator
                     }
                     $this->itemText($item, 'title', "items.$i.title", 'Judul pengumuman', 180, $errors, $requireComplete);
                     $this->itemText($item, 'description', "items.$i.description", 'Isi pengumuman', 5000, $errors, $requireComplete);
-                    $date = trim((string) ($item['date'] ?? ''));
-                    if ($date !== '' && ! $this->validDate($date)) {
-                        $errors["items.$i.date"] = 'Tanggal pengumuman tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
+                    $dateValue = $item['date'] ?? '';
+                    if (! is_scalar($dateValue)) {
+                        $errors["items.$i.date"] = 'Tanggal pengumuman harus berupa teks.';
+                    } else {
+                        $date = trim((string) $dateValue);
+                        if ($date !== '' && ! $this->validDate($date)) {
+                            $errors["items.$i.date"] = 'Tanggal pengumuman tidak valid; gunakan YYYY-MM-DD atau ISO datetime.';
+                        }
                     }
                     $this->itemUrl($item, 'url', "items.$i.url", 'URL terkait', $errors);
                 }
