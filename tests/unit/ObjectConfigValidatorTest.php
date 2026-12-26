@@ -106,6 +106,23 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertNotEmpty($result['errors']);
     }
 
+    public function testDatatableNormalizationRejectsMalformedLegacyColumnScalarsWithoutStringConversionWarnings(): void
+    {
+        $result = $this->validator->validate('datatable', [
+            'columns' => [[
+                'key' => ['nama'],
+                'label' => ['Nama'],
+                'type' => ['integer'],
+            ]],
+            'rows' => [],
+        ]);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('columns.0.label', $result['errors']);
+        $this->assertArrayHasKey('columns.0.type', $result['errors']);
+        $this->assertMatchesRegularExpression('/^column_1$/', $result['config']['columns'][0]['key']);
+    }
+
     public function testDatatableNormalizesMissingOrMalformedKeysAndRemapsExistingRowValues(): void
     {
         $result = $this->validator->validate('datatable', [

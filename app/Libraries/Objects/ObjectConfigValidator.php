@@ -473,8 +473,10 @@ class ObjectConfigValidator
 
             foreach ($config['columns'] as $index => $column) {
                 if (is_array($column)) {
-                    $label = trim((string) ($column['label'] ?? $column['name'] ?? $column['title'] ?? ''));
-                    $oldKey = (string) ($column['key'] ?? '');
+                    $labelValue = $column['label'] ?? $column['name'] ?? $column['title'] ?? '';
+                    $label = is_scalar($labelValue) ? trim((string) $labelValue) : '';
+                    $oldKeyValue = $column['key'] ?? '';
+                    $oldKey = is_scalar($oldKeyValue) ? (string) $oldKeyValue : '';
                 } elseif (is_scalar($column)) {
                     $label = trim((string) $column);
                     $oldKey = '';
@@ -497,7 +499,8 @@ class ObjectConfigValidator
                 }
 
                 $column['key'] = $candidate;
-                $column['type'] = strtolower(trim((string) ($column['type'] ?? 'text'))) ?: 'text';
+                $typeValue = $column['type'] ?? 'text';
+                $column['type'] = is_scalar($typeValue) ? (strtolower(trim((string) $typeValue)) ?: 'text') : '__invalid__';
                 if ($label !== '') {
                     $column['label'] = $label;
                 }
