@@ -1364,3 +1364,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **149 tests / 842 assertions — Pass**.
 - TC-OBJ-114 Pass: tabel fallback Grafik memiliki caption deskriptif yang mengaitkan data dengan judul Object.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51916926259.
+
+
+## 2026-12-26 — Datatable accessible table caption
+
+- Tabel Datatable kini memiliki elemen `caption` deskriptif yang mengaitkan data dengan judul Object bila tersedia.
+- TC-OBJ-115 ditambahkan; CI menunggu.

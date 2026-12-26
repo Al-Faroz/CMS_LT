@@ -1935,3 +1935,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **149 tests / 842 assertions — Pass**.
 - TC-OBJ-114 Pass.
+
+
+## 2026-12-26 — Datatable accessible caption
+
+- Caption deskriptif ditambahkan pada tabel Datatable.
+- TC-OBJ-115 ditambahkan; CI PHP 8.2/8.4 menunggu.

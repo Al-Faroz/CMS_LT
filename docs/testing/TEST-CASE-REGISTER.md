@@ -500,3 +500,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-114 | FR-070, TH-05 | Grafik | Tabel fallback Grafik memiliki caption deskriptif yang mengaitkan tabel data dengan judul grafik | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-114:** CI #1048 PHP 8.2/8.4 masing-masing **149 tests / 842 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51916926259).
+
+
+| TC-OBJ-115 | FR-070, TH-05 | Datatable | Tabel Datatable memiliki caption deskriptif yang mengaitkan tabel dengan judul Object | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-115:** `PublicObjectRendererTest::testDatatableHasDescriptiveAccessibleCaption` ditambahkan; CI PHP 8.2/8.4 menunggu.

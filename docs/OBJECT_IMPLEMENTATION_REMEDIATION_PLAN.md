@@ -596,3 +596,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-114 Grafik accessible fallback caption
 
 - CI #1048 PHP 8.2 dan PHP 8.4 masing-masing **149 tests / 842 assertions — Pass**.
+
+
+### Tahap 2 — Datatable accessible table caption
+
+- Renderer menambahkan caption deskriptif pada tabel Datatable tanpa mengubah schema data.
+- TC-OBJ-115 ditambahkan; CI PHP 8.2/8.4 menunggu.

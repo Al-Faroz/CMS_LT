@@ -486,3 +486,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 149 tests / 842 assertions — Pass.
 - TC-OBJ-114 Pass; acceptance browser tetap terpisah.
+
+
+### Tahap 7B — Datatable accessible table caption (26 Desember 2026)
+
+- Tabel Datatable diberi caption deskriptif untuk konteks pembaca layar.
+- TC-OBJ-115 ditambahkan; CI PHP 8.2/8.4 menunggu.
