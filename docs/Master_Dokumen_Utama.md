@@ -1191,3 +1191,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Public renderer mengabaikan field non-scalar pada item koleksi (judul, deskripsi, URL, gambar) untuk mencegah warning konversi array dan output tidak valid.
 - Item scalar yang valid tetap dipertahankan. TC-OBJ-097 ditambahkan; CI menunggu.
+
+
+### Evidence — Document Library malformed legacy fields
+
+- TC-OBJ-097 Pass pada CI #977: PHP 8.2/8.4 masing-masing **134 tests / 767 assertions**.

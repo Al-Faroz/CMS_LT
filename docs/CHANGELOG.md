@@ -1088,3 +1088,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Public renderer kini hanya mengonversi nilai scalar pada field judul, deskripsi, URL, dan gambar di collection renderer. Field array/object dari konfigurasi legacy/corrupt diabaikan, bukan dipaksa menjadi string.
 - Item Document Library yang valid tetap dirender; TC-OBJ-097 ditambahkan. CI menunggu.
+
+
+## 2026-12-26 — CI #977: Document Library malformed legacy fields
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **134 tests / 767 assertions — Pass**.
+- TC-OBJ-097 Pass.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51909800180.

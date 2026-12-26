@@ -1701,3 +1701,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Field collection non-scalar pada konfigurasi legacy diabaikan agar renderer tidak memunculkan "Array to string conversion" atau output "Array".
 - TC-OBJ-097 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #977: Document Library renderer defense-in-depth
+
+- PHP 8.2 dan PHP 8.4 masing-masing **134 tests / 767 assertions — Pass**.
+- TC-OBJ-097 Pass.

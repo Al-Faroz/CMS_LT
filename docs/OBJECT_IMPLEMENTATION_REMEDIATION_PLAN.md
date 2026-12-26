@@ -377,3 +377,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Public renderer mengabaikan field non-scalar dari konfigurasi legacy pada koleksi; nilai valid tetap dirender.
 - TC-OBJ-097 mengunci perilaku untuk judul, deskripsi, URL, dan gambar; CI menunggu.
+
+
+### Evidence — TC-OBJ-097 Document Library malformed legacy fields
+
+- CI #977 PHP 8.2 dan PHP 8.4 masing-masing **134 tests / 767 assertions — Pass**.

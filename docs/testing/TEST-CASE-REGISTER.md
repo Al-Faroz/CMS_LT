@@ -409,6 +409,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-096:** `PublicObjectRendererTest::testChartRendererOmitsNonFiniteAndMalformedLegacyValues` ditambahkan; CI PHP 8.2/8.4 menunggu.
 
 
-| TC-OBJ-097 | FR-070, TH-05 | Document Library | Public renderer mengabaikan field legacy bertipe array/object pada judul, deskripsi, URL, dan gambar tanpa menghasilkan warning atau teks "Array"; item valid tetap dirender | Unit/Contract | P1 | Not Run |
+| TC-OBJ-097 | FR-070, TH-05 | Document Library | Public renderer mengabaikan field legacy bertipe array/object pada judul, deskripsi, URL, dan gambar tanpa menghasilkan warning atau teks "Array"; item valid tetap dirender | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-097:** `PublicObjectRendererTest::testDocumentLibraryRendererIgnoresMalformedLegacyArrayFields` ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -189,3 +189,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Renderer mengabaikan field non-scalar dari legacy/corrupt config pada label, deskripsi, URL, dan gambar untuk mencegah warning/output "Array".
 - Item valid tetap dirender; TC-OBJ-097 ditambahkan. CI/browser acceptance menunggu.
+
+
+- TC-OBJ-097 lulus pada CI #977: PHP 8.2/8.4 masing-masing **134 tests / 767 assertions — Pass**.
