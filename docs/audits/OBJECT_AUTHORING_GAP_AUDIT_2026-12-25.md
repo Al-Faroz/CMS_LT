@@ -100,3 +100,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-088 lulus pada CI #941: PHP 8.2/8.4 masing-masing **121 tests / 691 assertions — Pass**. Playback/provider browser acceptance belum diverifikasi.
+
+
+- Regression lanjutan CI #943: PHP 8.2/8.4 masing-masing **121 tests / 694 assertions — Pass**, termasuk kompatibilitas video legacy tanpa provider.

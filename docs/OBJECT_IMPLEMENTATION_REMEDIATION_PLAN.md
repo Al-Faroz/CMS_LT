@@ -250,3 +250,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #941 PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions — Pass**.
 - Automated provider validation Pass; player integration dan browser acceptance tetap terbuka.
+
+
+### Evidence tambahan — TC-OBJ-088 legacy provider
+
+- CI #943 PHP 8.2/8.4 masing-masing **121 tests / 694 assertions — Pass** untuk default provider legacy dan penolakan provider non-string.

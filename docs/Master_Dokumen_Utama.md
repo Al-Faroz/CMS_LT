@@ -1070,3 +1070,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-088 Pass pada CI #941: PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 691 assertions**.
 - Validasi provider/host dan renderer link label teruji pada automated contract; playback otomatis dan browser acceptance belum tersedia.
+
+
+### Evidence tambahan — Video Gallery legacy compatibility
+
+- CI #943 PHP 8.2 dan PHP 8.4 masing-masing **121 tests / 694 assertions — Pass**.
+- Konfigurasi legacy tanpa provider dipertahankan dengan default external.
