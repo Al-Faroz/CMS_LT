@@ -1054,3 +1054,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **131 tests / 755 assertions — Pass**.
 - TC-OBJ-094 Pass.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908731085.
+
+
+## 2026-12-26 — Video Gallery: provider host defense-in-depth
+
+- Public renderer kini memeriksa ulang host URL berdasarkan provider, selain validasi saat save.
+- Provider YouTube hanya menerima host allowlist YouTube; Google Drive hanya menerima `drive.google.com`/`docs.google.com`; external tetap menggunakan safe HTTPS/path validation; provider tak dikenal ditolak.
+- Konfigurasi legacy yang tidak cocok tidak menghasilkan tautan. TC-OBJ-095 ditambahkan; CI menunggu.

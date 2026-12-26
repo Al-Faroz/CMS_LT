@@ -165,3 +165,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-094 lulus pada CI #966: PHP 8.2/8.4 masing-masing **131 tests / 755 assertions — Pass**.
+
+
+### Video Gallery renderer provider host allowlist — 26 Desember 2026
+
+- Host URL diperiksa ulang di renderer berdasarkan provider; host mismatch/provider tak dikenal tidak menjadi tautan.
+- TC-OBJ-095 ditambahkan; CI/browser acceptance menunggu.

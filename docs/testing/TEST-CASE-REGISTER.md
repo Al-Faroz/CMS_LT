@@ -397,3 +397,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-094 | FR-069, TH-05 | Album Foto Google Drive | Public renderer menolak URL folder/viewer legacy di luar drive.google.com/docs.google.com; URL viewer tidak valid fallback ke URL gambar aman | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-094:** `PublicObjectRendererTest::testGoogleDriveAlbumRendererRejectsNonDriveLegacyFolderAndViewerUrls` ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+| TC-OBJ-095 | FR-071, TH-05 | Video Gallery | Public renderer mengulang host allowlist sesuai provider YouTube/Google Drive; provider tidak dikenal atau URL legacy host mismatch tidak menghasilkan tautan | Unit/Contract | P0 | Not Run |
+
+**Evidence TC-OBJ-095:** `PublicObjectRendererTest::testVideoGalleryRendererRechecksProviderHostsForLegacyConfig` ditambahkan; CI PHP 8.2/8.4 menunggu.
