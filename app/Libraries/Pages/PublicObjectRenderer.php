@@ -184,7 +184,7 @@ class PublicObjectRenderer
                 break;
 
             case 'google_drive_album':
-                $folderUrl = $this->safeUrl((string) ($config['folder_url'] ?? $config['url'] ?? ''));
+                $folderUrl = $this->googleDriveUrl((string) ($config['folder_url'] ?? $config['url'] ?? ''));
                 if ($folderUrl !== '') {
                     $html .= '<p><a href="' . esc($folderUrl) . '" rel="noopener noreferrer">Lihat album foto di Google Drive</a></p>';
                 }
@@ -193,7 +193,7 @@ class PublicObjectRenderer
                     $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
                     $caption = trim((string) ($item['caption'] ?? $item['title'] ?? ''));
                     if ($image === '') continue;
-                    $viewerUrl = $this->safeUrl((string) ($item['viewer_url'] ?? ''));
+                    $viewerUrl = $this->googleDriveUrl((string) ($item['viewer_url'] ?? ''));
                     if ($viewerUrl === '') $viewerUrl = $image;
                     $html .= '<figure><a href="' . esc($viewerUrl) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc($caption !== '' ? 'Buka foto: ' . $caption : 'Buka foto di tab baru') . '"><img loading="lazy" src="' . esc($image) . '" alt="' . esc($caption) . '"></a>';
                     if ($caption !== '') $html .= '<figcaption>' . esc($caption) . '</figcaption>';
@@ -298,6 +298,15 @@ class PublicObjectRenderer
 
         $html .= '</section>';
         return $html;
+    }
+
+    private function googleDriveUrl(string $url): string
+    {
+        $safeUrl = $this->safeUrl($url);
+        if ($safeUrl === '' || str_starts_with($safeUrl, '/')) return '';
+
+        $host = strtolower((string) parse_url($safeUrl, PHP_URL_HOST));
+        return in_array($host, ['drive.google.com', 'docs.google.com'], true) ? $safeUrl : '';
     }
 
     private function safeUrl(string $url): string

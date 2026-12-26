@@ -166,6 +166,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testGoogleDriveAlbumRendererRejectsNonDriveLegacyFolderAndViewerUrls(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'google_drive_album',
+            'config_json' => json_encode([
+                'folder_url' => 'https://attacker.example/folder',
+                'items' => [[
+                    'image_url' => 'https://cdn.example.test/photo.jpg',
+                    'viewer_url' => 'https://attacker.example/redirect',
+                    'caption' => 'Foto',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringNotContainsString('attacker.example', $html);
+        $this->assertStringContainsString('href="https://cdn.example.test/photo.jpg"', $html);
+        $this->assertStringContainsString('src="https://cdn.example.test/photo.jpg"', $html);
+    }
+
     public function testCardCollectionImageLinksToItsSafeCardDestination(): void
     {
         $html = $this->renderer->render([
