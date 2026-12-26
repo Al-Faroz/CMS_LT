@@ -875,3 +875,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - PHP 8.2 dan PHP 8.4: masing-masing **90 tests / 515 assertions — Pass**.
 - PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: PHP 8.2.12, **89 tests / 514 assertions — Pass**.
 - Bukti CI memeriksa kontrak source. Pengujian transaksi/commit failure langsung pada MariaDB dan browser acceptance tetap belum dilakukan.
+### Unit 1.4 — Pemeriksaan awal transaksi Object
+
+- Enam operasi mutasi Object memeriksa nilai balik `transBegin()` sebelum menjalankan query atau menulis Audit Event.
+- Jika transaksi gagal dimulai, jalur operasi berhenti dan mengembalikan respons gagal; tidak melanjutkan mutasi.
+- Regression contract menambahkan pemeriksaan untuk keenam jalur.
+- PHPUnit lokal pemilik setelah Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. CI Unit 1.4 masih menunggu.
+- Bukti ini belum mencakup simulasi kegagalan begin transaksi pada MariaDB.
