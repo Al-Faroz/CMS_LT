@@ -882,3 +882,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Audit lanjutan menemukan renderer mengubah boolean false menjadi string kosong melalui casting PHP, sementara UI Kelola Data menyimpan checkbox sebagai boolean native.
 - Renderer kini menampilkan nilai boolean secara eksplisit sebagai `true` atau `false`, termasuk input string legacy; false tidak lagi hilang sebagai sel kosong.
 - Regression test TC-OBJ-085 ditambahkan. CI pascaperubahan menunggu.
+
+
+## 2026-12-26 — Grafik: tipe visualisasi terstruktur
+
+- Workspace Pengaturan Grafik kini menyediakan empat tipe yang ditetapkan Rencana Remediasi: Bar/Column, Line, Pie, dan Doughnut.
+- Validator server-side menerima hanya enum tersebut; konfigurasi legacy tanpa tipe dinormalisasi sebagai Bar/Column.
+- Renderer menampilkan tipe terpilih secara eksplisit dan mempertahankan tabel data aksesibel. Ini belum merupakan visualisasi grafik interaktif; dependency/library dan keputusan visualisasi interaktif tetap terpisah sesuai spesifikasi.
+- TC-OBJ-086 ditambahkan untuk form, validator, dan renderer. CI pascaperubahan menunggu.

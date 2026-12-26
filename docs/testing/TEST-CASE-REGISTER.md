@@ -349,3 +349,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-085 | FR-070, TH-05 | Datatable Renderer | Nilai Boolean pada Datatable publik mempertahankan nilai true dan false; false tidak dirender sebagai sel kosong akibat casting PHP | Unit/Contract | P1 | Not Run |
 
 **Evidence TC-OBJ-085:** `PublicObjectRendererTest::testDatatableRendersBooleanCellsWithoutLosingFalseValues` mengunci representasi kedua nilai boolean untuk native bool dan string boolean. CI pascaperubahan menunggu.
+
+
+| TC-OBJ-086 | FR-070, TH-05 | Grafik | Pengaturan menyediakan empat tipe visualisasi yang disetujui (Bar/Column, Line, Pie, Doughnut); validator menolak tipe tidak dikenal; renderer tetap menyediakan tabel data aksesibel dan menyatakan tipe terpilih | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-086:** `ObjectConfigValidatorTest::testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar`, `DatatableWorkspaceContractTest::testChartSettingsExposeTheFourApprovedVisualizationTypes`, dan `PublicObjectRendererTest::testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback`. CI pascaperubahan menunggu. Visualisasi grafik interaktif belum diklaim tersedia.

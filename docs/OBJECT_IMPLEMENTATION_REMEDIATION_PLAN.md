@@ -195,3 +195,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Typed Boolean cells kini dirender eksplisit sebagai `true` atau `false`; casting false menjadi string kosong telah dihindari.
 - TC-OBJ-085 menguji native bool dan string bool. CI PHP 8.2/8.4 menunggu.
+
+
+### Tahap 2 — Grafik: tipe visualisasi (source implemented; interactive rendering pending)
+
+- Pengaturan Grafik menyediakan empat tipe yang ditetapkan: Bar/Column, Line, Pie, Doughnut.
+- Validator menolak enum lain dan menormalisasi konfigurasi legacy tanpa tipe menjadi Bar/Column.
+- Renderer menyatakan tipe yang dipilih dan mempertahankan tabel aksesibel. Grafik visual interaktif belum diimplementasikan karena spesifikasi memisahkan kebutuhan dependency/keputusan interaktif.
+- TC-OBJ-086 mencakup form, validator, dan renderer; CI pascaperubahan menunggu.

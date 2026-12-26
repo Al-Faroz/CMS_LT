@@ -1026,3 +1026,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Renderer publik menampilkan `true`/`false` secara eksplisit agar nilai false tidak hilang akibat casting PHP.
 - Regression test TC-OBJ-085 ditambahkan; CI pascaperubahan menunggu.
+
+
+### OA-04 — Grafik: tipe visualisasi terstruktur
+
+- Pengaturan menyediakan enum Bar/Column, Line, Pie, dan Doughnut yang divalidasi server-side.
+- Renderer menampilkan tipe pilihan dan fallback tabel aksesibel. Visualisasi interaktif belum tersedia; keputusan/dependency terpisah masih diperlukan.
+- TC-OBJ-086 ditambahkan; CI pascaperubahan menunggu.

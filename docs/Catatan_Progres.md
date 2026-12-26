@@ -1512,3 +1512,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Menutup bug typed-column: nilai checkbox false sebelumnya ter-cast menjadi string kosong oleh renderer publik.
 - Renderer mempertahankan true/false secara eksplisit dan test menguji bool native serta string.
 - TC-OBJ-085 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — OA-04 Grafik: tipe visualisasi
+
+- Menambahkan pilihan Bar/Column, Line, Pie, dan Doughnut pada Pengaturan Grafik.
+- Validasi server menolak tipe tak dikenal dan mempertahankan konfigurasi lama dengan default Bar/Column.
+- Renderer menyebut tipe yang dipilih dan tetap menyajikan data tabular aksesibel. Grafik visual interaktif belum tersedia dan tidak diklaim selesai.
+- TC-OBJ-086 ditambahkan; CI PHP 8.2/8.4 menunggu.
