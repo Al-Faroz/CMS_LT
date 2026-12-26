@@ -59,6 +59,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>125</td>', $chart);
     }
 
+    public function testChartRendererFiltersMalformedLegacyLabelsAndSeriesWithoutShiftingValues(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'chart',
+            'config_json' => json_encode([
+                'labels' => ['Awal' => 'Januari', 'Kosong' => ['bad'], 'Akhir' => 'Maret'],
+                'series' => [
+                    ['name' => ['bad'], 'data' => [10, 20, 30]],
+                    ['name' => 'Tanpa data'],
+                    ['name' => 'Pengunjung', 'data' => ['Awal' => 12, 'Kosong' => 99, 'Akhir' => 34]],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<th scope="row">Januari</th><td>12</td>', $html);
+        $this->assertStringContainsString('<th scope="row">Maret</th><td>34</td>', $html);
+        $this->assertStringNotContainsString('Kosong', $html);
+        $this->assertStringNotContainsString('Tanpa data', $html);
+        $this->assertStringNotContainsString('>20</td>', $html);
+    }
+
     public function testChartShowsEmptyStateWhenLegacySeriesAreAllMalformed(): void
     {
         $html = $this->renderer->render([
