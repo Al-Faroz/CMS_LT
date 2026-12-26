@@ -464,3 +464,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] PHPUnit lokal pemilik PHP 8.2.12: 105 tests / 596 assertions — Pass.
 - [x] CI #868: PHP 8.2/8.4 jobs success.
 - [ ] Security review/browser acceptance.
+
+### Tahap 7B.10 — Validasi sintaks host HTTPS Object URL
+
+- [x] Regression test memeriksa host HTTPS malformed pada CTA Button.
+- [x] Regression test memeriksa host HTTPS malformed pada Embed Internal.
+- [x] Regression test memeriksa host HTTPS malformed pada Document Library dan Video Gallery.
+- [x] Validator memeriksa sintaks host domain/IP untuk URL HTTPS.
+- [ ] PHPUnit lokal pemilik.
+- [ ] CI PHP 8.2/8.4.
+- [ ] Security/browser acceptance.
