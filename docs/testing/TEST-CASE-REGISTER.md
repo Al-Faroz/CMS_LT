@@ -297,3 +297,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-076 | FR-069, TH-10 | Object Transactions | Create, Update, Status, Trash, Restore, dan Purge menghentikan operasi jika `transBegin()` gagal; tidak menjalankan query mutasi/audit | Contract | P0 | Not Run |
 
 **Test definition TC-OBJ-076:** `ObjectAuditAtomicityContractTest::testEveryObjectWriteChecksTransactionBeginResult`. Automated execution menunggu PHPUnit/CI pascaperubahan; MariaDB failure injection belum diuji.
+| TC-OBJ-077 | FR-069, TH-10 | Object Audit Transactions | Keenam operasi mutasi Object meneruskan koneksi transaksi aktif yang sama ke AuditLogger | Contract | P0 | Not Run |
+
+**Test definition TC-OBJ-077:** `ObjectAuditAtomicityContractTest::testAllObjectAuditWritesUseTheActiveTransactionConnection`. Automated execution menunggu PHPUnit/CI pascaperubahan; rollback aktual MariaDB tetap perlu diuji.
