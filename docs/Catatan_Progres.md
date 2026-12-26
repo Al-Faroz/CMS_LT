@@ -1405,3 +1405,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #845: PHP 8.2 dan PHP 8.4 keduanya **success**, masing-masing **101 tests / 560 assertions — Pass**.
 - TC-OBJ-080 Pass pada level automated source/contract.
 - PHPUnit lokal pemilik masih menunggu. Browser acceptance untuk empty state tetap terpisah.
+
+
+## 2026-12-26 — Unit 1.8 lokal dan Unit 1.9 sanitizer
+
+- Pemilik mengonfirmasi PHPUnit lokal Unit 1.8: PHP 8.2.12 / PHPUnit 10.5.67, **101 tests / 561 assertions — OK**. CI #845: PHP 8.2/8.4 masing-masing **101 tests / 560 assertions — Pass**. Selisih satu assertion dicatat apa adanya.
+- Unit 1.9 menambahkan `RichTextSanitizerSecurityContractTest`: elemen aktif/embedded, atribut event/style, skema URL berbahaya/entity obfuscation, dan tautan yang diizinkan.
+- Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal dan CI Unit 1.9 menunggu.
