@@ -7,6 +7,16 @@ use CodeIgniter\Test\CIUnitTestCase;
  */
 final class ExternalCollectionsWorkspaceContractTest extends CIUnitTestCase
 {
+
+    public function testNewObjectWorkspaceStartsWithJsonObjectNotEmptyArray(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+
+        $this->assertStringContainsString('const initialConfigValue=', $view);
+        $this->assertStringContainsString('!Array.isArray(initialConfigValue)', $view);
+        $this->assertStringContainsString('const out={...(initialConfig||{})};', $view);
+    }
+
     public function testGoogleDriveAlbumUsesManualPhotoEntriesAndExplainsProviderBoundary(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
