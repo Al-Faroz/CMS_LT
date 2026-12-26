@@ -393,3 +393,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-098 public renderer scalar safety
 
 - CI #981 PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.
+
+
+### Tahap 2 — Document Library accessible link labels
+
+- Tautan dokumen memiliki aria-label berbasis judul, dengan fallback untuk item tanpa judul.
+- TC-OBJ-099 mengunci perilaku aksesibilitas; CI menunggu.

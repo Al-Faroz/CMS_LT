@@ -201,3 +201,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-098 lulus pada CI #981: PHP 8.2/8.4 masing-masing **135 tests / 775 assertions — Pass**.
+
+
+### Document Library accessible link labels — 26 Desember 2026
+
+- Link dokumen memiliki accessible label berdasarkan judul; item tanpa judul menggunakan fallback.
+- TC-OBJ-099 ditambahkan; CI/browser acceptance menunggu.

@@ -1719,3 +1719,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.
 - TC-OBJ-098 Pass.
+
+
+## 2026-12-26 — Document Library accessible link labels
+
+- Tautan dokumen diberi accessible label berbasis judul; item tanpa judul memakai fallback yang konsisten.
+- TC-OBJ-099 ditambahkan; CI menunggu.

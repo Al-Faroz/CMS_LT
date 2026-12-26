@@ -1109,3 +1109,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **135 tests / 775 assertions — Pass**.
 - TC-OBJ-098 Pass untuk field non-scalar legacy pada beberapa jenis Object.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51910232415.
+
+
+## 2026-12-26 — Document Library descriptive accessible link labels
+
+- Tautan dokumen kini memiliki aria-label berbasis judul dokumen agar tautan berulang dapat dibedakan melalui assistive technology.
+- Item tanpa judul menggunakan label fallback "Buka dokumen"; teks tautan visual tetap ringkas.
+- TC-OBJ-099 ditambahkan; CI menunggu.
