@@ -78,7 +78,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  const hidden=document.getElementById('config_json');
  if(!form||!host||!typeSelect||!hidden)return;
  const initialType=<?= json_encode($initialType, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
- const initialConfig=<?= json_encode($configData, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
+ const initialConfig=<?= json_encode((object) $configData, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
  const workspaceStep=<?= json_encode($workspaceStep, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT) ?>;
  const twoStepTypes=['datatable','chart','statistic','calendar','google_drive_album','faq','document_library','video_gallery','announcement','testimonial','card_collection'];
  let dirty=false,submitting=false;
