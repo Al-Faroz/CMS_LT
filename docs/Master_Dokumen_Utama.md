@@ -907,3 +907,15 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI #815: PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**.
 - TC-OBJ-078 Pass pada level source/contract untuk route, filter, dan PermissionService.
 - HTTP authorization integration test dengan akun/role berbeda masih terbuka; browser acceptance juga belum dilakukan.
+
+### Tahap 7B.6 — Kontrak permission server-side Object
+
+- Pemilik mengonfirmasi PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67: **95 tests / 539 assertions — Pass**.
+- CI #815: PHP 8.2 dan PHP 8.4 masing-masing 95 tests / 538 assertions — Pass.
+- TC-OBJ-078 Pass pada level source/contract; HTTP authorization integration test masih terbuka.
+
+### Tahap 7B.7 — Kontrak preservasi input Object
+
+- Menambahkan regression contract untuk seluruh redirect balik pada `Objects::save()` dan pemulihan submitted config/identity/workspace step pada form.
+- TC-OBJ-079 menunggu PHPUnit/CI pascaperubahan.
+- Pengujian browser untuk input recovery setelah validasi gagal tetap diperlukan.
