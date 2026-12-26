@@ -79,7 +79,16 @@ class PublicObjectRenderer
                 break;
 
             case 'datatable':
-                $columns = is_array($config['columns'] ?? null) ? $config['columns'] : [];
+                $columns = is_array($config['columns'] ?? null)
+                    ? array_values(array_filter($config['columns'], static function ($column): bool {
+                        if (is_scalar($column)) return trim((string) $column) !== '';
+                        if (! is_array($column)) return false;
+                        $key = $column['key'] ?? $column['name'] ?? '';
+                        $label = $column['label'] ?? $column['name'] ?? '';
+                        return is_scalar($key) && trim((string) $key) !== ''
+                            && is_scalar($label) && trim((string) $label) !== '';
+                    }))
+                    : [];
                 $rows = is_array($config['rows'] ?? null) ? $config['rows'] : $items;
                 $rows = array_values(array_filter($rows, 'is_array'));
                 if ($columns !== [] && $rows === []) {

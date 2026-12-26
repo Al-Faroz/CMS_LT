@@ -74,6 +74,20 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('<table>', $html);
     }
 
+    public function testDatatableShowsEmptyStateWhenLegacyColumnsAreAllMalformed(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'datatable',
+            'config_json' => json_encode([
+                'columns' => [null, ['key' => ['bad'], 'label' => 'Kolom'], ['key' => 'valid', 'label' => ['bad']]],
+                'rows' => [['valid' => 'Nilai']],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('Belum ada data tabel untuk ditampilkan.', $html);
+        $this->assertStringNotContainsString('<table>', $html);
+    }
+
     public function testDatatableShowsEmptyStateWhenLegacyRowsAreAllMalformed(): void
     {
         $html = $this->renderer->render([
