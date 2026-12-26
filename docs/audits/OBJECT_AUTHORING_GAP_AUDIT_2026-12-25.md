@@ -171,3 +171,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Host URL diperiksa ulang di renderer berdasarkan provider; host mismatch/provider tak dikenal tidak menjadi tautan.
 - TC-OBJ-095 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-095 lulus pada CI #968: PHP 8.2/8.4 masing-masing **132 tests / 759 assertions — Pass**.

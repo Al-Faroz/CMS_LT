@@ -347,3 +347,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer memeriksa ulang host URL berdasarkan provider, termasuk konfigurasi legacy yang tidak melalui validator saat save.
 - TC-OBJ-095 mengunci YouTube, Google Drive, external, dan provider tak dikenal; CI menunggu.
+
+
+### Evidence — TC-OBJ-095 Video Gallery renderer provider host allowlist
+
+- CI #968 PHP 8.2 dan PHP 8.4 masing-masing **132 tests / 759 assertions — Pass**.

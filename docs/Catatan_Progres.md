@@ -1669,3 +1669,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Host URL diverifikasi ulang berdasarkan provider di public renderer; provider tidak dikenal dan host mismatch tidak dirender sebagai tautan.
 - TC-OBJ-095 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #968: Video Gallery provider host validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **132 tests / 759 assertions — Pass**.
+- TC-OBJ-095 Pass.

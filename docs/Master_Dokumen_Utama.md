@@ -1169,3 +1169,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Public renderer menegakkan ulang host allowlist YouTube dan Google Drive; provider external tetap mengikuti safe URL; provider tidak dikenal atau host mismatch tidak ditautkan.
 - TC-OBJ-095 ditambahkan; CI menunggu.
+
+
+### Evidence — Video Gallery renderer provider host allowlist
+
+- TC-OBJ-095 Pass pada CI #968: PHP 8.2/8.4 masing-masing **132 tests / 759 assertions**.
