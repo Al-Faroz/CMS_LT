@@ -325,3 +325,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-093 Grafik finite numeric validation
 
 - CI #961 PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.
+
+
+### Tahap 2 — Google Drive Album renderer host allowlist
+
+- Renderer memvalidasi ulang URL folder dan viewer dengan allowlist host Drive/Docs; URL legacy dari host lain tidak dirender.
+- Viewer invalid fallback ke image URL aman. TC-OBJ-094 mengunci perilaku; CI menunggu.

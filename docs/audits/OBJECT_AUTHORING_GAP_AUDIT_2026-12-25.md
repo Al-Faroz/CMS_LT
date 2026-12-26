@@ -153,3 +153,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-093 lulus pada CI #961: PHP 8.2/8.4 masing-masing **130 tests / 752 assertions — Pass**.
+
+
+### Google Drive Album renderer host allowlist — 26 Desember 2026
+
+- URL folder/viewer diperiksa ulang di renderer untuk mencegah legacy/corrupted config melewati host allowlist; fallback viewer memakai image URL aman.
+- TC-OBJ-094 ditambahkan; CI/browser acceptance menunggu.

@@ -1033,3 +1033,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.
 - TC-OBJ-093 Pass untuk INF, -INF, NAN, dan overflow.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908279283.
+
+
+## 2026-12-26 — Google Drive Album: defense-in-depth host allowlist
+
+- Public renderer kini memeriksa ulang host URL folder dan viewer, tidak hanya mengandalkan validasi saat save.
+- Hanya `drive.google.com` dan `docs.google.com` yang diterima. URL viewer legacy/terkontaminasi dari host lain tidak dirender; renderer fallback ke URL gambar yang sudah lolos safe URL check.
+- TC-OBJ-094 ditambahkan; CI menunggu.

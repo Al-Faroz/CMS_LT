@@ -1645,3 +1645,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.
 - TC-OBJ-093 Pass.
+
+
+## 2026-12-26 — Google Drive Album renderer host validation
+
+- URL folder dan viewer diverifikasi ulang di public renderer dengan allowlist host Google Drive; URL legacy di luar allowlist ditolak.
+- TC-OBJ-094 ditambahkan; CI menunggu.
