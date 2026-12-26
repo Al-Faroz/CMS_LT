@@ -295,3 +295,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #955 PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions — Pass**.
 - Automated viewer-link contract Pass; verifikasi browser dengan akun/berkas Drive nyata tetap terbuka.
+
+
+### Evidence rekonsiliasi TC-OBJ-040–051 dan TC-OBJ-080
+
+- Seluruh automated workspace/validator/sanitizer/empty-state contracts yang dirujuk pada skenario tersebut lulus pada CI #956: PHP 8.2/8.4 masing-masing **128 tests / 740 assertions**.
+- TC-OBJ-057 tetap terbuka untuk browser accessibility, responsive, dan keyboard verification.

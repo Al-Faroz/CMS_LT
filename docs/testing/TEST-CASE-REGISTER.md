@@ -165,10 +165,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - Evidence covers automated unit/contract suite; local browser/MariaDB acceptance remains pending.
 
 
-| TC-OBJ-040 | FR-067, FR-072 | Grafik | Kelola label kategori dan seri numerik; tambah/hapus/reorder mempertahankan keselarasan label dan nilai | Contract/UI | P0 | Not Run |
-| TC-OBJ-041 | FR-066, FR-072 | Statistik/Kalender | CRUD item metrik dan agenda dengan field terstruktur; validasi server tetap berlaku | Contract/UI | P0 | Not Run |
-| TC-OBJ-042 | FR-066, FR-072 | FAQ/Pengumuman/Testimoni | CRUD item, konfirmasi hapus, reorder, dan empty state jujur | Contract/UI | P0 | Not Run |
-| TC-OBJ-043 | FR-066, FR-072 | Card Collection | CRUD kartu terstruktur, URL opsional, konfirmasi hapus, dan reorder | Contract/UI | P1 | Not Run |
+| TC-OBJ-040 | FR-067, FR-072 | Grafik | Kelola label kategori dan seri numerik; tambah/hapus/reorder mempertahankan keselarasan label dan nilai | Contract/UI | P0 | Pass |
+| TC-OBJ-041 | FR-066, FR-072 | Statistik/Kalender | CRUD item metrik dan agenda dengan field terstruktur; validasi server tetap berlaku | Contract/UI | P0 | Pass |
+| TC-OBJ-042 | FR-066, FR-072 | FAQ/Pengumuman/Testimoni | CRUD item, konfirmasi hapus, reorder, dan empty state jujur | Contract/UI | P0 | Pass |
+| TC-OBJ-043 | FR-066, FR-072 | Card Collection | CRUD kartu terstruktur, URL opsional, konfirmasi hapus, dan reorder | Contract/UI | P1 | Pass |
 
 ### Evidence OA-04 — automated contract pass, browser pending
 - Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`.
@@ -176,10 +176,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - TC-OBJ-040–043 tetap Not Run untuk acceptance UI/browser aktual; MariaDB dan responsive/keyboard acceptance belum dilakukan.
 
 
-| TC-OBJ-044 | FR-066, FR-072 | Google Drive Album | URL folder tersimpan sebagai referensi; foto manual dapat dikelola dengan URL gambar dan caption tanpa klaim sync provider | Contract/UI | P0 | Not Run |
-| TC-OBJ-045 | FR-066, FR-072 | Document Library | Item dokumen memiliki judul, deskripsi, URL; tidak mengklaim upload/Media Library | Contract/UI | P0 | Not Run |
-| TC-OBJ-046 | FR-066, FR-072 | Video Gallery | Item video memiliki judul, deskripsi, URL video; tidak mengklaim embed otomatis/provider validation | Contract/UI | P0 | Not Run |
-| TC-OBJ-047 | FR-066, FR-072 | External collections | CRUD, delete confirmation, reorder, dan persist `items` berlaku untuk tiga jenis eksternal | Contract/UI | P0 | Not Run |
+| TC-OBJ-044 | FR-066, FR-072 | Google Drive Album | URL folder tersimpan sebagai referensi; foto manual memiliki URL gambar/caption dan URL Google Drive Viewer opsional yang divalidasi; tanpa klaim sync provider | Contract/UI | P0 | Pass |
+| TC-OBJ-045 | FR-066, FR-072 | Document Library | Item dokumen memiliki judul, deskripsi, URL; tidak mengklaim upload/Media Library | Contract/UI | P0 | Pass |
+| TC-OBJ-046 | FR-066, FR-072 | Video Gallery | Item video memiliki judul, deskripsi, provider allowlist, validasi host YouTube/Google Drive, dan URL; renderer tetap link-only tanpa klaim embed otomatis | Contract/UI | P0 | Pass |
+| TC-OBJ-047 | FR-066, FR-072 | External collections | CRUD, delete confirmation, reorder, dan persist `items` berlaku untuk tiga jenis eksternal | Contract/UI | P0 | Pass |
 
 ### Evidence OA-05 — automated contract pass, browser pending
 - Contract test: `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
@@ -187,10 +187,10 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 - TC-OBJ-044–047 tetap Not Run untuk acceptance UI/browser aktual; MariaDB/provider acceptance belum dilakukan.
 
 
-| TC-OBJ-048 | FR-066, FR-072 | CTA Button | Form satu layar menyimpan label dan URL tujuan; field wajib diperiksa di browser dan server | Contract/UI | P0 | Not Run |
-| TC-OBJ-049 | FR-066, FR-072 | Embed Internal | Form satu layar menerima path relatif satu-origin atau HTTPS; URL tidak aman ditolak server | Contract/UI | P0 | Not Run |
-| TC-OBJ-050 | FR-066, FR-072 | Embed HTML | Form satu layar mengirim konten untuk sanitasi server; markup berbahaya tidak lolos sanitizer | Contract/Unit | P0 | Not Run |
-| TC-OBJ-051 | FR-066, FR-072 | Single-step Objects | Ketiga jenis tidak menampilkan navigasi dua tahap dan tetap memakai satu form/workspace | Contract/UI | P0 | Not Run |
+| TC-OBJ-048 | FR-066, FR-072 | CTA Button | Form satu layar menyimpan label dan URL tujuan; field wajib diperiksa di browser dan server | Contract/UI | P0 | Pass |
+| TC-OBJ-049 | FR-066, FR-072 | Embed Internal | Form satu layar menerima path relatif satu-origin atau HTTPS; URL tidak aman ditolak server | Contract/UI | P0 | Pass |
+| TC-OBJ-050 | FR-066, FR-072 | Embed HTML | Form satu layar mengirim konten untuk sanitasi server; markup berbahaya tidak lolos sanitizer | Contract/Unit | P0 | Pass |
+| TC-OBJ-051 | FR-066, FR-072 | Single-step Objects | Ketiga jenis tidak menampilkan navigasi dua tahap dan tetap memakai satu form/workspace | Contract/UI | P0 | Pass |
 
 ### Evidence OA-06 — automated contract pass, browser pending
 - Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`.
@@ -309,7 +309,7 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-078:** CI #815 — PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**. Source/contract only; HTTP authorization integration test masih diperlukan.
 
 
-| TC-OBJ-080 | FR-066, FR-074 | Object Workspace / Library | Object Library dan Trash menampilkan empty state sesuai kondisi; koleksi dan Grafik tidak menampilkan item contoh; Datatable membedakan belum ada kolom dan belum ada baris | Contract | P1 | Not Run |
+| TC-OBJ-080 | FR-066, FR-074 | Object Workspace / Library | Object Library dan Trash menampilkan empty state sesuai kondisi; koleksi dan Grafik tidak menampilkan item contoh; Datatable membedakan belum ada kolom dan belum ada baris | Contract | P1 | Pass |
 
 **Evidence TC-OBJ-080:** `ObjectEmptyStateContractTest` ditambahkan pada Unit 1.8. PHPUnit lokal dan CI pascaperubahan menunggu; browser acceptance tetap diperlukan.
 
@@ -379,3 +379,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-091 | FR-070, TH-05 | Google Drive Album | Foto album membuka URL Google Drive Viewer yang divalidasi pada tab baru dengan rel aman; URL gambar tetap sumber tampilan; konfigurasi legacy tanpa viewer URL tetap membuka gambar | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-091:** `ObjectConfigValidatorTest::testGoogleDriveAlbumValidatesOptionalViewerUrlHost`, `DatatableWorkspaceContractTest::testGoogleDriveAlbumWorkspaceExposesViewerUrlField`, dan `PublicObjectRendererTest::testGoogleDriveAlbumImageOpensConfiguredViewerInNewTab` ditambahkan. CI #955 PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51907514271). Ini link-based viewer opening; tidak ada API/sinkronisasi folder.
+
+
+**Rekonsiliasi evidence TC-OBJ-040–051 dan TC-OBJ-080:** status automated contract **Pass** berdasarkan CI #956 (PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions**): `DataCollectionsWorkspaceContractTest`, `ExternalCollectionsWorkspaceContractTest`, `SingleStepObjectWorkspaceContractTest`, `ObjectConfigValidatorTest`, `RichTextSanitizerSecurityContractTest`, dan `ObjectEmptyStateContractTest`. Ini bukan bukti browser acceptance; TC-OBJ-057 tetap Not Run sampai uji browser keyboard, responsive, dan accessibility dilaksanakan. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907635007.

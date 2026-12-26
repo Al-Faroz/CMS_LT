@@ -997,3 +997,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-091 Pass untuk host allowlist, workspace field, dan renderer tab baru.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907514271.
 - CI #953/#954 sempat gagal karena assertion lama pada ExternalCollectionsWorkspaceContractTest masih mengharapkan keterangan dan field album sebelum penambahan viewer URL. Assertion diselaraskan pada commit `caf3980`; #955 lulus.
+
+
+## 2026-12-26 — Rekonsiliasi test case authoring dan single-step
+
+- TC-OBJ-040–051 dan TC-OBJ-080 ditandai Pass pada level automated contract berdasarkan CI #956, PHP 8.2/8.4 masing-masing **128 tests / 740 assertions**.
+- Bukti meliputi DataCollectionsWorkspace, ExternalCollectionsWorkspace, SingleStepObjectWorkspace, ObjectConfigValidator, RichTextSanitizerSecurityContract, dan ObjectEmptyStateContract.
+- TC-OBJ-057 tetap Not Run karena browser keyboard/responsive/accessibility belum diverifikasi.
+- Register total tetap 153 skenario. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907635007.

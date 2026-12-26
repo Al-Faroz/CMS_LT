@@ -1113,3 +1113,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-091 Pass pada CI #955: PHP 8.2 dan PHP 8.4 masing-masing **128 tests / 740 assertions**.
 - Uji browser Google Drive nyata tetap diperlukan; automated test hanya membuktikan URL validation dan markup link.
+
+
+### Rekonsiliasi evidence authoring
+
+- TC-OBJ-040–051 dan TC-OBJ-080 Pass pada automated contract CI #956: PHP 8.2 dan 8.4 masing-masing **128 tests / 740 assertions**.
+- TC-OBJ-057 tetap Not Run karena memerlukan browser verification keyboard, responsive, dan accessibility.
+- Total register tetap 153 skenario; status automated contract tidak disamakan dengan browser acceptance.

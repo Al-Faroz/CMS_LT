@@ -132,3 +132,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-091 lulus pada CI #955: PHP 8.2/8.4 masing-masing **128 tests / 740 assertions — Pass**. Uji viewer terhadap file Google Drive nyata belum dilakukan.
+
+
+### Rekonsiliasi status test case — 26 Desember 2026
+
+- TC-OBJ-040–051 dan TC-OBJ-080 telah memiliki automated contract coverage yang dijalankan pada CI #956; status diperbarui menjadi Pass.
+- TC-OBJ-057 tidak diubah karena membutuhkan pengujian browser nyata.
