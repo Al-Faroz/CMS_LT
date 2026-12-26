@@ -918,3 +918,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer FAQ kini menampilkan empty state saat tidak ada pertanyaan valid, termasuk ketika item kosong atau hanya berisi nilai kosong.
 - Tidak membuat elemen details/summary kosong.
 - TC-OBJ-087 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #937: FAQ public empty state
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
+- TC-OBJ-087 Pass pada automated renderer contract.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266.

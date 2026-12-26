@@ -1046,3 +1046,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - FAQ publik menampilkan empty state jujur saat tidak ada pertanyaan valid dan tidak menghasilkan elemen details kosong.
 - TC-OBJ-087 ditambahkan; CI pascaperubahan menunggu.
+
+
+### Evidence — FAQ empty state
+
+- TC-OBJ-087 Pass pada CI #937: PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions**.
+- Browser acceptance tetap diperlukan.

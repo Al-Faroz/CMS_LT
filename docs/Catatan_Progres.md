@@ -1540,3 +1540,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Menambahkan empty state FAQ publik ketika belum ada pertanyaan valid.
 - Regression test TC-OBJ-087 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #937: FAQ renderer
+
+- PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
+- TC-OBJ-087 Pass pada automated renderer contract.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51905670266.

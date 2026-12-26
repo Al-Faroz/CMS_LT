@@ -223,3 +223,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer FAQ menampilkan empty state jika tidak ada pertanyaan valid; item kosong tidak menghasilkan markup details/summary.
 - TC-OBJ-087 menguji kondisi tersebut. CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-087 FAQ empty state
+
+- CI #937 PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**.
+- Automated renderer contract Pass; browser acceptance tetap terbuka.

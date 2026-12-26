@@ -82,3 +82,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - FAQ public renderer kini memiliki empty state eksplisit ketika tidak ada pertanyaan valid. TC-OBJ-087 menutup automated source/contract gap untuk kondisi kosong.
 - Opsi tampilan FAQ yang belum ditetapkan tetap tidak direka.
+
+
+- CI #937 pada commit FAQ empty-state renderer: PHP 8.2 dan PHP 8.4 masing-masing **118 tests / 672 assertions — Pass**. Bukti automated contract tidak menggantikan browser acceptance.
