@@ -1695,3 +1695,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Memperjelas bahwa Video Gallery sudah memiliki provider/host allowlist, tetapi belum memiliki playback/player.
 - Memperjelas bahwa HTML Embed masih inline pada origin aplikasi dan belum memenuhi isolated origin/Bridge/sandbox/CSP.
 - Status ini konsisten dengan CI #964–#974; browser/provider acceptance dan infrastruktur Media Library/deployment tetap terbuka.
+
+
+## 2026-12-26 — Document Library renderer defensive scalar handling
+
+- Field collection non-scalar pada konfigurasi legacy diabaikan agar renderer tidak memunculkan "Array to string conversion" atau output "Array".
+- TC-OBJ-097 ditambahkan; CI menunggu.

@@ -371,3 +371,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Video Gallery: provider allowlist dan renderer host validation tersedia; playback/player belum ada.
 - Embed HTML: sanitizer tersedia, tetapi inline origin aplikasi belum memenuhi isolated origin/Embed HTML Bridge/sandbox/CSP.
 - Automated CI tidak menggantikan browser/provider acceptance.
+
+
+### Tahap 2 — Document Library renderer defensive scalar handling
+
+- Public renderer mengabaikan field non-scalar dari konfigurasi legacy pada koleksi; nilai valid tetap dirender.
+- TC-OBJ-097 mengunci perilaku untuk judul, deskripsi, URL, dan gambar; CI menunggu.

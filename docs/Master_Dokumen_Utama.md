@@ -177,7 +177,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 158 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 159 skenario yang menautkan test ke FR, AC, atau TH.
 - Status setiap test case mengikuti bukti aktual pada register. TC-OBJ-025–030 OA-01 telah Pass pada CI #521 dan PHPUnit lokal; OA-02 sedang menunggu CI serta browser verification.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
@@ -1185,3 +1185,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — Grafik renderer finite fallback
 
 - TC-OBJ-096 Pass pada CI #972: PHP 8.2/8.4 masing-masing **133 tests / 763 assertions**.
+
+
+### Document Library — malformed legacy collection fields
+
+- Public renderer mengabaikan field non-scalar pada item koleksi (judul, deskripsi, URL, gambar) untuk mencegah warning konversi array dan output tidak valid.
+- Item scalar yang valid tetap dipertahankan. TC-OBJ-097 ditambahkan; CI menunggu.

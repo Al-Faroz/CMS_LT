@@ -183,3 +183,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-096 lulus pada CI #972: PHP 8.2/8.4 masing-masing **133 tests / 763 assertions — Pass**.
+
+
+### Document Library — defensive legacy scalar handling (26 Desember 2026)
+
+- Renderer mengabaikan field non-scalar dari legacy/corrupt config pada label, deskripsi, URL, dan gambar untuk mencegah warning/output "Array".
+- Item valid tetap dirender; TC-OBJ-097 ditambahkan. CI/browser acceptance menunggu.
