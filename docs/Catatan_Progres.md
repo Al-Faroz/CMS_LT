@@ -1425,3 +1425,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc. Fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 - CI #877 pada PHP 8.2 dan PHP 8.4: kedua job **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu.
+
+- PHPUnit lokal pemilik setelah pull commit `d9ee9eee08f6807ca42352e3479f7a3df51aa03d`: PHP 8.2.12 / PHPUnit 10.5.67, **106 tests / 600 assertions — OK**.
+- CI #877: PHP 8.2 dan PHP 8.4 jobs success. TC-OBJ-082 ditutup Pass untuk automated unit/contract coverage.
+- Unit 1.10 selesai pada cakupan automated test. Security review dan browser acceptance tetap terbuka; jangan menyatakan keduanya lulus berdasarkan PHPUnit.
