@@ -100,9 +100,16 @@ SOURCE;
         $this->assertNotFalse($end);
         $method = substr($source, $start, $end - $start);
 
+        $statusCondition = <<<'SOURCE'
+->where('status',$o['status'])
+SOURCE;
+        $versionCondition = <<<'SOURCE'
+->where('config_version',(int)$o['config_version'])
+SOURCE;
+
         $this->assertStringContainsString("->where('deleted_at IS NOT NULL',null,false)", $method);
-        $this->assertStringContainsString("->where('status',$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)$o['config_version'])", $method);
+        $this->assertStringContainsString($statusCondition, $method);
+        $this->assertStringContainsString($versionCondition, $method);
         $this->assertStringContainsString('$db->affectedRows()!==1', $method);
     }
 
