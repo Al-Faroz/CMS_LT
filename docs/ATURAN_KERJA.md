@@ -331,3 +331,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 ## Bukti penutupan Unit 1.9 — 26 Desember 2026
 - TC-OBJ-081 Pass pada automated source/contract berdasarkan PHPUnit lokal pemilik (105 tests / 596 assertions) dan CI #868 (PHP 8.2/8.4 jobs success).
 - Jangan menyamakan hasil contract test dengan security review atau browser acceptance; keduanya tetap harus diuji terpisah.
+
+## Aturan validasi host HTTPS untuk Object URL
+
+- URL HTTPS yang diterima validator harus memiliki host dengan sintaks domain yang valid atau alamat IP yang valid.
+- Host tidak boleh mengandung whitespace atau karakter ilegal; URL dengan userinfo/credential ditolak.
+- Path lokal satu-origin tetap boleh digunakan pada field yang memang menerima path lokal.
+- Validasi server-side wajib konsisten dengan kebijakan URL renderer; test kontrak tidak menggantikan browser/security acceptance.
