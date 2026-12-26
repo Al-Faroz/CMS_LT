@@ -471,3 +471,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-105 public renderer unsafe legacy links
 
 - CI #1005 PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+
+
+### Tahap 2 — Card Collection image/text accessible label consistency
+
+- Label link gambar dan teks menggunakan pola yang sama. TC-OBJ-103 diperluas; CI baru menunggu.

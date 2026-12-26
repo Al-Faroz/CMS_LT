@@ -1207,3 +1207,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
 - TC-OBJ-105 Pass; javascript/data/protocol-relative URL tidak menghasilkan link publik.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51912310472.
+
+
+## 2026-12-26 — Card Collection align image/text accessible labels
+
+- Perbaikan menyamakan accessible label pada tautan gambar dan tautan teks kartu.
+- Regression test TC-OBJ-103 diperluas agar memastikan label yang sama muncul pada kedua tautan.
+- CI baru menunggu.

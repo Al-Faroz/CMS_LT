@@ -1285,3 +1285,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — Public renderer unsafe legacy links
 
 - TC-OBJ-105 Pass pada CI #1005: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions**.
+
+
+### Card Collection — align image/text accessible labels
+
+- Accessible label pada tautan gambar dan tautan teks disamakan menjadi "Buka kartu: [judul]".
+- TC-OBJ-103 diperluas untuk mengunci konsistensi ini; CI baru menunggu.

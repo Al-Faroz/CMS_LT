@@ -264,3 +264,8 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-105 lulus pada CI #1005: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**.
+
+
+### Card Collection image/text accessible label consistency — 26 Desember 2026
+
+- Accessible label pada image link dan text link disamakan; TC-OBJ-103 diperluas dan CI baru menunggu.
