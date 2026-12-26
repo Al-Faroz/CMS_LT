@@ -148,6 +148,12 @@ class ObjectConfigValidator
                 break;
 
             case 'chart':
+                $chartType = strtolower(trim((string) ($config['chart_type'] ?? 'bar')));
+                if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) {
+                    $errors['chart_type'] = 'Tipe visualisasi grafik tidak dikenal.';
+                } else {
+                    $config['chart_type'] = $chartType;
+                }
                 $labels = $this->list($config, 'labels', 'Label kategori', $errors, self::MAX_ITEMS);
                 foreach ($labels as $i => $label) {
                     if (! is_scalar($label) || trim((string) $label) === '' || mb_strlen((string) $label) > 180) {

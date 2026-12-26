@@ -85,7 +85,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  const schemas={
   cta_button:{title:'Pengaturan tombol CTA',note:'Tombol publik memerlukan label yang jelas dan tujuan HTTPS atau path relatif satu-origin. Gunakan path internal untuk halaman dalam situs ini.',fields:[['label','Label tombol'],['url','URL tujuan','url']]},
   datatable:{fields:[],repeaters:[{key:'columns',title:'Kolom tabel',fields:[['key','Kunci data'],['label','Judul kolom']]},{key:'rows',title:'Baris data',fields:[['__row','Data baris (pisahkan nilai dengan TAB)']]}]},
-  chart:{fields:[['__labels','Label kategori (satu per baris','lines']],repeaters:[{key:'series',title:'Seri data',fields:[['name','Nama seri'],['__data','Nilai (satu per baris','lines']]}]},
+  chart:{fields:[['chart_type','Tipe visualisasi','select',[['bar','Bar / Column'],['line','Line'],['pie','Pie'],['doughnut','Doughnut']]],['__labels','Label kategori (satu per baris','lines']],repeaters:[{key:'series',title:'Seri data',fields:[['name','Nama seri'],['__data','Nilai (satu per baris','lines']]}]},
   statistic:{fields:[['number_format','Format angka']],repeaters:[{key:'items',title:'Metrik statistik',fields:[['value','Nilai'],['label','Label metrik'],['unit','Satuan'],['source','Definisi / sumber metrik','textarea']]}]},
   calendar:{fields:[['timezone','Zona waktu (ID IANA)'],['date_format','Format tanggal']],repeaters:[{key:'items',title:'Agenda / event',fields:[['date','Tanggal atau waktu mulai','date'],['end','Tanggal/waktu selesai (opsional)','date'],['title','Nama kegiatan'],['description','Deskripsi','textarea']]}]},
   google_drive_album:{fields:[['folder_url','URL folder Google Drive','url']],repeaters:[{key:'items',title:'Foto album',fields:[['image_url','URL gambar','url'],['caption','Keterangan']]}]},
@@ -101,13 +101,14 @@ if (! $isTwoStep) $workspaceStep = 'settings';
  const common=[['title','Judul tampilan'],['description','Deskripsi','textarea']];
  const esc=s=>String(s??'');
  function field(parent,def,value='',full=false){
-  const [key,label,kind]=def;
+  const [key,label,kind,choices]=def;
   const wrap=document.createElement('div');wrap.className='config-field'+(full?' full':'');
   const id='cfg-'+key+'-'+Math.random().toString(36).slice(2,8);
   const l=document.createElement('label');l.htmlFor=id;l.textContent=label;wrap.append(l);
-  const el=document.createElement(kind==='textarea'||kind==='lines'?'textarea':'input');
+  const el=document.createElement(kind==='textarea'||kind==='lines'?'textarea':(kind==='select'?'select':'input'));
   el.id=id;el.dataset.key=key;
-  if(kind==='url')el.type='url';else if(kind==='date')el.type='text';else el.type='text';
+  if(kind==='select'&&Array.isArray(choices)){choices.forEach(([value,text])=>{const option=document.createElement('option');option.value=value;option.textContent=text;el.append(option);});}
+  if(kind==='url')el.type='url';else if(kind==='date')el.type='text';else if(kind!=='select')el.type='text';
   if(kind==='lines')el.placeholder='Satu nilai per baris';
   if(kind==='textarea')el.rows=4;
   el.value=Array.isArray(value)?value.join('\n'):esc(value);
@@ -232,7 +233,7 @@ if (! $isTwoStep) $workspaceStep = 'settings';
    if(!twoStep||workspaceStep==='settings'){
     const base=section('Identitas dan tampilan');const grid=document.createElement('div');grid.className='config-grid';base.append(grid);
     common.forEach(d=>field(grid,d,config[d[0]]||'',d[0]==='description'));
-    if(schema.fields?.length){const s=section(schema.title||'Pengaturan Object');if(schema.note){const note=document.createElement('p');note.className='config-note';note.textContent=schema.note;s.append(note);}const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
+    if(schema.fields?.length){const s=section(schema.title||'Pengaturan Object');if(schema.note){const note=document.createElement('p');note.className='config-note';note.textContent=schema.note;s.append(note);}const g=document.createElement('div');g.className='config-grid';s.append(g);schema.fields.forEach(d=>{let key=d[0],v=config[key];if(key==='chart_type'&&v==null)v='bar';if(key==='__labels')v=(config.labels||[]).join('\n');if(key==='__html')v=config.html||'';field(g,d,v,true);});}
    }
    if(!twoStep||workspaceStep==='data')(schema.repeaters||[]).forEach(rep=>{
     const s=section(rep.title);const list=document.createElement('div');list.dataset.repeater=rep.key;s.append(list);

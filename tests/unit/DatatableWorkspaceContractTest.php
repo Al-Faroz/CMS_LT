@@ -62,6 +62,15 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("placeholder.textContent='Pilih...'", $view);
     }
 
+    public function testChartSettingsExposeTheFourApprovedVisualizationTypes(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $this->assertStringContainsString("['bar','Bar / Column']", $view);
+        $this->assertStringContainsString("['line','Line']", $view);
+        $this->assertStringContainsString("['pie','Pie']", $view);
+        $this->assertStringContainsString("['doughnut','Doughnut']", $view);
+    }
+
     public function testDatatableRowsAreCollectedByStableKeyAndValidatedBeforeSubmit(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');

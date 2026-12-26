@@ -149,6 +149,23 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         }
     }
 
+    public function testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'chart',
+            'config_json' => json_encode([
+                'chart_type' => 'line',
+                'labels' => ['Jan'],
+                'series' => [['name' => 'Pengunjung', 'data' => [10]]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('data-chart-type="line"', $html);
+        $this->assertStringContainsString('Jenis visualisasi: Line.', $html);
+        $this->assertStringContainsString('<table>', $html);
+        $this->assertStringContainsString('<td>10</td>', $html);
+    }
+
     public function testStatisticRendersUnitAndMetricSource(): void
     {
         $html = $this->renderer->render([

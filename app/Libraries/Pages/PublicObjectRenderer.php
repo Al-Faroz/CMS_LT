@@ -112,7 +112,10 @@ class PublicObjectRenderer
                 $labels = is_array($config['labels'] ?? null) ? $config['labels'] : [];
                 $series = is_array($config['series'] ?? null) ? $config['series'] : [];
                 if ($labels !== [] && $series !== []) {
-                    $html .= '<div class="object-chart-data"><table><thead><tr><th scope="col">Kategori</th>';
+                    $chartType = strtolower((string) ($config['chart_type'] ?? 'bar'));
+                    if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) $chartType = 'bar';
+                    $chartLabels = ['bar' => 'Bar / Column', 'line' => 'Line', 'pie' => 'Pie', 'doughnut' => 'Doughnut'];
+                    $html .= '<div class="object-chart-data" data-chart-type="' . esc($chartType) . '"><p class="object-chart-fallback">Jenis visualisasi: ' . esc($chartLabels[$chartType]) . '. Data disajikan dalam tabel aksesibel.</p><table><thead><tr><th scope="col">Kategori</th>';
                     foreach ($series as $entry) {
                         if (! is_array($entry)) continue;
                         $html .= '<th scope="col">' . esc((string) ($entry['name'] ?? 'Seri')) . '</th>';

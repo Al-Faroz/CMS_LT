@@ -239,6 +239,34 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('series.0.data.1', $result['errors']);
     }
 
+    public function testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar(): void
+    {
+        foreach (['bar', 'line', 'pie', 'doughnut'] as $type) {
+            $result = $this->validator->validate('chart', [
+                'chart_type' => $type,
+                'labels' => ['A'],
+                'series' => [['name' => 'Seri', 'data' => [1]]],
+            ]);
+            $this->assertTrue($result['valid'], $type . ': ' . json_encode($result['errors']));
+            $this->assertSame($type, $result['config']['chart_type']);
+        }
+
+        $legacy = $this->validator->validate('chart', [
+            'labels' => ['A'],
+            'series' => [['name' => 'Seri', 'data' => [1]]],
+        ]);
+        $this->assertTrue($legacy['valid']);
+        $this->assertSame('bar', $legacy['config']['chart_type']);
+
+        $invalid = $this->validator->validate('chart', [
+            'chart_type' => 'radar',
+            'labels' => ['A'],
+            'series' => [['name' => 'Seri', 'data' => [1]]],
+        ]);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('chart_type', $invalid['errors']);
+    }
+
     public function testStatisticValidatesNumberFormatUnitAndMetricSource(): void
     {
         $valid = $this->validator->validate('statistic', [
