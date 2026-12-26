@@ -1881,3 +1881,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Guard scalar diterapkan pada chart_type/nama seri/tanggal pengumuman untuk konfigurasi legacy/corrupt.
 - TC-OBJ-110 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — Object validator scalar guard coverage
+
+- TC-OBJ-107 Pass pada CI #1016 (142 tests / 821 assertions), TC-OBJ-108 pada CI #1019 (143 / 824), TC-OBJ-109 pada CI #1027 (146 / 833), dan TC-OBJ-110 pada CI #1026 (145 / 828), semua pada PHP 8.2/8.4.
+- TC-OBJ-111 untuk Grafik/Pengumuman menunggu CI #1028.

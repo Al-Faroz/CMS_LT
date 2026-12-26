@@ -461,24 +461,24 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 | TC-OBJ-107 | FR-070, TH-05 | Kalender | Field timezone, tanggal mulai, tanggal selesai, dan judul non-scalar ditolak tanpa warning konversi array | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-107:** `ObjectConfigValidatorTest::testCalendarRejectsMalformedLegacyScalarFieldsWithoutStringConversionWarnings` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-107:** CI #1016 PHP 8.2/8.4 masing-masing **142 tests / 821 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51913379395).
 
 
 | TC-OBJ-108 | FR-070, TH-05 | Google Drive Album | Folder URL dan Viewer URL non-scalar ditolak tanpa warning konversi array; validasi host hanya memproses URL scalar | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-108:** `ObjectConfigValidatorTest::testGoogleDriveAlbumRejectsMalformedLegacyFolderAndViewerUrls` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-108:** CI #1019 PHP 8.2/8.4 masing-masing **143 tests / 824 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51913595554).
 
 
 | TC-OBJ-109 | FR-070, TH-05 | Embed Internal | URL non-scalar ditolak dengan validation error tanpa warning konversi array | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-109:** `ObjectConfigValidatorTest::testInternalEmbedRejectsMalformedNonScalarUrlWithoutStringConversionWarning` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-109:** CI #1027 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914174587).
 
 
-| TC-OBJ-110 | FR-070, TH-05 | Embed HTML | Konten HTML non-scalar ditolak dengan validation error tanpa warning konversi array sebelum sanitasi | Unit/Contract | P1 | Not Run |
+| TC-OBJ-110 | FR-070, TH-05 | Embed HTML | Konten HTML non-scalar ditolak dengan validation error tanpa warning konversi array sebelum sanitasi | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-110:** `ObjectConfigValidatorTest::testHtmlEmbedRejectsMalformedNonScalarContentWithoutStringConversionWarning` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-110:** CI #1026 PHP 8.2/8.4 masing-masing **145 tests / 828 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914121151).
 
 
-| TC-OBJ-110 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Not Run |
+| TC-OBJ-111 | FR-070, TH-05 | Grafik dan Pengumuman | chart_type, nama seri, dan tanggal pengumuman non-scalar ditolak tanpa warning konversi string | Unit/Contract | P1 | Not Run |
 
-**Evidence TC-OBJ-110:** `ObjectConfigValidatorTest::testChartAndAnnouncementRejectMalformedLegacyScalarFields` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-111:** `ObjectConfigValidatorTest::testChartAndAnnouncementRejectMalformedLegacyScalarFields` ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -1296,3 +1296,15 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator memeriksa tipe chart_type, nama seri, dan tanggal pengumuman sebelum konversi string.
 - Nilai array/object legacy menghasilkan validation error spesifik, tanpa warning konversi.
 - TC-OBJ-110 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — Chart / Announcement malformed scalar guard
+
+- TC-OBJ-111 ditambahkan untuk menolak chart_type, series.name, dan announcement.date non-scalar.
+- CI #1027 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass** untuk perubahan validator Embed Internal sebelumnya; perubahan TC-OBJ-111 menunggu CI #1028.
+
+
+## 2026-12-26 — Embed HTML malformed content guard CI
+
+- TC-OBJ-110 Pass pada CI #1026; PHP 8.2/8.4 masing-masing **145 tests / 828 assertions**.
+- Konten HTML non-scalar ditolak sebelum sanitasi.

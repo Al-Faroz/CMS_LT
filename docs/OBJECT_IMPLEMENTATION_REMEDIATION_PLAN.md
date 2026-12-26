@@ -546,3 +546,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-110 mengunci penanganan non-scalar pada chart_type, nama seri, dan tanggal Pengumuman.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — scalar validation follow-up (TC-OBJ-107–111)
+
+- TC-OBJ-107–110 memiliki evidence CI pass: #1016, #1019, #1027, dan #1026 pada PHP 8.2/8.4.
+- TC-OBJ-111 (Chart/Announcement) menunggu CI #1028.
