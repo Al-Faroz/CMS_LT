@@ -62,6 +62,13 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString("placeholder.textContent='Pilih...'", $view);
     }
 
+    public function testGoogleDriveAlbumWorkspaceExposesViewerUrlField(): void
+    {
+        $view = file_get_contents(APPPATH . 'Views/objects/form.php');
+        $this->assertStringContainsString("['viewer_url','URL Google Drive Viewer (opsional)','url']", $view);
+        $this->assertStringContainsString('URL Google Drive Viewer opsional menentukan tujuan', $view);
+    }
+
     public function testTestimonialWorkspaceExposesVisibilityControlAndConsentReminder(): void
     {
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');

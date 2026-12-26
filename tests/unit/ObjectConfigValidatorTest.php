@@ -360,6 +360,27 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertTrue($this->validator->validate('calendar', $later)['valid']);
     }
 
+    public function testGoogleDriveAlbumValidatesOptionalViewerUrlHost(): void
+    {
+        $valid = $this->validator->validate('google_drive_album', [
+            'items' => [[
+                'image_url' => 'https://cdn.example.test/foto.jpg',
+                'viewer_url' => 'https://drive.google.com/file/d/abc123/view',
+                'caption' => 'Kegiatan',
+            ]],
+        ], true);
+        $this->assertTrue($valid['valid'], json_encode($valid['errors']));
+
+        $invalid = $this->validator->validate('google_drive_album', [
+            'items' => [[
+                'image_url' => 'https://cdn.example.test/foto.jpg',
+                'viewer_url' => 'https://evil.example.test/view/abc123',
+            ]],
+        ], true);
+        $this->assertFalse($invalid['valid']);
+        $this->assertArrayHasKey('items.0.viewer_url', $invalid['errors']);
+    }
+
     public function testTestimonialValidatesVisibilityAndDefaultsLegacyItemsToVisible(): void
     {
         $legacy = $this->validator->validate('testimonial', [

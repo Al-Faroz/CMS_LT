@@ -193,7 +193,9 @@ class PublicObjectRenderer
                     $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
                     $caption = trim((string) ($item['caption'] ?? $item['title'] ?? ''));
                     if ($image === '') continue;
-                    $html .= '<figure><img loading="lazy" src="' . esc($image) . '" alt="' . esc($caption) . '">';
+                    $viewerUrl = $this->safeUrl((string) ($item['viewer_url'] ?? ''));
+                    if ($viewerUrl === '') $viewerUrl = $image;
+                    $html .= '<figure><a href="' . esc($viewerUrl) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc($caption !== '' ? 'Buka foto: ' . $caption : 'Buka foto di tab baru') . '"><img loading="lazy" src="' . esc($image) . '" alt="' . esc($caption) . '"></a>';
                     if ($caption !== '') $html .= '<figcaption>' . esc($caption) . '</figcaption>';
                     $html .= '</figure>';
                 }

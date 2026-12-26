@@ -260,6 +260,11 @@ class ObjectConfigValidator
                         continue;
                     }
                     $this->itemUrl($item, 'image_url', "items.$i.image_url", 'URL gambar', $errors, $requireComplete);
+                    $this->itemUrl($item, 'viewer_url', "items.$i.viewer_url", 'URL Google Drive Viewer', $errors);
+                    $viewerUrl = trim((string) ($item['viewer_url'] ?? ''));
+                    if ($viewerUrl !== '' && ! $this->isGoogleDriveUrl($viewerUrl)) {
+                        $errors["items.$i.viewer_url"] = 'URL Viewer foto harus berasal dari drive.google.com atau docs.google.com.';
+                    }
                     $this->itemText($item, 'caption', "items.$i.caption", 'Keterangan foto', 500, $errors);
                 }
                 if ($requireComplete && trim((string) ($config['folder_url'] ?? '')) === '' && $items === []) {

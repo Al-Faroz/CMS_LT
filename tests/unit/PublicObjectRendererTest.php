@@ -166,6 +166,25 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testGoogleDriveAlbumImageOpensConfiguredViewerInNewTab(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'google_drive_album',
+            'config_json' => json_encode([
+                'items' => [[
+                    'image_url' => 'https://cdn.example.test/foto.jpg',
+                    'viewer_url' => 'https://drive.google.com/file/d/abc123/view',
+                    'caption' => 'Kegiatan',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('href="https://drive.google.com/file/d/abc123/view"', $html);
+        $this->assertStringContainsString('target="_blank"', $html);
+        $this->assertStringContainsString('rel="noopener noreferrer"', $html);
+        $this->assertStringContainsString('src="https://cdn.example.test/foto.jpg"', $html);
+    }
+
     public function testTestimonialRendererSuppressesHiddenItemsAndKeepsLegacyVisible(): void
     {
         $html = $this->renderer->render([
