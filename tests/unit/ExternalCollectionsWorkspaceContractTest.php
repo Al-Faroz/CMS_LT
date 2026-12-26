@@ -41,8 +41,8 @@ final class ExternalCollectionsWorkspaceContractTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
         $this->assertStringContainsString("video_gallery:{title:'Daftar video'", $view);
-        $this->assertStringContainsString("fields:[['title','Judul video'],['description','Keterangan','textarea'],['video_url','URL video','url']]", $view);
-        $this->assertStringContainsString("belum memvalidasi provider atau membuat embed player otomatis", $view);
+        $this->assertStringContainsString("fields:[['title','Judul video'],['description','Keterangan','textarea'],['provider','Provider','select',[['youtube','YouTube'],['google_drive','Google Drive'],['external','URL eksternal']]],['video_url','URL video','url']]", $view);
+        $this->assertStringContainsString("memvalidasi host provider, tetapi menyimpan tautan saja; belum membuat embed player otomatis", $view);
     }
 
     public function testExternalCollectionsUseSharedCrudOrderingAndPersistItems(): void
