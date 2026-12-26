@@ -177,7 +177,7 @@ Detail: Role & Permission Matrix, Security & Access Control, Data & Content Rule
 ## 10. Testing, acceptance, dan evidence
 
 - Test Strategy mendefinisikan lapisan unit, integration, contract, SQL schema verification, HTTP, UI, E2E, security, accessibility, responsive, performance, dan operational.
-- Test Case Register berisi 152 skenario yang menautkan test ke FR, AC, atau TH.
+- Test Case Register berisi 153 skenario yang menautkan test ke FR, AC, atau TH.
 - Status setiap test case mengikuti bukti aktual pada register. TC-OBJ-025–030 OA-01 telah Pass pada CI #521 dan PHPUnit lokal; OA-02 sedang menunggu CI serta browser verification.
 - Not Ready bukan Pass. Hanya Pass dengan evidence aktual dapat dihitung lulus.
 - P0 harus diselesaikan sebelum release; P1 perlu diselesaikan atau exception tertulis sesuai kebijakan.
@@ -1100,3 +1100,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - TC-OBJ-090 Pass pada CI #951: PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions**.
 - Browser acceptance dan pemeriksaan izin publikasi oleh pemilik tetap diperlukan.
+
+
+### Google Drive Album — Viewer foto
+
+- Setiap foto dapat memiliki URL Google Drive Viewer terpisah yang divalidasi; klik foto membuka viewer pada tab baru.
+- Konfigurasi legacy tetap dapat membuka URL gambar. Sinkronisasi folder/API Drive belum tersedia.
+- TC-OBJ-091 ditambahkan; CI pascaperubahan menunggu.

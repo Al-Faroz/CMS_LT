@@ -122,3 +122,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-090 lulus pada CI #951: PHP 8.2/8.4 masing-masing **125 tests / 731 assertions — Pass** untuk kontrol visibilitas Testimoni dan kompatibilitas legacy.
+
+
+### Google Drive Album Viewer link — 26 Desember 2026
+
+- URL Viewer per foto tersedia dan divalidasi host Google Drive; klik foto membuka URL tersebut pada tab baru dengan rel aman.
+- URL gambar tetap sumber tampilan. Legacy fallback tersedia. API/sinkronisasi folder tidak diklaim.
+- TC-OBJ-091 ditambahkan; CI/browser acceptance menunggu.

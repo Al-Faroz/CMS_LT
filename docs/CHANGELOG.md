@@ -980,3 +980,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - TC-OBJ-090 Pass untuk validasi status, default legacy, kontrol workspace, dan renderer suppression.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907185273.
 - CI #948–#950 sempat gagal akibat assertion kontrak workspace lama dan normalisasi item visibility belum disalin kembali ke config; kedua penyebab diperbaiki sebelum #951. Tidak ada kegagalan test tersisa pada #951.
+
+
+## 2026-12-26 — Google Drive Album: tautan Viewer foto
+
+- Foto manual kini memiliki field opsional URL Google Drive Viewer terpisah dari URL gambar yang digunakan untuk menampilkan thumbnail/foto.
+- Validator membatasi viewer URL ke host `drive.google.com` atau `docs.google.com`.
+- Renderer membungkus foto dengan tautan ke viewer pada tab baru dan `rel="noopener noreferrer"`. Konfigurasi lama tanpa viewer URL tetap membuka URL gambar.
+- Tidak menambah API atau sinkronisasi folder Drive.
+- TC-OBJ-091 ditambahkan; CI PHP 8.2/8.4 menunggu.

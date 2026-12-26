@@ -374,3 +374,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-090 | FR-070, TH-05 | Testimoni | Pengelola dapat memilih Ditampilkan/Disembunyikan; validator menolak status tak dikenal dan nilai malformed; renderer menyembunyikan item Disembunyikan; konfigurasi lama tanpa status tetap Ditampilkan untuk kompatibilitas | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-090:** `ObjectConfigValidatorTest::testTestimonialValidatesVisibilityAndDefaultsLegacyItemsToVisible`, `DatatableWorkspaceContractTest::testTestimonialWorkspaceExposesVisibilityControlAndConsentReminder`, dan `PublicObjectRendererTest::testTestimonialRendererSuppressesHiddenItemsAndKeepsLegacyVisible` ditambahkan. CI #951 PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51907185273).
+
+
+| TC-OBJ-091 | FR-070, TH-05 | Google Drive Album | Foto album membuka URL Google Drive Viewer yang divalidasi pada tab baru dengan rel aman; URL gambar tetap sumber tampilan; konfigurasi legacy tanpa viewer URL tetap membuka gambar | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-091:** `ObjectConfigValidatorTest::testGoogleDriveAlbumValidatesOptionalViewerUrlHost`, `DatatableWorkspaceContractTest::testGoogleDriveAlbumWorkspaceExposesViewerUrlField`, dan `PublicObjectRendererTest::testGoogleDriveAlbumImageOpensConfiguredViewerInNewTab` ditambahkan. CI PHP 8.2/8.4 menunggu. Ini link-based viewer opening; tidak ada API/sinkronisasi folder.

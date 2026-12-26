@@ -1600,3 +1600,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass**.
 - TC-OBJ-090 Pass; item hidden tidak dirender dan konfigurasi lama tetap visible.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51907185273.
+
+
+## 2026-12-26 — Google Drive Album Viewer link
+
+- Menambahkan URL Viewer opsional per foto, divalidasi terhadap host Google Drive.
+- Klik foto membuka URL viewer pada tab baru; URL gambar tetap menjadi sumber gambar. Legacy tanpa viewer URL tetap dapat diklik menuju URL gambar.
+- Tidak ada API/sinkronisasi folder. TC-OBJ-091 ditambahkan; CI menunggu.

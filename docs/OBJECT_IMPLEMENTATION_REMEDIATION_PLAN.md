@@ -282,3 +282,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #951 PHP 8.2 dan PHP 8.4 masing-masing **125 tests / 731 assertions — Pass**.
 - Automated validator/workspace/renderer contracts Pass; browser dan owner acceptance masih terbuka.
+
+
+### Tahap 2 — Google Drive Album Viewer link
+
+- Item foto menyediakan `viewer_url` opsional yang hanya menerima host Google Drive; `image_url` tetap menjadi sumber gambar.
+- Renderer membuka viewer pada tab baru dengan `noopener noreferrer`. Konfigurasi legacy tanpa viewer URL fallback ke image URL.
+- Ini memenuhi navigasi viewer berbasis URL, bukan integrasi API atau sinkronisasi folder. TC-OBJ-091 menguji validator, workspace, dan renderer. CI menunggu.
