@@ -1095,3 +1095,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **134 tests / 767 assertions — Pass**.
 - TC-OBJ-097 Pass.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51909800180.
+
+
+## 2026-12-26 — Public Object Renderer scalar safety across types
+
+- Pengamanan konversi scalar diperluas ke metadata/config dan item renderer untuk CTA, Statistik, FAQ, Datatable, Grafik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, dan Pengumuman.
+- Nilai array/object dari konfigurasi legacy/corrupt diabaikan, bukan dikonversi menjadi string. Nilai scalar valid tetap ditampilkan.
+- TC-OBJ-098 ditambahkan; CI menunggu.

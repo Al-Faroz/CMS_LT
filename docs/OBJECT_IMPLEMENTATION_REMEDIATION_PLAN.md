@@ -382,3 +382,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-097 Document Library malformed legacy fields
 
 - CI #977 PHP 8.2 dan PHP 8.4 masing-masing **134 tests / 767 assertions — Pass**.
+
+
+### Tahap 2 — Public renderer defensive scalar handling across Object types
+
+- Konversi nilai scalar dipusatkan pada helper renderer; field array/object dari konfigurasi lama tidak dikonversi ke string.
+- Regression test lintas tipe mengunci tidak adanya output "Array" dan mempertahankan item scalar valid. TC-OBJ-098; CI menunggu.

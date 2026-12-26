@@ -192,3 +192,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-097 lulus pada CI #977: PHP 8.2/8.4 masing-masing **134 tests / 767 assertions — Pass**.
+
+
+### Public renderer scalar safety across Object types — 26 Desember 2026
+
+- Konversi defensif scalar diperluas ke metadata dan item lintas tipe Object; malformed non-scalar legacy fields diabaikan.
+- TC-OBJ-098 ditambahkan; CI/browser acceptance menunggu.
