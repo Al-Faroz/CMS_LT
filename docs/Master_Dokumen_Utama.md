@@ -941,3 +941,17 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - PHP 8.2 dan PHP 8.4 keduanya sukses; suite berisi **101 tests / 560 assertions** per runtime.
 - TC-OBJ-080 Pass untuk automated source/contract coverage.
 - PHPUnit lokal pemilik dan browser acceptance masih menunggu.
+
+
+### Evidence Unit 1.8 — verifikasi lokal pemilik
+
+- PHPUnit lokal PHP 8.2.12 / PHPUnit 10.5.67: **101 tests / 561 assertions — Pass**.
+- CI #845: PHP 8.2 dan PHP 8.4 masing-masing **101 tests / 560 assertions — Pass**.
+- Selisih satu assertion dicatat sesuai hasil aktual masing-masing environment; keduanya lulus.
+
+### Unit 1.9 — Kontrak keamanan Rich Text Sanitizer
+
+- Menambahkan `RichTextSanitizerSecurityContractTest` untuk mengunci pembuangan elemen aktif/tertanam beserta kontennya, penghapusan atribut event/style tak diizinkan, penolakan skema tautan berbahaya termasuk entity obfuscation, dan retensi tautan yang diizinkan.
+- Unit ini menambah regression test; tidak mengubah runtime, database, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal dan CI pascaperubahan menunggu.
+- Bukti automated test tidak menggantikan security review dan browser acceptance.
