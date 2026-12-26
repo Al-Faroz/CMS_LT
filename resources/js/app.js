@@ -1,6 +1,3 @@
-import Chart from 'chart.js/auto';
-import { CountUp } from 'countup.js';
-
 const palette = [
     '#176b4a',
     '#3978a8',
@@ -35,7 +32,7 @@ function readChartTable(table) {
     return { labels, datasets };
 }
 
-function renderChart(container) {
+function renderChart(container, Chart) {
     const canvas = container.querySelector('canvas');
     const table = container.querySelector('table');
     if (!(canvas instanceof HTMLCanvasElement) || !(table instanceof HTMLTableElement)) return;
@@ -91,34 +88,56 @@ function renderChart(container) {
     }
 }
 
-document.querySelectorAll('.object-chart-data[data-chart-type]').forEach((container) => {
+async function initializeCharts() {
+    const containers = Array.from(document.querySelectorAll('.object-chart-data[data-chart-type]'));
+    if (containers.length === 0) return;
+
     try {
-        renderChart(container);
-    } catch {
-        // Keep the server-rendered accessible table available if chart rendering fails.
-    }
-});
-
-
-const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-if (!reducedMotion) {
-    document.querySelectorAll('.object-stat-value[data-countup-value]').forEach((element) => {
-        const endValue = Number(element.dataset.countupValue);
-        const decimalPlaces = Number.parseInt(element.dataset.countupDecimals ?? '0', 10);
-        if (!Number.isFinite(endValue) || !Number.isInteger(decimalPlaces) || decimalPlaces < 0) return;
-
-        const counter = new CountUp(element, endValue, {
-            startVal: 0,
-            decimalPlaces,
-            duration: 1.8,
-            useGrouping: false,
-            useEasing: true,
-            autoAnimate: true,
-            autoAnimateOnce: true,
+        const { default: Chart } = await import('chart.js/auto');
+        containers.forEach((container) => {
+            try {
+                renderChart(container, Chart);
+            } catch {
+                // Keep the server-rendered accessible table available if chart rendering fails.
+            }
         });
-
-        if (counter.error) {
-            element.textContent = element.dataset.countupValue ?? '';
-        }
-    });
+    } catch {
+        // The server-rendered accessible table remains the fallback if the chart chunk cannot load.
+    }
 }
+
+async function initializeStatistics() {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (reducedMotion) return;
+
+    const elements = Array.from(document.querySelectorAll('.object-stat-value[data-countup-value]'));
+    if (elements.length === 0) return;
+
+    try {
+        const { CountUp } = await import('countup.js');
+        elements.forEach((element) => {
+            const endValue = Number(element.dataset.countupValue);
+            const decimalPlaces = Number.parseInt(element.dataset.countupDecimals ?? '0', 10);
+            if (!Number.isFinite(endValue) || !Number.isInteger(decimalPlaces) || decimalPlaces < 0) return;
+
+            const counter = new CountUp(element, endValue, {
+                startVal: 0,
+                decimalPlaces,
+                duration: 1.8,
+                useGrouping: false,
+                useEasing: true,
+                autoAnimate: true,
+                autoAnimateOnce: true,
+            });
+
+            if (counter.error) {
+                element.textContent = element.dataset.countupValue ?? '';
+            }
+        });
+    } catch {
+        // Keep the server-rendered metric values if the CountUp chunk cannot load.
+    }
+}
+
+void initializeCharts();
+void initializeStatistics();
