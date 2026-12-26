@@ -573,8 +573,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 ### Tahap 2 — Datatable malformed legacy Boolean display
 
-- TC-OBJ-113 mengunci agar nilai malformed/non-scalar tidak salah disajikan sebagai Boolean false.
-- CI PHP 8.2/8.4 menunggu.
+- TC-OBJ-113 mengunci agar nilai malformed/non-scalar tidak salah disajikan sebagai Boolean false; CI #1044 lulus PHP 8.2/8.4 masing-masing 148 tests / 840 assertions.
 
 
 ### Evidence — TC-OBJ-113 Datatable defensive Boolean rendering
@@ -586,3 +585,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Kontrak 3 jenis one-step dan 11 jenis two-step lulus pada CI #1044 (PHP 8.2/8.4: 148 tests / 840 assertions).
 - E2E browser tetap belum dinyatakan lulus.
+
+
+### Tahap 2 — Grafik accessible fallback caption
+
+- Renderer menambahkan `caption` deskriptif pada tabel fallback Grafik.
+- TC-OBJ-114 ditambahkan; CI PHP 8.2/8.4 menunggu.

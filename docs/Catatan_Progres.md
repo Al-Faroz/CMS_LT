@@ -1923,3 +1923,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Kontrak 3 one-step dan 11 two-step diverifikasi oleh ObjectWorkspaceContractTest pada CI #1044 (148 tests / 840 assertions, PHP 8.2/8.4).
 - TC-OBJ-012 Pass pada level contract; browser E2E masih terpisah.
+
+
+## 2026-12-26 — Grafik accessible fallback caption
+
+- Caption deskriptif ditambahkan pada tabel fallback Grafik agar konteks tabel tetap tersedia bagi teknologi bantu.
+- TC-OBJ-114 ditambahkan; CI PHP 8.2/8.4 menunggu.

@@ -474,3 +474,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67: 106 tests / 600 assertions — Pass.
 - [x] CI #877 PHP 8.2/8.4 jobs success.
 - [ ] Security review/browser acceptance.
+
+
+### Tahap 7B — Grafik accessible fallback caption (26 Desember 2026)
+
+- Tabel fallback Grafik diberi caption yang menghubungkan tabel dengan judul Object, tanpa menambah dependency visualisasi.
+- TC-OBJ-114 ditambahkan; CI PHP 8.2/8.4 menunggu.

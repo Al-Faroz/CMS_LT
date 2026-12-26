@@ -495,3 +495,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 
 **Evidence TC-OBJ-012:** `ObjectWorkspaceContractTest::testWorkspaceImplementsThreeOneStepAndElevenTwoStepTypes` lulus pada CI #1044 PHP 8.2/8.4 masing-masing **148 tests / 840 assertions** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388). Bukti ini menutup kontrak jumlah dan pemetaan tipe workspace, bukan E2E interaksi browser.
+
+
+| TC-OBJ-114 | FR-070, TH-05 | Grafik | Tabel fallback Grafik memiliki caption deskriptif yang mengaitkan tabel data dengan judul grafik | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-114:** `PublicObjectRendererTest::testChartFallbackTableHasDescriptiveAccessibleCaption` ditambahkan; CI PHP 8.2/8.4 menunggu.
