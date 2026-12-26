@@ -963,5 +963,6 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - ObjectConfigValidator kini memakai pemeriksaan sintaks host yang konsisten untuk URL HTTPS, termasuk validasi domain dan IP, pada helper isSafeUrl() dan isHttpsUrl().
 - URL path lokal satu-origin tetap dipertahankan; URL HTTPS dengan userinfo tetap ditolak.
 - Test commit: 700059e1d5bae057743ec039c60a6e742706fbfc; fix commit: 0719498ca034d3351c6c31072b00c0cf92be370d.
-- CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344). PHPUnit lokal pemilik masih menunggu. Security review dan browser acceptance tetap terpisah.
-- TC-OBJ-082 menunggu hasil verifikasi.
+- CI #877 pada commit `0719498ca034d3351c6c31072b00c0cf92be370d`: job PHP 8.2 dan PHP 8.4 **success** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51893085344).
+- PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **106 tests / 600 assertions — OK**.
+- TC-OBJ-082 Pass untuk automated unit/contract coverage. Security review dan browser acceptance tetap terpisah.
