@@ -290,3 +290,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-106 lulus pada CI #1013: PHP 8.2/8.4 masing-masing **141 tests / 816 assertions — Pass**.
+
+
+### Calendar malformed legacy scalar guard — 26 Desember 2026
+
+- Timezone, date/start, end, dan title non-scalar diuji sebagai input malformed; validator harus mengembalikan error tanpa warning.
+- TC-OBJ-107 ditambahkan; CI/browser acceptance menunggu.

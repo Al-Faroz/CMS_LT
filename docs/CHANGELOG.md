@@ -1242,3 +1242,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 816 assertions — Pass**.
 - TC-OBJ-106 Pass; video_url array ditolak tanpa konversi string.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913072456.
+
+
+## 2026-12-26 — Calendar malformed legacy scalar guard
+
+- Validator kini menjaga nilai timezone, tanggal mulai, dan tanggal selesai non-scalar sebelum parsing tanggal/timezone.
+- Field malformed menghasilkan validation error spesifik tanpa konversi array menjadi string.
+- TC-OBJ-107 ditambahkan; CI menunggu.
