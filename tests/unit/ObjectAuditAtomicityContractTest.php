@@ -12,7 +12,10 @@ final class ObjectAuditAtomicityContractTest extends CIUnitTestCase
         $source = file_get_contents(APPPATH . 'Libraries/Identity/AuditLogger.php');
 
         $this->assertStringContainsString('bool $throwOnFailure = false', $source);
-        $this->assertStringContainsString("$inserted = db_connect()->table('audit_logs')->insert([", $source);
+        $insertStart = <<<'SOURCE'
+$inserted = db_connect()->table('audit_logs')->insert([
+SOURCE;
+        $this->assertStringContainsString($insertStart, $source);
         $this->assertStringContainsString('if ($inserted === false)', $source);
         $this->assertStringContainsString('if ($throwOnFailure)', $source);
         $this->assertStringContainsString('throw $exception;', $source);
@@ -34,7 +37,10 @@ final class ObjectAuditAtomicityContractTest extends CIUnitTestCase
         $create = substr($method, $createStart, $updateStart - $createStart);
 
         $this->assertStringContainsString('$db->transBegin()', $create);
-        $this->assertStringContainsString("->insert($data)", $create);
+        $insertCall = <<<'SOURCE'
+->insert($data)
+SOURCE;
+        $this->assertStringContainsString($insertCall, $create);
         $this->assertStringContainsString("->record('object.created'", $create);
         $this->assertStringContainsString('throwOnFailure:true', $create);
         $this->assertStringContainsString('$db->transCommit()', $create);
