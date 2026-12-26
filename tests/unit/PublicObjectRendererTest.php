@@ -200,6 +200,34 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('YouTube valid', $html);
     }
 
+    public function testPublicRendererIgnoresMalformedLegacyScalarFieldsAcrossObjectTypes(): void
+    {
+        $cases = [
+            'statistic' => ['items' => [[
+                'label' => ['bad'], 'value' => ['bad'], 'unit' => ['bad'], 'source' => ['bad'],
+            ], ['label' => 'Valid', 'value' => 12, 'unit' => 'orang']]],
+            'faq' => ['items' => [['question' => ['bad'], 'answer' => ['bad']], ['question' => 'Valid', 'answer' => 'Jawaban']]],
+            'calendar' => ['items' => [['date' => ['bad'], 'end' => ['bad'], 'title' => ['bad'], 'description' => ['bad']], ['date' => '2026-12-26', 'title' => 'Agenda valid']]],
+            'google_drive_album' => ['folder_url' => ['bad'], 'items' => [['image_url' => ['bad'], 'viewer_url' => ['bad'], 'caption' => ['bad']]],
+            'internal_embed' => ['url' => ['bad']],
+            'html_embed' => ['html' => ['bad']],
+            'announcement' => ['items' => [['title' => ['bad'], 'description' => ['bad'], 'date' => ['bad'], 'url' => ['bad']]],
+        ];
+
+        foreach ($cases as $type => $config) {
+            $html = $this->renderer->render([
+                'type_code' => $type,
+                'config_json' => json_encode($config),
+            ]);
+            $this->assertStringNotContainsString('Array', $html, $type);
+        }
+
+        $this->assertStringContainsString('Valid', $this->renderer->render([
+            'type_code' => 'statistic',
+            'config_json' => json_encode($cases['statistic']),
+        ]));
+    }
+
     public function testDocumentLibraryRendererIgnoresMalformedLegacyArrayFields(): void
     {
         $html = $this->renderer->render([

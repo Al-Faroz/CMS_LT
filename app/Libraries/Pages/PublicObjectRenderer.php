@@ -18,12 +18,12 @@ class PublicObjectRenderer
 
     public function render(array $instance): string
     {
-        $config = json_decode((string) ($instance['config_json'] ?? ''), true);
+        $config = json_decode($this->scalarString($instance['config_json'] ?? ''), true);
         if (! is_array($config) || array_is_list($config) && $config !== []) {
             return '';
         }
 
-        $type = (string) ($instance['type_code'] ?? '');
+        $type = $this->scalarString($instance['type_code'] ?? '');
         $allowed = [
             'cta_button', 'datatable', 'chart', 'statistic', 'calendar',
             'google_drive_album', 'internal_embed', 'html_embed', 'faq',
@@ -34,8 +34,8 @@ class PublicObjectRenderer
             return '';
         }
 
-        $title = trim((string) ($config['title'] ?? $instance['name'] ?? ''));
-        $description = trim((string) ($config['description'] ?? ''));
+        $title = trim($this->scalarString($config['title'] ?? $instance['name'] ?? ''));
+        $description = trim($this->scalarString($config['description'] ?? ''));
         $html = '<section class="public-object public-object-' . esc($type) . '">';
         if ($title !== '') $html .= '<h2>' . esc($title) . '</h2>';
         if ($description !== '') $html .= '<p>' . esc($description) . '</p>';
@@ -44,21 +44,21 @@ class PublicObjectRenderer
         $contentStart = strlen($html);
         switch ($type) {
             case 'cta_button':
-                $url = $this->safeUrl((string) ($config['url'] ?? ''));
+                $url = $this->safeUrl($this->scalarString($config['url'] ?? ''));
                 if ($url !== '') {
                     $html .= '<p><a class="object-cta" href="' . esc($url) . '" rel="noopener noreferrer">' .
-                        esc((string) ($config['label'] ?? 'Selengkapnya')) . '</a></p>';
+                        esc($this->scalarString($config['label'] ?? 'Selengkapnya')) . '</a></p>';
                 }
                 break;
 
             case 'statistic':
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
-                    $unit = trim((string) ($item['unit'] ?? ''));
-                    $source = trim((string) ($item['source'] ?? ''));
-                    $html .= '<div class="object-stat"><strong>' . esc((string) ($item['value'] ?? '')) .
+                    $unit = trim($this->scalarString($item['unit'] ?? ''));
+                    $source = trim($this->scalarString($item['source'] ?? ''));
+                    $html .= '<div class="object-stat"><strong>' . esc($this->scalarString($item['value'] ?? '')) .
                         ($unit !== '' ? ' ' . esc($unit) : '') .
-                        '</strong><span>' . esc((string) ($item['label'] ?? '')) . '</span>' .
+                        '</strong><span>' . esc($this->scalarString($item['label'] ?? '')) . '</span>' .
                         ($source !== '' ? '<small>' . esc($source) . '</small>' : '') . '</div>';
                 }
                 break;
@@ -67,8 +67,8 @@ class PublicObjectRenderer
                 $hasFaq = false;
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
-                    $question = trim((string) ($item['question'] ?? ''));
-                    $answer = trim((string) ($item['answer'] ?? ''));
+                    $question = trim($this->scalarString($item['question'] ?? ''));
+                    $answer = trim($this->scalarString($item['answer'] ?? ''));
                     if ($question === '' && $answer === '') continue;
                     $hasFaq = true;
                     $html .= '<details><summary>' . esc($question) . '</summary><p>' . esc($answer) . '</p></details>';
@@ -87,20 +87,20 @@ class PublicObjectRenderer
                     $html .= '<div class="object-table-wrap"><table><thead><tr>';
                     foreach ($columns as $column) {
                         $label = is_array($column) ? ($column['label'] ?? $column['name'] ?? '') : $column;
-                        $html .= '<th scope="col">' . esc((string) $label) . '</th>';
+                        $html .= '<th scope="col">' . esc($this->scalarString($label)) . '</th>';
                     }
                     $html .= '</tr></thead><tbody>';
                     foreach ($rows as $row) {
                         if (! is_array($row)) continue;
                         $html .= '<tr>';
                         foreach ($columns as $column) {
-                            $key = is_array($column) ? (string) ($column['key'] ?? $column['name'] ?? '') : (string) $column;
+                            $key = is_array($column) ? $this->scalarString($column['key'] ?? $column['name'] ?? '') : $this->scalarString($column);
                             $value = $row[$key] ?? '';
-                            $columnType = is_array($column) ? (string) ($column['type'] ?? 'text') : 'text';
+                            $columnType = is_array($column) ? $this->scalarString($column['type'] ?? 'text') : 'text';
                             if ($columnType === 'boolean' && $value !== null && $value !== '') {
                                 $booleanValue = is_bool($value)
                                     ? $value
-                                    : in_array(strtolower(trim((string) $value)), ['1', 'true'], true);
+                                    : in_array(strtolower(trim($this->scalarString($value))), ['1', 'true'], true);
                                 $displayValue = $booleanValue ? 'true' : 'false';
                             } else {
                                 $displayValue = is_scalar($value) ? (string) $value : '';
@@ -118,17 +118,17 @@ class PublicObjectRenderer
                 $labels = is_array($config['labels'] ?? null) ? $config['labels'] : [];
                 $series = is_array($config['series'] ?? null) ? $config['series'] : [];
                 if ($labels !== [] && $series !== []) {
-                    $chartType = strtolower((string) ($config['chart_type'] ?? 'bar'));
+                    $chartType = strtolower($this->scalarString($config['chart_type'] ?? 'bar'));
                     if (! in_array($chartType, ['bar', 'line', 'pie', 'doughnut'], true)) $chartType = 'bar';
                     $chartLabels = ['bar' => 'Bar / Column', 'line' => 'Line', 'pie' => 'Pie', 'doughnut' => 'Doughnut'];
                     $html .= '<div class="object-chart-data" data-chart-type="' . esc($chartType) . '"><p class="object-chart-fallback">Jenis visualisasi: ' . esc($chartLabels[$chartType]) . '. Data disajikan dalam tabel aksesibel.</p><table><thead><tr><th scope="col">Kategori</th>';
                     foreach ($series as $entry) {
                         if (! is_array($entry)) continue;
-                        $html .= '<th scope="col">' . esc((string) ($entry['name'] ?? 'Seri')) . '</th>';
+                        $html .= '<th scope="col">' . esc($this->scalarString($entry['name'] ?? 'Seri')) . '</th>';
                     }
                     $html .= '</tr></thead><tbody>';
                     foreach ($labels as $index => $label) {
-                        $html .= '<tr><th scope="row">' . esc((string) $label) . '</th>';
+                        $html .= '<tr><th scope="row">' . esc($this->scalarString($label)) . '</th>';
                         foreach ($series as $entry) {
                             if (! is_array($entry)) continue;
                             $values = is_array($entry['data'] ?? null) ? $entry['data'] : [];
@@ -143,8 +143,8 @@ class PublicObjectRenderer
                 break;
 
             case 'calendar':
-                $timezoneName = trim((string) ($config['timezone'] ?? ''));
-                $dateFormat = trim((string) ($config['date_format'] ?? ''));
+                $timezoneName = trim($this->scalarString($config['timezone'] ?? ''));
+                $dateFormat = trim($this->scalarString($config['date_format'] ?? ''));
                 try {
                     $calendarTimezone = new \DateTimeZone($timezoneName !== '' ? $timezoneName : 'UTC');
                 } catch (\Throwable) {
@@ -152,10 +152,10 @@ class PublicObjectRenderer
                 }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
-                    $date = trim((string) ($item['date'] ?? $item['start'] ?? ''));
-                    $end = trim((string) ($item['end'] ?? ''));
-                    $label = trim((string) ($item['title'] ?? $item['label'] ?? ''));
-                    $body = trim((string) ($item['description'] ?? ''));
+                    $date = trim($this->scalarString($item['date'] ?? $item['start'] ?? ''));
+                    $end = trim($this->scalarString($item['end'] ?? ''));
+                    $label = trim($this->scalarString($item['title'] ?? $item['label'] ?? ''));
+                    $body = trim($this->scalarString($item['description'] ?? ''));
                     if ($date === '' && $end === '' && $label === '' && $body === '') continue;
                     $displayDate = $date;
                     $displayEnd = $end;
@@ -185,16 +185,16 @@ class PublicObjectRenderer
                 break;
 
             case 'google_drive_album':
-                $folderUrl = $this->googleDriveUrl((string) ($config['folder_url'] ?? $config['url'] ?? ''));
+                $folderUrl = $this->googleDriveUrl($this->scalarString($config['folder_url'] ?? $config['url'] ?? ''));
                 if ($folderUrl !== '') {
                     $html .= '<p><a href="' . esc($folderUrl) . '" rel="noopener noreferrer">Lihat album foto di Google Drive</a></p>';
                 }
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
-                    $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
-                    $caption = trim((string) ($item['caption'] ?? $item['title'] ?? ''));
+                    $image = $this->safeUrl($this->scalarString($item['image_url'] ?? ''));
+                    $caption = trim($this->scalarString($item['caption'] ?? $item['title'] ?? ''));
                     if ($image === '') continue;
-                    $viewerUrl = $this->googleDriveUrl((string) ($item['viewer_url'] ?? ''));
+                    $viewerUrl = $this->googleDriveUrl($this->scalarString($item['viewer_url'] ?? ''));
                     if ($viewerUrl === '') $viewerUrl = $image;
                     $html .= '<figure><a href="' . esc($viewerUrl) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc($caption !== '' ? 'Buka foto: ' . $caption : 'Buka foto di tab baru') . '"><img loading="lazy" src="' . esc($image) . '" alt="' . esc($caption) . '"></a>';
                     if ($caption !== '') $html .= '<figcaption>' . esc($caption) . '</figcaption>';
@@ -203,7 +203,7 @@ class PublicObjectRenderer
                 break;
 
             case 'internal_embed':
-                $url = $this->safeUrl((string) ($config['url'] ?? ''));
+                $url = $this->safeUrl($this->scalarString($config['url'] ?? ''));
                 if ($url !== '') {
                     $html .= '<p><a href="' . esc($url) . '" rel="noopener noreferrer">Buka konten terkait</a></p>';
                 }
@@ -211,16 +211,16 @@ class PublicObjectRenderer
 
             case 'html_embed':
                 // Only the existing RichTextSanitizer allowlist is permitted here.
-                $html .= (new RichTextSanitizer())->sanitize((string) ($config['html'] ?? ''));
+                $html .= (new RichTextSanitizer())->sanitize($this->scalarString($config['html'] ?? ''));
                 break;
 
             case 'announcement':
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
-                    $label = trim((string) ($item['title'] ?? ''));
-                    $body = trim((string) ($item['description'] ?? ''));
-                    $date = trim((string) ($item['date'] ?? ''));
-                    $url = $this->safeUrl((string) ($item['url'] ?? ''));
+                    $label = trim($this->scalarString($item['title'] ?? ''));
+                    $body = trim($this->scalarString($item['description'] ?? ''));
+                    $date = trim($this->scalarString($item['date'] ?? ''));
+                    $url = $this->safeUrl($this->scalarString($item['url'] ?? ''));
                     if ($label === '' && $body === '' && $date === '' && $url === '') continue;
                     $html .= '<article class="object-announcement">';
                     if ($date !== '') $html .= '<time datetime="' . esc($date) . '">' . esc($date) . '</time>';
