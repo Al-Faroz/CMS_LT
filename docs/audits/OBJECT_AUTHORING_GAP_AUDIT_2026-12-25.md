@@ -225,3 +225,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Link pengumuman memiliki accessible label berbasis judul/tanggal; fallback tersedia.
 - TC-OBJ-101 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-101 lulus pada CI #989: PHP 8.2/8.4 masing-masing **137 tests / 783 assertions — Pass**.

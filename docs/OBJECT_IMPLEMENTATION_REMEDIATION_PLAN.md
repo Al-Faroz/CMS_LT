@@ -421,3 +421,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Link pengumuman memiliki accessible label berdasarkan judul/tanggal dengan fallback.
 - TC-OBJ-101 mengunci perilaku; CI menunggu.
+
+
+### Evidence — TC-OBJ-101 Announcement accessible link labels
+
+- CI #989 PHP 8.2 dan PHP 8.4 masing-masing **137 tests / 783 assertions — Pass**.
