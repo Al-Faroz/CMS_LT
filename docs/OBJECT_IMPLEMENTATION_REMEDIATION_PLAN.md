@@ -545,7 +545,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Chart / Announcement malformed scalar guard
 
 - TC-OBJ-111 mengunci penanganan non-scalar pada chart_type, nama seri, dan tanggal Pengumuman.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1028 PHP 8.2/8.4 masing-masing **146 tests / 833 assertions — Pass**.
 
 
 ### Evidence — scalar validation follow-up (TC-OBJ-107–111)
@@ -562,7 +562,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Datatable malformed legacy column scalar guard
 
 - TC-OBJ-112 mengunci safe normalization untuk key/label/type non-scalar dan mempertahankan key fallback yang deterministik.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1033 PHP 8.2/8.4 masing-masing **147 tests / 837 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-112 Datatable malformed legacy column scalar guard
