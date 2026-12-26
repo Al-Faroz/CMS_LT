@@ -1880,7 +1880,7 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 ## 2026-12-26 — Chart and Announcement malformed fields
 
 - Guard scalar diterapkan pada chart_type/nama seri/tanggal pengumuman untuk konfigurasi legacy/corrupt.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-111 Pass pada CI #1028 (146 tests / 833 assertions).
 
 
 ## 2026-12-26 — Object validator scalar guard coverage

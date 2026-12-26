@@ -1295,7 +1295,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Validator memeriksa tipe chart_type, nama seri, dan tanggal pengumuman sebelum konversi string.
 - Nilai array/object legacy menghasilkan validation error spesifik, tanpa warning konversi.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-111 Pass pada CI #1028 (146 tests / 833 assertions).
 
 
 ## 2026-12-26 — Chart / Announcement malformed scalar guard

@@ -328,7 +328,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Chart / Announcement malformed scalar guard — 26 Desember 2026
 
 - Input non-scalar chart_type, series.name, dan announcement.date ditolak sebelum konversi string.
-- TC-OBJ-110 ditambahkan; CI/browser acceptance menunggu.
+- TC-OBJ-111 lulus pada CI #1028 (PHP 8.2/8.4: 146 tests / 833 assertions).
 
 
 - TC-OBJ-107–110 lulus pada CI #1016/#1019/#1027/#1026 (PHP 8.2/8.4); TC-OBJ-111 Pass pada CI #1028.

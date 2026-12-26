@@ -1359,13 +1359,13 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Grafik dan Pengumuman — malformed legacy scalar validation
 
 - chart_type dan nama seri Grafik serta tanggal Pengumuman non-scalar ditolak dengan validation error.
-- TC-OBJ-110 ditambahkan; CI menunggu.
+- TC-OBJ-111 Pass pada CI #1028: PHP 8.2/8.4 masing-masing **146 tests / 833 assertions**.
 
 
 ### Evidence — scalar validation for Calendar, Google Drive Album, Embed Internal, Embed HTML
 
 - TC-OBJ-107 Pass pada CI #1016 (142 tests / 821 assertions), TC-OBJ-108 pada CI #1019 (143 / 824), TC-OBJ-109 pada CI #1027 (146 / 833), dan TC-OBJ-110 pada CI #1026 (145 / 828), PHP 8.2/8.4.
-- TC-OBJ-111 menguji Chart/Announcement malformed scalar; CI #1028 menunggu.
+- TC-OBJ-111 menguji Chart/Announcement malformed scalar; CI #1028 Pass.
 
 
 ### Evidence — TC-OBJ-111 Chart / Announcement malformed scalar guard
