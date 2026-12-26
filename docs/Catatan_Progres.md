@@ -2059,3 +2059,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Empty state tetap dipertahankan untuk koleksi kosong atau tanpa item valid.
 - CI #1085 PHP 8.2/8.4 masing-masing 167 tests / 898 assertions — Pass; TC-OBJ-125 Pass.
 - Pilihan layout yang dapat dikonfigurasi dan integrasi Media Library masih terbuka.
+
+
+## 2026-12-26 — Testimonial responsive public UI
+
+- Menambahkan horizontal scroller responsif untuk testimoni yang visible, dapat difokuskan keyboard, memakai scroll snap, dan menghormati prefers-reduced-motion.
+- Empty state tetap muncul jika tidak ada testimoni visible.
+- TC-OBJ-126 Pass; CI #1087 PHP 8.2/8.4 masing-masing 168 tests / 902 assertions — Pass.

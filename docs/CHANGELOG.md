@@ -1490,3 +1490,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Empty state tetap ditampilkan ketika tidak ada item valid; regression test mengunci layout dan empty-state contract.
 - TC-OBJ-125 Pass; CI #1085 PHP 8.2/8.4 masing-masing 167 tests / 898 assertions — Pass.
 - Ini adalah baseline layout responsif, bukan penyelesaian opsi layout yang masih perlu spesifikasi/persetujuan. Media Library reference tetap belum terintegrasi.
+
+
+## 2026-12-26 — Testimonial responsive scroller
+
+- Testimoni publik kini ditampilkan sebagai horizontal scroller responsif dengan CSS scroll snap, focus-visible outline, dan penghormatan terhadap prefers-reduced-motion.
+- Hanya item visible yang dirender; wrapper kosong tetap menghasilkan empty state yang jujur.
+- TC-OBJ-126 Pass; CI #1087 PHP 8.2/8.4 masing-masing 168 tests / 902 assertions — Pass.
+- Implementasi menggunakan native browser scrolling; belum mengklaim Swiper.js atau kontrol carousel khusus.

@@ -408,3 +408,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Implemented:** responsive CSS grid pada public renderer; kolom adaptif, kartu berbingkai, gambar rasio 16:9.
 - **Regression:** empty state koleksi kosong tetap muncul; TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4 (167 tests / 898 assertions).
 - **Still open:** opsi layout yang dapat dipilih belum memiliki enum/aturan disetujui; Media Library reference belum terintegrasi; visual/browser acceptance belum dilakukan.
+
+
+### Testimoni — responsive public scroller (26 Desember 2026)
+
+- **Implemented:** horizontal scroller native dengan scroll snap, keyboard focus, focus-visible outline, dan reduced-motion handling.
+- **Regression:** item hidden tidak dirender; empty state tetap muncul jika tidak ada item visible.
+- **Evidence:** TC-OBJ-126 lulus CI #1087 PHP 8.2/8.4 (168 tests / 902 assertions).
+- **Still open:** browser/responsive acceptance aktual; apakah native scrolling memenuhi kebutuhan atau perlu Swiper.js.

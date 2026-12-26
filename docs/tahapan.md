@@ -594,3 +594,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Empty state untuk koleksi kosong tetap diuji.
 - TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4 (167 tests / 898 assertions).
 - Layout selector, Media Library reference, dan browser acceptance tetap terbuka.
+
+
+### Tahap 7E — Testimoni responsive public scroller (26 Desember 2026)
+
+- Public renderer menampilkan item visible dalam horizontal scroller responsif dengan scroll snap dan akses keyboard.
+- Reduced-motion fallback dan empty state tercakup.
+- TC-OBJ-126 lulus CI #1087 PHP 8.2/8.4 (168 tests / 902 assertions).
+- Browser acceptance dan keputusan dependency carousel tetap terbuka.

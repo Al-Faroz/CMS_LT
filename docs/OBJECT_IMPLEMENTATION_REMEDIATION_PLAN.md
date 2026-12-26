@@ -713,3 +713,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Empty state tetap tersedia saat koleksi kosong/tidak memiliki item valid.
 - TC-OBJ-125 lulus CI #1085 PHP 8.2/8.4: masing-masing 167 tests / 898 assertions.
 - Opsi layout terkonfigurasi dan Media Library integration belum selesai; browser/responsive acceptance aktual masih wajib.
+
+
+### Tahap 2 — Testimoni: responsive public presentation
+
+- Implementasi public renderer menampilkan item visible dalam horizontal scroller responsif, keyboard-focusable, dengan CSS scroll snap dan reduced-motion fallback.
+- Item hidden tetap tidak ditampilkan; empty state tetap tampil ketika daftar visible kosong.
+- TC-OBJ-126 lulus CI #1087 PHP 8.2/8.4: masing-masing 168 tests / 902 assertions.
+- Browser visual acceptance dan keputusan dependency Swiper.js tetap terbuka.

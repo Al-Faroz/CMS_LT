@@ -555,3 +555,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-125 | FR-070, TH-05 | Card Collection | Public renderer membungkus kartu dalam responsive CSS grid, gambar memakai rasio 16:9 dan object-fit cover, empty state tetap tampil saat koleksi kosong | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-125:** CI #1085 PHP 8.2/8.4 masing-masing **167 tests / 898 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51925690355).
+
+
+| TC-OBJ-126 | FR-070, TH-05 | Testimoni | Public renderer menampilkan testimoni visible dalam horizontal scroller responsif yang dapat difokuskan keyboard, dengan scroll snap dan reduced-motion fallback; empty state tetap tampil | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-126:** CI #1087 PHP 8.2/8.4 masing-masing **168 tests / 902 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51926809699).
