@@ -74,3 +74,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
 - PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI #787 untuk Unit 1.3: PHP 8.2 dan PHP 8.4 Pass, masing-masing 90 tests / 515 assertions.
 - Batas bukti: pemeriksaan source/contract bukan simulasi kegagalan commit pada MariaDB; integration acceptance masih diperlukan.
+### Unit 1.4 — Pemeriksaan awal transaksi
+
+- Seluruh enam jalur mutasi Object kini memeriksa hasil `transBegin()` sebelum menjalankan query mutasi.
+- Jika transaksi tidak berhasil dimulai, operasi langsung dihentikan dengan pesan gagal; query Object dan Audit Event tidak dijalankan.
+- Regression contract `testEveryObjectWriteChecksTransactionBeginResult` memeriksa keenam jalur.
+- Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+- PHPUnit lokal pemilik setelah Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. CI Unit 1.4 menunggu.
+- Batas bukti: automated source/contract test belum mensimulasikan kegagalan `transBegin()` pada MariaDB.
