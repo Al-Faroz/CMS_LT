@@ -518,3 +518,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-108 mengunci penanganan non-scalar folder_url/viewer_url; pemeriksaan host hanya berjalan pada scalar URL.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-108 Google Drive Album malformed legacy URL guard
+
+- CI #1019 PHP 8.2 dan PHP 8.4 masing-masing **143 tests / 824 assertions — Pass**.

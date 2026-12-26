@@ -1851,3 +1851,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Guard scalar diterapkan pada folder_url dan viewer_url untuk mencegah warning dari konfigurasi legacy/corrupt.
 - TC-OBJ-108 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1019: Google Drive Album malformed URL validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **143 tests / 824 assertions — Pass**.
+- TC-OBJ-108 Pass.

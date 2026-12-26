@@ -305,3 +305,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Folder URL dan Viewer URL non-scalar menghasilkan validation error tanpa warning konversi string.
 - TC-OBJ-108 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-108 lulus pada CI #1019: PHP 8.2/8.4 masing-masing **143 tests / 824 assertions — Pass**.

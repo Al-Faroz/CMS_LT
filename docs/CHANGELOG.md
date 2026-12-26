@@ -1263,3 +1263,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator tidak lagi memaksa folder_url dan viewer_url non-scalar menjadi string setelah validasi URL.
 - Host allowlist hanya memeriksa nilai scalar; malformed legacy fields menghasilkan validation error.
 - TC-OBJ-108 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1019: Google Drive Album malformed legacy URL guard
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **143 tests / 824 assertions — Pass**.
+- TC-OBJ-108 Pass; folder_url dan viewer_url non-scalar ditolak tanpa konversi string.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51913595554.
