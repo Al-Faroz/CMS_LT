@@ -506,7 +506,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Calendar malformed legacy scalar guard
 
 - TC-OBJ-107 mengunci penanganan non-scalar pada timezone/date/end/title tanpa warning konversi.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1016 PHP 8.2/8.4 masing-masing **142 tests / 821 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-107 Calendar malformed legacy scalar guard
@@ -517,7 +517,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Google Drive Album malformed legacy URL guard
 
 - TC-OBJ-108 mengunci penanganan non-scalar folder_url/viewer_url; pemeriksaan host hanya berjalan pada scalar URL.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1019 PHP 8.2/8.4 masing-masing **143 tests / 824 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-108 Google Drive Album malformed legacy URL guard
@@ -528,7 +528,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Embed Internal malformed URL guard
 
 - TC-OBJ-109 mengunci penolakan URL non-scalar sebelum parsing path/HTTPS.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1022 PHP 8.2/8.4 masing-masing **144 tests / 826 assertions — Pass**.
 
 
 ### Evidence — TC-OBJ-109 Embed Internal malformed URL guard
@@ -539,7 +539,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Embed HTML malformed content guard
 
 - TC-OBJ-110 mengunci penolakan konten HTML non-scalar sebelum pemeriksaan panjang/isi.
-- CI PHP 8.2/8.4 menunggu.
+- CI #1026 PHP 8.2/8.4 masing-masing **145 tests / 828 assertions — Pass**.
 
 
 ### Tahap 2 — Chart / Announcement malformed scalar guard
