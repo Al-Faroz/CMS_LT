@@ -973,3 +973,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - `app/Controllers/Objects.php` kini mengikat DELETE pada ID, deleted state, status, dan `config_version` yang sama seperti hasil baca. Jika lifecycle berubah lebih dahulu, jumlah baris terdampak bukan satu dan transaksi/audit dibatalkan.
 - Regression test `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState` ditambahkan. TC-OBJ-083 Pass pada CI #916: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions**.
 - Commit implementasi/test: `7925ff3bc32966e2c397f69058fefe4888e918a1` dan perbaikan test `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`. CI #916: https://github.com/Al-Faroz/CMS_LT/actions/runs/51901235852. PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance tetap menunggu. Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+
+
+### Evidence PHPUnit lokal pemilik — TC-OBJ-083 (26 Desember 2026)
+
+- Pemilik melakukan `git pull` dari `origin/main`, lalu menjalankan `php vendor/bin/phpunit` pada `E:\xampp\htdocs\cms_lt`.
+- Runtime PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**; waktu 0,677 detik; memory 20 MB.
+- CI #916 dan #917: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion antara lokal dan CI dicatat apa adanya; tidak ada test yang gagal.
+- TC-OBJ-083 kini memiliki bukti automated CI dan PHPUnit lokal. Browser acceptance serta MariaDB concurrency/failure injection masih terbuka.

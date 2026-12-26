@@ -149,3 +149,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Regression contract memastikan DELETE Permanent Purge memakai ID, deleted state, status, dan `config_version` hasil baca.
 - CI #916 pada commit `e3e54c21afcee68fcdd72f0788ec448dfe1a098f`: PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**.
 - PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance masih menunggu. Automated source/contract Pass tidak menggantikan acceptance tersebut.
+
+
+### Evidence — verifikasi PHPUnit lokal pemilik untuk TC-OBJ-083
+
+- Pemilik menjalankan `git pull` lalu `php vendor/bin/phpunit` pada XAMPP lokal Windows.
+- Runtime PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**, waktu 0,677 detik, memory 20 MB.
+- Selisih satu assertion dari CI (605) dicatat apa adanya; kedua environment lulus seluruh test.
+- Browser acceptance serta MariaDB concurrency/failure injection masih belum diverifikasi.

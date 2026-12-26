@@ -328,4 +328,4 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 
 | TC-OBJ-083 | FR-069, TH-10 | Object Purge | Permanent Purge hanya menghapus record yang masih berada di Trash dengan status dan config_version yang sama seperti hasil baca; stale lifecycle state ditolak | Contract | P0 | Pass |
 
-**Evidence TC-OBJ-083:** `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState`; CI #916 PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51901235852). PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance tetap menunggu.
+**Evidence TC-OBJ-083:** `ObjectLifecycleConcurrencyContractTest::testPurgeUsesOptimisticVersionAndTrashState`; CI #916 PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51901235852). PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**. Selisih satu assertion dari CI dicatat apa adanya. MariaDB concurrency/failure injection dan browser acceptance tetap menunggu.

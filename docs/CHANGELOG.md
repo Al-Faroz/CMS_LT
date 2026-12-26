@@ -811,3 +811,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Register diselaraskan dengan log CI #877: PHP 8.2 dan PHP 8.4 masing-masing **106 tests / 599 assertions**. Klaim PHPUnit lokal 106/600 dihapus karena tidak didukung bukti yang tersedia pada catatan progres/changelog terkini.
 - TC-OBJ-082 tetap Pass untuk CI automated unit/contract; PHPUnit lokal pemilik dan security/browser acceptance tetap menunggu.
+
+
+## 2026-12-26 — PHPUnit lokal pemilik untuk TC-OBJ-083
+
+- Pemilik menarik `main` sampai commit `8fc95bec545a745eb4118b7907f511d64982895e` dan menjalankan `php vendor/bin/phpunit` pada PHP 8.2.12 / PHPUnit 10.5.67.
+- Hasil lokal: **107 tests / 606 assertions — Pass**; 0,677 detik; memory 20 MB.
+- CI #916/#917 pada PHP 8.2/8.4: masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion dicatat tanpa menyamakan angka antar-environment.
+- TC-OBJ-083 memiliki bukti automated CI dan lokal. Browser acceptance dan MariaDB concurrency/failure injection belum dilakukan.

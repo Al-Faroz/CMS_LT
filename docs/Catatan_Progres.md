@@ -1443,3 +1443,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #916 sukses pada PHP 8.2 dan PHP 8.4, masing-masing **107 tests / 605 assertions**. TC-OBJ-083 Pass untuk automated source/contract.
 - PHPUnit lokal pemilik, MariaDB concurrency/failure injection, dan browser acceptance tetap menunggu.
 - Rekonsiliasi TC-OBJ-082: log CI #877 menunjukkan **106 tests / 599 assertions** per runtime. Klaim lokal 106/600 pada Test Case Register sebelumnya tidak memiliki dukungan pada catatan progres/changelog terbaru, sehingga dihapus; status automated CI tetap Pass.
+
+
+## 2026-12-26 — Verifikasi PHPUnit lokal pemilik TC-OBJ-083
+
+- Pemilik menjalankan `git pull` dari `origin/main`, kemudian `php vendor/bin/phpunit` pada `E:\xampp\htdocs\cms_lt`.
+- PHP 8.2.12 / PHPUnit 10.5.67: **107 tests / 606 assertions — Pass**; waktu 0,677 detik; memory 20 MB.
+- CI #916/#917 PHP 8.2 dan PHP 8.4 masing-masing **107 tests / 605 assertions — Pass**. Selisih satu assertion lokal/CI dicatat apa adanya; semua test lulus.
+- TC-OBJ-083 automated CI dan verifikasi lokal pemilik Pass. MariaDB concurrency/failure injection dan browser acceptance tetap belum diverifikasi.
