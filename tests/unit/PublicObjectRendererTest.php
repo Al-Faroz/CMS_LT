@@ -59,6 +59,28 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>125</td>', $chart);
     }
 
+    public function testDatatableDoesNotRenderMalformedLegacyBooleanValuesAsFalse(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'datatable',
+            'config_json' => json_encode([
+                'columns' => [['key' => 'active', 'label' => 'Aktif', 'type' => 'boolean']],
+                'rows' => [
+                    ['active' => true],
+                    ['active' => false],
+                    ['active' => 'true'],
+                    ['active' => 'false'],
+                    ['active' => 'enabled'],
+                    ['active' => ['false']],
+                ],
+            ]),
+        ]);
+
+        $this->assertSame(2, substr_count($html, '<td>true</td>'));
+        $this->assertSame(2, substr_count($html, '<td>false</td>'));
+        $this->assertSame(2, substr_count($html, '<td></td>'));
+    }
+
     public function testDatatableRendersBooleanCellsWithoutLosingFalseValues(): void
     {
         $html = $this->renderer->render([

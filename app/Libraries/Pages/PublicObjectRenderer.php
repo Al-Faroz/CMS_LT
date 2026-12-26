@@ -97,11 +97,17 @@ class PublicObjectRenderer
                             $key = is_array($column) ? $this->scalarString($column['key'] ?? $column['name'] ?? '') : $this->scalarString($column);
                             $value = $row[$key] ?? '';
                             $columnType = is_array($column) ? $this->scalarString($column['type'] ?? 'text') : 'text';
-                            if ($columnType === 'boolean' && $value !== null && $value !== '') {
-                                $booleanValue = is_bool($value)
-                                    ? $value
-                                    : in_array(strtolower(trim($this->scalarString($value))), ['1', 'true'], true);
-                                $displayValue = $booleanValue ? 'true' : 'false';
+                            if ($columnType === 'boolean') {
+                                if (is_bool($value)) {
+                                    $displayValue = $value ? 'true' : 'false';
+                                } else {
+                                    $normalizedBoolean = strtolower(trim($this->scalarString($value)));
+                                    $displayValue = match ($normalizedBoolean) {
+                                        '1', 'true' => 'true',
+                                        '0', 'false' => 'false',
+                                        default => '',
+                                    };
+                                }
                             } else {
                                 $displayValue = is_scalar($value) ? (string) $value : '';
                             }
