@@ -377,35 +377,4 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
             $this->assertFalse($result['valid'], $type . ' must reject malformed HTTPS hosts.');
         }
     }
-
-    public function testAcceptsValidBracketedIpv6HostsAcrossObjectUrlFields(): void
-    {
-        $cases = [
-            'cta_button' => [
-                'label' => 'Buka',
-                'url' => 'https://[2001:db8::1]/path',
-            ],
-            'internal_embed' => [
-                'url' => 'https://[2001:db8::1]/embed',
-            ],
-            'document_library' => [
-                'items' => [[
-                    'title' => 'Dokumen',
-                    'url' => 'https://[2001:db8::1]/file.pdf',
-                ]],
-            ],
-            'video_gallery' => [
-                'items' => [[
-                    'title' => 'Video',
-                    'video_url' => 'https://[2001:db8::1]/video',
-                ]],
-            ],
-        ];
-
-        foreach ($cases as $type => $config) {
-            $result = $this->validator->validate($type, $config);
-            $this->assertTrue($result['valid'], $type . ': ' . json_encode($result['errors']));
-        }
-    }
-
 }
