@@ -1,7 +1,7 @@
 # Object Authoring Specification — CMS LT
 
 **Versi:** 1.0.0 | **Tanggal:** 25 Desember 2026  
-**Status:** Baseline desain V1 disetujui pemilik; implementasi dua tahap belum dikerjakan.  
+**Status:** Baseline desain V1 disetujui pemilik; OA-01–OA-07 telah diimplementasikan pada source dan automated CI. Browser, MariaDB, provider, serta owner acceptance tetap terbuka sesuai test case.  
 **Cakupan:** pola authoring, konfigurasi, pengelolaan data, validasi, preview, dan pemeliharaan 14 jenis Object.
 
 ## 1. Tujuan dan prinsip
@@ -173,7 +173,8 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ## 12. Riwayat
 - 25-12-2026: baseline pola authoring 3 jenis 1 Step dan 11 jenis 2 Step disetujui pemilik.
-- 25-12-2026: OA-01 validator dan kompatibilitas konfigurasi lama diimplementasikan; menunggu CI dan uji lokal.
+- 25-12-2026: OA-01 validator dan kompatibilitas konfigurasi lama diimplementasikan; automated CI #521 Pass, local/browser verification pending.
+- 26-12-2026: OA-02–OA-07 dilanjutkan dengan contract regression dan CI; status acceptance rinci mengikuti §13–§18 dan Test Case Register.
 
 
 ## 13. Status implementasi OA-02 — Workspace authoring
@@ -209,19 +210,19 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ## 15. Status implementasi OA-04 — Data collections
 
-**Source implemented; contract test added; CI and browser verification pending.**
+**Source implemented; automated CI Pass; browser verification pending.**
 
 - Chart Kelola Data menyediakan editor label kategori dan seri numerik, termasuk tambah/hapus/reorder. Penghapusan label menyelaraskan panjang seri dengan menghapus nilai pada indeks yang sama.
 - Statistic, Calendar, FAQ, Announcement, Testimonial, dan Card Collection menyediakan editor item terstruktur dengan add/edit/delete confirmation/reorder controls.
 - Pengaturan Object dan konfigurasi tersimpan lainnya tetap dipertahankan melalui payload konfigurasi awal; key data tetap `labels`, `series`, dan `items`.
 - Validasi server tetap menggunakan `ObjectConfigValidator`; client editor tidak menggantikan validasi jumlah label/nilai, tipe numerik, tanggal, teks, dan URL.
-- Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`. Automated CI belum tersedia pada saat catatan ini dibuat; browser acceptance juga pending.
+- Contract test: `tests/unit/DataCollectionsWorkspaceContractTest.php`. Perubahan lanjutan Grafik/Statistik tercakup pada CI #1104: PHP 8.2/8.4 masing-masing 174 tests / 928 assertions; frontend audit dan production build Pass. Browser visual/responsive acceptance tetap pending.
 - Tidak ada schema/SQL/Migration/Seeder/dependency/data change. Tidak ada provider sync atau chart library interaktif yang ditambahkan.
 
 
 ## 16. Status implementasi OA-05 — External/content collections
 
-**Source implemented; contract test added; CI and browser verification pending.**
+**Source implemented; automated CI Pass; browser/provider verification pending.**
 
 - Google Drive Album settings retain `folder_url` as a folder reference. Kelola Data provides manual photo entries with `image_url` and `caption`.
 - Document Library provides structured entries with `title`, `description`, and `url`.
@@ -235,26 +236,26 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 
 ## 17. Status implementasi OA-06 — Single-step Objects
 
-**Source implemented; contract test added; CI and browser verification pending.**
+**Source implemented; automated CI Pass; browser verification pending.**
 
 - CTA Button: dedicated one-screen label and destination URL fields, with basic client-side required-field feedback.
 - Internal Embed: dedicated one-screen URL/path field and same-origin/HTTPS guidance.
 - HTML Embed: one-screen HTML textarea and explicit server-sanitization guidance; controller continues to sanitize through `RichTextSanitizer` before persistence.
 - The three types remain one-step and do not expose the two-step workspace navigation.
-- Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`. CI pending; browser acceptance pending.
+- Contract test: `tests/unit/SingleStepObjectWorkspaceContractTest.php`; automated suite termasuk pada CI #1104 (PHP 8.2/8.4 masing-masing 174 tests / 928 assertions — Pass). Browser acceptance tetap pending.
 - Server-side `ObjectConfigValidator` and `RichTextSanitizer` remain authoritative. No schema/SQL/Migration/Seeder/dependency/production-data changes.
 
 
 ## 18. Status implementasi OA-07 — Preview, renderer, audit, accessibility, regression
 
-**Source implemented; regression contract tests added; CI and browser acceptance pending.**
+**Source implemented; regression contract tests added; automated CI Pass; browser acceptance pending.**
 
 - Existing `PageEditor::objectPreview` is read-only, permission-gated (`page_blocks.view`), active-only, excludes deleted/disabled types, and uses the same `PublicObjectRenderer` as public pages.
 - `PublicObjectRenderer::safeUrl` now accepts only valid HTTPS URLs with a valid host or same-origin relative paths; it rejects protocol-relative URLs, unsafe schemes, whitespace/control/backslash characters, malformed hosts, and embedded credentials.
 - Rendered action links use `rel="noopener noreferrer"`; HTML Embed continues through `RichTextSanitizer`.
 - Existing audit events on Object/Page write flows are retained; no duplicate audit event was introduced.
 - No dedicated public Object/Page cache layer was found in the reviewed rendering path; cache invalidation is therefore not claimed or introduced.
-- Regression tests: expanded `tests/unit/PublicObjectRendererTest.php`; new `tests/unit/ObjectPreviewContractTest.php`.
+- Regression tests: expanded `tests/unit/PublicObjectRendererTest.php`; new `tests/unit/ObjectPreviewContractTest.php`. CI #1104 memverifikasi suite PHP 8.2/8.4 masing-masing 174 tests / 928 assertions — Pass; frontend audit/build Pass.
 - Semantic table/FAQ markup and lazy image behavior remain; browser keyboard, screen-reader, responsive, and visual acceptance pending.
 - No schema/SQL/Migration/Seeder/dependency/production-data changes.
 
