@@ -234,3 +234,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Link Embed Internal memiliki accessible label berbasis judul konfigurasi; fallback tersedia.
 - TC-OBJ-102 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-102 lulus pada CI #993: PHP 8.2/8.4 masing-masing **139 tests / 790 assertions — Pass**.

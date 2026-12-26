@@ -1761,3 +1761,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Link Embed Internal dibedakan melalui accessible label berbasis judul; fallback digunakan tanpa judul.
 - TC-OBJ-102 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #993: Embed Internal accessible link
+
+- PHP 8.2 dan PHP 8.4 masing-masing **139 tests / 790 assertions — Pass**.
+- TC-OBJ-102 Pass.

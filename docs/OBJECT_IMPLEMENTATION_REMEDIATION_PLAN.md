@@ -432,3 +432,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Link Embed Internal memiliki accessible label berdasarkan judul konfigurasi dengan fallback.
 - TC-OBJ-102 mengunci perilaku tanpa mengubah kontrak URL; CI menunggu.
+
+
+### Evidence — TC-OBJ-102 Embed Internal accessible link label
+
+- CI #993 PHP 8.2 dan PHP 8.4 masing-masing **139 tests / 790 assertions — Pass**.

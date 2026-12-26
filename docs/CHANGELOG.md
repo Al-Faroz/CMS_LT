@@ -1158,3 +1158,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Tautan Embed Internal memiliki aria-label berbasis judul konfigurasi; fallback umum dipakai bila judul kosong.
 - Teks tautan visual dan validasi URL tetap tidak berubah.
 - TC-OBJ-102 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #993: Embed Internal accessible link label
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **139 tests / 790 assertions — Pass**.
+- TC-OBJ-102 Pass; judul dan fallback accessible label diuji.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51911340496.
