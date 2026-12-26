@@ -718,3 +718,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menambahkan pemeriksaan `transStatus()` dan hasil `transCommit()` pada Create, Update, perubahan status, Trash, Restore, dan Purge.
 - Menambahkan regression contract untuk seluruh enam jalur mutasi.
 - PHPUnit lokal Unit 1.2: PHP 8.2.12, 89 tests / 514 assertions — Pass. CI Unit 1.3 menunggu.
+
+
+## 2026-12-26 — CI #787: Unit 1.3 transaction outcomes
+
+- PHP 8.2 dan PHP 8.4 Pass; masing-masing 90 tests / 515 assertions.
+- TC-OBJ-075 terverifikasi pada level source/contract.
+- Pengujian MariaDB transaction failure dan browser acceptance masih pending.
