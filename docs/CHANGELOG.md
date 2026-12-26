@@ -694,3 +694,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - PHP 8.2 dan PHP 8.4 Pass; masing-masing 85 tests / 488 assertions.
 - Kontrak lifecycle Object dan assertion konfigurasi workspace sudah terverifikasi otomatis.
 - Browser dan MariaDB concurrency acceptance tetap belum dilakukan.
+
+
+## 2026-12-26 — Tahap 1.2: atomic Create dan Audit Object
+
+- Membuat Create Object Instance Draft dan event audit dalam satu transaksi.
+- Menambahkan mode fail-closed pada AuditLogger untuk memicu rollback jika insert audit gagal.
+- Menerapkan mode ketat pada seluruh event mutasi Object dan memperketat pemeriksaan purge.
+- Menambahkan regression contract untuk atomic create/audit.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
