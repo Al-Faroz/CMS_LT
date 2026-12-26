@@ -69,7 +69,7 @@ final class DatatableWorkspaceContractTest extends CIUnitTestCase
         $this->assertStringContainsString('out.columns=state.columns;out.rows=state.rows', $view);
         $this->assertStringContainsString('Object.prototype.hasOwnProperty.call(row,key)', $view);
         $this->assertStringContainsString('Setiap baris harus memiliki nilai', $view);
-        $this->assertStringContainsString('isset($keys[(string) $key])', $validator);
+        $this->assertStringContainsString('$columnByKey[(string) $key] ?? null', $validator);
         $this->assertStringContainsString('count(array_intersect_key($row, $keys)) !== count($keys)', $validator);
     }
 }
