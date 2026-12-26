@@ -110,3 +110,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Unit ini mengunci perilaku preservasi input yang sudah ada; tidak mengubah alur runtime, database, SQL, Migration, Seeder, dependency, atau data.
 - CI #830 pada PHP 8.2 dan PHP 8.4: masing-masing **98 tests / 550 assertions — Pass**.
 - Batas bukti: source/contract test; pengujian browser atas kegagalan validasi dan pemulihan form tetap diperlukan.
+
+
+### Unit 1.8 — Kontrak empty state Object
+
+- Menambahkan `ObjectEmptyStateContractTest` untuk empty state Object Library/Trash, koleksi pada workspace, dan Datatable tanpa kolom/baris.
+- Kontrak mencegah item contoh atau data simulasi muncul sebagai data aktual.
+- Tidak mengubah runtime aplikasi, schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal dan CI pascaperubahan masih menunggu; browser acceptance tetap diperlukan.
