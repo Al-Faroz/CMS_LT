@@ -91,6 +91,21 @@ SOURCE;
         $this->assertStringContainsString('$db->affectedRows()!==1', $method);
     }
 
+    public function testPurgeUsesOptimisticVersionAndTrashState(): void
+    {
+        $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
+        $start = strpos($source, ' public function purge(');
+        $end = strpos($source, ' private function affectedPages', $start + 1);
+        $this->assertNotFalse($start);
+        $this->assertNotFalse($end);
+        $method = substr($source, $start, $end - $start);
+
+        $this->assertStringContainsString("->where('deleted_at IS NOT NULL',null,false)", $method);
+        $this->assertStringContainsString("->where('status',$o['status'])", $method);
+        $this->assertStringContainsString("->where('config_version',(int)$o['config_version'])", $method);
+        $this->assertStringContainsString('$db->affectedRows()!==1', $method);
+    }
+
     public function testEditSaveCannotUpdateAnObjectAlreadyMovedToTrash(): void
     {
         $source = file_get_contents(APPPATH . 'Controllers/Objects.php');

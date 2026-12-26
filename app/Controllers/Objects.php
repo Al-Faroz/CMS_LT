@@ -214,7 +214,7 @@ class Objects extends BaseController
   if($this->affectedPages($id)!==[])return redirect()->to(site_url('admin/objects/trash'))->with('error','Object masih memiliki placement.');
   if(!$db->transBegin())return redirect()->to(site_url('admin/objects/trash'))->with('error','Transaksi purge Object tidak dapat dimulai.');
   try{
-   if(!$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->delete()||$db->affectedRows()!==1)throw new \RuntimeException('Object purge target changed or delete failed.');
+   if(!$db->table('object_instances')->where('id',$id)->where('deleted_at IS NOT NULL',null,false)->where('status',$o['status'])->where('config_version',(int)$o['config_version'])->delete()||$db->affectedRows()!==1)throw new \RuntimeException('Object purge target changed or delete failed.');
    (new AuditLogger())->record('object.purged','object_instance',$id,'Object dihapus permanen.',['name'=>$o['name']],throwOnFailure:true,connection:$db);
    if(!$db->transStatus())throw new \RuntimeException('Object purge transaction failed.');
    if(!$db->transCommit())throw new \RuntimeException('Object purge commit failed.');
