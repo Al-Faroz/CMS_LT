@@ -1337,3 +1337,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer hanya menampilkan true/false untuk nilai Boolean yang dikenali: native bool, string true/false, atau 1/0.
 - Nilai legacy lain dan non-scalar tidak lagi dipaksa menjadi false; ditampilkan kosong sampai data diperbaiki.
 - TC-OBJ-113 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1044: Datatable defensive Boolean rendering
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.
+- TC-OBJ-113 Pass: nilai Boolean malformed/non-scalar tidak lagi salah ditampilkan sebagai false.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388.

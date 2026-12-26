@@ -575,3 +575,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - TC-OBJ-113 mengunci agar nilai malformed/non-scalar tidak salah disajikan sebagai Boolean false.
 - CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-113 Datatable defensive Boolean rendering
+
+- CI #1044 PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.

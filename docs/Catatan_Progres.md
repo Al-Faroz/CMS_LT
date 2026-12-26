@@ -1911,3 +1911,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Nilai malformed/non-scalar pada kolom Boolean tidak lagi salah direpresentasikan sebagai false.
 - TC-OBJ-113 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #1044: Datatable Boolean legacy display
+
+- PHP 8.2 dan PHP 8.4 masing-masing **148 tests / 840 assertions — Pass**.
+- TC-OBJ-113 Pass.

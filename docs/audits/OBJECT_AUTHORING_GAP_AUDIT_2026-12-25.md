@@ -350,3 +350,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Renderer mempertahankan nilai Boolean valid dan mengosongkan nilai legacy yang tidak dikenal/non-scalar, bukan memaksanya menjadi false.
 - TC-OBJ-113 ditambahkan; CI/browser acceptance menunggu.
+
+
+- TC-OBJ-113 lulus pada CI #1044: PHP 8.2/8.4 masing-masing **148 tests / 840 assertions — Pass**.

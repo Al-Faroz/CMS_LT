@@ -489,6 +489,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-112:** CI #1033 PHP 8.2/8.4 masing-masing **147 tests / 837 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51914656672).
 
 
-| TC-OBJ-113 | FR-070, TH-05 | Datatable | Renderer tidak mengubah nilai Boolean legacy yang tidak dikenal/non-scalar menjadi false; hanya true/false/1/0 yang ditampilkan, nilai malformed dikosongkan | Unit/Contract | P1 | Not Run |
+| TC-OBJ-113 | FR-070, TH-05 | Datatable | Renderer tidak mengubah nilai Boolean legacy yang tidak dikenal/non-scalar menjadi false; hanya true/false/1/0 yang ditampilkan, nilai malformed dikosongkan | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-113:** `PublicObjectRendererTest::testDatatableDoesNotRenderMalformedLegacyBooleanValuesAsFalse` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-113:** CI #1044 PHP 8.2/8.4 masing-masing **148 tests / 840 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51915874388).
