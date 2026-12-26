@@ -269,3 +269,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Card Collection image/text accessible label consistency — 26 Desember 2026
 
 - Accessible label pada image link dan text link disamakan; TC-OBJ-103 diperluas dan CI baru menunggu.
+
+
+- TC-OBJ-103 lulus pada CI #1010: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions — Pass**. CI #1008/#1009 gagal karena assertion lama; diperbaiki sebelum #1010.

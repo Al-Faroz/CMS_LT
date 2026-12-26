@@ -476,3 +476,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Tahap 2 — Card Collection image/text accessible label consistency
 
 - Label link gambar dan teks menggunakan pola yang sama. TC-OBJ-103 diperluas; CI baru menunggu.
+
+
+### Evidence — TC-OBJ-103 Card Collection accessible label consistency
+
+- CI #1010 PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+- CI #1008/#1009 failure berasal dari assertion lama yang belum disesuaikan; telah diperbaiki.

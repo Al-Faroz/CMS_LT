@@ -1809,3 +1809,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Label tautan gambar dan teks kini disamakan; regression test TC-OBJ-103 diperluas.
 - CI baru menunggu.
+
+
+## 2026-12-26 — CI #1010: Card Collection label consistency
+
+- PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+- TC-OBJ-103 Pass setelah assertion lama diperbarui agar sesuai label yang disepakati.

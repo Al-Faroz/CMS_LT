@@ -1214,3 +1214,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Perbaikan menyamakan accessible label pada tautan gambar dan tautan teks kartu.
 - Regression test TC-OBJ-103 diperluas agar memastikan label yang sama muncul pada kedua tautan.
 - CI baru menunggu.
+
+
+## 2026-12-26 — CI #1010: Card Collection accessible label consistency
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **141 tests / 814 assertions — Pass**.
+- TC-OBJ-103 Pass; label pada image link dan text link dipastikan identik.
+- CI #1008/#1009 sempat gagal karena satu assertion lama masih mengharapkan label sebelum perubahan; assertion diperbarui dan CI #1010 lulus.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51912677684.

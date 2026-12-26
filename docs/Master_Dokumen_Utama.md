@@ -1291,3 +1291,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Accessible label pada tautan gambar dan tautan teks disamakan menjadi "Buka kartu: [judul]".
 - TC-OBJ-103 diperluas untuk mengunci konsistensi ini; CI baru menunggu.
+
+
+### Evidence — Card Collection accessible label consistency
+
+- TC-OBJ-103 Pass pada CI #1010: PHP 8.2/8.4 masing-masing **141 tests / 814 assertions**.
+- CI #1008/#1009 gagal akibat assertion lama; test expectation diperbarui, lalu CI #1010 lulus.
