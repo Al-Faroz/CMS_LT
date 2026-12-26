@@ -504,3 +504,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Renderer menampilkan empty state bila seluruh row legacy tidak valid, bukan tabel kosong.
 - TC-OBJ-116 ditambahkan; CI menunggu.
+
+
+### CI #1054 — Datatable malformed legacy row empty state (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 151 tests / 846 assertions — Pass.
+- TC-OBJ-116 Pass; browser acceptance tetap terpisah.

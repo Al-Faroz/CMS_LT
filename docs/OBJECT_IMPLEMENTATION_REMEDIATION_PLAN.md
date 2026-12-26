@@ -613,3 +613,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Renderer memfilter row non-array sebelum evaluasi empty state agar data corrupt tidak menghasilkan tabel tanpa baris.
 - TC-OBJ-116 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-116 Datatable malformed legacy row empty state
+
+- CI #1054 PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.

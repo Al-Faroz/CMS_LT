@@ -507,6 +507,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-115:** CI #1051 PHP 8.2/8.4 masing-masing **150 tests / 844 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51917132377).
 
 
-| TC-OBJ-116 | FR-070, TH-05 | Datatable | Renderer memperlakukan koleksi legacy yang seluruh barisnya malformed sebagai empty state, bukan tabel tanpa data | Unit/Contract | P1 | Not Run |
+| TC-OBJ-116 | FR-070, TH-05 | Datatable | Renderer memperlakukan koleksi legacy yang seluruh barisnya malformed sebagai empty state, bukan tabel tanpa data | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-116:** `PublicObjectRendererTest::testDatatableShowsEmptyStateWhenLegacyRowsAreAllMalformed` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-116:** CI #1054 PHP 8.2/8.4 masing-masing **151 tests / 846 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51917340046).

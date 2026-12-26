@@ -1953,3 +1953,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Koleksi legacy yang seluruh barisnya malformed kini menghasilkan empty state yang jujur.
 - TC-OBJ-116 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #1054: Datatable malformed legacy row
+
+- PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.
+- TC-OBJ-116 Pass.

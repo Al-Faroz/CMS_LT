@@ -1384,3 +1384,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer memfilter baris non-object pada konfigurasi legacy sebelum menentukan empty state.
 - Jika tidak ada baris valid, ditampilkan empty state dan bukan tabel kosong tanpa isi.
 - TC-OBJ-116 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1054: Datatable malformed legacy row empty state
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.
+- TC-OBJ-116 Pass: seluruh baris malformed menghasilkan empty state, bukan tabel kosong.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917340046.
