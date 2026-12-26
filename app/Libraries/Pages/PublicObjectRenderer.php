@@ -279,9 +279,10 @@ class PublicObjectRenderer
                         $linkAriaLabel = match ($type) {
                             'document_library' => $label !== '' ? 'Buka dokumen: ' . $label : $linkLabel,
                             'video_gallery' => $label !== '' ? $linkLabel . ': ' . $label : $linkLabel,
+                            'card_collection' => $label !== '' ? 'Buka kartu: ' . $label : 'Buka kartu',
                             default => $linkLabel,
                         };
-                        $ariaAttribute = in_array($type, ['document_library', 'video_gallery'], true)
+                        $ariaAttribute = in_array($type, ['document_library', 'video_gallery', 'card_collection'], true)
                             ? ' aria-label="' . esc($linkAriaLabel) . '"'
                             : '';
                         $html .= '<p><a href="' . esc($url) . '"' . $ariaAttribute . ' rel="noopener noreferrer">' . esc($linkLabel) . '</a></p>';

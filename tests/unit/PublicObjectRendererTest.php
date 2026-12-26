@@ -348,6 +348,23 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Jangan tampil', $html);
     }
 
+    public function testCardCollectionLinksHaveDescriptiveAccessibleLabels(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'card_collection',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Profil Sekolah', 'url' => 'https://example.test/profil'],
+                    ['url' => 'https://example.test/umum'],
+                ],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('aria-label="Buka kartu: Profil Sekolah"', $html);
+        $this->assertStringContainsString('aria-label="Buka kartu"', $html);
+        $this->assertSame(2, substr_count($html, 'aria-label='));
+    }
+
     public function testInternalEmbedLinkHasDescriptiveAccessibleLabel(): void
     {
         $named = $this->renderer->render([
