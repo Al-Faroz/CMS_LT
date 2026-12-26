@@ -911,3 +911,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Pemeriksaan seluruh baris skenario unik menemukan 148 ID test case.
 - Master dikoreksi dari 112 menjadi 148 skenario dan header register diperbarui agar status aktual mengikuti evidence per skenario.
 - Tidak ada ID yang dihapus atau digabung.
+
+
+## 2026-12-26 — FAQ renderer: empty state publik
+
+- Renderer FAQ kini menampilkan empty state saat tidak ada pertanyaan valid, termasuk ketika item kosong atau hanya berisi nilai kosong.
+- Tidak membuat elemen details/summary kosong.
+- TC-OBJ-087 ditambahkan; CI PHP 8.2/8.4 menunggu.

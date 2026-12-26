@@ -217,3 +217,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Pemeriksaan ulang seluruh baris skenario unik pada `docs/testing/TEST-CASE-REGISTER.md` menemukan **148 skenario**, bukan 112 sebagaimana angka ringkas yang sebelumnya tercatat pada Master.
 - Angka Master dikoreksi menjadi 148. Tidak ada test case yang dihapus atau digabung; seluruh ID unik.
 - Header register diperbarui agar tidak menyatakan seluruh test masih Not Ready ketika sebagian sudah memiliki bukti automated Pass.
+
+
+### Tahap 2 — FAQ public empty state
+
+- Renderer FAQ menampilkan empty state jika tidak ada pertanyaan valid; item kosong tidak menghasilkan markup details/summary.
+- TC-OBJ-087 menguji kondisi tersebut. CI PHP 8.2/8.4 menunggu.

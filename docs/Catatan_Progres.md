@@ -1534,3 +1534,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Audit seluruh register menemukan 148 ID skenario unik. Angka 112 pada Master sebelumnya tidak akurat.
 - Master kini dikoreksi menjadi 148; status test per baris tetap mengikuti evidence masing-masing.
+
+
+## 2026-12-26 — FAQ public empty state
+
+- Menambahkan empty state FAQ publik ketika belum ada pertanyaan valid.
+- Regression test TC-OBJ-087 ditambahkan; CI menunggu.

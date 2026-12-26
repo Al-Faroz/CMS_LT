@@ -354,3 +354,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-086 | FR-070, TH-05 | Grafik | Pengaturan menyediakan empat tipe visualisasi yang disetujui (Bar/Column, Line, Pie, Doughnut); validator menolak tipe tidak dikenal; renderer tetap menyediakan tabel data aksesibel dan menyatakan tipe terpilih | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-086:** `ObjectConfigValidatorTest::testChartAcceptsOnlyApprovedVisualizationTypesAndDefaultsLegacyToBar`, `DatatableWorkspaceContractTest::testChartSettingsExposeTheFourApprovedVisualizationTypes`, dan `PublicObjectRendererTest::testChartRendererIdentifiesSelectedTypeAndKeepsAccessibleTableFallback`. CI #933 PHP 8.2 dan PHP 8.4 masing-masing **117 tests / 670 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51905193843). Visualisasi grafik interaktif belum diklaim tersedia.
+
+
+| TC-OBJ-087 | FR-070, TH-05 | FAQ Renderer | FAQ publik menampilkan empty state jujur saat tidak ada pertanyaan valid; markup details tidak dibuat untuk koleksi kosong | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-087:** `PublicObjectRendererTest::testFaqRendererShowsHonestEmptyStateWhenNoQuestionsExist` ditambahkan; CI PHP 8.2/8.4 pascaperubahan menunggu.

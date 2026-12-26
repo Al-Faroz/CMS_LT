@@ -76,3 +76,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Testimoni:** CRUD isi/atribusi tersedia; status Ditampilkan/Disembunyikan dan consent policy perlu dipastikan konsisten dengan spesifikasi sebelum implementasi status.
 - **Card Collection:** CRUD kartu/gambar/tautan tersedia; layout options belum ditetapkan.
 - Ini tetap audit source/contract. Browser, MariaDB, provider, responsive/accessibility visual, dan owner acceptance belum dibuktikan oleh CI.
+
+
+### Koreksi FAQ setelah audit — 26 Desember 2026
+
+- FAQ public renderer kini memiliki empty state eksplisit ketika tidak ada pertanyaan valid. TC-OBJ-087 menutup automated source/contract gap untuk kondisi kosong.
+- Opsi tampilan FAQ yang belum ditetapkan tetap tidak direka.

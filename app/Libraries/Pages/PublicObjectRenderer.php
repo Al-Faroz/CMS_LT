@@ -63,12 +63,17 @@ class PublicObjectRenderer
                 break;
 
             case 'faq':
+                $hasFaq = false;
                 foreach ($items as $item) {
                     if (! is_array($item)) continue;
                     $question = trim((string) ($item['question'] ?? ''));
                     $answer = trim((string) ($item['answer'] ?? ''));
                     if ($question === '' && $answer === '') continue;
+                    $hasFaq = true;
                     $html .= '<details><summary>' . esc($question) . '</summary><p>' . esc($answer) . '</p></details>';
+                }
+                if (! $hasFaq) {
+                    $html .= '<p class="object-empty">Belum ada pertanyaan.</p>';
                 }
                 break;
 

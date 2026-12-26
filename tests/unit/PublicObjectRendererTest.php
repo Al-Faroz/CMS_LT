@@ -166,6 +166,17 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testFaqRendererShowsHonestEmptyStateWhenNoQuestionsExist(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'faq',
+            'config_json' => json_encode(['title' => 'Pertanyaan umum', 'items' => []]),
+        ]);
+
+        $this->assertStringContainsString('Belum ada pertanyaan.', $html);
+        $this->assertStringNotContainsString('<details>', $html);
+    }
+
     public function testStatisticRendersUnitAndMetricSource(): void
     {
         $html = $this->renderer->render([
