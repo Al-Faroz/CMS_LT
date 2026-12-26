@@ -426,3 +426,10 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [x] Regression contract memeriksa pemulihan config JSON, identitas Object, dan workspace step.
 - [ ] PHPUnit/CI pascaperubahan.
 - [ ] Browser validation/recovery acceptance.
+
+### Tahap 7B.7 — Kontrak preservasi input Object
+
+- [x] Regression contract memeriksa 14 jalur redirect balik pada `Objects::save()`.
+- [x] Regression contract memeriksa pemulihan config JSON, identitas Object, dan workspace step.
+- [x] CI #830: PHP 8.2/8.4 masing-masing 98 tests / 550 assertions — Pass.
+- [ ] Browser validation/recovery acceptance.
