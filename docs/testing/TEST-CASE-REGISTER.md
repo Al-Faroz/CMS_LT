@@ -265,15 +265,3 @@ Seluruh baris register berstatus Not Ready saat dokumen dibuat. Tidak ada hasil 
 ### Evidence terbaru — CI #736
 - Setelah update register 107 skenario, CI #736 sukses pada PHP 8.2 dan PHP 8.4.
 - Browser acceptance masih terpisah dan belum dinyatakan lulus.
-
-
-### Koreksi kontrak Pengumuman — 26 Desember 2026
-
-Pengumuman dikonfirmasi sebagai Popup/Modal, bukan daftar berita/Post. TC-OBJ-042 yang sebelumnya menyebut CRUD daftar Pengumuman tidak menjadi acceptance konsep popup dan harus ditinjau ulang saat unit Pengumuman dimulai. Implementasi lama dan data lamanya tidak boleh dihapus sebelum strategi kompatibilitas disetujui.
-
-| TC-OBJ-064 | FR-061 | Pengumuman Popup | Object Pengumuman adalah popup/modal yang muncul saat website dibuka, bukan daftar artikel/berita | Contract/Review | P0 | Not Ready |
-| TC-OBJ-065 | FR-061 | Pengumuman Popup | Konten popup dapat memuat gambar, teks/informasi, dan tombol/CTA sesuai kontrak final | UI/Integration | P1 | Not Ready |
-| TC-OBJ-066 | FR-061 | Pengumuman Popup | Pengunjung dapat menutup popup secara manual melalui kontrol Close | Browser/E2E | P0 | Not Ready |
-| TC-OBJ-067 | FR-061 | Pengumuman Popup | Popup menutup otomatis setelah durasi yang dikonfigurasi sesuai aturan timer final | Browser/E2E | P0 | Not Ready |
-
-TC-OBJ-065–067 menunggu rincian konfigurasi final. Kemunculan ulang setelah ditutup, banyak popup Aktif, dan detail timer belum ditetapkan; jangan membuat expected result tambahan sebelum keputusan tersedia.

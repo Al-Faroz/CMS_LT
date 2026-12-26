@@ -662,3 +662,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Menegaskan Pengumuman sebagai Popup/Modal, bukan Post/daftar berita; pelaksanaannya paling akhir setelah 13 Object lain dan integrasi/acceptance-nya.
 - Menyelaraskan Master, Object Authoring Specification, Functional Requirements, aturan kerja, roadmap, dan Test Case Register.
 - Baseline CI pada main commit `e7881424b36fe05e1e223c7d2b7ffcfaca489763`: run #749 dan #750 gagal pada dua assertion test yang masih mengharapkan pola clone konfigurasi lama. Tidak mengklaim CI lulus.
+
+
+## 2026-12-26 — Baseline audit 14 Object
+- Menambahkan `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md` dengan matriks source, bug, gap, keputusan, dan TBD per Object.
+- CI #751 lulus pada PHP 8.2 dan PHP 8.4 (81 tests / 454 assertions per runtime).
+- Browser/provider acceptance belum diklaim.

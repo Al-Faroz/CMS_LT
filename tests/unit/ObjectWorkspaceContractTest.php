@@ -59,7 +59,7 @@ final class ObjectWorkspaceContractTest extends CIUnitTestCase
 
         $this->assertStringContainsString('beforeunload', $view);
         $this->assertStringContainsString('Perubahan pada tahap ini belum disimpan', $view);
-        $this->assertStringContainsString('const out={...(initialConfig||{})};', $view);
+        $this->assertStringContainsString('JSON.parse(JSON.stringify(initialConfig||{}))', $view);
         $this->assertStringContainsString('name="config_version"', $view);
     }
 }

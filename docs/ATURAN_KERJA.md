@@ -272,13 +272,3 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 4. Semua teks/atribut harus di-escape; HTML Embed tetap melewati `RichTextSanitizer`. Action links eksternal menggunakan `rel="noopener noreferrer"`.
 5. Pertahankan semantic HTML dan keyboard-accessible controls. Klaim screen-reader/responsive acceptance hanya setelah uji browser.
 6. Audit log yang sudah ada pada write flow dipertahankan; jangan menambahkan event duplikat. Jangan mengklaim cache invalidation tanpa cache layer yang nyata dan teruji.
-
-
-## 8. Aturan khusus remediasi 14 Object — 26 Desember 2026
-
-1. Ikuti `docs/OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md` sebagai rencana kerja aktif.
-2. Selesaikan baseline, fondasi lintas Object, lalu 13 Object non-Pengumuman sesuai urutan rencana. Satu Object harus melewati regression test, CI PHP 8.2/8.4, browser verification, dokumentasi, dan laporan sebelum pindah.
-3. **Object Pengumuman Popup/Modal dikerjakan paling akhir**, setelah 13 Object lain dan integrasi/acceptance 13 Object tersebut selesai.
-4. Pengumuman bukan Post atau daftar berita. Perilaku tingkat tinggi yang disetujui: popup saat website dibuka, konten dapat berisi gambar/teks/tombol, pengunjung dapat menutup manual, dan popup dapat menutup otomatis setelah durasi tertentu. Rincian yang belum diputuskan tidak boleh diasumsikan.
-5. Implementasi Pengumuman daftar-item yang sudah ada diperlakukan sebagai perilaku lama. Jangan menghapus atau mengubah data lama sebelum strategi kompatibilitas disetujui.
-6. Setelah setiap unit, laporkan hasil dan tunggu persetujuan pemilik sebelum unit berikutnya.

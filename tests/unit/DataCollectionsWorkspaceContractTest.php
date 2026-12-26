@@ -53,7 +53,7 @@ final class DataCollectionsWorkspaceContractTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
         $this->assertStringContainsString('out.items=host._collectionGet()', $view);
-        $this->assertStringContainsString('const out={...(initialConfig||{})};', $view);
+        $this->assertStringContainsString('JSON.parse(JSON.stringify(initialConfig||{}))', $view);
         $this->assertStringContainsString('out.labels=st.labels;out.series=st.series', $view);
     }
 }

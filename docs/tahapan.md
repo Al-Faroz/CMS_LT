@@ -329,17 +329,3 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 ### CI #736
 - CI terbaru setelah pembaruan register 107 skenario: PHP 8.2 dan PHP 8.4 Pass.
-
-
-## Tahap 7B — Remediasi dan acceptance 14 Object
-
-**Status: Baseline audit dimulai; rencana kerja disimpan 26 Desember 2026.**
-
-1. Baseline source dan matriks 14 Object.
-2. Stabilitas kontrak lintas Object.
-3. Acceptance berurutan untuk 13 Object non-Pengumuman: CTA Button, Datatable, Grafik, Statistik, Kalender, Album Foto Google Drive, Embed Internal, Embed HTML, FAQ, Document Library, Video Gallery, Testimoni, Card Collection.
-4. Integrasi dan acceptance 13 Object tersebut.
-5. **Pengumuman Popup/Modal dikerjakan paling akhir**, setelah langkah 1–4 selesai. Bukan Post/daftar berita.
-6. Final integration dan acceptance ulang seluruh 14 Object.
-
-**Baseline 26 Desember 2026:** branch `main` pada commit `e7881424b36fe05e1e223c7d2b7ffcfaca489763`. CI #749/#750 gagal pada dua regression assertion yang masih mencari pola clone konfigurasi lama; source menggunakan object spread. Kegagalan harus diselesaikan dan CI diulang sebelum baseline dinyatakan lulus. Browser acceptance belum dibuktikan oleh audit statis.

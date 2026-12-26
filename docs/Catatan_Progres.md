@@ -1266,3 +1266,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 
 - Commit dokumentasi/rencana dan penyelarasan regression assertion: `563b75a12c0e049955b9d86974b84da515bcba54`. CI pada commit ini perlu dipicu dan diverifikasi; browser acceptance tetap menunggu pemilik.
+
+
+## 2026-12-26 — Matriks baseline 14 Object
+- Menyimpan matriks baseline pada `docs/audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md`.
+- Matriks memisahkan source yang tersedia, bug yang benar-benar terbukti, gap terhadap keputusan pemilik, dan rincian yang masih TBD.
+- CI #751 pada commit `563b75a12c0e049955b9d86974b84da515bcba54`: PHP 8.2 dan PHP 8.4 Pass, masing-masing 81 tests / 454 assertions.
+- Browser acceptance dan provider runtime tetap belum diverifikasi. Pengumuman Popup/Modal tetap dijadwalkan paling akhir setelah 13 Object lain beserta integrasi/acceptance-nya.

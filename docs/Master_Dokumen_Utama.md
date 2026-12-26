@@ -77,6 +77,7 @@ Keputusan tersebut tidak boleh diubah tanpa persetujuan baru dan pencatatan pada
 ### 4.1 Rencana remediasi Object — 26 Desember 2026
 
 - Rencana kerja aktif: [PLAN PERBAIKAN BUG & GAP IMPLEMENTASI OBJECT](OBJECT_IMPLEMENTATION_REMEDIATION_PLAN.md).
+- Matriks baseline source 26 Desember 2026: [Baseline Audit Implementasi 14 Object](audits/OBJECT_REMEDIATION_BASELINE_2026-12-26.md).
 - Pengumuman adalah **Popup/Modal**, bukan Post, daftar berita, atau kumpulan artikel. Popup muncul saat website dibuka, dapat memuat gambar/teks/tombol, dapat ditutup manual, dan dapat menutup otomatis setelah durasi tertentu.
 - Pengumuman dikerjakan **paling akhir**, setelah seluruh 13 Object lain serta integrasi/acceptance 13 Object tersebut selesai. Rincian popup yang belum diputuskan tidak boleh diasumsikan.
 - Implementasi daftar item Pengumuman yang sudah ada merupakan perilaku lama yang belum menjadi acceptance untuk konsep popup. Data lama tidak boleh dihapus atau dikonversi tanpa strategi kompatibilitas yang disetujui.
