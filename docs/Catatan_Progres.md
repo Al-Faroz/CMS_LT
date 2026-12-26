@@ -2082,3 +2082,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Manifest Vite dimuat hanya dari asset lokal. Jika build belum tersedia, tabel fallback tetap tampil.
 - CI frontend: npm ci, npm audit (0 vulnerabilities), production build Pass. PHPUnit PHP 8.2/8.4: masing-masing 171 tests / 913 assertions.
 - Browser visual acceptance dan proses build/deploy hosting masih terbuka.
+
+
+## 2026-12-26 — Statistik CountUp.js dan frontend lazy loading
+
+- CountUp.js 2.10.1 dipin dan digunakan untuk animasi angka metrik; nilai SSR tetap tersedia dan reduced-motion dihormati.
+- Chart.js/CountUp.js dimuat hanya ketika halaman menggunakan grafik/statistik.
+- CI #1101 lulus: 173 tests / 921 assertions pada PHP 8.2 dan 8.4; npm audit high+ 0 vulnerabilities; Vite build sukses.
+- number_format tetap terbuka sampai format/locale/rounding rules disetujui.

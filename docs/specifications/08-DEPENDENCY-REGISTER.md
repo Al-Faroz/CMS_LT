@@ -20,7 +20,7 @@
 | DEP-004 | SortableJS | 1.15.x | MIT | Navigation tree dan item ordering; bukan pengendali blok Editor.js. |
 | DEP-005 | Tabulator | 6.x | MIT (cek edisi/komponen) | Datatable dan Document Library; uji fitur yang digunakan. |
 | DEP-006 | Chart.js | 4.6.4 (pinned) | MIT | Grafik batang/garis/pie/doughnut; dibundel lokal via Vite, lockfile dan npm audit CI. |
-| DEP-007 | CountUp.js | 2.x | MIT | Animasi angka statistik; hormati prefers-reduced-motion. |
+| DEP-007 | CountUp.js | 2.10.1 (pinned) | MIT | Animasi angka statistik; lazy-loaded pada halaman dengan metrik numerik; hormati prefers-reduced-motion. |
 | DEP-008 | FullCalendar | 6.x | MIT untuk standard plugins; premium plugins berbayar | Kalender; jangan gunakan plugin premium tanpa persetujuan lisensi. |
 | DEP-009 | Google API Client for PHP | 2.x | Apache-2.0 | Google Drive API server-side; cek API Terms dan quota. |
 | DEP-010 | PhotoSwipe | 5.x | MIT | Presentasi galeri foto. |
@@ -84,7 +84,7 @@
 - CKEditor license: https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-and-legal.html
 - Package registry: npmjs.com untuk package frontend; packagist.org untuk PHP packages; repository resmi masing-masing package untuk LICENSE dan security policy.
 
-**Batas verifikasi:** DEP-006 Chart.js 4.6.4 dan DEP-022 Vite 8.4.6 telah dipin dalam package.json/package-lock dan npm audit high+ CI (0 vulnerabilities) per 26 Desember 2026. Versi exact dependency lain pada DEP-003–DEP-018 dan DEP-024–DEP-026 tetap harus dikunci ulang dari registry saat package.json/composer.json masing-masing dibuat. Jangan menggeneralisasi hasil audit frontend ini ke dependency PHP atau package lain. CKEditor 5 license model wajib diselesaikan sebelum implementasi distribusi.
+**Batas verifikasi:** DEP-006 Chart.js 4.6.4, DEP-007 CountUp.js 2.10.1, dan DEP-022 Vite 8.4.6 telah dipin dalam package.json/package-lock dan npm audit high+ CI (0 vulnerabilities) per 26 Desember 2026. Versi exact dependency lain pada DEP-003–DEP-018 dan DEP-024–DEP-026 tetap harus dikunci ulang dari registry saat package.json/composer.json masing-masing dibuat. Jangan menggeneralisasi hasil audit frontend ini ke dependency PHP atau package lain. CKEditor 5 license model wajib diselesaikan sebelum implementasi distribusi.
 
 
 ## Catatan runtime dan dukungan toolchain (22 Desember 2026)
@@ -101,4 +101,4 @@
 - Node.js CI dipin 22.16.0; Vite 8 memerlukan Node 20.19+ atau 22.12+.
 - vite.config.js membangun entry resources/js/app.js ke public/assets/build dengan manifest.
 - CI menjalankan npm ci, npm audit --audit-level=high, dan npm run build; hasil 26 Desember 2026: 0 vulnerabilities dan build Pass.
-- Hanya Chart.js dan Vite yang dipasang; dependency lainnya tetap belum diklaim tersedia.
+- Chart.js 4.6.4, CountUp.js 2.10.1, dan Vite 8.4.6 dipasang serta dipin dalam package.json/package-lock. Chart.js dan CountUp.js dimuat sebagai dynamic chunks hanya saat fitur terkait tersedia. Dependency lainnya tetap belum diklaim tersedia.

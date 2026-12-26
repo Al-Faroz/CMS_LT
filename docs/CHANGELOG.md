@@ -1517,3 +1517,12 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI menjalankan npm ci, npm audit --audit-level=high (0 vulnerabilities), dan npm run build.
 - TC-OBJ-128 Pass; CI #1094 PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; frontend build/audit Pass.
 - Browser visual acceptance dan deployment build pipeline di hosting masih perlu diverifikasi.
+
+
+## 2026-12-26 — Statistik CountUp.js dan lazy-loaded frontend
+
+- Memasang CountUp.js 2.10.1 secara lokal dengan exact pin dan lockfile.
+- Metrik numerik tetap server-rendered sebagai fallback; animasi menghormati prefers-reduced-motion.
+- Chart.js dan CountUp.js menggunakan dynamic import sehingga chunk hanya diminta ketika halaman memiliki grafik/metrik terkait.
+- TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; Vite production build Pass.
+- number_format belum diterapkan karena aturan format/locale/rounding belum disetujui.

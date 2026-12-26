@@ -87,7 +87,7 @@ Aturan perubahan kolom:
 Tahap 1: tipe/opsi visualisasi, judul, deskripsi, definisi kategori dan seri. Tahap 2: kelola label kategori dan nilai setiap seri. Jumlah nilai harus konsisten dengan kategori; nilai numerik divalidasi. Public renderer menyediakan canvas aksesibel dan tabel fallback. Chart.js 4.6.4 dibundel lokal oleh Vite 8.4.6. Bar/Line memakai seluruh seri; Pie/Doughnut menampilkan seri pertama ketika input multi-seri, sementara tabel tetap memuat semua seri.
 
 ### 6.4 Statistik — 2 Step
-Tahap 1: format angka, satuan, label, definisi/sumber metrik. Tahap 2: kelola item metrik dan nilai aktualnya. Jangan menghasilkan angka otomatis atau data contoh. Nilai harus memiliki sumber/definisi yang dapat dijelaskan.
+Tahap 1: format angka, satuan, label, definisi/sumber metrik. Tahap 2: kelola item metrik dan nilai aktualnya. Nilai numerik dirender server-side sebagai fallback dan dianimasikan dengan CountUp.js 2.10.1 yang dibundel lokal; library dimuat hanya bila metrik numerik ada dan animasi dihormati sesuai prefers-reduced-motion. Jangan menghasilkan angka otomatis atau data contoh. number_format masih tersimpan sebagai konfigurasi tetapi belum diterapkan karena enum/locale/rounding rules belum disetujui. Nilai harus memiliki sumber/definisi yang dapat dijelaskan.
 
 ### 6.5 Kalender — 2 Step
 Tahap 1: preferensi tampilan, zona waktu, format tanggal. Tahap 2: CRUD agenda dengan judul, tanggal/waktu mulai-selesai, deskripsi, dan lokasi/tautan bila disepakati. Validasi rentang waktu dan zona waktu; recurrence di luar baseline sampai disetujui.
@@ -330,3 +330,6 @@ URL gambar dan tujuan kartu bersifat opsional, tetapi jika diisi harus melewati 
 - Bar/Line menampilkan seluruh seri; Pie/Doughnut menampilkan seri pertama jika ada beberapa seri, dengan catatan yang jelas dan tabel lengkap tetap tersedia.
 - Asset dimuat dari manifest Vite lokal; fallback tabel tidak bergantung pada JavaScript.
 - CI #1094: npm ci, npm audit high+ (0 vulnerabilities), npm run build, PHPUnit PHP 8.2/8.4 Pass. Browser acceptance masih diperlukan.
+
+
+- CountUp.js 2.10.1 kini dipin dalam package lock dan digunakan untuk animasi nilai metrik numerik. Nilai SSR tetap menjadi fallback; reduced-motion dihormati. Format number_format masih TBD dan tidak diinterpretasikan otomatis.

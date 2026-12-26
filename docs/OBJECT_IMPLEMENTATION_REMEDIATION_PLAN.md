@@ -233,7 +233,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Security/dependency gate — Embed HTML, Grafik, Statistik
 
 - Embed HTML sanitizer inline tidak menggantikan persyaratan isolated asset/origin pada Technical Standards. Embed HTML Bridge + sandbox/CSP terpisah tetap wajib sebelum acceptance keamanan.
-- Chart.js 4.6.4 dan Vite 8.4.6 telah dipin dengan npm lockfile dan production build CI; CountUp.js 2.x masih belum dipasang. Jangan mengklaim animasi angka Statistik tersedia.
+- Chart.js 4.6.4, CountUp.js 2.10.1, dan Vite 8.4.6 telah dipin dengan npm lockfile dan production build CI. Grafik interaktif dan animasi angka Statistik sudah tersedia pada source/build; browser dan hosting acceptance tetap terbuka.
 - Statistik number_format belum memiliki aturan enum/locale yang disetujui; jangan mengarang format.
 
 
@@ -739,3 +739,13 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Public page memuat entry JS dari manifest lokal yang telah divalidasi path-nya; bila manifest/build tidak tersedia, tabel fallback tetap tampil.
 - CI #1094: PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; npm ci, npm audit high+ (0 vulnerabilities), dan npm run build — Pass.
 - Browser visual acceptance dan deployment build di hosting tetap wajib.
+
+
+### Tahap 2 — Statistik: animasi metrik CountUp.js dan lazy loading (26 Desember 2026)
+
+- CountUp.js 2.10.1 dipin sebagai dependency lokal.
+- Nilai numerik tetap dirender server-side; CountUp hanya meningkatkan presentasi bila chunk tersedia.
+- Library dimuat secara dinamis hanya jika halaman memiliki metrik numerik; prefers-reduced-motion menonaktifkan animasi.
+- TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities dan Vite production build Pass.
+- number_format belum diterapkan karena enum/locale/rounding rules belum disetujui; browser visual acceptance dan hosting deployment tetap terbuka.
+- Chart.js juga diubah menjadi dynamic import sehingga halaman tanpa grafik tidak mengunduh library grafik.

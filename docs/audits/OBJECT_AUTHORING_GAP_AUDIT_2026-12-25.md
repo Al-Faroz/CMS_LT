@@ -11,7 +11,7 @@
 | CTA Button | 1 Step | Field label/URL; server-side safe URL validator; renderer link | Opsi tampilan tambahan belum didefinisikan rinci; jangan menambah enum tanpa keputusan. |
 | Datatable | 2 Step | Definisi kolom stable key, rename/remap, 11 tipe kolom tervalidasi, CRUD baris, renderer semantic table | Kontrak tipe kolom dan nilai telah diimplementasikan; reorder/rename/remove yang membutuhkan mapping masih memerlukan acceptance browser/integration. |
 | Grafik | 2 Step | Enum Bar/Column, Line, Pie, Doughnut; seri numerik tervalidasi; Chart.js lokal dari Vite; canvas visual dan tabel aksesibel | Browser visual acceptance dan deployment build hosting belum dibuktikan; Pie/Doughnut memvisualisasikan seri pertama jika multi-seri. |
-| Statistik | 2 Step | CRUD label/nilai/satuan/sumber; renderer item statistik | `number_format` tersimpan tetapi belum diterapkan; format/locale/rounding rules belum disetujui dan CountUp.js masih dependency terencana. |
+| Statistik | 2 Step | CRUD label/nilai/satuan/sumber; renderer nilai numerik dengan CountUp.js 2.10.1; reduced-motion dan SSR fallback | number_format tersimpan tetapi belum diterapkan; format/locale/rounding rules belum disetujui. Browser visual acceptance masih terbuka. |
 | Kalender | 2 Step | CRUD tanggal mulai/selesai, judul/deskripsi; IANA timezone/date format/range validation; renderer agenda | Browser timezone, responsive, dan visual acceptance masih diperlukan; recurrence/lokasi tetap di luar kontrak baseline. |
 | Album Foto Google Drive | 2 Step | URL folder, foto manual, caption, URL Google Drive Viewer per item; renderer host allowlist | Tidak ada folder sync/API; URL Viewer nyata belum diuji dan opsi tampilan tambahan belum ditetapkan. |
 | Embed Internal | 1 Step | URL/path same-origin atau HTTPS; renderer link aman dengan accessible label | HTML upload masih menunggu Media Library/storage contract; tidak diasumsikan iframe atau arbitrary embed. |
@@ -90,7 +90,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - **Embed HTML isolation:** source saat ini menjalankan hasil RichTextSanitizer inline pada halaman publik. Ini menutup markup aktif yang diketahui oleh sanitizer, tetapi belum memenuhi Technical Standards §5/§9 yang mensyaratkan asset Embed HTML terisolasi dan disajikan dari origin/subdomain terpisah melalui Embed HTML Bridge dengan sandbox/CSP. Jangan menandai Embed HTML security acceptance selesai sebelum bridge dan origin isolation tersedia serta diuji.
 - **Grafik interaktif:** Chart.js 4.6.4 dan Vite 8.4.6 telah dipin dalam package.json/package-lock; MIT license tercatat, npm audit high+ lulus tanpa vulnerability, dan production build CI berhasil. Tabel aksesibel tetap tersedia. Browser visual acceptance dan hosting build/deployment masih terbuka.
-- **Statistik:** DEP-007 CountUp.js 2.x juga masih dependency terencana, bukan package terpasang. Perilaku number_format tetap TBD dan belum diterapkan pada renderer.
+- **Statistik:** CountUp.js 2.10.1 telah dipin dan digunakan untuk animasi metrik numerik; dynamic import hanya saat metrik ada, menghormati reduced-motion, dan mempertahankan nilai SSR sebagai fallback. number_format tetap TBD dan belum diterapkan.
 
 
 ### Video Gallery provider validation — 26 Desember 2026
@@ -431,3 +431,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Build/security evidence:** CI #1094 npm ci, npm audit --audit-level=high (0 vulnerabilities), dan npm run build lulus; PHP 8.2/8.4 masing-masing 171 tests / 913 assertions.
 - **Accessibility:** tabel server-rendered tetap tersedia jika JS/build gagal; Pie/Doughnut memakai seri pertama saat input multi-seri.
 - **Still open:** browser visual/responsive acceptance dan proses build/deploy di hosting.
+
+
+### Statistik — CountUp.js 2.10.1 dan lazy loading (26 Desember 2026)
+
+- CountUp.js dipin dalam lockfile dan dipakai untuk animasi nilai metrik numerik. prefers-reduced-motion dihormati dan nilai SSR tetap tampil jika chunk gagal dimuat.
+- Chart.js dan CountUp.js kini dynamic import, sehingga halaman tanpa grafik/metrik tidak memuat dependency fitur tersebut.
+- TC-OBJ-129 lulus CI #1101: PHP 8.2/8.4 masing-masing 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; Vite build menghasilkan chunk terpisah.
+- number_format belum diterapkan karena aturan format/locale/rounding belum disetujui. Browser visual acceptance masih terbuka.

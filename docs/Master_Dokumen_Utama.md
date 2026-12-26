@@ -1056,7 +1056,7 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Catatan acceptance terbuka — Embed HTML dan dependency visual
 
 - HTML Embed telah melewati sanitizer server-side, tetapi hasilnya masih dirender inline pada origin aplikasi. Technical Standards mensyaratkan Embed HTML Bridge, asset terisolasi, dan origin/subdomain terpisah dengan sandbox/CSP; bagian ini belum diimplementasikan dan tidak boleh dianggap security acceptance selesai.
-- Chart.js dan CountUp.js masih dependency yang tercatat sebagai arah produk, belum package yang dipasang/dipin di aplikasi. Grafik interaktif dan animasi angka belum tersedia.
+- Chart.js 4.6.4 dan CountUp.js 2.10.1 telah dipin dan dibundel lokal melalui Vite 8.4.6; grafik interaktif dan animasi nilai metrik numerik telah diimplementasikan. number_format belum diterapkan karena aturan format/locale/rounding belum disetujui. Browser/hosting acceptance masih terbuka.
 
 
 ### OA-05 — Video Gallery provider validation
@@ -1124,8 +1124,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **190** skenario unik.
-- **102 Pass** pada level unit/contract dengan evidence CI.
+- Total: **191** skenario unik.
+- **103 Pass** pada level unit/contract dengan evidence CI.
 - **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
@@ -1560,3 +1560,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Public page membaca entry manifest lokal dengan path guard; tanpa build output, tabel fallback tetap berfungsi.
 - CI #1094: PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; npm ci, npm audit high+ (0 vulnerabilities), dan Vite production build — Pass.
 - Browser acceptance, pengujian visual/responsive, dan deployment pipeline pada hosting belum dilakukan.
+
+
+### Status Statistik dan pemuatan frontend — 26 Desember 2026
+
+- CountUp.js 2.10.1 dipin untuk animasi nilai metrik numerik. Server-rendered value tetap tersedia; prefers-reduced-motion menonaktifkan animasi.
+- Chart.js dan CountUp.js dimuat secara dinamis hanya pada halaman yang menggunakan fitur terkait. TC-OBJ-129 lulus CI #1101 (PHP 8.2/8.4: 173 tests / 921 assertions; npm audit high+ 0 vulnerabilities; production build Pass).
+- number_format masih menunggu aturan enum/locale/rounding yang disetujui. Tahap browser dan hosting acceptance belum selesai.
