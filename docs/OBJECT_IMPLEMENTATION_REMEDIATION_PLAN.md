@@ -101,3 +101,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Unit ini menambah automated source/contract coverage; tidak mengubah permission runtime, route, schema, SQL, Migration, Seeder, dependency, atau data.
 - CI #815 pada PHP 8.2 dan PHP 8.4: masing-masing **95 tests / 538 assertions — Pass**.
 - Batas bukti: source/contract test; pengujian HTTP authorization langsung dengan role/permission berbeda tetap diperlukan.
+
+
+### Unit 1.7 — Kontrak preservasi input Object
+
+- PHPUnit lokal pemilik setelah Unit 1.6: PHP 8.2.12 / PHPUnit 10.5.67, **95 tests / 539 assertions — Pass**.
+- Menambahkan `ObjectInputPreservationContractTest` untuk memeriksa semua jalur redirect balik pada `Objects::save()` meneruskan `withInput()`, serta view memulihkan konfigurasi JSON, identitas Object, dan workspace step dari input sebelumnya.
+- Unit ini mengunci perilaku preservasi input yang sudah ada; tidak mengubah alur runtime, database, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit/CI pascaperubahan menunggu. Pengujian browser atas kegagalan validasi dan pemulihan form tetap diperlukan.
