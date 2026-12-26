@@ -933,3 +933,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Empty state harus menjelaskan kondisi aktual; tidak boleh menyisipkan item contoh atau data simulasi.
 - TC-OBJ-080 menunggu PHPUnit lokal dan CI pascaperubahan.
 - Cakupan ini adalah source/contract; browser acceptance tetap terpisah.
+
+
+### Evidence Unit 1.8 — CI #845
+
+- CI #845: https://github.com/Al-Faroz/CMS_LT/actions/runs/51890505122.
+- PHP 8.2 dan PHP 8.4 keduanya sukses; suite berisi **101 tests / 560 assertions** per runtime.
+- TC-OBJ-080 Pass untuk automated source/contract coverage.
+- PHPUnit lokal pemilik dan browser acceptance masih menunggu.
