@@ -63,4 +63,4 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Purge memeriksa hasil delete dan jumlah baris terdampak; kegagalan delete atau audit membatalkan transaksi.
 - Regression contract baru memeriksa create, strict audit, seluruh event Object, dan purge.
 - Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
-- Status PHPUnit/CI menunggu verifikasi setelah commit.
+- CI #771 Pass pada PHP 8.2 dan PHP 8.4: masing-masing 89 tests / 513 assertions. Contract test lulus; MariaDB transaction-failure acceptance dan browser acceptance masih belum dilakukan.
