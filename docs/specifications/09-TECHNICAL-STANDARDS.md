@@ -128,3 +128,12 @@ Struktur dapat memakai namespace/module layout CI4; jangan membuat framework mod
 ## 13. Sumber
 PHP lifecycle: https://www.php.net/supported-versions.php ; PHPUnit lifecycle: https://phpunit.de/supported-versions.html ; cPanel MultiPHP Manager: https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/ ; cPanel 138 changelog: https://docs.cpanel.net/changelogs/138-change-log/ .
 CodeIgniter requirements/download, MySQL lifecycle, Vite guide/releases, Editor.js package metadata, CKEditor licensing, Master CMS LT dan keputusan proyek. Rujukan resmi dan batas lisensi dicatat pada Technology Decisions dan Dependency Register.
+
+
+## 10. Frontend build and local dependency policy — 26 Desember 2026
+
+- Frontend dependency dikelola melalui package.json dan package-lock.json dengan exact versions.
+- Vite 8.4.6 membutuhkan Node.js 20.19+ atau 22.12+; CI menggunakan Node.js 22.16.0.
+- Asset produksi dibangun ke public/assets/build dengan Vite manifest; PHP hanya menyajikan entry lokal dari manifest yang tervalidasi path-nya.
+- CI wajib menjalankan npm ci, npm audit --audit-level=high, dan npm run build. Node/npm hanya diperlukan saat build, bukan pada PHP runtime hosting.
+- Build output tidak dikomit; deploy harus menyertakan hasil public/assets/build dari pipeline build yang sama.

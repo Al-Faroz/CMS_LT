@@ -197,11 +197,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - TC-OBJ-085 menguji native bool dan string bool. CI #932 PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass**.
 
 
-### Tahap 2 — Grafik: tipe visualisasi (source implemented; interactive rendering pending)
+### Tahap 2 — Grafik: tipe visualisasi dan interactive rendering (source implemented; browser acceptance pending)
 
 - Pengaturan Grafik menyediakan empat tipe yang ditetapkan: Bar/Column, Line, Pie, Doughnut.
 - Validator menolak enum lain dan menormalisasi konfigurasi legacy tanpa tipe menjadi Bar/Column.
-- Renderer menyatakan tipe yang dipilih dan mempertahankan tabel aksesibel. Grafik visual interaktif belum diimplementasikan karena spesifikasi memisahkan kebutuhan dependency/keputusan interaktif.
+- Renderer menyediakan canvas berlabel dan tabel aksesibel. Vite 8.4.6 + Chart.js 4.6.4 dibundel lokal; modul frontend membangun Bar/Line/Pie/Doughnut dari tabel server-rendered. Pie/Doughnut memakai seri pertama, sementara tabel memuat semua seri.
 - TC-OBJ-086 mencakup form, validator, dan renderer; CI #933 PHP 8.2/8.4 masing-masing 117 tests / 670 assertions — Pass.
 
 
@@ -209,7 +209,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #932: PHP 8.2/8.4 masing-masing **114 tests / 650 assertions — Pass** untuk Boolean renderer.
 - CI #933: PHP 8.2/8.4 masing-masing **117 tests / 670 assertions — Pass** untuk tipe visualisasi Grafik.
-- Grafik interaktif dan browser acceptance belum diverifikasi.
+- Grafik interaktif lulus production build CI; browser visual/responsive acceptance dan deployment hosting masih belum diverifikasi.
 
 
 ### Rekonsiliasi jumlah Test Case Register — 26 Desember 2026
@@ -233,7 +233,7 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Security/dependency gate — Embed HTML, Grafik, Statistik
 
 - Embed HTML sanitizer inline tidak menggantikan persyaratan isolated asset/origin pada Technical Standards. Embed HTML Bridge + sandbox/CSP terpisah tetap wajib sebelum acceptance keamanan.
-- Chart.js 4.x dan CountUp.js 2.x tercatat pada Dependency Register, tetapi belum dipasang/pin dalam aplikasi. Jangan mengklaim grafik interaktif atau animasi angka tersedia.
+- Chart.js 4.6.4 dan Vite 8.4.6 telah dipin dengan npm lockfile dan production build CI; CountUp.js 2.x masih belum dipasang. Jangan mengklaim animasi angka Statistik tersedia.
 - Statistik number_format belum memiliki aturan enum/locale yang disetujui; jangan mengarang format.
 
 
@@ -729,3 +729,13 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Tautan folder tetap terpisah; tidak ada klaim sinkronisasi otomatis.
 - TC-OBJ-127 lulus CI #1089 PHP 8.2/8.4: masing-masing 169 tests / 906 assertions.
 - Google Drive API/folder synchronization dan browser acceptance masih terbuka.
+
+
+### Tahap 2 — Grafik interaktif: Vite + Chart.js (26 Desember 2026)
+
+- Menambahkan Vite 8.4.6, Chart.js 4.6.4, dan package-lock exact; Node build runtime 22.16.0.
+- Public renderer menyediakan canvas aksesibel plus tabel; modul JS memetakan tabel ke Bar, Line, Pie, dan Doughnut.
+- Pie/Doughnut memvisualisasikan seri pertama jika beberapa seri tersedia; tabel lengkap tidak dipangkas.
+- Public page memuat entry JS dari manifest lokal yang telah divalidasi path-nya; bila manifest/build tidak tersedia, tabel fallback tetap tampil.
+- CI #1094: PHP 8.2/8.4 masing-masing 171 tests / 913 assertions — Pass; npm ci, npm audit high+ (0 vulnerabilities), dan npm run build — Pass.
+- Browser visual acceptance dan deployment build di hosting tetap wajib.

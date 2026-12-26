@@ -10,7 +10,7 @@
 |---|---|---|---|
 | CTA Button | 1 Step | Field label/URL; server-side safe URL validator; renderer link | Opsi tampilan tambahan belum didefinisikan rinci; jangan menambah enum tanpa keputusan. |
 | Datatable | 2 Step | Definisi kolom stable key, rename/remap, 11 tipe kolom tervalidasi, CRUD baris, renderer semantic table | Kontrak tipe kolom dan nilai telah diimplementasikan; reorder/rename/remove yang membutuhkan mapping masih memerlukan acceptance browser/integration. |
-| Grafik | 2 Step | Enum Bar/Column, Line, Pie, Doughnut; seri numerik tervalidasi; renderer tabel aksesibel | Visualisasi interaktif belum tersedia; Chart.js masih dependency terencana dan perlu pin/license/advisory/build contract. |
+| Grafik | 2 Step | Enum Bar/Column, Line, Pie, Doughnut; seri numerik tervalidasi; Chart.js lokal dari Vite; canvas visual dan tabel aksesibel | Browser visual acceptance dan deployment build hosting belum dibuktikan; Pie/Doughnut memvisualisasikan seri pertama jika multi-seri. |
 | Statistik | 2 Step | CRUD label/nilai/satuan/sumber; renderer item statistik | `number_format` tersimpan tetapi belum diterapkan; format/locale/rounding rules belum disetujui dan CountUp.js masih dependency terencana. |
 | Kalender | 2 Step | CRUD tanggal mulai/selesai, judul/deskripsi; IANA timezone/date format/range validation; renderer agenda | Browser timezone, responsive, dan visual acceptance masih diperlukan; recurrence/lokasi tetap di luar kontrak baseline. |
 | Album Foto Google Drive | 2 Step | URL folder, foto manual, caption, URL Google Drive Viewer per item; renderer host allowlist | Tidak ada folder sync/API; URL Viewer nyata belum diuji dan opsi tampilan tambahan belum ditetapkan. |
@@ -30,7 +30,7 @@
 - Konfigurasi saat ini disimpan di `object_instances.config_json`; tidak ditemukan kebutuhan untuk membuat tabel per jenis hanya demi UI.
 - Draft parsial, validasi aktivasi, optimistic version check, permission route, sanitizer HTML, dan URL validation tersedia pada source.
 - Reusable placement dan preview aktif/read-only merupakan bagian terpisah dari authoring; status acceptance browser tetap perlu bukti.
-- Renderer memiliki cabang untuk 14 jenis. Grafik masih fallback tabel aksesibel. Album Google Drive belum melakukan pembacaan folder/provider. Video belum membuat player otomatis. Jangan menyatakan integrasi tersebut tersedia.
+- Renderer memiliki cabang untuk 14 jenis. Grafik kini memiliki visualisasi interaktif Chart.js lokal dengan tabel aksesibel. Album Google Drive belum melakukan pembacaan folder/provider. Jangan menyatakan integrasi tersebut tersedia.
 - Contract test yang diperiksa membuktikan struktur source melalui assertion, bukan acceptance visual/browser.
 
 ## 3. Keputusan yang sudah jelas vs belum ditetapkan
@@ -64,7 +64,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ## 7. Verifikasi lanjutan setelah audit — 26 Desember 2026
 
 - **Datatable:** gap 11 tipe kolom telah ditutup pada source. Server memvalidasi tipe dan nilai; renderer memiliki empty state dan mempertahankan nilai Boolean false. TC-OBJ-084/085 Pass pada CI #930/#932 (PHP 8.2/8.4).
-- **Grafik:** pengaturan kini memiliki enum Bar/Column, Line, Pie, Doughnut yang divalidasi; renderer menyatakan pilihan dan mempertahankan tabel aksesibel. TC-OBJ-086 Pass pada CI #933. Visualisasi grafik interaktif masih belum tersedia.
+- **Grafik:** pengaturan enum Bar/Column, Line, Pie, Doughnut divalidasi; Chart.js 4.6.4 dibundel melalui Vite 8.4.6 dan membangun visualisasi dari tabel server-rendered. Tabel aksesibel tetap tersedia. TC-OBJ-128 Pass pada CI #1094; browser/deployment acceptance masih terbuka.
 - **Statistik:** field `number_format` tetap belum berfungsi di renderer. Format angka belum memiliki enum/aturan format yang disetujui; tidak diimplementasikan dengan asumsi locale atau pemisah.
 - **Kalender:** field zona waktu dan format tanggal, validasi IANA/time range, serta renderer tanggal/waktu tersedia pada source; browser acceptance masih menunggu.
 - **Album Google Drive:** item gambar manual, caption, dan URL Google Drive Viewer per foto tersedia; renderer memeriksa host dan menyediakan fallback aman. Sinkronisasi folder/API tidak tersedia; URL Viewer file nyata belum diuji.
@@ -89,7 +89,7 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 ### Catatan security dan dependency yang masih terbuka — 26 Desember 2026
 
 - **Embed HTML isolation:** source saat ini menjalankan hasil RichTextSanitizer inline pada halaman publik. Ini menutup markup aktif yang diketahui oleh sanitizer, tetapi belum memenuhi Technical Standards §5/§9 yang mensyaratkan asset Embed HTML terisolasi dan disajikan dari origin/subdomain terpisah melalui Embed HTML Bridge dengan sandbox/CSP. Jangan menandai Embed HTML security acceptance selesai sebelum bridge dan origin isolation tersedia serta diuji.
-- **Grafik interaktif:** DEP-006 Chart.js 4.x tercatat sebagai arah dependency, tetapi Dependency Register menyatakan belum ada package yang diklaim terpasang. Versi perlu dipin dan license/advisory diperiksa pada tahap integrasi; fallback tabel tetap tersedia.
+- **Grafik interaktif:** Chart.js 4.6.4 dan Vite 8.4.6 telah dipin dalam package.json/package-lock; MIT license tercatat, npm audit high+ lulus tanpa vulnerability, dan production build CI berhasil. Tabel aksesibel tetap tersedia. Browser visual acceptance dan hosting build/deployment masih terbuka.
 - **Statistik:** DEP-007 CountUp.js 2.x juga masih dependency terencana, bukan package terpasang. Perilaku number_format tetap TBD dan belum diterapkan pada renderer.
 
 
@@ -423,3 +423,11 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Implemented:** responsive grid untuk foto manual, thumbnail 4:3, caption, dan viewer link.
 - **Regression:** empty state tetap muncul jika tidak ada foto valid; TC-OBJ-127 lulus CI #1089 PHP 8.2/8.4 (169 tests / 906 assertions).
 - **Still open:** folder sync/API Google Drive dan browser visual acceptance.
+
+
+### Grafik interaktif — 26 Desember 2026
+
+- **Implemented:** Vite 8.4.6 + Chart.js 4.6.4 dengan lockfile; public renderer menghasilkan canvas aksesibel dan tabel data; JS membangun empat tipe grafik dari tabel.
+- **Build/security evidence:** CI #1094 npm ci, npm audit --audit-level=high (0 vulnerabilities), dan npm run build lulus; PHP 8.2/8.4 masing-masing 171 tests / 913 assertions.
+- **Accessibility:** tabel server-rendered tetap tersedia jika JS/build gagal; Pie/Doughnut memakai seri pertama saat input multi-seri.
+- **Still open:** browser visual/responsive acceptance dan proses build/deploy di hosting.

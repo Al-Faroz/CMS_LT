@@ -84,7 +84,7 @@ Aturan perubahan kolom:
 - Tabel publik memakai semantic table dan empty state jujur.
 
 ### 6.3 Grafik — 2 Step
-Tahap 1: tipe/opsi visualisasi, judul, deskripsi, definisi kategori dan seri. Tahap 2: kelola label kategori dan nilai setiap seri. Jumlah nilai harus konsisten dengan kategori; nilai numerik divalidasi. Fallback tabel aksesibel tetap tersedia. Grafik interaktif memerlukan dependency/keputusan terpisah.
+Tahap 1: tipe/opsi visualisasi, judul, deskripsi, definisi kategori dan seri. Tahap 2: kelola label kategori dan nilai setiap seri. Jumlah nilai harus konsisten dengan kategori; nilai numerik divalidasi. Public renderer menyediakan canvas aksesibel dan tabel fallback. Chart.js 4.6.4 dibundel lokal oleh Vite 8.4.6. Bar/Line memakai seluruh seri; Pie/Doughnut menampilkan seri pertama ketika input multi-seri, sementara tabel tetap memuat semua seri.
 
 ### 6.4 Statistik — 2 Step
 Tahap 1: format angka, satuan, label, definisi/sumber metrik. Tahap 2: kelola item metrik dan nilai aktualnya. Jangan menghasilkan angka otomatis atau data contoh. Nilai harus memiliki sumber/definisi yang dapat dijelaskan.
@@ -321,3 +321,12 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 ### Card Collection — validasi tautan dan gambar
 
 URL gambar dan tujuan kartu bersifat opsional, tetapi jika diisi harus melewati safe URL validation. Public renderer tidak boleh menghasilkan elemen gambar atau tautan dari URL yang tidak aman; teks kartu lain yang valid tetap dapat ditampilkan. Opsi layout dan integrasi referensi Media Library harus mengikuti kontrak terpisah yang disetujui dan tidak boleh diasumsikan dari field URL manual.
+
+
+### Grafik — implementasi interaktif (26 Desember 2026)
+
+- Chart.js 4.6.4 dan Vite 8.4.6 dipin di package.json/package-lock.
+- Public renderer menghasilkan canvas berlabel dan tabel aksesibel. Modul frontend membaca data dari tabel server-rendered, sehingga tidak ada JSON mentah yang disisipkan ke script inline.
+- Bar/Line menampilkan seluruh seri; Pie/Doughnut menampilkan seri pertama jika ada beberapa seri, dengan catatan yang jelas dan tabel lengkap tetap tersedia.
+- Asset dimuat dari manifest Vite lokal; fallback tabel tidak bergantung pada JavaScript.
+- CI #1094: npm ci, npm audit high+ (0 vulnerabilities), npm run build, PHPUnit PHP 8.2/8.4 Pass. Browser acceptance masih diperlukan.

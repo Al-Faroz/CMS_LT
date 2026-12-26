@@ -19,7 +19,7 @@
 | DEP-003 | Bootstrap | 5.3.x | MIT | UI dasar, accordion, grid dan komponen. Pin patch exact. |
 | DEP-004 | SortableJS | 1.15.x | MIT | Navigation tree dan item ordering; bukan pengendali blok Editor.js. |
 | DEP-005 | Tabulator | 6.x | MIT (cek edisi/komponen) | Datatable dan Document Library; uji fitur yang digunakan. |
-| DEP-006 | Chart.js | 4.x | MIT | Grafik batang/garis/pie. |
+| DEP-006 | Chart.js | 4.6.4 (pinned) | MIT | Grafik batang/garis/pie/doughnut; dibundel lokal via Vite, lockfile dan npm audit CI. |
 | DEP-007 | CountUp.js | 2.x | MIT | Animasi angka statistik; hormati prefers-reduced-motion. |
 | DEP-008 | FullCalendar | 6.x | MIT untuk standard plugins; premium plugins berbayar | Kalender; jangan gunakan plugin premium tanpa persetujuan lisensi. |
 | DEP-009 | Google API Client for PHP | 2.x | Apache-2.0 | Google Drive API server-side; cek API Terms dan quota. |
@@ -35,8 +35,8 @@
 | DEP-019 | CodeIgniter 4 | 4.7.7 | MIT | Backend framework baseline; PHP 8.2+. |
 | DEP-020 | PHP | 8.2.x minimum | PHP License | Runtime baseline untuk XAMPP lokal; source harus kompatibel PHP 8.2. Hosting cPanel dapat memakai versi lebih baru yang didukung CI4. |
 | DEP-021 | MySQL Server | 8.4 LTS | GPLv2; opsi komersial Oracle | Database; InnoDB + utf8mb4. Periksa ketentuan distribusi bila membundel. |
-| DEP-022 | Vite | 8.4.x | MIT | Frontend build; Node minimal mengikuti versi resmi, pin LTS. |
-| DEP-023 | Node.js | 22 LTS atau LTS lebih baru yang kompatibel | MIT | Build-time saja; bukan runtime production aplikasi PHP. |
+| DEP-022 | Vite | 8.4.6 (pinned) | MIT | Frontend build; package-lock committed; production build CI. |
+| DEP-023 | Node.js | 22.16.0 (CI pin; minimum 22.12.0 for Vite 8) | MIT | Build-time saja; bukan runtime production aplikasi PHP. |
 | DEP-024 | PHPUnit | 11.5.x (temporary baseline; pin patch saat scaffold) | BSD-3-Clause | PHP 8.2 compatible, tetapi sejak 6 Feb 2026 berada pada Life Support (bukan Bugfix Support). Dipakai hanya bila local runtime tetap PHP 8.2; rencanakan upgrade runtime/toolchain ke PHP 8.4.1+ dan PHPUnit 13.5.x. |
 | DEP-025 | PHPStan | 2.x | MIT | Static analysis PHP; baseline level ditetapkan bertahap. |
 | DEP-026 | ESLint | 9.x/10.x sesuai kompatibilitas plugin | MIT | Lint JavaScript/TypeScript. |
@@ -84,7 +84,7 @@
 - CKEditor license: https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-and-legal.html
 - Package registry: npmjs.com untuk package frontend; packagist.org untuk PHP packages; repository resmi masing-masing package untuk LICENSE dan security policy.
 
-**Batas verifikasi:** versi exact pada DEP-003–DEP-018 dan DEP-024–DEP-026 harus dikunci ulang dari registry saat package.json/composer.json dibuat. Jangan menyatakan vulnerability-free sebelum audit lockfile. CKEditor 5 license model wajib diselesaikan sebelum implementasi distribusi.
+**Batas verifikasi:** DEP-006 Chart.js 4.6.4 dan DEP-022 Vite 8.4.6 telah dipin dalam package.json/package-lock dan npm audit high+ CI (0 vulnerabilities) per 26 Desember 2026. Versi exact dependency lain pada DEP-003–DEP-018 dan DEP-024–DEP-026 tetap harus dikunci ulang dari registry saat package.json/composer.json masing-masing dibuat. Jangan menggeneralisasi hasil audit frontend ini ke dependency PHP atau package lain. CKEditor 5 license model wajib diselesaikan sebelum implementasi distribusi.
 
 
 ## Catatan runtime dan dukungan toolchain (22 Desember 2026)
@@ -93,3 +93,12 @@
 - PHPUnit 11.5.x kompatibel dengan PHP 8.2 namun hanya Life Support sejak 6 Februari 2026. Jangan menyebutnya aktif menerima bug fixes.
 - Target upgrade yang direkomendasikan: PHP 8.4.1+ dan PHPUnit 13.5.x; sebelum production, uji juga aplikasi pada versi PHP yang benar-benar tersedia di hosting.
 - Sumber resmi: https://www.php.net/supported-versions.php ; https://phpunit.de/supported-versions.html ; https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/ ; https://docs.cpanel.net/changelogs/138-change-log/ .
+
+
+## 7. Implementasi frontend baseline — 26 Desember 2026
+
+- package.json dan package-lock.json mengunci Chart.js 4.6.4 serta Vite 8.4.6.
+- Node.js CI dipin 22.16.0; Vite 8 memerlukan Node 20.19+ atau 22.12+.
+- vite.config.js membangun entry resources/js/app.js ke public/assets/build dengan manifest.
+- CI menjalankan npm ci, npm audit --audit-level=high, dan npm run build; hasil 26 Desember 2026: 0 vulnerabilities dan build Pass.
+- Hanya Chart.js dan Vite yang dipasang; dependency lainnya tetap belum diklaim tersedia.
