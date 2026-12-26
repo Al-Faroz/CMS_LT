@@ -1995,3 +1995,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - PHP 8.2 dan PHP 8.4 masing-masing **153 tests / 850 assertions — Pass**.
 - TC-OBJ-118 Pass.
+
+
+## 2026-12-26 — Grafik malformed legacy category and series filtering
+
+- Renderer hanya merender kategori scalar non-kosong dan seri dengan nama serta data array yang valid.
+- Key kategori dipertahankan saat filtering agar nilai tidak berpindah kategori.
+- TC-OBJ-119 ditambahkan; CI PHP 8.2/8.4 menunggu.

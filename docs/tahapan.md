@@ -534,3 +534,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 153 tests / 850 assertions — Pass.
 - TC-OBJ-118 Pass; browser acceptance tetap terpisah.
+
+
+### Tahap 7B — Grafik malformed legacy category and series filtering (26 Desember 2026)
+
+- Renderer memfilter kategori/seri malformed dengan mempertahankan key kategori untuk pemetaan nilai.
+- TC-OBJ-119 ditambahkan; CI menunggu.

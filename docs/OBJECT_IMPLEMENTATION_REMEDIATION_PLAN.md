@@ -640,3 +640,10 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-118 Datatable malformed legacy column definitions
 
 - CI #1061 PHP 8.2 dan PHP 8.4 masing-masing **153 tests / 850 assertions — Pass**.
+
+
+### Tahap 2 — Grafik malformed legacy category and series filtering
+
+- Renderer memfilter kategori dan seri malformed sebelum membangun tabel fallback.
+- Indeks label dipertahankan agar nilai kategori tidak bergeser saat filtering.
+- TC-OBJ-119 ditambahkan; CI PHP 8.2/8.4 menunggu.

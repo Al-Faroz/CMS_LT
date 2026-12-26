@@ -520,3 +520,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-118 | FR-070, TH-05 | Datatable | Renderer mengabaikan definisi kolom legacy malformed; jika tidak ada kolom valid, tampilkan empty state | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-118:** CI #1061 PHP 8.2/8.4 masing-masing **153 tests / 850 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51918138506).
+
+
+| TC-OBJ-119 | FR-070, TH-05 | Grafik | Renderer memfilter label kategori dan seri legacy malformed serta mempertahankan indeks nilai seri yang valid | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-119:** `PublicObjectRendererTest::testChartRendererFiltersMalformedLegacyLabelsAndSeriesWithoutShiftingValues` ditambahkan; CI PHP 8.2/8.4 menunggu.
