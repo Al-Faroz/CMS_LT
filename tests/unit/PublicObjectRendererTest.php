@@ -717,6 +717,27 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertSame(2, substr_count($html, '<iframe '));
     }
 
+    public function testVideoGalleryIframesGrantOnlyPlaybackCapabilities(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'video_gallery',
+            'config_json' => json_encode([
+                'items' => [
+                    ['title' => 'Video YouTube', 'provider' => 'youtube', 'video_url' => 'https://youtu.be/dQw4w9WgXcQ'],
+                    ['title' => 'Video Drive', 'provider' => 'google_drive', 'video_url' => 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view'],
+                ],
+            ]),
+        ]);
+
+        $this->assertSame(2, substr_count($html, 'loading="lazy" referrerpolicy="strict-origin-when-cross-origin"'));
+        $this->assertSame(2, substr_count($html, 'allow="encrypted-media; picture-in-picture"'));
+        $this->assertStringNotContainsString('allow="autoplay', $html);
+        $this->assertStringNotContainsString('allow="camera', $html);
+        $this->assertStringNotContainsString('allow="microphone', $html);
+        $this->assertStringNotContainsString('allow="geolocation', $html);
+        $this->assertStringNotContainsString('allow="clipboard-read', $html);
+    }
+
     public function testVideoGalleryDoesNotCreatePlayerForMalformedOrUnrecognizedVideoUrls(): void
     {
         $html = $this->renderer->render([
