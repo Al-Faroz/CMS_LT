@@ -842,3 +842,12 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Mencakup kontrak status transition, Trash, Restore, optimistic version, audit transaction wiring, dan stale save guard.
 - Evidence: https://github.com/Al-Faroz/CMS_LT/actions/runs/51886717750.
 - Batas bukti: belum merupakan integration test transaksi MariaDB atau browser acceptance.
+
+
+## Fondasi Object — Atomic Create dan Audit
+
+- Create Object Instance Draft dan event `object.created` wajib berada dalam transaksi database yang sama.
+- AuditLogger menyediakan mode fail-closed untuk operasi yang mensyaratkan atomicity: kegagalan insert audit harus melempar exception agar mutasi utama ikut rollback.
+- Semua mutasi Object yang mencatat audit wajib menggunakan mode ketat, termasuk create, update, perubahan status, Trash, Restore, dan purge.
+- Perilaku fail-safe default AuditLogger untuk event non-transaksional yang sudah ada tetap dipertahankan; perubahan tidak boleh diam-diam mengubah alur autentikasi/account yang bergantung pada kebijakan tersebut.
+- Tidak ada perubahan schema; transaksi hanya menjamin atomicity pada tabel yang berada dalam transaksi dan storage engine transaksional.
