@@ -801,3 +801,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### CI #736 — verifikasi terakhir
 - CI #736 setelah pembaruan test register: PHP 8.2 dan PHP 8.4 keduanya Pass. Suite PHPUnit selesai pada kedua runtime.
+
+
+## 2026-12-26 — OA-05 regression fix: empty Object config initialization
+- Temuan acceptance pemilik pada pembuatan Album Foto Google Drive: submit ditolak dengan pesan konfigurasi harus berupa JSON object valid.
+- Akar masalah: konfigurasi awal PHP berupa array kosong di-encode menjadi JSON `[]`; JavaScript mempertahankannya sebagai Array. Penambahan properti bernama (`title`, `description`, `folder_url`, `items`) pada Array tidak ikut diserialisasi oleh `JSON.stringify`, sehingga payload tetap `[]` dan ditolak backend yang mensyaratkan JSON object.
+- Perbaikan: normalisasi konfigurasi awal agar selalu plain object dan pengumpulan payload memakai object spread. Berlaku untuk pembuatan seluruh jenis Object baru, termasuk Album Foto Google Drive.
+- Regression contract ditambahkan pada `ExternalCollectionsWorkspaceContractTest`.
+- Perubahan tidak menyentuh schema, SQL, Migration, Seeder, dependency, atau data produksi. CI berjalan setelah commit; browser acceptance lokal tetap menunggu pemilik.
