@@ -1412,4 +1412,6 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Pemilik mengonfirmasi PHPUnit lokal Unit 1.8: PHP 8.2.12 / PHPUnit 10.5.67, **101 tests / 561 assertions — OK**. CI #845: PHP 8.2/8.4 masing-masing **101 tests / 560 assertions — Pass**. Selisih satu assertion dicatat apa adanya.
 - Unit 1.9 menambahkan `RichTextSanitizerSecurityContractTest`: elemen aktif/embedded, atribut event/style, skema URL berbahaya/entity obfuscation, dan tautan yang diizinkan.
 - Tidak ada perubahan runtime, schema, SQL, Migration, Seeder, dependency, atau data.
-- PHPUnit lokal dan CI Unit 1.9 menunggu.
+- PHPUnit lokal pemilik: PHP 8.2.12 / PHPUnit 10.5.67, **105 tests / 596 assertions — Pass**.
+- CI #868 pada PHP 8.2 dan PHP 8.4: kedua job **success**. Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51890924637.
+- TC-OBJ-081 Pass untuk automated source/contract coverage; security review dan browser acceptance tetap terbuka.
