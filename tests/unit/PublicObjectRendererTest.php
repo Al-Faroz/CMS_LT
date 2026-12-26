@@ -289,8 +289,8 @@ final class PublicObjectRendererTest extends CIUnitTestCase
     {
         $html = $this->renderer->render([
             'type_code' => 'chart',
-            'title' => 'Kunjungan',
             'config_json' => json_encode([
+                'title' => 'Kunjungan',
                 'chart_type' => 'bar',
                 'labels' => ['Jan'],
                 'series' => [['name' => 'Pengunjung', 'data' => [10]]],
@@ -308,7 +308,7 @@ final class PublicObjectRendererTest extends CIUnitTestCase
 
         $this->assertStringContainsString("FCPATH . 'assets/build/.vite/manifest.json'", $view);
         $this->assertStringContainsString("str_starts_with(\$frontendFile, 'assets/')", $view);
-        $this->assertStringContainsString("base_url('assets/build/' . $frontendFile)", $view);
+        $this->assertStringContainsString("base_url('assets/build/' . \$frontendFile)", $view);
         $this->assertStringContainsString('type="module"', $view);
     }
 
