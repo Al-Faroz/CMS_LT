@@ -1357,3 +1357,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 - Tabel fallback Grafik kini memiliki elemen `caption` yang mengidentifikasi data grafik dan judul Object bila tersedia.
 - Menambahkan TC-OBJ-114 untuk regression coverage; CI menunggu.
+
+
+## 2026-12-26 — CI #1048: Grafik accessible fallback caption
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **149 tests / 842 assertions — Pass**.
+- TC-OBJ-114 Pass: tabel fallback Grafik memiliki caption deskriptif yang mengaitkan data dengan judul Object.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51916926259.

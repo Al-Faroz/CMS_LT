@@ -480,3 +480,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Tabel fallback Grafik diberi caption yang menghubungkan tabel dengan judul Object, tanpa menambah dependency visualisasi.
 - TC-OBJ-114 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### CI #1048 — Grafik accessible fallback caption (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 149 tests / 842 assertions — Pass.
+- TC-OBJ-114 Pass; acceptance browser tetap terpisah.
