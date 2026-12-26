@@ -545,3 +545,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-123 | FR-070, TH-05 | Testimoni | Workspace menyediakan foto opsional; validator menolak URL berbahaya; renderer hanya menampilkan foto aman untuk item yang berstatus visible dengan alt berbasis atribusi | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-123:** CI #1079 PHP 8.2/8.4 masing-masing **162 tests / 881 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51922622216).
+
+
+| TC-OBJ-124 | FR-070, TH-05 | Card Collection | Validator menolak URL gambar/tujuan berbahaya; renderer menghilangkan elemen gambar/tautan tidak aman dan mempertahankan teks kartu | Unit/Contract | P1 | Pass |
+
+**Evidence TC-OBJ-124:** CI #1081 PHP 8.2/8.4 masing-masing **165 tests / 894 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51924059978).

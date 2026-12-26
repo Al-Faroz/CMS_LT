@@ -2044,3 +2044,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Field foto opsional ditambahkan ke workspace Testimoni; safe URL validation dan rendering lazy-loaded dengan alt text.
 - Catatan consent sekarang secara eksplisit mencakup identitas, foto, dan isi.
 - CI #1079 PHP 8.2/8.4 masing-masing 162 tests / 881 assertions — Pass; TC-OBJ-123 Pass.
+
+
+## 2026-12-26 — Card Collection URL safety
+
+- Menambah kontrak untuk validasi URL gambar dan tujuan opsional, serta fallback renderer ketika URL tidak aman.
+- TC-OBJ-124 Pass; CI #1081 PHP 8.2/8.4 masing-masing 165 tests / 894 assertions — Pass.
+- Layout options dan integrasi Media Library belum diimplementasikan karena enum/kontrak belum disepakati.

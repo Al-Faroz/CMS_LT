@@ -316,3 +316,8 @@ Integrasi API Google Drive, sinkronisasi album, embed interaktif, chart library 
 - URL foto mengikuti safe URL validation. Public renderer menampilkan foto aman dengan lazy loading dan alt text berbasis atribusi; item hidden tetap tidak dirender.
 - Pengelola wajib memastikan izin publikasi identitas, foto, dan isi.
 - TC-OBJ-123 lulus CI #1079 pada PHP 8.2/8.4 (162 tests / 881 assertions). Consent/hak foto dan browser acceptance masih terbuka.
+
+
+### Card Collection — validasi tautan dan gambar
+
+URL gambar dan tujuan kartu bersifat opsional, tetapi jika diisi harus melewati safe URL validation. Public renderer tidak boleh menghasilkan elemen gambar atau tautan dari URL yang tidak aman; teks kartu lain yang valid tetap dapat ditampilkan. Opsi layout dan integrasi referensi Media Library harus mengikuti kontrak terpisah yang disetujui dan tidak boleh diasumsikan dari field URL manual.

@@ -578,3 +578,11 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - Field foto opsional ditambahkan; validasi URL aman dan renderer lazy-loaded dengan alt text.
 - Item hidden tetap tidak dirender; panduan consent mencakup identitas, foto, dan isi.
 - TC-OBJ-123 lulus CI #1079 PHP 8.2/8.4 (162 tests / 881 assertions).
+
+
+### Tahap 7C — Card Collection URL safety (26 Desember 2026)
+
+- Regression test memastikan validator menolak URL gambar/tujuan berbahaya.
+- Renderer menghilangkan elemen gambar/tautan tidak aman tanpa menghilangkan teks kartu.
+- TC-OBJ-124 lulus CI #1081 PHP 8.2/8.4 (165 tests / 894 assertions).
+- Layout options dan Media Library reference tetap menunggu kontrak yang disetujui.

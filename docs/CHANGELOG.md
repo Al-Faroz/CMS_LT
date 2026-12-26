@@ -1474,3 +1474,11 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator menerapkan safe URL check pada foto; renderer menggunakan lazy-loaded image dengan alt berdasarkan atribusi. Item hidden tetap tidak dirender.
 - TC-OBJ-123 Pass; CI #1079 PHP 8.2/8.4 masing-masing 162 tests / 881 assertions — Pass.
 - CI #1078 sempat gagal pada satu contract assertion yang masih mencari teks panduan consent lama; assertion diselaraskan dan CI #1079 lulus.
+
+
+## 2026-12-26 — Card Collection URL safety coverage
+
+- Regression coverage ditambahkan untuk URL gambar dan tujuan kartu.
+- Validator menolak skema berbahaya pada kedua field opsional; renderer tidak menghasilkan elemen gambar/tautan dari URL yang tidak aman dan tetap mempertahankan teks kartu.
+- TC-OBJ-124 Pass; CI #1081 PHP 8.2/8.4 masing-masing 165 tests / 894 assertions — Pass.
+- Opsi layout koleksi dan integrasi referensi Media Library tetap terbuka; tidak ada enum layout atau upload paralel yang ditambahkan.

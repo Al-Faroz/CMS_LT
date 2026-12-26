@@ -394,3 +394,10 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 - **Implemented:** renderer tetap menyembunyikan item hidden; legacy items tanpa foto tetap didukung.
 - **Automated evidence:** TC-OBJ-123 lulus CI #1079 PHP 8.2/8.4 (162 tests / 881 assertions).
 - **Still open:** consent dan hak penggunaan foto harus diverifikasi oleh pengelola; browser/responsive acceptance dan audit moderasi belum dibuktikan.
+
+
+### Card Collection URL safety — 26 Desember 2026
+
+- **Automated coverage:** URL gambar dan tujuan yang tidak aman ditolak validator; renderer menghilangkan elemen gambar/tautan berbahaya dan mempertahankan teks kartu.
+- **Evidence:** TC-OBJ-124 lulus CI #1081 PHP 8.2/8.4 (165 tests / 894 assertions).
+- **Still open:** layout enum/aturan belum ditetapkan; referensi Media Library belum terintegrasi; responsive/browser acceptance belum dilakukan.

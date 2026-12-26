@@ -697,3 +697,11 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Workspace menambahkan field foto opsional. Validator memeriksa URL aman. Renderer menampilkan foto hanya untuk testimoni visible, dengan lazy loading dan alt text berbasis atribusi.
 - TC-OBJ-123 lulus CI #1079 pada PHP 8.2/8.4: masing-masing 162 tests / 881 assertions.
 - Acceptance consent, hak penggunaan foto, responsive, dan browser tetap terbuka.
+
+
+### Tahap 2 — Card Collection: URL safety regression
+
+- Menambah regression test validasi URL gambar dan tujuan kartu yang opsional.
+- Memastikan renderer menghilangkan gambar/tautan dengan URL tidak aman tanpa membuang teks kartu yang valid.
+- TC-OBJ-124 lulus CI #1081 pada PHP 8.2/8.4: masing-masing 165 tests / 894 assertions.
+- Layout options masih menunggu enum/aturan yang disetujui; Media Library reference belum terintegrasi. Browser acceptance tetap terbuka.
