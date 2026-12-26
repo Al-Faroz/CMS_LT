@@ -882,3 +882,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Regression contract menambahkan pemeriksaan untuk keenam jalur.
 - PHPUnit lokal pemilik setelah Unit 1.3: PHP 8.2.12, **90 tests / 516 assertions — Pass**. CI Unit 1.4 masih menunggu.
 - Bukti ini belum mencakup simulasi kegagalan begin transaksi pada MariaDB.
+### Unit 1.5 — Koneksi Audit mengikuti transaksi Object
+
+- AuditLogger menerima koneksi database eksplisit tanpa mengubah perilaku pemanggil lama.
+- Semua enam operasi mutasi Object memberikan koneksi transaksi yang sedang digunakan kepada AuditLogger.
+- Tujuannya memastikan mutasi bisnis dan INSERT Audit Event benar-benar memakai koneksi yang sama, bukan hanya mengandalkan shared connection default.
+- Regression contract memeriksa koneksi eksplisit dan keenam pemanggilan.
+- PHPUnit lokal Unit 1.4: PHP 8.2.12, **91 tests / 517 assertions — Pass**. Verifikasi pascaperubahan Unit 1.5 menunggu.
