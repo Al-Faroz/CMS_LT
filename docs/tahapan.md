@@ -516,3 +516,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Entri seri non-array difilter sebelum rendering; seluruh seri malformed menghasilkan empty state.
 - TC-OBJ-117 ditambahkan; CI menunggu.
+
+
+### CI #1058 — Grafik malformed legacy series (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 152 tests / 848 assertions — Pass.
+- TC-OBJ-117 Pass; browser acceptance tetap terpisah.

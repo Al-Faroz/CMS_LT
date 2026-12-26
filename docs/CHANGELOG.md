@@ -1398,3 +1398,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer memfilter entri seri Grafik yang bukan object/array sebelum memutuskan apakah tabel fallback dapat dirender.
 - Jika seluruh seri malformed, renderer menampilkan empty state Grafik.
 - TC-OBJ-117 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1058: Grafik malformed legacy series
+
+- PHP 8.2 dan PHP 8.4 masing-masing **152 tests / 848 assertions — Pass**.
+- TC-OBJ-117 Pass: seluruh entri seri malformed menghasilkan empty state.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917896034.

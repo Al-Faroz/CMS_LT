@@ -1975,3 +1975,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Entri seri legacy non-object diabaikan sebelum rendering.
 - Jika tidak ada seri valid, renderer menampilkan empty state, bukan tabel tanpa kolom seri.
 - TC-OBJ-117 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #1058: Grafik malformed legacy series
+
+- PHP 8.2 dan PHP 8.4 masing-masing **152 tests / 848 assertions — Pass**.
+- TC-OBJ-117 Pass.
+- Catatan PHPUnit lokal pemilik sebelumnya: 151 tests / 847 assertions; CI #1054 pada jumlah test sama mencatat 846 assertions. Selisih assertion satu tetap dicatat sebagai variasi yang belum dijelaskan; seluruh run yang dilaporkan berstatus OK.

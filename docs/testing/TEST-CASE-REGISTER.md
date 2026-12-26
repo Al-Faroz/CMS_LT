@@ -512,6 +512,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-116:** CI #1054 PHP 8.2/8.4 masing-masing **151 tests / 846 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51917340046).
 
 
-| TC-OBJ-117 | FR-070, TH-05 | Grafik | Renderer mengabaikan entri seri legacy non-object; jika tidak ada seri valid, tampilkan empty state | Unit/Contract | P1 | Not Run |
+| TC-OBJ-117 | FR-070, TH-05 | Grafik | Renderer mengabaikan entri seri legacy non-object; jika tidak ada seri valid, tampilkan empty state | Unit/Contract | P1 | Pass |
 
-**Evidence TC-OBJ-117:** `PublicObjectRendererTest::testChartShowsEmptyStateWhenLegacySeriesAreAllMalformed` ditambahkan; CI PHP 8.2/8.4 menunggu.
+**Evidence TC-OBJ-117:** CI #1058 PHP 8.2/8.4 masing-masing **152 tests / 848 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51917896034).
