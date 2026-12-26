@@ -618,3 +618,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-116 Datatable malformed legacy row empty state
 
 - CI #1054 PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.
+
+
+### Tahap 2 — Grafik malformed legacy series empty state
+
+- Renderer tidak lagi membuat tabel fallback tanpa kolom seri valid ketika konfigurasi legacy berisi entri seri malformed.
+- TC-OBJ-117 ditambahkan; CI PHP 8.2/8.4 menunggu.

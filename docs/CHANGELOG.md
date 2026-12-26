@@ -1391,3 +1391,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **151 tests / 846 assertions — Pass**.
 - TC-OBJ-116 Pass: seluruh baris malformed menghasilkan empty state, bukan tabel kosong.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51917340046.
+
+
+## 2026-12-26 — Grafik malformed legacy series empty state
+
+- Renderer memfilter entri seri Grafik yang bukan object/array sebelum memutuskan apakah tabel fallback dapat dirender.
+- Jika seluruh seri malformed, renderer menampilkan empty state Grafik.
+- TC-OBJ-117 ditambahkan; CI menunggu.

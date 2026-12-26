@@ -1124,9 +1124,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 ### Status Test Case Register — evidence otomatis per 26 Desember 2026
 
-- Total: **178** skenario unik.
+- Total: **179** skenario unik.
 - **90 Pass** pada level unit/contract dengan evidence CI.
-- **1 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility).
+- **2 Not Run** (TC-OBJ-057: browser keyboard/responsive/accessibility; TC-OBJ-117: Grafik malformed legacy series menunggu CI).
 - **87 Not Ready**: memerlukan implementasi/integrasi/E2E/operasional lebih lanjut; angka ini bukan hasil lulus.
 - Status ini tidak menyamakan CI PHPUnit dengan browser, MariaDB concurrency, production deployment, atau owner acceptance.
 - Commit evidence terbaru: `ce21ce183fccd35a82d9faae5068262b4a329838`; CI #981 PHP 8.2/8.4 masing-masing **135 tests / 775 assertions — Pass**.
@@ -1435,3 +1435,10 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 ### Evidence — TC-OBJ-116 Datatable malformed legacy row empty state
 
 - CI #1054 PHP 8.2/8.4 masing-masing **151 tests / 846 assertions — Pass**.
+
+
+### Grafik — empty state untuk seri legacy malformed
+
+- Renderer memfilter entri seri non-array sebelum membangun tabel fallback.
+- Jika semua entri tidak valid, empty state Grafik ditampilkan.
+- TC-OBJ-117 ditambahkan; CI menunggu.

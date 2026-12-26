@@ -510,3 +510,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - PHP 8.2/8.4 masing-masing 151 tests / 846 assertions — Pass.
 - TC-OBJ-116 Pass; browser acceptance tetap terpisah.
+
+
+### Tahap 7B — Grafik malformed legacy series empty state (26 Desember 2026)
+
+- Entri seri non-array difilter sebelum rendering; seluruh seri malformed menghasilkan empty state.
+- TC-OBJ-117 ditambahkan; CI menunggu.

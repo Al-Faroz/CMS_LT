@@ -1968,3 +1968,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #1054 pada PHP 8.2 dan PHP 8.4 mencatat **151 tests / 846 assertions — Pass**.
 - Jumlah test konsisten; terdapat selisih satu assertion antara laporan lokal pemilik dan CI. Kedua eksekusi lulus, tetapi selisih assertion dicatat untuk ditelusuri sebelum dianggap identik sepenuhnya.
 - Ini bukti unit test lokal pada lingkungan pemilik; bukan bukti browser/E2E, MariaDB integration, atau acceptance operasional.
+
+
+## 2026-12-26 — Grafik malformed legacy series handling
+
+- Entri seri legacy non-object diabaikan sebelum rendering.
+- Jika tidak ada seri valid, renderer menampilkan empty state, bukan tabel tanpa kolom seri.
+- TC-OBJ-117 ditambahkan; CI PHP 8.2/8.4 menunggu.
