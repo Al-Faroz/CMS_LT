@@ -1,4 +1,5 @@
 import Chart from 'chart.js/auto';
+import { CountUp } from 'countup.js';
 
 const palette = [
     '#176b4a',
@@ -97,3 +98,27 @@ document.querySelectorAll('.object-chart-data[data-chart-type]').forEach((contai
         // Keep the server-rendered accessible table available if chart rendering fails.
     }
 });
+
+
+const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+if (!reducedMotion) {
+    document.querySelectorAll('.object-stat-value[data-countup-value]').forEach((element) => {
+        const endValue = Number(element.dataset.countupValue);
+        const decimalPlaces = Number.parseInt(element.dataset.countupDecimals ?? '0', 10);
+        if (!Number.isFinite(endValue) || !Number.isInteger(decimalPlaces) || decimalPlaces < 0) return;
+
+        const counter = new CountUp(element, endValue, {
+            startVal: 0,
+            decimalPlaces,
+            duration: 1.8,
+            useGrouping: false,
+            useEasing: true,
+            autoAnimate: true,
+            autoAnimateOnce: true,
+        });
+
+        if (counter.error) {
+            element.textContent = element.dataset.countupValue ?? '';
+        }
+    });
+}

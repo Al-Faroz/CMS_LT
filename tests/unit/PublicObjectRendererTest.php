@@ -825,8 +825,24 @@ final class PublicObjectRendererTest extends CIUnitTestCase
             ]),
         ]);
 
-        $this->assertStringContainsString('120 orang', $html);
+        $this->assertStringContainsString('data-countup-value="120" data-countup-decimals="0">120</span> orang', $html);
         $this->assertStringContainsString('Rekapitulasi data siswa', $html);
+    }
+
+    public function testStatisticKeepsPreformattedValuesOutOfNumericAnimation(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'statistic',
+            'config_json' => json_encode([
+                'items' => [[
+                    'value' => '1.200,50',
+                    'label' => 'Nilai format lokal',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('>1.200,50</strong>', $html);
+        $this->assertStringNotContainsString('data-countup-value', $html);
     }
 
     public function testCalendarRendersConfiguredDateFormatAndEndTime(): void

@@ -56,7 +56,20 @@ class PublicObjectRenderer
                     if (! is_array($item)) continue;
                     $unit = trim($this->scalarString($item['unit'] ?? ''));
                     $source = trim($this->scalarString($item['source'] ?? ''));
-                    $html .= '<div class="object-stat"><strong>' . esc($this->scalarString($item['value'] ?? '')) .
+                    $rawValue = trim($this->scalarString($item['value'] ?? ''));
+                    $valueMarkup = esc($rawValue);
+                    if (
+                        $rawValue !== ''
+                        && preg_match('/^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$/D', $rawValue) === 1
+                        && is_finite((float) $rawValue)
+                        && abs((float) $rawValue) <= 9007199254740991
+                    ) {
+                        $decimalPosition = strpos($rawValue, '.');
+                        $decimalPlaces = $decimalPosition === false ? 0 : strlen($rawValue) - $decimalPosition - 1;
+                        $valueMarkup = '<span class="object-stat-value" data-countup-value="' . esc($rawValue) .
+                            '" data-countup-decimals="' . $decimalPlaces . '">' . esc($rawValue) . '</span>';
+                    }
+                    $html .= '<div class="object-stat"><strong>' . $valueMarkup .
                         ($unit !== '' ? ' ' . esc($unit) : '') .
                         '</strong><span>' . esc($this->scalarString($item['label'] ?? '')) . '</span>' .
                         ($source !== '' ? '<small>' . esc($source) . '</small>' : '') . '</div>';
