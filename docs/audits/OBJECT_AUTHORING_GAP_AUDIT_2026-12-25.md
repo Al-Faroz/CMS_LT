@@ -150,3 +150,6 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 - Validasi seri Grafik menolak nilai numerik non-finite, termasuk INF/-INF/NAN/overflow.
 - TC-OBJ-093 ditambahkan; CI/browser acceptance tetap dibedakan.
+
+
+- TC-OBJ-093 lulus pada CI #961: PHP 8.2/8.4 masing-masing **130 tests / 752 assertions — Pass**.

@@ -1026,3 +1026,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Validator Grafik kini menolak nilai INF, -INF, NAN, dan overflow numerik; hanya angka finite yang diterima.
 - Mencegah data tidak terdefinisi masuk ke seri grafik dan fallback tabel aksesibel.
 - TC-OBJ-093 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #961: Grafik finite numeric validation
+
+- CI PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.
+- TC-OBJ-093 Pass untuk INF, -INF, NAN, dan overflow.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51908279283.

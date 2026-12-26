@@ -320,3 +320,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - Validator seri Grafik kini mensyaratkan angka finite dan menolak INF, -INF, NAN, serta overflow.
 - TC-OBJ-093 mengunci perilaku tersebut. CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-093 Grafik finite numeric validation
+
+- CI #961 PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.

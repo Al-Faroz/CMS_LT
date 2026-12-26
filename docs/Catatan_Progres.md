@@ -1639,3 +1639,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 - Nilai seri grafik harus numerik dan finite; INF, -INF, NAN, dan overflow ditolak.
 - TC-OBJ-093 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+## 2026-12-26 — CI #961: Grafik finite numeric validation
+
+- PHP 8.2 dan PHP 8.4 masing-masing **130 tests / 752 assertions — Pass**.
+- TC-OBJ-093 Pass.

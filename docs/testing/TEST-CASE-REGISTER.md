@@ -389,6 +389,6 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-092:** `PublicObjectRendererTest::testCardCollectionImageLinksToItsSafeCardDestination` ditambahkan. CI PHP 8.2/8.4 menunggu.
 
 
-| TC-OBJ-093 | FR-067, TH-05 | Grafik | Validator menolak nilai numerik non-finite (INF, -INF, NAN, overflow) pada seri grafik | Unit/Contract | P0 | Not Run |
+| TC-OBJ-093 | FR-067, TH-05 | Grafik | Validator menolak nilai numerik non-finite (INF, -INF, NAN, overflow) pada seri grafik | Unit/Contract | P0 | Pass |
 
 **Evidence TC-OBJ-093:** `ObjectConfigValidatorTest::testChartRejectsNonFiniteNumericValues` ditambahkan; CI PHP 8.2/8.4 menunggu.

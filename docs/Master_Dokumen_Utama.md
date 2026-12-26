@@ -1142,3 +1142,8 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 
 - Nilai seri Grafik yang numerik tetapi non-finite (INF/-INF/NAN/overflow) ditolak server-side.
 - TC-OBJ-093 ditambahkan; CI pascaperubahan menunggu.
+
+
+### Evidence — Grafik finite numeric validation
+
+- TC-OBJ-093 Pass pada CI #961: PHP 8.2/8.4 masing-masing **130 tests / 752 assertions**.
