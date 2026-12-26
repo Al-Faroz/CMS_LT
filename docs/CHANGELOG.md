@@ -725,3 +725,9 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - PHP 8.2 dan PHP 8.4 Pass; masing-masing 90 tests / 515 assertions.
 - TC-OBJ-075 terverifikasi pada level source/contract.
 - Pengujian MariaDB transaction failure dan browser acceptance masih pending.
+## 2026-12-26 — Unit 1.4: pemeriksaan awal transaksi Object
+
+- Enam jalur mutasi Object kini memeriksa hasil `transBegin()` dan berhenti jika transaksi gagal dimulai.
+- Regression contract baru mencakup keenam jalur mutasi.
+- Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
+- PHPUnit lokal pemilik sebelum Unit 1.4: 90 tests / 516 assertions — Pass; CI pascaperubahan menunggu.
