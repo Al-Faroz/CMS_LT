@@ -1245,3 +1245,9 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Regression test ditambahkan pada `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
 - Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data produksi.
 - Commit dan CI: dicatat setelah hasil GitHub tersedia. Pengujian browser lokal oleh pemilik masih menunggu.
+
+
+## 2026-12-26 — Koreksi setelah regression test lokal gagal
+- PHPUnit lokal: 4 passed, 1 failed. Kegagalan menunjukkan patch sebelumnya belum menerapkan cast object pada ekspresi PHP.
+- Sumber diperbaiki dengan `json_encode((object) $configData, ...)`; regression test kini memeriksa cast PHP dan object spread collector.
+- Menunggu hasil PHPUnit lokal dan CI berikutnya.
