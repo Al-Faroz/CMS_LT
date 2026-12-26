@@ -166,6 +166,26 @@ final class PublicObjectRendererTest extends CIUnitTestCase
         $this->assertStringContainsString('<td>10</td>', $html);
     }
 
+    public function testCardCollectionImageLinksToItsSafeCardDestination(): void
+    {
+        $html = $this->renderer->render([
+            'type_code' => 'card_collection',
+            'config_json' => json_encode([
+                'items' => [[
+                    'title' => 'Layanan',
+                    'description' => 'Informasi layanan',
+                    'image_url' => 'https://cdn.example.test/layanan.jpg',
+                    'url' => '/layanan',
+                ]],
+            ]),
+        ]);
+
+        $this->assertStringContainsString('<a href="/layanan" aria-label="Buka: Layanan">', $html);
+        $this->assertStringContainsString('src="https://cdn.example.test/layanan.jpg"', $html);
+        $this->assertStringContainsString('alt="Layanan"', $html);
+        $this->assertStringContainsString('href="/layanan"', $html);
+    }
+
     public function testGoogleDriveAlbumImageOpensConfiguredViewerInNewTab(): void
     {
         $html = $this->renderer->render([

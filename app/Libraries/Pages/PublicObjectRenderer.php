@@ -247,7 +247,13 @@ class PublicObjectRenderer
                     $image = $this->safeUrl((string) ($item['image_url'] ?? ''));
                     if ($label === '' && $body === '' && $url === '' && $image === '') continue;
                     $html .= '<article class="object-item">';
-                    if ($image !== '') $html .= '<img loading="lazy" src="' . esc($image) . '" alt="' . esc($label) . '">';
+                    if ($image !== '') {
+                        $imageMarkup = '<img loading="lazy" src="' . esc($image) . '" alt="' . esc($label) . '">';
+                        if ($type === 'card_collection' && $url !== '') {
+                            $imageMarkup = '<a href="' . esc($url) . '" aria-label="' . esc($label !== '' ? 'Buka: ' . $label : 'Buka kartu') . '">' . $imageMarkup . '</a>';
+                        }
+                        $html .= $imageMarkup;
+                    }
                     if ($label !== '') $html .= '<h3>' . esc($label) . '</h3>';
                     if ($body !== '') $html .= '<p>' . esc($body) . '</p>';
                     if ($url !== '') {
