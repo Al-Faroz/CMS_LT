@@ -22,8 +22,8 @@ final class ExternalCollectionsWorkspaceContractTest extends CIUnitTestCase
         $view = file_get_contents(APPPATH . 'Views/objects/form.php');
 
         $this->assertStringContainsString("google_drive_album:{title:'Daftar foto manual'", $view);
-        $this->assertStringContainsString("URL folder Google Drive hanya disimpan sebagai referensi", $view);
-        $this->assertStringContainsString("fields:[['image_url','URL gambar','url'],['caption','Keterangan foto']]", $view);
+        $this->assertStringContainsString("Isi URL Google Drive Viewer agar klik foto membuka viewer Drive", $view);
+        $this->assertStringContainsString("fields:[['image_url','URL gambar','url'],['viewer_url','URL Google Drive Viewer (opsional)','url'],['caption','Keterangan foto']]", $view);
         $this->assertStringContainsString("folder_url','URL folder Google Drive','url'", $view);
     }
 
