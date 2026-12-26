@@ -1236,3 +1236,12 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 
 ## 2026-12-25 — CI #736
 - Verifikasi ulang setelah update Master dan Test Case Register: PHP 8.2 dan PHP 8.4 Pass.
+
+
+## 2026-12-26 — Perbaikan pembuatan Object baru: payload JSON object
+- Laporan pemilik: pembuatan Object Album Foto Google Drive gagal disimpan dengan pesan "Konfigurasi harus berupa JSON object yang valid."
+- Akar masalah terverifikasi pada `app/Views/objects/form.php`: PHP mengirim `$configData=[]` sebagai JSON `[]`; JavaScript meng-clone nilai tersebut sebagai Array. Properti konfigurasi bernama yang ditambahkan saat collect tidak disertakan oleh `JSON.stringify(Array)`, sehingga backend menerima JSON list, bukan object.
+- Source diperbaiki dengan mengubah konfigurasi awal kosong menjadi object JavaScript dan mengumpulkan payload melalui object spread.
+- Regression test ditambahkan pada `tests/unit/ExternalCollectionsWorkspaceContractTest.php`.
+- Tidak ada perubahan database/schema/SQL/Migration/Seeder/dependency/data produksi.
+- Commit dan CI: dicatat setelah hasil GitHub tersedia. Pengujian browser lokal oleh pemilik masih menunggu.
