@@ -72,5 +72,5 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Semua enam operasi memeriksa nilai balik `transCommit()`; commit yang gagal diperlakukan sebagai kegagalan operasi dan masuk ke jalur penanganan exception/rollback.
 - Regression contract tambahan mengunci enam pemeriksaan status transaksi dan enam hasil commit.
 - Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
-- PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI untuk perubahan Unit 1.3 masih menunggu.
+- PHPUnit lokal pemilik pada baseline sebelum Unit 1.3: 89 tests / 514 assertions — Pass. CI #787 untuk Unit 1.3: PHP 8.2 dan PHP 8.4 Pass, masing-masing 90 tests / 515 assertions.
 - Batas bukti: pemeriksaan source/contract bukan simulasi kegagalan commit pada MariaDB; integration acceptance masih diperlukan.
