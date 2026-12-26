@@ -308,3 +308,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-108 lulus pada CI #1019: PHP 8.2/8.4 masing-masing **143 tests / 824 assertions — Pass**.
+
+
+### Embed Internal malformed URL guard — 26 Desember 2026
+
+- URL non-scalar menghasilkan validation error tanpa warning konversi string.
+- TC-OBJ-109 ditambahkan; CI/browser acceptance menunggu.

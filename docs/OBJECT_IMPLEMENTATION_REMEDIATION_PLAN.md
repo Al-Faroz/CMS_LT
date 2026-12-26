@@ -523,3 +523,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 ### Evidence — TC-OBJ-108 Google Drive Album malformed legacy URL guard
 
 - CI #1019 PHP 8.2 dan PHP 8.4 masing-masing **143 tests / 824 assertions — Pass**.
+
+
+### Tahap 2 — Embed Internal malformed URL guard
+
+- TC-OBJ-109 mengunci penolakan URL non-scalar sebelum parsing path/HTTPS.
+- CI PHP 8.2/8.4 menunggu.
