@@ -1193,3 +1193,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - CI PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
 - TC-OBJ-104 Pass; event handler dan javascript URL ditolak, safe HTTPS link dipertahankan.
 - Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51911771882.
+
+
+## 2026-12-26 — Public renderer unsafe legacy link regression
+
+- Regression test mencakup Document Library, Announcement, Card Collection, dan Embed Internal.
+- Skema javascript/data serta protocol-relative URL dari legacy config tidak boleh menghasilkan tautan publik.
+- TC-OBJ-105 ditambahkan; CI menunggu.

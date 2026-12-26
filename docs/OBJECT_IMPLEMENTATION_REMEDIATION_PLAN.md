@@ -460,3 +460,9 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 
 - CI #999 PHP 8.2 dan PHP 8.4 masing-masing **140 tests / 798 assertions — Pass**.
 - Isolated origin/Bridge/sandbox/CSP tetap terbuka.
+
+
+### Tahap 2 — Public renderer unsafe legacy links
+
+- TC-OBJ-105 mengunci defense-in-depth safe URL pada Document Library, Announcement, Card Collection, dan Embed Internal.
+- Skema javascript/data dan protocol-relative URL tidak boleh menghasilkan link publik; CI menunggu.

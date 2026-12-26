@@ -255,3 +255,9 @@ Ini adalah pemeriksaan statis source dan kontrak dokumen. Bukan browser acceptan
 
 
 - TC-OBJ-104 lulus pada CI #999: PHP 8.2/8.4 masing-masing **140 tests / 798 assertions — Pass**. Isolated origin/Bridge/sandbox/CSP tetap belum diimplementasikan.- TC-OBJ-104 lulus pada CI #999: PHP 8.2/8.4 masing-masing **140 tests / 798 assertions — Pass**. Isolated origin/Bridge/sandbox/CSP tetap belum diimplementasikan.
+
+
+### Public renderer unsafe legacy link defense-in-depth — 26 Desember 2026
+
+- Regression test mengunci penolakan javascript/data/protocol-relative URL pada empat jenis Object.
+- TC-OBJ-105 ditambahkan; CI/browser acceptance menunggu.

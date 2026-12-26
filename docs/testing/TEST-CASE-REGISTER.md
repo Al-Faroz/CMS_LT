@@ -447,3 +447,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 | TC-OBJ-104 | FR-070, TH-05 | Embed HTML | Renderer sanitizer menghapus event handler, script/iframe, URL javascript, dan atribut target; tautan HTTPS aman tetap tersedia | Unit/Contract | P1 | Pass |
 
 **Evidence TC-OBJ-104:** `PublicObjectRendererTest::testHtmlEmbedUsesRichTextSanitizerAllowlist` diperluas untuk event handler dan URL berbahaya; CI #999 PHP 8.2/8.4 masing-masing **140 tests / 798 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51911771882).
+
+
+| TC-OBJ-105 | FR-070, TH-05 | Public Object Renderer | Collection/internal link renderers menolak javascript, data, dan protocol-relative URL dari konfigurasi legacy yang melewati validator | Unit/Contract | P1 | Not Run |
+
+**Evidence TC-OBJ-105:** `PublicObjectRendererTest::testCollectionRenderersRejectUnsafeLegacyLinkSchemes` ditambahkan; CI PHP 8.2/8.4 menunggu.
