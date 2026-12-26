@@ -259,7 +259,9 @@ class ObjectConfigValidator
 
             case 'google_drive_album':
                 $this->url($config, 'folder_url', 'URL folder Google Drive', $errors);
-                if (! empty($config['folder_url']) && ! $this->isGoogleDriveUrl((string) $config['folder_url'])) {
+                $folderUrlValue = $config['folder_url'] ?? '';
+                $folderUrl = is_scalar($folderUrlValue) ? trim((string) $folderUrlValue) : '';
+                if ($folderUrl !== '' && ! $this->isGoogleDriveUrl($folderUrl)) {
                     $errors['folder_url'] = 'URL folder harus berasal dari drive.google.com atau docs.google.com.';
                 }
                 $items = $this->list($config, 'items', 'Foto album', $errors, self::MAX_ITEMS);
@@ -270,13 +272,14 @@ class ObjectConfigValidator
                     }
                     $this->itemUrl($item, 'image_url', "items.$i.image_url", 'URL gambar', $errors, $requireComplete);
                     $this->itemUrl($item, 'viewer_url', "items.$i.viewer_url", 'URL Google Drive Viewer', $errors);
-                    $viewerUrl = trim((string) ($item['viewer_url'] ?? ''));
+                    $viewerUrlValue = $item['viewer_url'] ?? '';
+                    $viewerUrl = is_scalar($viewerUrlValue) ? trim((string) $viewerUrlValue) : '';
                     if ($viewerUrl !== '' && ! $this->isGoogleDriveUrl($viewerUrl)) {
                         $errors["items.$i.viewer_url"] = 'URL Viewer foto harus berasal dari drive.google.com atau docs.google.com.';
                     }
                     $this->itemText($item, 'caption', "items.$i.caption", 'Keterangan foto', 500, $errors);
                 }
-                if ($requireComplete && trim((string) ($config['folder_url'] ?? '')) === '' && $items === []) {
+                if ($requireComplete && $folderUrl === '' && $items === []) {
                     $errors['items'] = 'Isi URL folder Google Drive atau tambahkan minimal satu foto.';
                 }
                 break;

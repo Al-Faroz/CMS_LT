@@ -432,6 +432,22 @@ final class ObjectConfigValidatorTest extends CIUnitTestCase
         $this->assertArrayHasKey('items.0.visibility', $invalid['errors']);
     }
 
+    public function testGoogleDriveAlbumRejectsMalformedLegacyFolderAndViewerUrls(): void
+    {
+        $result = $this->validator->validate('google_drive_album', [
+            'folder_url' => ['https://drive.google.com/drive/folders/abc123'],
+            'items' => [[
+                'image_url' => 'https://cdn.example.test/foto.jpg',
+                'viewer_url' => ['https://drive.google.com/file/d/abc123/view'],
+                'caption' => 'Foto',
+            ]],
+        ], true);
+
+        $this->assertFalse($result['valid']);
+        $this->assertArrayHasKey('folder_url', $result['errors']);
+        $this->assertArrayHasKey('items.0.viewer_url', $result['errors']);
+    }
+
     public function testVideoGalleryValidatesProviderAllowlistAndProviderHosts(): void
     {
         foreach ([
