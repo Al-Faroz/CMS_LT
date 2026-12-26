@@ -375,3 +375,13 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 - [ ] PHPUnit/CI pascaperubahan Unit 1.4.
 - [ ] Integration test failure injection pada MariaDB.
 - [ ] Browser acceptance.
+### Tahap 7B.5 — Koneksi Audit mengikuti transaksi Object
+
+**Status:** Implementasi dan regression contract sudah dikirim; PHPUnit/CI menunggu.
+
+- [x] AuditLogger menerima koneksi database eksplisit.
+- [x] Keenam mutasi Object meneruskan koneksi transaksi yang sama ke AuditLogger.
+- [x] Regression contract mencakup seluruh enam pemanggilan.
+- [ ] PHPUnit/CI pascaperubahan Unit 1.5.
+- [ ] Integration test rollback/failure injection MariaDB.
+- [ ] Browser acceptance.
