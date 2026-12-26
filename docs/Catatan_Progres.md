@@ -1429,3 +1429,11 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - PHPUnit lokal pemilik setelah pull commit `d9ee9eee08f6807ca42352e3479f7a3df51aa03d`: PHP 8.2.12 / PHPUnit 10.5.67, **106 tests / 600 assertions — OK**.
 - CI #877: PHP 8.2 dan PHP 8.4 jobs success. TC-OBJ-082 ditutup Pass untuk automated unit/contract coverage.
 - Unit 1.10 selesai pada cakupan automated test. Security review dan browser acceptance tetap terbuka; jangan menyatakan keduanya lulus berdasarkan PHPUnit.
+
+## 2026-12-26 — Unit 1.11: dukungan host HTTPS IPv6
+
+- Audit setelah Unit 1.10 menemukan IPv6 valid dalam bracket URL ditolak oleh validator dan public renderer.
+- Validator dan renderer kini memvalidasi host bracketed IPv6 dengan `FILTER_VALIDATE_IP` dan flag IPv6; host malformed tetap ditolak.
+- Regression tests ditambahkan untuk empat field URL Object dan public renderer.
+- CI #901 sedang berjalan; PHPUnit lokal pemilik menunggu. TC-OBJ-083 belum ditutup.
+- Tidak ada perubahan schema/SQL/Migration/Seeder/dependency/data.
