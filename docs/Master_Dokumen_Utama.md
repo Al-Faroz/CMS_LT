@@ -925,3 +925,11 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - CI #830: PHP 8.2 dan PHP 8.4 masing-masing **98 tests / 550 assertions — Pass**.
 - TC-OBJ-079 Pass untuk automated source/contract coverage pada seluruh 14 redirect balik dan pemulihan nilai form.
 - Browser validation/recovery acceptance tetap terbuka.
+
+
+### Tahap 7B.8 — Kontrak empty state Object
+
+- Menambahkan `ObjectEmptyStateContractTest` untuk mengunci empty state Object Library/Trash, koleksi pada workspace, serta kondisi Datatable tanpa kolom atau baris.
+- Empty state harus menjelaskan kondisi aktual; tidak boleh menyisipkan item contoh atau data simulasi.
+- TC-OBJ-080 menunggu PHPUnit lokal dan CI pascaperubahan.
+- Cakupan ini adalah source/contract; browser acceptance tetap terpisah.
