@@ -846,3 +846,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Regression contract TC-PAGE-012 memeriksa posisi lock, kondisi kegagalan, dan urutan lock deterministik.
 - Tidak ada perubahan schema, SQL, Migration, Seeder, dependency, atau data.
 - CI PHP 8.2/8.4 dan PHPUnit lokal pascaperubahan menunggu. `FOR UPDATE` masih perlu diuji pada MariaDB 10.4.32 aktual.
+
+
+## 2026-12-26 — CI #923: Object Placement race closure
+
+- CI PHP 8.2 dan PHP 8.4 sukses; masing-masing **108 tests / 622 assertions — Pass**.
+- TC-PAGE-012 Pass pada level automated source/contract. `FOR UPDATE` aktual pada MariaDB 10.4.32 dan browser acceptance tetap belum diuji.
+- Commit implementasi: `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`; run https://github.com/Al-Faroz/CMS_LT/actions/runs/51903424012.

@@ -1479,3 +1479,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - Jika Object berubah menjadi Nonaktif/Trash atau jenisnya tidak enabled sebelum lock diperoleh, seluruh penyimpanan dibatalkan.
 - Regression contract TC-PAGE-012 ditambahkan.
 - Perubahan belum diverifikasi pada MariaDB lokal; CI PHP 8.2/8.4 menunggu. Tidak ada perubahan SQL/schema/Migration/Seeder/dependency/data.
+
+
+## 2026-12-26 — CI #923: Page Editor Object Placement
+
+- PHP 8.2 dan PHP 8.4 keduanya Pass: **108 tests / 622 assertions** per runtime.
+- TC-PAGE-012 Pass untuk automated source/contract coverage.
+- MariaDB locking/concurrency aktual, browser placement/preview, dan PHPUnit lokal pemilik masih belum diverifikasi.

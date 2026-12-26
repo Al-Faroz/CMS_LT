@@ -997,3 +997,9 @@ Screenshot pengelola menunjukkan submit Kelola Data diblokir validasi client kar
 - Commit perbaikan syntax dan regression contract: `ee75cff07866d85763aa882b072d81844613eb14`.
 - CI #921: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 618 assertions — Pass** (https://github.com/Al-Faroz/CMS_LT/actions/runs/51902758445).
 - TC-PAGE-001 Pass untuk automated source/contract coverage. Uji rollback aktual pada MariaDB dan browser acceptance masih terbuka.
+
+
+### Evidence terbaru — Page Editor Object Placement
+
+- Commit `bf67aa6f12c955ed563d04dbbe2143e40ff703f7`, CI #923: PHP 8.2 dan PHP 8.4 masing-masing **108 tests / 622 assertions — Pass**.
+- TC-PAGE-012 Pass untuk automated source/contract. MariaDB locking/concurrency aktual dan browser acceptance masih terbuka.
