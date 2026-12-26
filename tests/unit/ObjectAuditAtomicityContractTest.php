@@ -69,6 +69,14 @@ SOURCE;
         $this->assertCount(6, $commitChecks[0], 'Every Object transaction must check the commit result.');
     }
 
+    public function testEveryObjectWriteChecksTransactionBeginResult(): void
+    {
+        $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
+        preg_match_all('/if\\(!\\$db->transBegin\\(\\)\\)/', $source, $beginChecks);
+
+        $this->assertCount(6, $beginChecks[0], 'Create, update, status, trash, restore, and purge must reject a failed transaction begin.');
+    }
+
     public function testPermanentPurgeChecksTargetAndRollsBackWhenAuditFails(): void
     {
         $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
