@@ -53,3 +53,14 @@ Regression seluruh Object, placement, preview/public renderer, permission/audit/
 
 ## Kriteria selesai per unit
 Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer konsisten; Draft/aktivasi benar; regression lulus; CI PHP 8.2 dan 8.4 lulus; browser verified; data lama aman; tanpa dummy; dokumentasi dan Test Case Register lengkap; pemilik menerima hasil.
+
+
+### Unit 1.2 — Create dan Audit atomik
+
+- Pembuatan Object Instance Draft kini menjalankan INSERT dan pencatatan `object.created` dalam satu transaksi.
+- `AuditLogger::record()` memiliki mode fail-closed opsional. Pada pemanggil transaksional, kegagalan INSERT audit dilempar kembali sehingga transaksi bisnis di-rollback; pemanggil lama yang tidak meminta mode ketat tetap mempertahankan perilaku fail-safe.
+- Seluruh enam event write Object (created, updated, status_changed, trashed, restored, purged) menggunakan mode audit ketat.
+- Purge memeriksa hasil delete dan jumlah baris terdampak; kegagalan delete atau audit membatalkan transaksi.
+- Regression contract baru memeriksa create, strict audit, seluruh event Object, dan purge.
+- Belum ada perubahan schema/SQL/Migration/Seeder/dependency/data.
+- Status PHPUnit/CI menunggu verifikasi setelah commit.
