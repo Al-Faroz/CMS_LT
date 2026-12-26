@@ -302,8 +302,8 @@ Catatan: Pass berlaku untuk source/contract tests pada CI #758. Acceptance trans
 **Evidence TC-OBJ-077:** PHPUnit lokal pemilik PHP 8.2.12 / PHPUnit 10.5.67, 92 tests / 520 assertions — Pass; CI #813 PHP 8.2/8.4 success. Source/contract only; rollback aktual MariaDB tetap perlu diuji.
 | TC-OBJ-078 | FR-069, TH-10 | Object Authorization | Sepuluh endpoint Object memakai permission server-side yang tepat; filter menolak permission kosong/tidak cocok dan PermissionService mensyaratkan user aktif | Contract | P0 | Pass |
 
-| TC-OBJ-079 | FR-065, FR-066, FR-069 | Object Workspace | Semua jalur gagal pada save mempertahankan submitted input; view memulihkan config JSON, identitas Object, dan workspace step | Contract | P0 | Not Run |
+| TC-OBJ-079 | FR-065, FR-066, FR-069 | Object Workspace | Semua jalur gagal pada save mempertahankan submitted input; view memulihkan config JSON, identitas Object, dan workspace step | Contract | P0 | Pass |
 
-**Test definition TC-OBJ-079:** `ObjectInputPreservationContractTest`. Automated execution menunggu PHPUnit/CI pascaperubahan; browser validation/recovery masih perlu diuji.
+**Evidence TC-OBJ-079:** CI #830 — PHP 8.2 dan PHP 8.4 masing-masing **98 tests / 550 assertions — Pass**. Source/contract only; browser validation/recovery masih perlu diuji.
 
 **Evidence TC-OBJ-078:** CI #815 — PHP 8.2 dan PHP 8.4 masing-masing **95 tests / 538 assertions — Pass**. Source/contract only; HTTP authorization integration test masih diperlukan.
