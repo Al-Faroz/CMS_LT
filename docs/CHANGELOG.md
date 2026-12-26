@@ -1426,3 +1426,10 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 - Renderer memfilter label kategori non-scalar/kosong dan seri tanpa nama/data array yang valid.
 - Filtering label mempertahankan key/index asal agar nilai seri pada kategori valid tidak bergeser.
 - TC-OBJ-119 ditambahkan; CI menunggu.
+
+
+## 2026-12-26 — CI #1065: Grafik malformed legacy category and series filtering
+
+- PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 855 assertions — Pass**.
+- TC-OBJ-119 Pass: kategori malformed difilter dengan mempertahankan key/index; seri malformed diabaikan.
+- Run: https://github.com/Al-Faroz/CMS_LT/actions/runs/51918566734.

@@ -540,3 +540,9 @@ Dokumen ini menunjukkan status tahapan dokumentasi dan implementasi secara terpi
 
 - Renderer memfilter kategori/seri malformed dengan mempertahankan key kategori untuk pemetaan nilai.
 - TC-OBJ-119 ditambahkan; CI menunggu.
+
+
+### CI #1065 — Grafik malformed legacy category and series filtering (26 Desember 2026)
+
+- PHP 8.2/8.4 masing-masing 154 tests / 855 assertions — Pass.
+- TC-OBJ-119 Pass; browser acceptance tetap terpisah.

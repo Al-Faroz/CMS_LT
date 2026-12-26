@@ -647,3 +647,8 @@ Kebutuhan yang disetujui tersedia; Form/Validator/Controller/storage/Renderer ko
 - Renderer memfilter kategori dan seri malformed sebelum membangun tabel fallback.
 - Indeks label dipertahankan agar nilai kategori tidak bergeser saat filtering.
 - TC-OBJ-119 ditambahkan; CI PHP 8.2/8.4 menunggu.
+
+
+### Evidence — TC-OBJ-119 Grafik malformed legacy category and series filtering
+
+- CI #1065 PHP 8.2 dan PHP 8.4 masing-masing **154 tests / 855 assertions — Pass**.
