@@ -298,3 +298,9 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Audit Event untuk mutasi Object harus menggunakan instance koneksi database yang sama dengan transaksi mutasi bisnis.
 - Jangan mengandalkan asumsi bahwa pemanggilan koneksi default yang terpisah selalu identik dengan koneksi transaksi pemanggil.
 - AuditLogger boleh mempertahankan koneksi default untuk pemanggil non-transaksional; pemanggil transaksional wajib memberikan koneksi secara eksplisit.
+
+## Verifikasi permission Object
+
+- Setiap endpoint Object wajib memakai permission server-side yang sesuai; menyembunyikan tombol/menu bukan kontrol akses.
+- Test source/contract untuk route, filter, dan PermissionService hanya membuktikan pola implementasi pada source. Jangan menyatakan HTTP authorization lulus tanpa pengujian request langsung dengan user/role yang sesuai.
+- Permission harus diuji untuk akses diizinkan, ditolak, user nonaktif, permission kosong/tidak cocok, dan akses langsung ke endpoint mutasi.
