@@ -304,3 +304,10 @@ Jangan memberi perintah Composer, NPM, PHP, atau SQL yang tidak diperlukan oleh 
 - Setiap endpoint Object wajib memakai permission server-side yang sesuai; menyembunyikan tombol/menu bukan kontrol akses.
 - Test source/contract untuk route, filter, dan PermissionService hanya membuktikan pola implementasi pada source. Jangan menyatakan HTTP authorization lulus tanpa pengujian request langsung dengan user/role yang sesuai.
 - Permission harus diuji untuk akses diizinkan, ditolak, user nonaktif, permission kosong/tidak cocok, dan akses langsung ke endpoint mutasi.
+
+## Preservasi input workspace Object
+
+- Kegagalan validasi, konflik yang tidak memerlukan reload data terbaru, atau kegagalan transaksi pada form Object harus mempertahankan input pengguna melalui mekanisme flash input CI4.
+- View wajib memulihkan konfigurasi yang dikirim, identitas Object, dan tahap workspace secara aman; JSON yang tidak valid tidak boleh dieksekusi sebagai JavaScript.
+- Konflik `config_version` yang stale harus memuat versi terbaru dan tidak boleh diam-diam menerapkan ulang input lama ke konfigurasi yang telah berubah.
+- Automated source/contract tests tidak menggantikan uji browser untuk memastikan nilai form benar-benar tampil setelah redirect.
