@@ -684,3 +684,7 @@ Catatan perubahan dokumentasi CMS LT. Perubahan kode aplikasi, deployment, dan t
 
 ### Koreksi test lifecycle
 - Memperbaiki syntax error PHP pada expected string `ObjectLifecycleConcurrencyContractTest` yang disebabkan interpolasi variabel array. Kode aplikasi tidak berubah.
+
+
+### Koreksi kedua regression test lifecycle
+- Expected source fragment pada `ObjectLifecycleConcurrencyContractTest` kini memakai nowdoc agar tidak memicu interpolasi atau parse error PHP.

@@ -22,11 +22,20 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
     public function testStatusTransitionUsesOptimisticVersionAndAtomicAudit(): void
     {
         $method = $this->controllerMethod('changeStatus', 'delete');
+        $statusCondition = <<<'SOURCE'
+->where('status',$o['status'])
+SOURCE;
+        $versionCondition = <<<'SOURCE'
+->where('config_version',(int)$o['config_version'])
+SOURCE;
+        $versionIncrement = <<<'SOURCE'
+'config_version'=>(int)$o['config_version']+1
+SOURCE;
 
         $this->assertStringContainsString("->where('deleted_at',null)", $method);
-        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
+        $this->assertStringContainsString($statusCondition, $method);
+        $this->assertStringContainsString($versionCondition, $method);
+        $this->assertStringContainsString($versionIncrement, $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -37,11 +46,20 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
     public function testTrashTransitionUsesOptimisticVersionAndAtomicAudit(): void
     {
         $method = $this->controllerMethod('delete', 'restore');
+        $statusCondition = <<<'SOURCE'
+->where('status',$o['status'])
+SOURCE;
+        $versionCondition = <<<'SOURCE'
+->where('config_version',(int)$o['config_version'])
+SOURCE;
+        $versionIncrement = <<<'SOURCE'
+'config_version'=>(int)$o['config_version']+1
+SOURCE;
 
         $this->assertStringContainsString("->where('deleted_at',null)", $method);
-        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
+        $this->assertStringContainsString($statusCondition, $method);
+        $this->assertStringContainsString($versionCondition, $method);
+        $this->assertStringContainsString($versionIncrement, $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -52,11 +70,20 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
     public function testRestoreTransitionUsesOptimisticVersionAndAtomicAudit(): void
     {
         $method = $this->controllerMethod('restore', 'purge');
+        $statusCondition = <<<'SOURCE'
+->where('status',$o['status'])
+SOURCE;
+        $versionCondition = <<<'SOURCE'
+->where('config_version',(int)$o['config_version'])
+SOURCE;
+        $versionIncrement = <<<'SOURCE'
+'config_version'=>(int)$o['config_version']+1
+SOURCE;
 
         $this->assertStringContainsString("where('deleted_at IS NOT NULL',null,false)", $method);
-        $this->assertStringContainsString("->where('status',\$o['status'])", $method);
-        $this->assertStringContainsString("->where('config_version',(int)\$o['config_version'])", $method);
-        $this->assertStringContainsString("'config_version'=>(int)\$o['config_version']+1", $method);
+        $this->assertStringContainsString($statusCondition, $method);
+        $this->assertStringContainsString($versionCondition, $method);
+        $this->assertStringContainsString($versionIncrement, $method);
         $this->assertStringContainsString('$db->transBegin()', $method);
         $this->assertStringContainsString('$db->transCommit()', $method);
         $this->assertStringContainsString('$db->transRollback()', $method);
@@ -67,6 +94,9 @@ final class ObjectLifecycleConcurrencyContractTest extends CIUnitTestCase
     public function testEditSaveCannotUpdateAnObjectAlreadyMovedToTrash(): void
     {
         $source = file_get_contents(APPPATH . 'Controllers/Objects.php');
-        $this->assertStringContainsString("->where('id',\$id)->where('deleted_at',null)->where('config_version',(int)\$old['config_version'])", $source);
+        $expected = <<<'SOURCE'
+->where('id',$id)->where('deleted_at',null)->where('config_version',(int)$old['config_version'])
+SOURCE;
+        $this->assertStringContainsString($expected, $source);
     }
 }

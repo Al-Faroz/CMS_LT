@@ -1301,3 +1301,10 @@ GitHub Actions run #623 pada commit regression test `4745e3b57814c3c0e7cbbcd9128
 - CI #755 menemukan syntax error pada regression test baru: interpolasi variabel array di dalam expected string PHP.
 - Expected string diperbaiki dengan escaping variabel agar yang diuji adalah source literal. Kode aplikasi tidak berubah pada koreksi ini.
 - CI #756 akan memverifikasi koreksi assertion workspace dan lifecycle; hasil menunggu.
+
+
+### Koreksi kedua test lifecycle — 26 Desember 2026
+
+- CI #756 menunjukkan escaping variabel di expected string PHP masih menghasilkan parse error pada test baru.
+- Expected source fragment diganti menjadi PHP nowdoc agar literal source dapat dibandingkan tanpa interpolasi atau escaping yang ambigu.
+- Kode aplikasi tidak berubah. CI #757 akan memverifikasi test final.
